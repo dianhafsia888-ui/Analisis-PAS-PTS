@@ -111,10 +111,20 @@
             <span>PTS</span>
           </button>
         </div>
-        <select id="selectSemester" class="w-full text-xs font-semibold bg-blue-950/40 border border-white/20 rounded-xl px-2.5 py-2 text-white focus:outline-none focus:ring-2 focus:ring-white/40">
-          <option value="Ganjil" class="text-slate-900">Semester I (Ganjil)</option>
-          <option value="Genap" selected class="text-slate-900">Semester II (Genap)</option>
-        </select>
+        <div class="grid grid-cols-2 gap-1.5">
+          <select id="selectClassSidebar" class="w-full text-xs font-semibold bg-blue-950/40 border border-white/20 rounded-xl px-2 py-2 text-white focus:outline-none focus:ring-2 focus:ring-white/40">
+            <option value="1" class="text-slate-900">Kelas I (1)</option>
+            <option value="2" class="text-slate-900">Kelas II (2)</option>
+            <option value="3" class="text-slate-900">Kelas III (3)</option>
+            <option value="4" class="text-slate-900">Kelas IV (4)</option>
+            <option value="5" selected class="text-slate-900">Kelas V (5)</option>
+            <option value="6" class="text-slate-900">Kelas VI (6)</option>
+          </select>
+          <select id="selectSemester" class="w-full text-xs font-semibold bg-blue-950/40 border border-white/20 rounded-xl px-2 py-2 text-white focus:outline-none focus:ring-2 focus:ring-white/40">
+            <option value="Ganjil" class="text-slate-900">Sem. I</option>
+            <option value="Genap" selected class="text-slate-900">Sem. II</option>
+          </select>
+        </div>
       </div>
 
       <!-- Menu Samping Warna Berbeda -->
@@ -994,8 +1004,15 @@
                 <input id="setSchool" type="text" class="w-full text-xs border border-slate-200 rounded-xl px-3 py-2" />
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1">Kelas</label>
-                <input id="setClass" type="text" class="w-full text-xs border border-slate-200 rounded-xl px-3 py-2" />
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Kelas (Koding aktif di Kelas 5 &amp; 6)</label>
+                <select id="setClass" class="w-full text-xs border border-slate-200 rounded-xl px-3 py-2 bg-white">
+                  <option value="1">Kelas I (Satu)</option>
+                  <option value="2">Kelas II (Dua)</option>
+                  <option value="3">Kelas III (Tiga)</option>
+                  <option value="4">Kelas IV (Empat)</option>
+                  <option value="5">Kelas V (Lima)</option>
+                  <option value="6">Kelas VI (Enam)</option>
+                </select>
               </div>
               <div>
                 <label class="block text-xs font-semibold text-slate-600 mb-1">Tahun Ajaran</label>
@@ -1202,7 +1219,8 @@
       pak:       { active: 'bg-cyan-600 border-cyan-600 text-white shadow-sm',    badgeActive: 'bg-cyan-500 text-white',    idle: 'bg-cyan-50/70 border-cyan-200 text-cyan-800 hover:bg-cyan-100',       dot: 'bg-cyan-600',    borderL: 'border-l-cyan-600',    th: 'bg-cyan-50 text-cyan-900' },
       tari:      { active: 'bg-pink-600 border-pink-600 text-white shadow-sm',    badgeActive: 'bg-pink-500 text-white',    idle: 'bg-pink-50/70 border-pink-200 text-pink-800 hover:bg-pink-100',       dot: 'bg-pink-600',    borderL: 'border-l-pink-600',    th: 'bg-pink-50 text-pink-900' },
       rupa:      { active: 'bg-orange-600 border-orange-600 text-white shadow-sm', badgeActive: 'bg-orange-500 text-white', idle: 'bg-orange-50/70 border-orange-200 text-orange-800 hover:bg-orange-100', dot: 'bg-orange-600', borderL: 'border-l-orange-600', th: 'bg-orange-50 text-orange-900' },
-      bing:      { active: 'bg-violet-600 border-violet-600 text-white shadow-sm', badgeActive: 'bg-violet-500 text-white', idle: 'bg-violet-50/70 border-violet-200 text-violet-800 hover:bg-violet-100', dot: 'bg-violet-600', borderL: 'border-l-violet-600', th: 'bg-violet-50 text-violet-900' }
+      bing:      { active: 'bg-violet-600 border-violet-600 text-white shadow-sm', badgeActive: 'bg-violet-500 text-white', idle: 'bg-violet-50/70 border-violet-200 text-violet-800 hover:bg-violet-100', dot: 'bg-violet-600', borderL: 'border-l-violet-600', th: 'bg-violet-50 text-violet-900' },
+      coding:    { active: 'bg-teal-600 border-teal-600 text-white shadow-sm',     badgeActive: 'bg-teal-500 text-white',   idle: 'bg-teal-50/70 border-teal-200 text-teal-800 hover:bg-teal-100',       dot: 'bg-teal-600',   borderL: 'border-l-teal-600',   th: 'bg-teal-50 text-teal-900' }
     };
     function getSubjectTheme(subId) {
       return SUBJECT_COLORS[subId] || SUBJECT_COLORS.bind;
@@ -1217,7 +1235,8 @@
       { id: 'pak', name: 'PAK', short: 'PAK', kktp: 70, pas: { pg: 30, pgW: 1, isian: 10, isianW: 2, uraian: 5, uraianW: 3 }, pts: { pg: 20, pgW: 1, isian: 10, isianW: 2, uraian: 5, uraianW: 3 } },
       { id: 'tari', name: 'Seni Tari', short: 'Seni Tari', kktp: 65, pas: { pg: 30, pgW: 1, isian: 10, isianW: 2, uraian: 5, uraianW: 3 }, pts: { pg: 20, pgW: 1, isian: 10, isianW: 2, uraian: 5, uraianW: 3 } },
       { id: 'rupa', name: 'Seni Rupa', short: 'Seni Rupa', kktp: 65, pas: { pg: 30, pgW: 1, isian: 10, isianW: 2, uraian: 5, uraianW: 3 }, pts: { pg: 20, pgW: 1, isian: 10, isianW: 2, uraian: 5, uraianW: 3 } },
-      { id: 'bing', name: 'Bahasa Inggris', short: 'B.Inggris', kktp: 65, pas: { pg: 30, pgW: 1, isian: 10, isianW: 2, uraian: 5, uraianW: 3 }, pts: { pg: 20, pgW: 1, isian: 10, isianW: 2, uraian: 5, uraianW: 3 } }
+      { id: 'bing', name: 'Bahasa Inggris', short: 'B.Inggris', kktp: 65, pas: { pg: 30, pgW: 1, isian: 10, isianW: 2, uraian: 5, uraianW: 3 }, pts: { pg: 20, pgW: 1, isian: 10, isianW: 2, uraian: 5, uraianW: 3 } },
+      { id: 'coding', name: 'Koding', short: 'Koding', kktp: 65, pas: { pg: 30, pgW: 1, isian: 10, isianW: 2, uraian: 5, uraianW: 3 }, pts: { pg: 20, pgW: 1, isian: 10, isianW: 2, uraian: 5, uraianW: 3 } }
     ];
 
     const DEFAULT_STUDENTS_NAMES = [
@@ -1240,6 +1259,7 @@
         activeStudentIdx: 0,
         school: {
           name: 'SD NEGERI 2 BULUSARI',
+          classLevel: 5,
           className: 'V (Lima)',
           year: '2025/2026',
           placeDate: 'Tulung Kakan, Juni 2026',
@@ -1273,9 +1293,18 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && Array.isArray(parsed.students) && Array.isArray(parsed.subjects)) {
-            parsed.subjects = parsed.subjects.filter(sub => sub.id !== 'coding');
-            if (parsed.activeSubjectId === 'coding' && parsed.subjects.length) {
-              parsed.activeSubjectId = parsed.subjects[0].id;
+            if (!parsed.subjects.some(sub => sub.id === 'coding')) {
+              const codingDef = DEFAULT_SUBJECTS.find(sub => sub.id === 'coding');
+              if (codingDef) parsed.subjects.push(JSON.parse(JSON.stringify(codingDef)));
+            }
+            if (!parsed.school.classLevel) {
+              const cn = String(parsed.school.className || '').toUpperCase();
+              if (cn.includes('VI') || cn.includes('6')) parsed.school.classLevel = 6;
+              else if (cn.includes('IV') || cn.includes('4')) parsed.school.classLevel = 4;
+              else if (cn.includes('III') || cn.includes('3')) parsed.school.classLevel = 3;
+              else if (cn.includes('II') || cn.includes('2')) parsed.school.classLevel = 2;
+              else if (cn.includes('I') || cn.includes('1')) parsed.school.classLevel = 1;
+              else parsed.school.classLevel = 5;
             }
             return parsed;
           }
@@ -1297,8 +1326,18 @@
       return state.examType + '_' + state.semester;
     }
 
+    const CLASS_LABELS = { 1: 'I (Satu)', 2: 'II (Dua)', 3: 'III (Tiga)', 4: 'IV (Empat)', 5: 'V (Lima)', 6: 'VI (Enam)' };
+    function getClassNumber() {
+      return Number(state.school.classLevel || 5);
+    }
+    function getActiveSubjects() {
+      const lvl = getClassNumber();
+      if (lvl === 5 || lvl === 6) return state.subjects;
+      return state.subjects.filter(s => s.id !== 'coding');
+    }
     function getSubject(subId = state.activeSubjectId) {
-      return state.subjects.find(s => s.id === subId) || state.subjects[0];
+      const activeList = getActiveSubjects();
+      return activeList.find(s => s.id === subId) || activeList[0];
     }
 
     function getSubjectConfig(sub) {
@@ -1412,6 +1451,7 @@
         btnPTS.className = 'px-2 py-1.5 text-xs font-bold rounded-lg bg-teal-400 text-slate-900 shadow-sm transition-all flex items-center justify-center gap-1';
         btnPAS.className = 'px-2 py-1.5 text-xs font-bold rounded-lg text-blue-200 hover:text-white transition-all flex items-center justify-center gap-1';
       }
+      document.getElementById('selectClassSidebar').value = String(getClassNumber());
       document.getElementById('selectSemester').value = state.semester;
       document.getElementById('activeExamBadge').textContent = `${state.examType} • ${state.semester}`;
       const mc = MENU_COLORS[state.activeTab] || MENU_COLORS.dashboard;
@@ -1451,11 +1491,12 @@
       document.getElementById('btnSwitchOtherExam').textContent = isPAS ? 'Pindah ke PTS' : 'Pindah ke PAS';
 
       document.getElementById('dashKpiStudents').textContent = state.students.length;
-      const filledSubjects = state.subjects.filter(sub => countFilledStudents(sub) > 0).length;
-      document.getElementById('dashKpiMapel').textContent = `${filledSubjects} / ${state.subjects.length}`;
+      const activeSubs = getActiveSubjects();
+      const filledSubjects = activeSubs.filter(sub => countFilledStudents(sub) > 0).length;
+      document.getElementById('dashKpiMapel').textContent = `${filledSubjects} / ${activeSubs.length}`;
 
       let allNilais = [];
-      state.subjects.forEach(sub => {
+      activeSubs.forEach(sub => {
         state.students.forEach(st => {
           const r = computeStudentResult(sub, st.id);
           if (r.filled) allNilais.push(r.nilai);
@@ -1464,7 +1505,7 @@
       document.getElementById('dashKpiAvg').textContent = allNilais.length ? formatNilai(allNilais.reduce((a, b) => a + b, 0) / allNilais.length) : '-';
 
       const grid = document.getElementById('dashMapelGrid');
-      grid.innerHTML = state.subjects.map(sub => {
+      grid.innerHTML = activeSubs.map(sub => {
         const theme = getSubjectTheme(sub.id);
         const filled = countFilledStudents(sub);
         const total = state.students.length;
@@ -1502,7 +1543,7 @@
     function renderMapelBar() {
       const container = document.getElementById('mapelPills');
       const totalSt = state.students.length;
-      container.innerHTML = state.subjects.map(sub => {
+      container.innerHTML = getActiveSubjects().map(sub => {
         const active = sub.id === state.activeSubjectId;
         const filled = countFilledStudents(sub);
         const theme = getSubjectTheme(sub.id);
@@ -2318,7 +2359,7 @@
       let h = `<tr>
         <th class="sticky-col-no bg-slate-100 border border-slate-200 px-2 py-2 text-center w-[42px]">NO</th>
         <th class="sticky-col-name bg-slate-100 border border-slate-200 px-3 py-2 text-left min-w-[170px]">NAMA SISWA</th>`;
-      state.subjects.forEach(sub => {
+      getActiveSubjects().forEach(sub => {
         const theme = getSubjectTheme(sub.id);
         h += `<th class="border border-slate-200 px-2 py-2 text-center min-w-[76px] ${theme.th}">
           <div>${escapeHtml(sub.short)}</div>
@@ -2335,7 +2376,7 @@
         let jml = 0;
         let filledCount = 0;
         const mapelVals = {};
-        state.subjects.forEach(sub => {
+        getActiveSubjects().forEach(sub => {
           const r = computeStudentResult(sub, st.id);
           mapelVals[sub.id] = r;
           if (r.filled) {
@@ -2358,7 +2399,7 @@
         let row = `<tr class="hover:bg-slate-50">
           <td class="sticky-col-no bg-white border border-slate-200 px-2 py-1.5 text-center font-semibold text-slate-500">${origIdx + 1}</td>
           <td class="sticky-col-name bg-white border border-slate-200 px-3 py-1.5 font-semibold text-slate-800 whitespace-nowrap">${escapeHtml(item.st.name)}</td>`;
-        state.subjects.forEach(sub => {
+        getActiveSubjects().forEach(sub => {
           const r = item.mapelVals[sub.id];
           const cls = !r.filled ? 'text-slate-300' : (r.nilai < sub.kktp ? 'text-rose-600 font-bold bg-rose-50/40' : 'text-slate-800 font-semibold');
           row += `<td class="border border-slate-200 px-2 py-1.5 text-center ${cls}">${r.filled ? formatNilai(r.nilai) : '-'}</td>`;
@@ -2373,7 +2414,7 @@
 
       // Footer averages per mapel
       let f = `<tr><td colspan="2" class="border border-slate-200 px-3 py-2 text-right">RATA-RATA MAPEL</td>`;
-      state.subjects.forEach(sub => {
+      getActiveSubjects().forEach(sub => {
         const vals = studentStats.map(x => x.mapelVals[sub.id]).filter(r => r.filled).map(r => r.nilai);
         const avg = vals.length ? formatNilai(vals.reduce((a, b) => a + b, 0) / vals.length) : '-';
         f += `<td class="border border-slate-200 px-2 py-2 text-center text-indigo-700">${avg}</td>`;
@@ -2461,7 +2502,7 @@
 
       // School fields
       document.getElementById('setSchool').value = state.school.name;
-      document.getElementById('setClass').value = state.school.className;
+      document.getElementById('setClass').value = String(getClassNumber());
       document.getElementById('setYear').value = state.school.year;
       document.getElementById('setPlaceDate').value = state.school.placeDate;
       document.getElementById('setTeacher').value = state.school.teacher;
@@ -2475,7 +2516,7 @@
     // 8. EXPORT EXCEL (.XLSX) & PRINT A4
     // =========================================================================
     function renderEksporTab() {
-      const opts = state.subjects.map(sub => `<option value="${sub.id}">${escapeHtml(sub.name)}</option>`).join('');
+      const opts = getActiveSubjects().map(sub => `<option value="${sub.id}">${escapeHtml(sub.name)}</option>`).join('');
       const s1 = document.getElementById('selectExportSingleMapel');
       const s2 = document.getElementById('selectExportRemMapel');
       const s3 = document.getElementById('selectPrintMapel');
@@ -2537,7 +2578,7 @@
       const wb = XLSX.utils.book_new();
       const examLabel = state.examType === 'PAS' ? 'ASESMEN SUMATIF AKHIR SEMESTER (ASAS / PAS)' : 'ASESMEN SUMATIF TENGAH SEMESTER (ASTS / PTS)';
 
-      state.subjects.forEach(sub => {
+      getActiveSubjects().forEach(sub => {
         const cfg = getSubjectConfig(sub);
         const max = getMaxScore(cfg);
         const rows = [];
@@ -2596,11 +2637,12 @@
       rekapRows.push(['', `${examLabel} ${state.semester.toUpperCase()} — ${state.school.name}`]);
       rekapRows.push(['', `KELAS: ${state.school.className}`]);
       rekapRows.push([]);
-      rekapRows.push(['NO', 'NAMA SISWA', ...state.subjects.map(s => `${s.short} (KKTP ${s.kktp})`), 'JML', 'RATA-RATA', 'RANK']);
+      const activeSubsEx = getActiveSubjects();
+      rekapRows.push(['NO', 'NAMA SISWA', ...activeSubsEx.map(s => `${s.short} (KKTP ${s.kktp})`), 'JML', 'RATA-RATA', 'RANK']);
 
       const stStats = state.students.map(st => {
         let jml = 0, cnt = 0;
-        const vals = state.subjects.map(sub => {
+        const vals = activeSubsEx.map(sub => {
           const r = computeStudentResult(sub, st.id);
           if (r.filled) { jml += r.nilai; cnt++; return Number(r.nilai.toFixed(2)); }
           return '';
@@ -2766,6 +2808,15 @@
         renderAll();
         showToast(`${count} siswa berhasil dihapus`);
       });
+    });
+    document.getElementById('selectClassSidebar').addEventListener('change', e => {
+      const lvl = Number(e.target.value) || 5;
+      state.school.classLevel = lvl;
+      state.school.className = CLASS_LABELS[lvl] || 'V (Lima)';
+      if (lvl < 5 && state.activeSubjectId === 'coding') state.activeSubjectId = 'bind';
+      saveState();
+      renderAll();
+      showToast(`Kelas diubah ke Kelas ${state.school.className}${lvl >= 5 ? ' (Mapel Koding aktif)' : ''}`);
     });
     document.getElementById('selectSemester').addEventListener('change', e => { state.semester = e.target.value; saveState(); renderAll(); });
 
@@ -3033,7 +3084,10 @@
     // School settings
     document.getElementById('btnSaveSchool').addEventListener('click', () => {
       state.school.name = document.getElementById('setSchool').value.trim() || 'SD NEGERI 2 BULUSARI';
-      state.school.className = document.getElementById('setClass').value.trim() || 'V (Lima)';
+      const lvl = Number(document.getElementById('setClass').value) || 5;
+      state.school.classLevel = lvl;
+      state.school.className = CLASS_LABELS[lvl] || 'V (Lima)';
+      if (lvl < 5 && state.activeSubjectId === 'coding') state.activeSubjectId = 'bind';
       state.school.year = document.getElementById('setYear').value.trim() || '2025/2026';
       state.school.placeDate = document.getElementById('setPlaceDate').value.trim() || '';
       state.school.teacher = document.getElementById('setTeacher').value.trim() || '';
@@ -3128,7 +3182,7 @@
     document.getElementById('btnLoadDemoScores').addEventListener('click', () => {
       const ek = getExamKey();
       if (!state.scores[ek]) state.scores[ek] = {};
-      state.subjects.forEach(sub => {
+      getActiveSubjects().forEach(sub => {
         const cfg = getSubjectConfig(sub);
         if (!state.scores[ek][sub.id]) state.scores[ek][sub.id] = {};
         state.students.forEach((st, sIdx) => {
