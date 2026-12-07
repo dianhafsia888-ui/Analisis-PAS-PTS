@@ -1688,6 +1688,11 @@
         `;
       }
       pgGrid.innerHTML = pgHtml;
+      function focusCardItem(selector) {
+        const el = document.querySelector(selector);
+        if (el) el.focus();
+      }
+
       pgGrid.querySelectorAll('.pg-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const idx = Number(btn.dataset.pgIdx);
@@ -1698,6 +1703,33 @@
           saveState();
           renderCardMode(sub, cfg);
           renderMapelBar();
+          focusCardItem(`.pg-btn[data-pg-idx="${idx}"]`);
+        });
+        btn.addEventListener('keydown', e => {
+          const idx = Number(btn.dataset.pgIdx);
+          if (e.key === 'ArrowDown') { e.preventDefault(); focusCardItem(`.pg-btn[data-pg-idx="${Math.min(cfg.pg - 1, idx + 1)}"]`); }
+          else if (e.key === 'ArrowUp') { e.preventDefault(); focusCardItem(`.pg-btn[data-pg-idx="${Math.max(0, idx - 1)}"]`); }
+          else if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            if (idx + 6 < cfg.pg) focusCardItem(`.pg-btn[data-pg-idx="${idx + 6}"]`);
+            else if (cfg.isian > 0) focusCardItem(`.card-kb-row[data-kb-type="isian"][data-kb-idx="0"]`);
+          }
+          else if (e.key === 'ArrowLeft') { e.preventDefault(); focusCardItem(`.pg-btn[data-pg-idx="${Math.max(0, idx - 6)}"]`); }
+          else if (e.key === 'Enter') {
+            e.preventDefault();
+            const cur = rec.pg[idx];
+            rec.pg[idx] = (cur === cfg.pgW) ? 0 : cfg.pgW;
+            saveState(); renderCardMode(sub, cfg); renderMapelBar();
+            if (idx + 1 < cfg.pg) focusCardItem(`.pg-btn[data-pg-idx="${idx + 1}"]`);
+            else if (cfg.isian > 0) focusCardItem(`.card-kb-row[data-kb-type="isian"][data-kb-idx="0"]`);
+          }
+          else if (e.key === '0' || e.key === '1') {
+            e.preventDefault();
+            rec.pg[idx] = e.key === '1' ? cfg.pgW : 0;
+            saveState(); renderCardMode(sub, cfg); renderMapelBar();
+            if (idx + 1 < cfg.pg) focusCardItem(`.pg-btn[data-pg-idx="${idx + 1}"]`);
+            else if (cfg.isian > 0) focusCardItem(`.card-kb-row[data-kb-type="isian"][data-kb-idx="0"]`);
+          }
         });
       });
 
@@ -1725,7 +1757,7 @@
             }">${s}</button>`;
           }
           colCards += `
-            <div class="bg-white border border-slate-200 rounded-md px-1.5 py-1 flex items-center gap-1.5 w-fit">
+            <div tabindex="0" data-kb-type="isian" data-kb-idx="${i}" class="card-kb-row bg-white border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 focus:outline-none rounded-md px-1.5 py-1 flex items-center gap-1.5 w-fit">
               <div class="text-[10px] font-bold text-slate-600 w-7 text-center">${i + 1}</div>
               <div class="flex gap-1">${pills}</div>
             </div>
@@ -1758,7 +1790,7 @@
           }">${s}</button>`;
         }
         uraianHtml += `
-          <div class="bg-slate-50 border border-slate-200 rounded-md px-1.5 py-1 flex items-center gap-1.5 w-fit">
+          <div tabindex="0" data-kb-type="uraian" data-kb-idx="${i}" class="card-kb-row bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 focus:outline-none rounded-md px-1.5 py-1 flex items-center gap-1.5 w-fit">
             <div class="text-[10px] font-bold text-slate-600 w-6 text-center">${i + 1}</div>
             <div class="flex gap-1">${pills}</div>
           </div>
@@ -1775,6 +1807,51 @@
           saveState();
           renderCardMode(sub, cfg);
           renderMapelBar();
+          focusCardItem(`.card-kb-row[data-kb-type="${type}"][data-kb-idx="${q}"]`);
+        });
+      });
+
+      document.querySelectorAll('.card-kb-row').forEach(rowEl => {
+        rowEl.addEventListener('keydown', e => {
+          const type = rowEl.dataset.kbType;
+          const q = Number(rowEl.dataset.kbIdx);
+          const maxQ = type === 'isian' ? cfg.isian : cfg.uraian;
+          const maxW = type === 'isian' ? cfg.isianW : cfg.uraianW;
+          if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            if (q + 1 < maxQ) focusCardItem(`.card-kb-row[data-kb-type="${type}"][data-kb-idx="${q + 1}"]`);
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            if (q - 1 >= 0) focusCardItem(`.card-kb-row[data-kb-type="${type}"][data-kb-idx="${q - 1}"]`);
+          } else if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            if (type === 'isian') {
+              if (q + 5 < cfg.isian) focusCardItem(`.card-kb-row[data-kb-type="isian"][data-kb-idx="${q + 5}"]`);
+              else if (cfg.uraian > 0) focusCardItem(`.card-kb-row[data-kb-type="uraian"][data-kb-idx="0"]`);
+            }
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            if (type === 'isian') {
+              if (q - 5 >= 0) focusCardItem(`.card-kb-row[data-kb-type="isian"][data-kb-idx="${q - 5}"]`);
+              else if (cfg.pg > 0) focusCardItem(`.pg-btn[data-pg-idx="${Math.max(0, cfg.pg - 6)}"]`);
+            } else if (type === 'uraian') {
+              if (cfg.isian > 0) focusCardItem(`.card-kb-row[data-kb-type="isian"][data-kb-idx="0"]`);
+            }
+          } else if (e.key === 'Enter') {
+            e.preventDefault();
+            if (q + 1 < maxQ) focusCardItem(`.card-kb-row[data-kb-type="${type}"][data-kb-idx="${q + 1}"]`);
+            else if (type === 'isian' && cfg.uraian > 0) focusCardItem(`.card-kb-row[data-kb-type="uraian"][data-kb-idx="0"]`);
+          } else if (/^[0-9]$/.test(e.key)) {
+            const num = Number(e.key);
+            if (num <= maxW) {
+              e.preventDefault();
+              rec[type][q] = num;
+              saveState(); renderCardMode(sub, cfg); renderMapelBar();
+              if (q + 1 < maxQ) focusCardItem(`.card-kb-row[data-kb-type="${type}"][data-kb-idx="${q + 1}"]`);
+              else if (type === 'isian' && cfg.uraian > 0) focusCardItem(`.card-kb-row[data-kb-type="uraian"][data-kb-idx="0"]`);
+              else focusCardItem(`.card-kb-row[data-kb-type="${type}"][data-kb-idx="${q}"]`);
+            }
+          }
         });
       });
     }
@@ -1805,6 +1882,7 @@
       let bodyHtml = '';
       const filledNilai = [];
 
+      const totalInputCols = cfg.pg + cfg.isian + cfg.uraian;
       filtered.forEach((st, idx) => {
         const origIdx = state.students.findIndex(x => x.id === st.id);
         const rec = getStudentScoreRecord(sub.id, st.id);
@@ -1815,24 +1893,28 @@
           <td class="sticky-col-no bg-white border border-slate-200 px-2 py-1.5 text-center font-semibold text-slate-500">${origIdx + 1}</td>
           <td class="sticky-col-name bg-white border border-slate-200 px-3 py-1.5 font-semibold text-slate-800 whitespace-nowrap">${escapeHtml(st.name)}</td>`;
 
+        let colCounter = 0;
         for (let i = 0; i < cfg.pg; i++) {
           const v = rec.pg[i];
           const cls = v === cfg.pgW ? 'bg-emerald-100 text-emerald-800 font-bold' : (v === 0 ? 'bg-rose-50 text-rose-600' : 'text-slate-400');
           row += `<td class="border border-slate-200 p-0 text-center">
-            <button type="button" data-st="${st.id}" data-type="pg" data-q="${i}" class="tbl-pg-btn w-full h-8 ${cls}">${v === undefined || v === null ? '0' : v}</button>
+            <button type="button" data-row="${idx}" data-col="${colCounter}" data-st="${st.id}" data-type="pg" data-q="${i}" class="tbl-pg-btn tbl-cell w-full h-8 focus:ring-2 focus:ring-indigo-500 focus:outline-none ${cls}">${v === undefined || v === null ? '0' : v}</button>
           </td>`;
+          colCounter++;
         }
         for (let i = 0; i < cfg.isian; i++) {
           const v = rec.isian[i];
           row += `<td class="border border-slate-200 p-0 text-center">
-            <input type="number" min="0" max="${cfg.isianW}" data-st="${st.id}" data-type="isian" data-q="${i}" value="${v === undefined || v === null ? 0 : v}" class="tbl-num-inp w-9 h-8 text-center bg-transparent focus:bg-amber-50 focus:outline-none font-semibold" />
+            <input type="number" min="0" max="${cfg.isianW}" data-row="${idx}" data-col="${colCounter}" data-st="${st.id}" data-type="isian" data-q="${i}" value="${v === undefined || v === null ? 0 : v}" class="tbl-num-inp tbl-cell w-9 h-8 text-center bg-transparent focus:bg-amber-100 focus:ring-2 focus:ring-amber-500 focus:outline-none font-semibold" />
           </td>`;
+          colCounter++;
         }
         for (let i = 0; i < cfg.uraian; i++) {
           const v = rec.uraian[i];
           row += `<td class="border border-slate-200 p-0 text-center">
-            <input type="number" min="0" max="${cfg.uraianW}" data-st="${st.id}" data-type="uraian" data-q="${i}" value="${v === undefined || v === null ? 0 : v}" class="tbl-num-inp w-9 h-8 text-center bg-transparent focus:bg-emerald-50 focus:outline-none font-semibold" />
+            <input type="number" min="0" max="${cfg.uraianW}" data-row="${idx}" data-col="${colCounter}" data-st="${st.id}" data-type="uraian" data-q="${i}" value="${v === undefined || v === null ? 0 : v}" class="tbl-num-inp tbl-cell w-9 h-8 text-center bg-transparent focus:bg-emerald-100 focus:ring-2 focus:ring-emerald-500 focus:outline-none font-semibold" />
           </td>`;
+          colCounter++;
         }
 
         const nilaiCls = !res.filled ? 'text-slate-400' : (res.nilai >= sub.kktp ? 'text-emerald-700 font-bold' : 'text-rose-600 font-bold');
@@ -1852,8 +1934,24 @@
         <tr><td colspan="${totalCols}" class="border border-slate-200 px-3 py-1.5 text-right">RATA-RATA</td><td class="border border-slate-200 px-2 py-1.5 text-center text-indigo-700">${avgVal}</td></tr>
       `;
 
+      function focusTableCell(r, c) {
+        if (r < 0) r = 0;
+        if (r >= filtered.length) r = filtered.length - 1;
+        if (c < 0) c = 0;
+        if (c >= totalInputCols) {
+          if (r + 1 < filtered.length) { r++; c = 0; }
+          else c = totalInputCols - 1;
+        }
+        const el = tbody.querySelector(`.tbl-cell[data-row="${r}"][data-col="${c}"]`);
+        if (el) {
+          el.focus();
+          if (el.tagName === 'INPUT') el.select();
+        }
+      }
+
       tbody.querySelectorAll('.tbl-pg-btn').forEach(btn => {
         btn.addEventListener('click', () => {
+          const r = Number(btn.dataset.row), c = Number(btn.dataset.col);
           const rec = getStudentScoreRecord(sub.id, btn.dataset.st);
           const q = Number(btn.dataset.q);
           const cur = rec.pg[q];
@@ -1863,17 +1961,40 @@
           saveState();
           renderTableMode(sub, cfg);
           renderMapelBar();
+          focusTableCell(r, c);
+        });
+        btn.addEventListener('keydown', e => {
+          const r = Number(btn.dataset.row), c = Number(btn.dataset.col);
+          const rec = getStudentScoreRecord(sub.id, btn.dataset.st);
+          const q = Number(btn.dataset.q);
+          if (e.key === 'ArrowRight') { e.preventDefault(); focusTableCell(r, c + 1); }
+          else if (e.key === 'ArrowLeft') { e.preventDefault(); focusTableCell(r, c - 1); }
+          else if (e.key === 'ArrowDown') { e.preventDefault(); focusTableCell(r + 1, c); }
+          else if (e.key === 'ArrowUp') { e.preventDefault(); focusTableCell(r - 1, c); }
+          else if (e.key === 'Enter') {
+            e.preventDefault();
+            rec.pg[q] = (rec.pg[q] === cfg.pgW) ? 0 : cfg.pgW;
+            saveState(); renderTableMode(sub, cfg); renderMapelBar();
+            focusTableCell(r, c + 1);
+          } else if (e.key === '0' || e.key === '1') {
+            e.preventDefault();
+            rec.pg[q] = e.key === '1' ? cfg.pgW : 0;
+            saveState(); renderTableMode(sub, cfg); renderMapelBar();
+            focusTableCell(r, c + 1);
+          }
         });
       });
 
       tbody.querySelectorAll('.tbl-num-inp').forEach(inp => {
+        inp.addEventListener('focus', () => inp.select());
         inp.addEventListener('change', () => {
+          const r = Number(inp.dataset.row), c = Number(inp.dataset.col);
           const rec = getStudentScoreRecord(sub.id, inp.dataset.st);
           const type = inp.dataset.type;
           const q = Number(inp.dataset.q);
           const maxW = type === 'isian' ? cfg.isianW : cfg.uraianW;
           if (inp.value === '') {
-            rec[type][q] = null;
+            rec[type][q] = 0;
           } else {
             let v = Number(inp.value);
             if (isNaN(v) || v < 0) v = 0;
@@ -1883,6 +2004,27 @@
           saveState();
           renderTableMode(sub, cfg);
           renderMapelBar();
+          focusTableCell(r, c);
+        });
+        inp.addEventListener('keydown', e => {
+          const r = Number(inp.dataset.row), c = Number(inp.dataset.col);
+          if (e.key === 'ArrowRight') { e.preventDefault(); focusTableCell(r, c + 1); }
+          else if (e.key === 'ArrowLeft') { e.preventDefault(); focusTableCell(r, c - 1); }
+          else if (e.key === 'ArrowDown') { e.preventDefault(); focusTableCell(r + 1, c); }
+          else if (e.key === 'ArrowUp') { e.preventDefault(); focusTableCell(r - 1, c); }
+          else if (e.key === 'Enter') {
+            e.preventDefault();
+            const rec = getStudentScoreRecord(sub.id, inp.dataset.st);
+            const type = inp.dataset.type;
+            const q = Number(inp.dataset.q);
+            const maxW = type === 'isian' ? cfg.isianW : cfg.uraianW;
+            let v = Number(inp.value || 0);
+            if (isNaN(v) || v < 0) v = 0;
+            if (v > maxW) v = maxW;
+            rec[type][q] = v;
+            saveState(); renderTableMode(sub, cfg); renderMapelBar();
+            focusTableCell(r, c + 1);
+          }
         });
       });
     }
