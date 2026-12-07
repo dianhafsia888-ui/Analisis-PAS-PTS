@@ -282,7 +282,7 @@
             </div>
             <span id="cardIsianSubtotal" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">0 / 20</span>
           </div>
-          <div id="isianButtonsGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5"></div>
+          <div id="isianButtonsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
         </div>
 
         <!-- Uraian Section -->
@@ -1089,22 +1089,35 @@
       document.getElementById('isianMaxLabel').textContent = cfg.isianW;
       document.getElementById('cardIsianSubtotal').textContent = `${res.isianSum} / ${cfg.isian * cfg.isianW}`;
       const isianGrid = document.getElementById('isianButtonsGrid');
+      const isianChunk = 5;
+      const isianCols = Math.ceil(cfg.isian / isianChunk);
       let isianHtml = '';
-      for (let i = 0; i < cfg.isian; i++) {
-        const val = rec.isian[i];
-        let pills = '';
-        for (let s = 0; s <= cfg.isianW; s++) {
-          const active = val === s;
-          pills += `<button type="button" data-type="isian" data-q="${i}" data-val="${s}" class="score-pill flex-1 py-1.5 rounded-lg text-xs font-bold border transition-all ${
-            active
-              ? (s === 0 ? 'bg-rose-500 border-rose-600 text-white' : (s === cfg.isianW ? 'bg-emerald-500 border-emerald-600 text-white' : 'bg-amber-500 border-amber-600 text-white'))
-              : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-100'
-          }">${s}</button>`;
+      for (let col = 0; col < isianCols; col++) {
+        const startIdx = col * isianChunk;
+        const endIdx = Math.min(startIdx + isianChunk, cfg.isian);
+        let colCards = '';
+        for (let i = startIdx; i < endIdx; i++) {
+          const val = rec.isian[i];
+          let pills = '';
+          for (let s = 0; s <= cfg.isianW; s++) {
+            const active = val === s;
+            pills += `<button type="button" data-type="isian" data-q="${i}" data-val="${s}" class="score-pill flex-1 min-w-[36px] py-1.5 rounded-lg text-xs font-bold border transition-all ${
+              active
+                ? (s === 0 ? 'bg-rose-500 border-rose-600 text-white' : (s === cfg.isianW ? 'bg-emerald-500 border-emerald-600 text-white' : 'bg-amber-500 border-amber-600 text-white'))
+                : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-100'
+            }">${s}</button>`;
+          }
+          colCards += `
+            <div class="bg-white border border-slate-200 rounded-xl p-2 flex items-center justify-between gap-2">
+              <div class="text-xs font-bold text-slate-600 whitespace-nowrap pl-1">No. ${i + 1}</div>
+              <div class="flex gap-1 flex-1 max-w-[180px]">${pills}</div>
+            </div>
+          `;
         }
         isianHtml += `
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-2">
-            <div class="text-[11px] font-bold text-slate-500 mb-1.5 text-center">Isian No. ${i + 1}</div>
-            <div class="flex gap-1">${pills}</div>
+          <div class="flex flex-col gap-2 bg-slate-50/70 border border-slate-200/80 rounded-xl p-2.5">
+            <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider text-center">Isian No. ${startIdx + 1}–${endIdx}</div>
+            ${colCards}
           </div>
         `;
       }
