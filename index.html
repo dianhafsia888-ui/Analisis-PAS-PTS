@@ -17,7 +17,7 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
   <style>
     body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -1623,13 +1623,13 @@
       const res = computeStudentResult(sub, student.id);
 
       document.getElementById('cardScoreBadge').textContent = `Skor: ${res.total} / ${res.max}`;
-      document.getElementById('cardNilaiBadge').textContent = res.filled ? `Nilai: ${formatNilai(res.nilai)}` : 'Nilai: -';
+      document.getElementById('cardNilaiBadge').textContent = `Nilai: ${formatNilai(res.nilai)}`;
       const statusEl = document.getElementById('cardStatusBadge');
       const bStatusEl = document.getElementById('bottomStatusBadge');
       document.getElementById('bottomStudentName').textContent = `${state.activeStudentIdx + 1}. ${student.name}`;
       document.getElementById('bottomBreakdown').textContent = `PG: ${res.pgSum} • Isian: ${res.isianSum} • Uraian: ${res.uraianSum}`;
       document.getElementById('bottomScoreVal').textContent = `${res.total} / ${res.max}`;
-      document.getElementById('bottomNilaiVal').textContent = res.filled ? formatNilai(res.nilai) : '-';
+      document.getElementById('bottomNilaiVal').textContent = formatNilai(res.nilai);
 
       if (!res.filled) {
         statusEl.textContent = 'Belum Diisi';
@@ -1662,7 +1662,7 @@
         for (let i = startIdx; i < endIdx; i++) {
           const val = rec.pg[i];
           let cls = 'bg-slate-50 border-slate-200 text-slate-600 hover:border-indigo-300';
-          let label = '-';
+          let label = '0';
           if (val === cfg.pgW) {
             cls = 'bg-emerald-500 border-emerald-600 text-white shadow-sm';
             label = String(cfg.pgW);
@@ -1816,25 +1816,25 @@
           const v = rec.pg[i];
           const cls = v === cfg.pgW ? 'bg-emerald-100 text-emerald-800 font-bold' : (v === 0 ? 'bg-rose-50 text-rose-600' : 'text-slate-400');
           row += `<td class="border border-slate-200 p-0 text-center">
-            <button type="button" data-st="${st.id}" data-type="pg" data-q="${i}" class="tbl-pg-btn w-full h-8 ${cls}">${v === undefined || v === null ? '-' : v}</button>
+            <button type="button" data-st="${st.id}" data-type="pg" data-q="${i}" class="tbl-pg-btn w-full h-8 ${cls}">${v === undefined || v === null ? '0' : v}</button>
           </td>`;
         }
         for (let i = 0; i < cfg.isian; i++) {
           const v = rec.isian[i];
           row += `<td class="border border-slate-200 p-0 text-center">
-            <input type="number" min="0" max="${cfg.isianW}" data-st="${st.id}" data-type="isian" data-q="${i}" value="${v === undefined || v === null ? '' : v}" class="tbl-num-inp w-9 h-8 text-center bg-transparent focus:bg-amber-50 focus:outline-none font-semibold" />
+            <input type="number" min="0" max="${cfg.isianW}" data-st="${st.id}" data-type="isian" data-q="${i}" value="${v === undefined || v === null ? 0 : v}" class="tbl-num-inp w-9 h-8 text-center bg-transparent focus:bg-amber-50 focus:outline-none font-semibold" />
           </td>`;
         }
         for (let i = 0; i < cfg.uraian; i++) {
           const v = rec.uraian[i];
           row += `<td class="border border-slate-200 p-0 text-center">
-            <input type="number" min="0" max="${cfg.uraianW}" data-st="${st.id}" data-type="uraian" data-q="${i}" value="${v === undefined || v === null ? '' : v}" class="tbl-num-inp w-9 h-8 text-center bg-transparent focus:bg-emerald-50 focus:outline-none font-semibold" />
+            <input type="number" min="0" max="${cfg.uraianW}" data-st="${st.id}" data-type="uraian" data-q="${i}" value="${v === undefined || v === null ? 0 : v}" class="tbl-num-inp w-9 h-8 text-center bg-transparent focus:bg-emerald-50 focus:outline-none font-semibold" />
           </td>`;
         }
 
         const nilaiCls = !res.filled ? 'text-slate-400' : (res.nilai >= sub.kktp ? 'text-emerald-700 font-bold' : 'text-rose-600 font-bold');
-        row += `<td class="border border-slate-200 px-2 py-1.5 text-center font-semibold">${res.filled ? res.total : '-'}</td>
-                <td class="sticky-col-right bg-white border border-slate-200 px-3 py-1.5 text-center ${nilaiCls}">${res.filled ? formatNilai(res.nilai) : '-'}</td></tr>`;
+        row += `<td class="border border-slate-200 px-2 py-1.5 text-center font-semibold">${res.total}</td>
+                <td class="sticky-col-right bg-white border border-slate-200 px-3 py-1.5 text-center ${nilaiCls}">${formatNilai(res.nilai)}</td></tr>`;
         bodyHtml += row;
       });
       tbody.innerHTML = bodyHtml || `<tr><td colspan="100" class="p-6 text-center text-slate-400">Tidak ada siswa yang cocok.</td></tr>`;
@@ -2525,9 +2525,7 @@
       if (s3) { s3.innerHTML = opts; s3.value = state.activeSubjectId; }
     }
 
-    function exportSingleSubjectExcel(subId) {
-      if (typeof XLSX === 'undefined') { exportCsvFallback(); return; }
-      const sub = getSubject(subId);
+    function buildStyledSubjectSheet(sub) {
       const cfg = getSubjectConfig(sub);
       const max = getMaxScore(cfg);
       const examLabel = state.examType === 'PAS' ? 'ASESMEN SUMATIF AKHIR SEMESTER (ASAS / PAS)' : 'ASESMEN SUMATIF TENGAH SEMESTER (ASTS / PTS)';
@@ -2540,34 +2538,155 @@
         [3, 'SEMESTER', `: ${state.semester} (${state.school.year})`],
         []
       ];
-      const h1 = ['NO', 'NAMA SISWA'], h2 = ['', ''];
+
+      const h1 = ['NO', 'NAMA SISWA'];
+      const h2 = ['', ''];
       for (let i = 1; i <= cfg.pg; i++) { h1.push(i === 1 ? 'PILIHAN GANDA' : ''); h2.push(i); }
       for (let i = 1; i <= cfg.isian; i++) { h1.push(i === 1 ? 'ISIAN' : ''); h2.push(i); }
       for (let i = 1; i <= cfg.uraian; i++) { h1.push(i === 1 ? 'URAIAN' : ''); h2.push(i); }
-      h1.push('SKOR', 'NILAI'); h2.push('', '');
-      rows.push(h1, h2);
+      h1.push('SKOR', 'NILAI');
+      h2.push('', '');
+      const hdrRow1 = rows.length; // 7 (0-indexed)
+      rows.push(h1);
+      const hdrRow2 = rows.length; // 8 (0-indexed)
+      rows.push(h2);
+
+      const dataStart = rows.length;
       const nilais = [];
       state.students.forEach((st, idx) => {
         const rec = getStudentScoreRecord(sub.id, st.id);
         const res = computeStudentResult(sub, st.id);
         const r = [idx + 1, st.name];
-        for (let i = 0; i < cfg.pg; i++) r.push(rec.pg[i] ?? '');
-        for (let i = 0; i < cfg.isian; i++) r.push(rec.isian[i] ?? '');
-        for (let i = 0; i < cfg.uraian; i++) r.push(rec.uraian[i] ?? '');
-        r.push(res.filled ? res.total : '');
-        r.push(res.filled ? Number(res.nilai.toFixed(2)) : '');
+        for (let i = 0; i < cfg.pg; i++) r.push(Number(rec.pg[i] ?? 0));
+        for (let i = 0; i < cfg.isian; i++) r.push(Number(rec.isian[i] ?? 0));
+        for (let i = 0; i < cfg.uraian; i++) r.push(Number(rec.uraian[i] ?? 0));
+        r.push(res.total);
+        r.push(Number(res.nilai.toFixed(1)));
         if (res.filled) nilais.push(res.nilai);
         rows.push(r);
       });
+      const dataEnd = rows.length - 1;
+
       rows.push([]);
       const pad = new Array(2 + cfg.pg + cfg.isian + cfg.uraian).fill('');
-      rows.push(['NILAI TERTINGGI', ...pad.slice(1), max, nilais.length ? Number(Math.max(...nilais).toFixed(2)) : '']);
-      rows.push(['NILAI TERENDAH', ...pad.slice(1), '', nilais.length ? Number(Math.min(...nilais).toFixed(2)) : '']);
-      rows.push(['RATA-RATA', ...pad.slice(1), '', nilais.length ? Number((nilais.reduce((a, b) => a + b, 0) / nilais.length).toFixed(2)) : '']);
+      const sumStart = rows.length;
+      rows.push(['NILAI TERTINGGI', ...pad.slice(1), max, nilais.length ? Number(Math.max(...nilais).toFixed(1)) : 0]);
+      rows.push(['NILAI TERENDAH', ...pad.slice(1), '', nilais.length ? Number(Math.min(...nilais).toFixed(1)) : 0]);
+      rows.push(['RATA-RATA', ...pad.slice(1), '', nilais.length ? Number((nilais.reduce((a, b) => a + b, 0) / nilais.length).toFixed(1)) : 0]);
+      const sumEnd = rows.length - 1;
+
+      rows.push([]);
+      rows.push(['', 'Mengetahui,', '', '', '', state.school.placeDate]);
+      rows.push(['', 'Kepala Sekolah', '', '', '', 'Guru Kelas']);
+      rows.push([]);
+      rows.push([]);
+      rows.push(['', state.school.principal, '', '', '', state.school.teacher]);
+      rows.push(['', state.school.principalNip, '', '', '', state.school.teacherNip]);
+
+      const ws = XLSX.utils.aoa_to_sheet(rows);
+      const totalCols = 2 + cfg.pg + cfg.isian + cfg.uraian + 2;
+      const pgStart = 2, pgEnd = 2 + cfg.pg - 1;
+      const isStart = pgEnd + 1, isEnd = isStart + cfg.isian - 1;
+      const urStart = isEnd + 1, urEnd = urStart + cfg.uraian - 1;
+      const skorCol = totalCols - 2, nilaiCol = totalCols - 1;
+
+      // Column widths: compact 2-3 digit widths for PG, Isian, Uraian, Skor, Nilai
+      const cols = [{ wch: 4 }, { wch: 28 }];
+      for (let i = 0; i < cfg.pg + cfg.isian + cfg.uraian; i++) cols.push({ wch: 3.5 });
+      cols.push({ wch: 6 }, { wch: 6.5 });
+      ws['!cols'] = cols;
+
+      // Merges
+      const merges = [
+        { s: { r: 0, c: 1 }, e: { r: 0, c: Math.min(totalCols - 1, 15) } },
+        { s: { r: 1, c: 1 }, e: { r: 1, c: Math.min(totalCols - 1, 15) } },
+        { s: { r: hdrRow1, c: 0 }, e: { r: hdrRow2, c: 0 } },
+        { s: { r: hdrRow1, c: 1 }, e: { r: hdrRow2, c: 1 } },
+        { s: { r: hdrRow1, c: skorCol }, e: { r: hdrRow2, c: skorCol } },
+        { s: { r: hdrRow1, c: nilaiCol }, e: { r: hdrRow2, c: nilaiCol } }
+      ];
+      if (cfg.pg > 1) merges.push({ s: { r: hdrRow1, c: pgStart }, e: { r: hdrRow1, c: pgEnd } });
+      if (cfg.isian > 1) merges.push({ s: { r: hdrRow1, c: isStart }, e: { r: hdrRow1, c: isEnd } });
+      if (cfg.uraian > 1) merges.push({ s: { r: hdrRow1, c: urStart }, e: { r: hdrRow1, c: urEnd } });
+      ws['!merges'] = merges;
+
+      const thinBorder = {
+        top: { style: 'thin', color: { rgb: 'CBD5E1' } },
+        bottom: { style: 'thin', color: { rgb: 'CBD5E1' } },
+        left: { style: 'thin', color: { rgb: 'CBD5E1' } },
+        right: { style: 'thin', color: { rgb: 'CBD5E1' } }
+      };
+
+      // Style Title rows
+      for (let r = 0; r <= 1; r++) {
+        const ref = XLSX.utils.encode_cell({ r, c: 1 });
+        if (ws[ref]) ws[ref].s = { font: { bold: true, sz: r === 0 ? 13 : 11, color: { rgb: '1E3A8A' } } };
+      }
+
+      // Style Header rows (warna pembeda tiap kelompok kolom)
+      for (let r = hdrRow1; r <= hdrRow2; r++) {
+        for (let c = 0; c < totalCols; c++) {
+          const ref = XLSX.utils.encode_cell({ r, c });
+          if (!ws[ref]) ws[ref] = { t: 's', v: '' };
+          let fillRgb = '1E293B', fontRgb = 'FFFFFF';
+          if (c >= pgStart && c <= pgEnd) { fillRgb = r === hdrRow1 ? 'BFDBFE' : 'DBEAFE'; fontRgb = '1E3A8A'; }
+          else if (c >= isStart && c <= isEnd) { fillRgb = r === hdrRow1 ? 'FDE68A' : 'FEF3C7'; fontRgb = '78350F'; }
+          else if (c >= urStart && c <= urEnd) { fillRgb = r === hdrRow1 ? 'A7F3D0' : 'D1FAE5'; fontRgb = '064E3B'; }
+          else if (c >= skorCol) { fillRgb = 'C7D2FE'; fontRgb = '312E81'; }
+          ws[ref].s = {
+            fill: { fgColor: { rgb: fillRgb } },
+            font: { bold: true, sz: 9.5, color: { rgb: fontRgb } },
+            alignment: { horizontal: 'center', vertical: 'center' },
+            border: thinBorder
+          };
+        }
+      }
+
+      // Style Data rows
+      for (let r = dataStart; r <= dataEnd; r++) {
+        const isEven = (r - dataStart) % 2 === 1;
+        for (let c = 0; c < totalCols; c++) {
+          const ref = XLSX.utils.encode_cell({ r, c });
+          if (!ws[ref]) ws[ref] = { t: 's', v: '' };
+          let bg = isEven ? 'F8FAFC' : 'FFFFFF';
+          if (c === 1) bg = isEven ? 'F1F5F9' : 'F8FAFC';
+          else if (c >= pgStart && c <= pgEnd) bg = isEven ? 'F0F7FF' : 'FFFFFF';
+          else if (c >= isStart && c <= isEnd) bg = isEven ? 'FFFBEB' : 'FFFFFF';
+          else if (c >= urStart && c <= urEnd) bg = isEven ? 'ECFDF5' : 'FFFFFF';
+          else if (c >= skorCol) bg = 'EEF2FF';
+          ws[ref].s = {
+            fill: { fgColor: { rgb: bg } },
+            font: { bold: c >= skorCol, sz: 9.5, color: { rgb: '0F172A' } },
+            alignment: { horizontal: c === 1 ? 'left' : 'center', vertical: 'center' },
+            border: thinBorder
+          };
+        }
+      }
+
+      // Style Summary rows
+      for (let r = sumStart; r <= sumEnd; r++) {
+        for (let c = 0; c < totalCols; c++) {
+          const ref = XLSX.utils.encode_cell({ r, c });
+          if (!ws[ref]) continue;
+          ws[ref].s = {
+            fill: { fgColor: { rgb: 'E2E8F0' } },
+            font: { bold: true, sz: 9.5, color: { rgb: '0F172A' } },
+            alignment: { horizontal: c === 0 ? 'left' : 'center', vertical: 'center' },
+            border: thinBorder
+          };
+        }
+      }
+
+      return ws;
+    }
+
+    function exportSingleSubjectExcel(subId) {
+      if (typeof XLSX === 'undefined') { exportCsvFallback(); return; }
+      const sub = getSubject(subId);
       const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(rows), sub.short.substring(0, 31));
+      XLSX.utils.book_append_sheet(wb, buildStyledSubjectSheet(sub), sub.short.substring(0, 31));
       XLSX.writeFile(wb, `ANALISIS_${sub.short}_${state.examType}_${state.semester}.xlsx`);
-      showToast(`Excel ${sub.short} berhasil diunduh`);
+      showToast(`Excel ${sub.short} rapi & berwarna berhasil diunduh`);
     }
 
     function exportToExcel() {
@@ -2577,92 +2696,79 @@
       }
       const wb = XLSX.utils.book_new();
       const examLabel = state.examType === 'PAS' ? 'ASESMEN SUMATIF AKHIR SEMESTER (ASAS / PAS)' : 'ASESMEN SUMATIF TENGAH SEMESTER (ASTS / PTS)';
+      const activeSubsEx = getActiveSubjects();
 
-      getActiveSubjects().forEach(sub => {
-        const cfg = getSubjectConfig(sub);
-        const max = getMaxScore(cfg);
-        const rows = [];
-        rows.push(['', 'ANALISIS JAWABAN SISWA']);
-        rows.push(['', `${examLabel} ${state.semester.toUpperCase()} — ${state.school.name}`]);
-        rows.push([]);
-        rows.push([1, 'KELAS', `: ${state.school.className}`]);
-        rows.push([2, 'MAPEL', `: ${sub.name}`]);
-        rows.push([3, 'SEMESTER', `: ${state.semester} (${state.school.year})`]);
-        rows.push([]);
-
-        const header1 = ['NO', 'NAMA SISWA'];
-        const header2 = ['', ''];
-        for (let i = 1; i <= cfg.pg; i++) { header1.push(i === 1 ? 'PILIHAN GANDA' : ''); header2.push(i); }
-        for (let i = 1; i <= cfg.isian; i++) { header1.push(i === 1 ? 'ISIAN' : ''); header2.push(i); }
-        for (let i = 1; i <= cfg.uraian; i++) { header1.push(i === 1 ? 'URAIAN' : ''); header2.push(i); }
-        header1.push('SKOR', 'NILAI');
-        header2.push('', '');
-        rows.push(header1);
-        rows.push(header2);
-
-        const nilais = [];
-        state.students.forEach((st, idx) => {
-          const rec = getStudentScoreRecord(sub.id, st.id);
-          const res = computeStudentResult(sub, st.id);
-          const r = [idx + 1, st.name];
-          for (let i = 0; i < cfg.pg; i++) r.push(rec.pg[i] ?? '');
-          for (let i = 0; i < cfg.isian; i++) r.push(rec.isian[i] ?? '');
-          for (let i = 0; i < cfg.uraian; i++) r.push(rec.uraian[i] ?? '');
-          r.push(res.filled ? res.total : '');
-          r.push(res.filled ? Number(res.nilai.toFixed(2)) : '');
-          if (res.filled) nilais.push(res.nilai);
-          rows.push(r);
-        });
-
-        rows.push([]);
-        const pad = new Array(2 + cfg.pg + cfg.isian + cfg.uraian).fill('');
-        rows.push(['NILAI TERTINGGI', ...pad.slice(1), max, nilais.length ? Number(Math.max(...nilais).toFixed(2)) : '']);
-        rows.push(['NILAI TERENDAH', ...pad.slice(1), '', nilais.length ? Number(Math.min(...nilais).toFixed(2)) : '']);
-        rows.push(['RATA-RATA', ...pad.slice(1), '', nilais.length ? Number((nilais.reduce((a, b) => a + b, 0) / nilais.length).toFixed(2)) : '']);
-        rows.push([]);
-        rows.push(['', 'Mengetahui,', '', '', '', state.school.placeDate]);
-        rows.push(['', 'Kepala Sekolah', '', '', '', 'Guru Kelas']);
-        rows.push([]);
-        rows.push([]);
-        rows.push(['', state.school.principal, '', '', '', state.school.teacher]);
-        rows.push(['', state.school.principalNip, '', '', '', state.school.teacherNip]);
-
-        const ws = XLSX.utils.aoa_to_sheet(rows);
-        XLSX.utils.book_append_sheet(wb, ws, sub.short.substring(0, 31));
+      activeSubsEx.forEach(sub => {
+        XLSX.utils.book_append_sheet(wb, buildStyledSubjectSheet(sub), sub.short.substring(0, 31));
       });
 
-      // Sheet Rekap Nilai Asli
-      const rekapRows = [];
-      rekapRows.push(['', 'REKAP NILAI ASLI SISWA']);
-      rekapRows.push(['', `${examLabel} ${state.semester.toUpperCase()} — ${state.school.name}`]);
-      rekapRows.push(['', `KELAS: ${state.school.className}`]);
-      rekapRows.push([]);
-      const activeSubsEx = getActiveSubjects();
-      rekapRows.push(['NO', 'NAMA SISWA', ...activeSubsEx.map(s => `${s.short} (KKTP ${s.kktp})`), 'JML', 'RATA-RATA', 'RANK']);
+      // Sheet Rekap Nilai Asli (Styled & Compact)
+      const rekapRows = [
+        ['', 'REKAP NILAI ASLI SISWA'],
+        ['', `${examLabel} ${state.semester.toUpperCase()} — ${state.school.name}`],
+        ['', `KELAS: ${state.school.className}`],
+        [],
+        ['NO', 'NAMA SISWA', ...activeSubsEx.map(s => `${s.short}
+(${s.kktp})`), 'JML', 'RATA', 'RANK']
+      ];
 
       const stStats = state.students.map(st => {
         let jml = 0, cnt = 0;
         const vals = activeSubsEx.map(sub => {
           const r = computeStudentResult(sub, st.id);
-          if (r.filled) { jml += r.nilai; cnt++; return Number(r.nilai.toFixed(2)); }
-          return '';
+          if (r.filled) { jml += r.nilai; cnt++; return Number(r.nilai.toFixed(1)); }
+          return 0;
         });
-        return { st, vals, jml: cnt ? Number(jml.toFixed(2)) : '', rata: cnt ? Number((jml / cnt).toFixed(2)) : '', cnt };
+        return { st, vals, jml: Number(jml.toFixed(1)), rata: cnt ? Number((jml / cnt).toFixed(1)) : 0, cnt };
       });
       const ranked = [...stStats].filter(x => x.cnt > 0).sort((a, b) => b.jml - a.jml);
       const rMap = {};
       ranked.forEach((x, i) => { rMap[x.st.id] = i + 1; });
 
       stStats.forEach((x, idx) => {
-        rekapRows.push([idx + 1, x.st.name, ...x.vals, x.jml, x.rata, rMap[x.st.id] || '']);
+        rekapRows.push([idx + 1, x.st.name, ...x.vals, x.jml, x.rata, rMap[x.st.id] || '-']);
       });
 
       const wsRekap = XLSX.utils.aoa_to_sheet(rekapRows);
+      const rCols = [{ wch: 4 }, { wch: 28 }];
+      activeSubsEx.forEach(() => rCols.push({ wch: 8 }));
+      rCols.push({ wch: 7 }, { wch: 6.5 }, { wch: 5.5 });
+      wsRekap['!cols'] = rCols;
+
+      const thinB = {
+        top: { style: 'thin', color: { rgb: 'CBD5E1' } },
+        bottom: { style: 'thin', color: { rgb: 'CBD5E1' } },
+        left: { style: 'thin', color: { rgb: 'CBD5E1' } },
+        right: { style: 'thin', color: { rgb: 'CBD5E1' } }
+      };
+      const hdrColors = ['DBEAFE', 'FFE4E6', 'FEF3C7', 'D1FAE5', 'F3E8FF', 'CFFAFE', 'FCE7F3', 'FFEDD5', 'EDE9FE', 'CCFBF1'];
+      const totalRC = 2 + activeSubsEx.length + 3;
+      for (let c = 0; c < totalRC; c++) {
+        const ref = XLSX.utils.encode_cell({ r: 4, c });
+        if (!wsRekap[ref]) continue;
+        let bg = '1E293B', fg = 'FFFFFF';
+        if (c >= 2 && c < 2 + activeSubsEx.length) { bg = hdrColors[(c - 2) % hdrColors.length]; fg = '0F172A'; }
+        else if (c >= 2 + activeSubsEx.length) { bg = 'C7D2FE'; fg = '312E81'; }
+        wsRekap[ref].s = { fill: { fgColor: { rgb: bg } }, font: { bold: true, sz: 9, color: { rgb: fg } }, alignment: { horizontal: 'center', vertical: 'center', wrapText: true }, border: thinB };
+      }
+      for (let r = 5; r < 5 + stStats.length; r++) {
+        for (let c = 0; c < totalRC; c++) {
+          const ref = XLSX.utils.encode_cell({ r, c });
+          if (!wsRekap[ref]) continue;
+          wsRekap[ref].s = {
+            fill: { fgColor: { rgb: (r % 2 === 0) ? 'F8FAFC' : 'FFFFFF' } },
+            font: { bold: c >= 2 + activeSubsEx.length, sz: 9.5, color: { rgb: '0F172A' } },
+            alignment: { horizontal: c === 1 ? 'left' : 'center', vertical: 'center' },
+            border: thinB
+          };
+        }
+      }
+
       XLSX.utils.book_append_sheet(wb, wsRekap, 'Rekap Nilai Asli');
 
       const fname = `ANALISIS_${state.examType}_${state.semester}_${state.school.className.replace(/[^a-zA-Z0-9]/g, '')}.xlsx`;
       XLSX.writeFile(wb, fname);
-      showToast('File Excel (.xlsx) berhasil diunduh');
+      showToast('File Excel (.xlsx) rapi & berwarna berhasil diunduh');
     }
 
     function exportCsvFallback() {
