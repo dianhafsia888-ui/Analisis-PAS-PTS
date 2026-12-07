@@ -332,40 +332,43 @@
           </div>
         </div>
 
-        <!-- PG Section (Ringkas) -->
-        <div id="cardPGSection" class="bg-white rounded-xl border border-slate-200 p-2.5 sm:p-3 shadow-sm">
-          <div class="flex items-center justify-between mb-2">
-            <div class="flex flex-wrap items-baseline gap-x-2">
-              <h3 class="text-xs sm:text-sm font-bold text-slate-900">I. Pilihan Ganda</h3>
-              <span class="text-[10px] text-slate-500"><span class="text-emerald-600 font-semibold">1×=1</span> • <span class="text-rose-600 font-semibold">2×=0</span> • 3×=Kosong</span>
+        <!-- 3 Kotak Berdampingan Satu Baris Lurus: PG | Isian | Uraian -->
+        <div class="flex flex-col md:flex-row md:flex-nowrap items-stretch gap-2.5 overflow-x-auto pb-1">
+          <!-- PG Section (Ringkas) -->
+          <div id="cardPGSection" class="bg-white rounded-xl border border-slate-200 p-2.5 shadow-sm shrink-0">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <div>
+                <h3 class="text-xs font-bold text-slate-900">I. Pilihan Ganda</h3>
+                <span class="text-[10px] text-slate-500"><span class="text-emerald-600 font-semibold">1×=1</span> • <span class="text-rose-600 font-semibold">2×=0</span></span>
+              </div>
+              <span id="cardPGSubtotal" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-blue-50 text-blue-700">0 / 30</span>
             </div>
-            <span id="cardPGSubtotal" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">0 / 30</span>
+            <div id="pgButtonsGrid" class="flex flex-nowrap gap-1.5"></div>
           </div>
-          <div id="pgButtonsGrid" class="flex flex-wrap gap-2"></div>
-        </div>
 
-        <!-- Isian Section (Ringkas) -->
-        <div id="cardIsianSection" class="bg-white rounded-xl border border-slate-200 p-2.5 sm:p-3 shadow-sm">
-          <div class="flex items-center justify-between mb-2">
-            <div class="flex flex-wrap items-baseline gap-x-2">
-              <h3 class="text-xs sm:text-sm font-bold text-slate-900">II. Isian Singkat</h3>
-              <span class="text-[10px] text-slate-500">Skor 0 s.d. <span id="isianMaxLabel">2</span></span>
+          <!-- Isian Section (Ringkas) -->
+          <div id="cardIsianSection" class="bg-white rounded-xl border border-slate-200 p-2.5 shadow-sm shrink-0">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <div>
+                <h3 class="text-xs font-bold text-slate-900">II. Isian</h3>
+                <span class="text-[10px] text-slate-500">Skor 0–<span id="isianMaxLabel">2</span></span>
+              </div>
+              <span id="cardIsianSubtotal" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-50 text-amber-700">0 / 20</span>
             </div>
-            <span id="cardIsianSubtotal" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">0 / 20</span>
+            <div id="isianButtonsGrid" class="flex flex-nowrap gap-1.5"></div>
           </div>
-          <div id="isianButtonsGrid" class="flex flex-wrap gap-2"></div>
-        </div>
 
-        <!-- Uraian Section (Ringkas) -->
-        <div id="cardUraianSection" class="bg-white rounded-xl border border-slate-200 p-2.5 sm:p-3 shadow-sm">
-          <div class="flex items-center justify-between mb-2">
-            <div class="flex flex-wrap items-baseline gap-x-2">
-              <h3 class="text-xs sm:text-sm font-bold text-slate-900">III. Uraian</h3>
-              <span class="text-[10px] text-slate-500">Skor 0 s.d. <span id="uraianMaxLabel">3</span></span>
+          <!-- Uraian Section (Ringkas) -->
+          <div id="cardUraianSection" class="bg-white rounded-xl border border-slate-200 p-2.5 shadow-sm shrink-0">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <div>
+                <h3 class="text-xs font-bold text-slate-900">III. Uraian</h3>
+                <span class="text-[10px] text-slate-500">Skor 0–<span id="uraianMaxLabel">3</span></span>
+              </div>
+              <span id="cardUraianSubtotal" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700">0 / 15</span>
             </div>
-            <span id="cardUraianSubtotal" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">0 / 15</span>
+            <div id="uraianButtonsGrid" class="flex flex-col gap-1"></div>
           </div>
-          <div id="uraianButtonsGrid" class="flex flex-wrap gap-1.5"></div>
         </div>
 
         <!-- Bottom Live Score & Nilai Summary -->
@@ -1755,8 +1758,8 @@
           }">${s}</button>`;
         }
         uraianHtml += `
-          <div class="bg-slate-50 border border-slate-200 rounded-lg p-1.5 w-fit">
-            <div class="text-[10px] font-bold text-slate-500 mb-1 text-center">No.${i + 1}</div>
+          <div class="bg-slate-50 border border-slate-200 rounded-md px-1.5 py-1 flex items-center gap-1.5 w-fit">
+            <div class="text-[10px] font-bold text-slate-600 w-6 text-center">${i + 1}</div>
             <div class="flex gap-1">${pills}</div>
           </div>
         `;
