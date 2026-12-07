@@ -520,30 +520,47 @@
               <button id="btnEditKktpFromRem" type="button" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-indigo-600 hover:bg-indigo-50 shrink-0">Ubah KKTP</button>
             </div>
 
-            <!-- 3. Bank Soal & Kisi-Kisi TP (PAS/PTS) -->
-            <div class="rounded-xl border border-indigo-200 p-3 bg-indigo-50/50 space-y-2">
+            <!-- 3. Bank Soal & Kisi-Kisi TP (PAS/PTS) - Foto, PDF, & Pemetaan Cepat -->
+            <div class="rounded-xl border border-indigo-200 p-3 bg-indigo-50/50 space-y-2.5">
               <div class="flex items-start justify-between gap-2">
                 <div>
                   <div class="flex items-center gap-2">
                     <span class="text-xs font-bold text-indigo-950">3. Bank Soal &amp; Kisi-Kisi TP (PAS/PTS)</span>
                     <span id="chkBadgeKisi" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-700">Belum Diisi</span>
                   </div>
-                  <p class="text-[11px] text-slate-600 mt-0.5">Input kisi-kisi TP, materi pokok, teks soal &amp; kunci per nomor soal agar siswa yang salah langsung terlihat TP &amp; soalnya.</p>
+                  <p class="text-[11px] text-slate-600 mt-0.5">Unggah langsung <strong>Foto / PDF</strong> naskah soal &amp; kisi-kisi, atau petakan TP per rentang nomor soal tanpa mengetik ulang.</p>
                 </div>
               </div>
+              <!-- Upload Foto / PDF buttons -->
               <div class="flex flex-wrap items-center gap-1.5">
-                <button id="btnDownloadKisiTemplate" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white border border-indigo-200 text-indigo-700 text-[11px] font-semibold hover:bg-indigo-50">
-                  <i data-lucide="download" class="w-3.5 h-3.5"></i>
-                  <span>Template Bank Soal &amp; Kisi-Kisi</span>
+                <label class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-semibold cursor-pointer shadow-sm">
+                  <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
+                  <span>Unggah Foto/PDF Kisi-Kisi</span>
+                  <input id="inputUploadKisiMedia" type="file" multiple accept=".pdf,image/*" class="hidden" />
+                </label>
+                <label class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-semibold cursor-pointer shadow-sm">
+                  <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                  <span>Unggah Foto/PDF Naskah Soal</span>
+                  <input id="inputUploadSoalMedia" type="file" multiple accept=".pdf,image/*" class="hidden" />
+                </label>
+              </div>
+              <!-- Preview chips of uploaded Foto/PDF -->
+              <div id="mediaChipsContainer" class="flex flex-wrap gap-1.5"></div>
+              <!-- Secondary: Quick Range / Excel / Manual -->
+              <div class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-indigo-200/60">
+                <button id="btnToggleKisiEditor" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white border border-indigo-200 text-indigo-700 text-[11px] font-semibold hover:bg-indigo-50">
+                  <i data-lucide="list-checks" class="w-3.5 h-3.5"></i>
+                  <span>Petakan TP Cepat / Manual</span>
                 </button>
-                <label class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-semibold cursor-pointer">
-                  <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-                  <span>Unggah (.xlsx/.csv)</span>
+                <button id="btnDownloadKisiTemplate" type="button" class="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-600 text-[11px] font-semibold hover:bg-slate-50">
+                  <i data-lucide="download" class="w-3 h-3"></i>
+                  <span>Template Excel</span>
+                </button>
+                <label class="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-600 text-[11px] font-semibold cursor-pointer hover:bg-slate-50">
+                  <i data-lucide="upload" class="w-3 h-3"></i>
+                  <span>Impor Excel</span>
                   <input id="inputUploadKisi" type="file" accept=".xlsx,.xls,.csv" class="hidden" />
                 </label>
-                <button id="btnToggleKisiEditor" type="button" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 text-[11px] font-semibold hover:bg-slate-50">
-                  Input / Edit Manual
-                </button>
               </div>
             </div>
 
@@ -574,7 +591,37 @@
           <div id="kisiEditorBox" class="hidden border border-indigo-200 rounded-xl overflow-hidden bg-white">
             <div class="p-2.5 bg-indigo-50 border-b border-indigo-100 flex flex-wrap items-center justify-between gap-2">
               <span id="kisiEditorTitle" class="text-xs font-bold text-indigo-950">Input Bank Soal &amp; Kisi-Kisi TP Per Nomor Soal</span>
-              <span class="text-[11px] text-indigo-700">Perubahan tersimpan otomatis</span>
+              <span class="text-[11px] text-indigo-700">Gunakan Pemetaan Cepat per rentang nomor agar tidak perlu ketik satu per satu</span>
+            </div>
+            <!-- Pemetaan Cepat Per Rentang Nomor -->
+            <div class="p-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-end gap-2">
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 uppercase">Jenis</label>
+                <select id="rangeType" class="text-xs border border-slate-200 rounded-lg px-2 py-1.5 bg-white">
+                  <option value="pg">PG</option>
+                  <option value="isian">Isian</option>
+                  <option value="uraian">Uraian</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 uppercase">Dari No</label>
+                <input id="rangeStart" type="number" min="1" max="60" value="1" class="w-14 text-xs border border-slate-200 rounded-lg px-2 py-1.5 bg-white text-center" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 uppercase">S.d. No</label>
+                <input id="rangeEnd" type="number" min="1" max="60" value="5" class="w-14 text-xs border border-slate-200 rounded-lg px-2 py-1.5 bg-white text-center" />
+              </div>
+              <div class="flex-1 min-w-[140px]">
+                <label class="block text-[10px] font-bold text-slate-500 uppercase">Materi Pokok</label>
+                <input id="rangeMateri" type="text" placeholder="Misal: Teks Deskripsi" class="w-full text-xs border border-slate-200 rounded-lg px-2.5 py-1.5 bg-white" />
+              </div>
+              <div class="flex-1 min-w-[180px]">
+                <label class="block text-[10px] font-bold text-slate-500 uppercase">Tujuan Pembelajaran (TP)</label>
+                <input id="rangeTp" type="text" placeholder="Misal: Peserta didik mampu..." class="w-full text-xs border border-slate-200 rounded-lg px-2.5 py-1.5 bg-white" />
+              </div>
+              <button id="btnApplyRangeKisi" type="button" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shrink-0">
+                Terapkan ke Rentang
+              </button>
             </div>
             <div class="max-h-72 overflow-auto">
               <table class="w-full text-xs border-collapse min-w-[680px]">
@@ -934,6 +981,19 @@
       <div class="flex justify-end pt-2">
         <button id="btnOkSoalDetail" type="button" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold">Tutup</button>
       </div>
+    </div>
+  </div>
+
+  <!-- MODAL PRATINJAU FOTO / PDF -->
+  <div id="modalMediaPreview" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 no-print">
+    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <h3 id="modalMediaTitle" class="text-sm font-bold text-slate-900 truncate pr-4">Pratinjau Dokumen</h3>
+        <button id="btnCloseMediaModal" type="button" class="p-1.5 rounded-lg hover:bg-slate-200 text-slate-600">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="modalMediaBody" class="flex-1 overflow-auto p-3 bg-slate-100 flex items-center justify-center min-h-[300px]"></div>
     </div>
   </div>
 
@@ -1661,7 +1721,9 @@
       if (!state.docsMeta) state.docsMeta = {};
       const ek = getExamKey();
       if (!state.docsMeta[ek]) state.docsMeta[ek] = {};
-      if (!state.docsMeta[ek][subId]) state.docsMeta[ek][subId] = { files: [], pengayaanTopic: '', remDate: '', remRule: 'kktp' };
+      if (!state.docsMeta[ek][subId]) state.docsMeta[ek][subId] = { files: [], pengayaanTopic: '', remDate: '', remRule: 'kktp', kisiMedia: [], soalMedia: [] };
+      if (!state.docsMeta[ek][subId].kisiMedia) state.docsMeta[ek][subId].kisiMedia = [];
+      if (!state.docsMeta[ek][subId].soalMedia) state.docsMeta[ek][subId].soalMedia = [];
       return state.docsMeta[ek][subId];
     }
 
@@ -1681,28 +1743,57 @@
       return rs >= kktp ? kktp : Math.max(origScore, rs);
     }
 
+    let sessionMediaUrls = {};
+    function openMediaModal(title, item) {
+      document.getElementById('modalMediaTitle').textContent = title;
+      const body = document.getElementById('modalMediaBody');
+      const src = item.dataUrl || sessionMediaUrls[item.id] || '';
+      if (!src) {
+        body.innerHTML = `<div class="text-center p-6 text-xs text-slate-600">File PDF berukuran besar hanya tersimpan selama sesi browser terbuka. Silakan unggah ulang file jika halaman baru dimuat ulang.</div>`;
+      } else if (item.isPdf) {
+        body.innerHTML = `<iframe src="${src}" class="w-full h-[72vh] rounded-xl border border-slate-200 bg-white"></iframe>`;
+      } else {
+        body.innerHTML = `<img src="${src}" alt="${escapeHtml(item.name)}" class="max-w-full max-h-[75vh] rounded-xl shadow-md object-contain" />`;
+      }
+      document.getElementById('modalMediaPreview').classList.remove('hidden');
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
     function openSoalDetailModal(qKey, qLabel, sub) {
       const kisi = getKisiMap(sub.id);
+      const docs = getDocsMeta(sub.id);
       const entry = kisi[qKey] || {};
       document.getElementById('modalSoalDetailTitle').textContent = `${qLabel} — ${sub.name} (${state.examType})`;
+      let mediaHtml = '';
+      if (docs.kisiMedia.length || docs.soalMedia.length) {
+        mediaHtml = `<div class="p-3 rounded-xl bg-indigo-50/40 border border-indigo-200 space-y-2">
+          <div class="text-[10px] font-bold text-indigo-600 uppercase">Lihat Foto / PDF Naskah Soal &amp; Kisi-Kisi (${qLabel})</div>
+          <div class="flex flex-wrap gap-1.5">
+            ${docs.kisiMedia.map((m, i) => `<button type="button" data-mtype="kisi" data-midx="${i}" class="btn-open-media-from-detail px-2.5 py-1.5 rounded-lg bg-white border border-indigo-200 text-indigo-700 font-semibold text-[11px] hover:bg-indigo-50">Kisi-Kisi: ${escapeHtml(m.name)}</button>`).join('')}
+            ${docs.soalMedia.map((m, i) => `<button type="button" data-mtype="soal" data-midx="${i}" class="btn-open-media-from-detail px-2.5 py-1.5 rounded-lg bg-white border border-blue-200 text-blue-700 font-semibold text-[11px] hover:bg-blue-50">Soal: ${escapeHtml(m.name)}</button>`).join('')}
+          </div>
+        </div>`;
+      }
       document.getElementById('modalSoalDetailBody').innerHTML = `
         <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
           <div class="text-[10px] font-bold text-slate-400 uppercase">Materi Pokok</div>
-          <div class="font-semibold text-slate-800 mt-0.5">${escapeHtml(entry.materi || 'Belum diisi')}</div>
+          <div class="font-semibold text-slate-800 mt-0.5">${escapeHtml(entry.materi || 'Belum diisi (lihat Foto/PDF Kisi-Kisi di bawah)')}</div>
         </div>
         <div class="p-3 rounded-xl bg-indigo-50/60 border border-indigo-200">
           <div class="text-[10px] font-bold text-indigo-500 uppercase">Tujuan Pembelajaran (TP)</div>
-          <div class="font-semibold text-indigo-950 mt-0.5">${escapeHtml(entry.tp || 'Belum diisi')}</div>
+          <div class="font-semibold text-indigo-950 mt-0.5">${escapeHtml(entry.tp || 'Belum diisi (lihat Foto/PDF Kisi-Kisi di bawah)')}</div>
         </div>
-        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-          <div class="text-[10px] font-bold text-slate-400 uppercase">Butir Soal (${state.examType})</div>
-          <div class="text-slate-800 mt-0.5 whitespace-pre-wrap">${escapeHtml(entry.soal || 'Belum diisi di Bank Soal')}</div>
-        </div>
-        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
-          <div class="text-[10px] font-bold text-emerald-600 uppercase">Kunci Jawaban</div>
-          <div class="font-bold text-emerald-900 mt-0.5">${escapeHtml(entry.kunci || 'Belum diisi')}</div>
-        </div>
+        ${entry.soal ? `<div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><div class="text-[10px] font-bold text-slate-400 uppercase">Butir Soal (${state.examType})</div><div class="text-slate-800 mt-0.5 whitespace-pre-wrap">${escapeHtml(entry.soal)}</div></div>` : ''}
+        ${entry.kunci ? `<div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200"><div class="text-[10px] font-bold text-emerald-600 uppercase">Kunci Jawaban</div><div class="font-bold text-emerald-900 mt-0.5">${escapeHtml(entry.kunci)}</div></div>` : ''}
+        ${mediaHtml}
       `;
+      document.querySelectorAll('.btn-open-media-from-detail').forEach(b => {
+        b.addEventListener('click', () => {
+          const list = b.dataset.mtype === 'kisi' ? docs.kisiMedia : docs.soalMedia;
+          const item = list[Number(b.dataset.midx)];
+          if (item) openMediaModal(`${b.dataset.mtype === 'kisi' ? 'Kisi-Kisi' : 'Naskah Soal'} — ${item.name}`, item);
+        });
+      });
       document.getElementById('modalSoalDetail').classList.remove('hidden');
       if (typeof lucide !== 'undefined') lucide.createIcons();
     }
@@ -1774,9 +1865,42 @@
       document.getElementById('chkDescKktp').textContent = `Batas tuntas ${sub.short}: KKTP ${sub.kktp} (Skor Maks ${getMaxScore(cfg)}).`;
 
       const mappedCount = qList.filter(q => kisi[q.key] && (kisi[q.key].materi || kisi[q.key].tp || kisi[q.key].soal)).length;
+      const mediaCount = docs.kisiMedia.length + docs.soalMedia.length;
       const bKisi = document.getElementById('chkBadgeKisi');
-      bKisi.textContent = mappedCount > 0 ? `${mappedCount}/${qList.length} Soal` : 'Belum Diisi';
-      bKisi.className = `px-2 py-0.5 rounded-full text-[10px] font-bold ${mappedCount > 0 ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}`;
+      if (mappedCount > 0 || mediaCount > 0) {
+        bKisi.textContent = `${mediaCount ? mediaCount + ' File • ' : ''}${mappedCount}/${qList.length} TP`;
+        bKisi.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700';
+      } else {
+        bKisi.textContent = 'Belum Diisi';
+        bKisi.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-700';
+      }
+
+      const chipsEl = document.getElementById('mediaChipsContainer');
+      const allMedia = [
+        ...docs.kisiMedia.map((m, i) => ({ ...m, kind: 'kisi', label: 'Kisi-Kisi', idx: i, cls: 'bg-indigo-100 text-indigo-800 border-indigo-200' })),
+        ...docs.soalMedia.map((m, i) => ({ ...m, kind: 'soal', label: 'Soal', idx: i, cls: 'bg-blue-100 text-blue-800 border-blue-200' }))
+      ];
+      chipsEl.innerHTML = allMedia.map(m => `
+        <div class="inline-flex items-center gap-1 px-2 py-1 rounded-lg border text-[11px] font-semibold ${m.cls}">
+          <button type="button" data-kind="${m.kind}" data-idx="${m.idx}" class="btn-view-media hover:underline truncate max-w-[140px]">${m.label}: ${escapeHtml(m.name)}</button>
+          <button type="button" data-kind="${m.kind}" data-idx="${m.idx}" class="btn-del-media opacity-60 hover:opacity-100 font-bold pl-1">&times;</button>
+        </div>
+      `).join('');
+      chipsEl.querySelectorAll('.btn-view-media').forEach(b => {
+        b.addEventListener('click', () => {
+          const list = b.dataset.kind === 'kisi' ? docs.kisiMedia : docs.soalMedia;
+          const item = list[Number(b.dataset.idx)];
+          if (item) openMediaModal(`${b.dataset.kind === 'kisi' ? 'Kisi-Kisi' : 'Naskah Soal'} — ${item.name}`, item);
+        });
+      });
+      chipsEl.querySelectorAll('.btn-del-media').forEach(b => {
+        b.addEventListener('click', () => {
+          const list = b.dataset.kind === 'kisi' ? docs.kisiMedia : docs.soalMedia;
+          list.splice(Number(b.dataset.idx), 1);
+          saveState();
+          renderRemedialTab();
+        });
+      });
 
       const bDocs = document.getElementById('chkBadgeDocs');
       if (docs.files.length > 0 || docs.pengayaanTopic) {
@@ -2714,6 +2838,93 @@
       renderRemedialTab();
       showToast(`${files.length} dokumen pendukung dilampirkan`);
       e.target.value = '';
+    });
+
+    document.getElementById('btnCloseMediaModal').addEventListener('click', () => {
+      document.getElementById('modalMediaPreview').classList.add('hidden');
+      document.getElementById('modalMediaBody').innerHTML = '';
+    });
+
+    function compressImageFile(file) {
+      return new Promise(resolve => {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            const maxW = 1280;
+            let w = img.width, h = img.height;
+            if (w > maxW) { h = Math.round(h * (maxW / w)); w = maxW; }
+            const canvas = document.createElement('canvas');
+            canvas.width = w; canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', 0.78));
+          };
+          img.onerror = () => resolve(ev.target.result);
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleMediaUpload(fileList, targetKey) {
+      const files = Array.from(fileList || []);
+      if (!files.length) return;
+      const docs = getDocsMeta(getSubject().id);
+      for (const f of files) {
+        const isPdf = f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf');
+        const id = 'm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+        if (isPdf) {
+          if (f.size <= 1800000) {
+            const dataUrl = await new Promise(res => {
+              const r = new FileReader();
+              r.onload = e => res(e.target.result);
+              r.readAsDataURL(f);
+            });
+            docs[targetKey].push({ id, name: f.name, isPdf: true, dataUrl });
+          } else {
+            sessionMediaUrls[id] = URL.createObjectURL(f);
+            docs[targetKey].push({ id, name: f.name, isPdf: true, dataUrl: '' });
+          }
+        } else {
+          const dataUrl = await compressImageFile(f);
+          docs[targetKey].push({ id, name: f.name, isPdf: false, dataUrl });
+        }
+      }
+      saveState();
+      renderRemedialTab();
+      showToast(`${files.length} file berhasil diunggah`);
+    }
+
+    document.getElementById('inputUploadKisiMedia').addEventListener('change', e => {
+      handleMediaUpload(e.target.files, 'kisiMedia');
+      e.target.value = '';
+    });
+    document.getElementById('inputUploadSoalMedia').addEventListener('change', e => {
+      handleMediaUpload(e.target.files, 'soalMedia');
+      e.target.value = '';
+    });
+
+    document.getElementById('btnApplyRangeKisi').addEventListener('click', () => {
+      const sub = getSubject();
+      const cfg = getSubjectConfig(sub);
+      const kisi = getKisiMap(sub.id);
+      const type = document.getElementById('rangeType').value;
+      const maxQ = type === 'pg' ? cfg.pg : (type === 'isian' ? cfg.isian : cfg.uraian);
+      const start = Math.max(1, Number(document.getElementById('rangeStart').value) || 1);
+      const end = Math.min(maxQ, Number(document.getElementById('rangeEnd').value) || start);
+      const materi = document.getElementById('rangeMateri').value.trim();
+      const tp = document.getElementById('rangeTp').value.trim();
+      if (!materi && !tp) { showToast('Isi Materi Pokok atau TP terlebih dahulu'); return; }
+      let count = 0;
+      for (let n = start; n <= end; n++) {
+        const key = `${type}_${n - 1}`;
+        const prev = kisi[key] || { materi: '', tp: '', soal: '', kunci: '' };
+        kisi[key] = { ...prev, materi: materi || prev.materi, tp: tp || prev.tp };
+        count++;
+      }
+      saveState();
+      renderRemedialTab();
+      showToast(`TP & Materi diterapkan ke ${count} nomor soal`);
     });
 
     document.getElementById('inputRemDate').addEventListener('change', e => {
