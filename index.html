@@ -36,7 +36,7 @@
     .print-only { display: none; }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+<body class="bg-slate-100/80 text-slate-800 min-h-screen flex flex-col antialiased">
 
   <!-- LOGIN OVERLAY -->
   <div id="loginOverlay" class="fixed inset-0 z-50 bg-gradient-to-br from-indigo-600 via-blue-700 to-slate-900 flex items-center justify-center p-4 no-print">
@@ -138,6 +138,10 @@
       <button data-tab="statistik" class="nav-tab flex items-center gap-1.5 px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 whitespace-nowrap transition-colors">
         <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
         <span>Analisis Soal</span>
+      </button>
+      <button data-tab="remedial" class="nav-tab flex items-center gap-1.5 px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 whitespace-nowrap transition-colors">
+        <i data-lucide="heart-handshake" class="w-4 h-4"></i>
+        <span>Remedial &amp; Pengayaan</span>
       </button>
       <button data-tab="rekap" class="nav-tab flex items-center gap-1.5 px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 whitespace-nowrap transition-colors">
         <i data-lucide="table" class="w-4 h-4"></i>
@@ -402,6 +406,216 @@
           </div>
         </div>
         <div id="butirSoalBadges" class="grid grid-cols-2 sm:grid-cols-5 md:grid-cols-8 gap-2"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2B: REMEDIAL & PENGAYAAN -->
+    <section id="tab-remedial" class="hidden space-y-4">
+      <!-- Header & Action Bar -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3 no-print">
+        <div>
+          <h2 id="remMapelTitle" class="text-base sm:text-lg font-bold text-slate-900">Program Remedial &amp; Pengayaan</h2>
+          <p id="remMapelMeta" class="text-xs text-slate-500">Otomatis terhubung dengan hasil analisis jawaban siswa &amp; KKTP mapel aktif.</p>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <button id="btnExportRemExcel" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm transition-colors">
+            <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+            <span>Ekspor Excel Remedial</span>
+          </button>
+          <button id="btnPrintRem" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold shadow-sm transition-colors">
+            <i data-lucide="printer" class="w-4 h-4"></i>
+            <span>Cetak Laporan</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Summary Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <p class="text-xs font-semibold text-slate-500">Siswa Sudah Dinilai</p>
+          <p id="remKpiTotal" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
+          <p id="remKpiKktp" class="text-[11px] text-slate-400 mt-0.5">KKTP: 65</p>
+        </div>
+        <div class="bg-rose-50/70 rounded-2xl border border-rose-200 p-4 shadow-sm">
+          <p class="text-xs font-semibold text-rose-700">Perlu Remedial (&lt; KKTP)</p>
+          <p id="remKpiRemedial" class="text-2xl font-extrabold text-rose-600 mt-1">0</p>
+          <p class="text-[11px] text-rose-500 mt-0.5">Deteksi otomatis per butir soal</p>
+        </div>
+        <div class="bg-emerald-50/70 rounded-2xl border border-emerald-200 p-4 shadow-sm">
+          <p class="text-xs font-semibold text-emerald-700">Pengayaan (&ge; KKTP)</p>
+          <p id="remKpiPengayaan" class="text-2xl font-extrabold text-emerald-600 mt-1">0</p>
+          <p class="text-[11px] text-emerald-600 mt-0.5">Siap tantangan HOTS / tutor sebaya</p>
+        </div>
+        <div class="bg-amber-50/70 rounded-2xl border border-amber-200 p-4 shadow-sm">
+          <p class="text-xs font-semibold text-amber-800">Soal Paling Banyak Salah</p>
+          <p id="remKpiHardest" class="text-xs font-bold text-amber-900 mt-1.5 leading-snug">-</p>
+        </div>
+      </div>
+
+      <!-- Kelengkapan Dokumen & Kisi-Kisi (Untuk Akurasi Remedial & Pengayaan) -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3 no-print">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="folder-check" class="w-4 h-4 text-indigo-600"></i>
+              <span>Kelengkapan Data &amp; Dokumen Pendukung (Agar Hasil Akurat &amp; Tepat)</span>
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">Unggah kisi-kisi TP/materi per nomor soal agar aplikasi memetakan materi remedial tiap siswa secara otomatis.</p>
+          </div>
+          <button id="btnToggleKelengkapan" type="button" class="text-xs font-semibold text-indigo-600 hover:underline">Tampilkan / Sembunyikan</button>
+        </div>
+
+        <div id="kelengkapanBody" class="space-y-3 pt-1">
+          <!-- 4 Checklist Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <!-- 1. Nilai Analisis -->
+            <div class="rounded-xl border border-slate-200 p-3 bg-slate-50/60 flex items-start justify-between gap-3">
+              <div class="space-y-1">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold text-slate-800">1. Hasil Input Analisis Jawaban</span>
+                  <span id="chkBadgeNilai" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-700">0/29</span>
+                </div>
+                <p class="text-[11px] text-slate-500">Menentukan siapa yang remedial/pengayaan &amp; nomor soal mana yang salah.</p>
+              </div>
+              <button id="btnGoInputFromRem" type="button" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-indigo-600 hover:bg-indigo-50 shrink-0">Isi Nilai</button>
+            </div>
+
+            <!-- 2. KKTP & Bobot -->
+            <div class="rounded-xl border border-slate-200 p-3 bg-slate-50/60 flex items-start justify-between gap-3">
+              <div class="space-y-1">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold text-slate-800">2. KKTP &amp; Bobot Soal Mapel</span>
+                  <span id="chkBadgeKktp" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700">Lengkap</span>
+                </div>
+                <p id="chkDescKktp" class="text-[11px] text-slate-500">Batas tuntas mapel aktif saat ini: KKTP 65.</p>
+              </div>
+              <button id="btnEditKktpFromRem" type="button" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-indigo-600 hover:bg-indigo-50 shrink-0">Ubah KKTP</button>
+            </div>
+
+            <!-- 3. Kisi-Kisi / Pemetaan TP & Materi -->
+            <div class="rounded-xl border border-indigo-200 p-3 bg-indigo-50/50 space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs font-bold text-indigo-950">3. Kisi-Kisi Soal (TP &amp; Materi Pokok)</span>
+                    <span id="chkBadgeKisi" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-700">Belum Diisi</span>
+                  </div>
+                  <p class="text-[11px] text-slate-600 mt-0.5">Memetakan nomor soal yang salah ke Tujuan Pembelajaran (TP) &amp; materi spesifik.</p>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button id="btnDownloadKisiTemplate" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white border border-indigo-200 text-indigo-700 text-[11px] font-semibold hover:bg-indigo-50">
+                  <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                  <span>Template Kisi-Kisi</span>
+                </button>
+                <label class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-semibold cursor-pointer">
+                  <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                  <span>Unggah Kisi-Kisi (.xlsx/.csv)</span>
+                  <input id="inputUploadKisi" type="file" accept=".xlsx,.xls,.csv" class="hidden" />
+                </label>
+                <button id="btnToggleKisiEditor" type="button" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 text-[11px] font-semibold hover:bg-slate-50">
+                  Edit Manual
+                </button>
+              </div>
+            </div>
+
+            <!-- 4. Naskah Soal, Kunci & Program Pengayaan -->
+            <div class="rounded-xl border border-slate-200 p-3 bg-slate-50/60 space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs font-bold text-slate-800">4. Naskah Soal, Kunci &amp; Materi Pengayaan</span>
+                    <span id="chkBadgeDocs" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 text-slate-600">Opsional</span>
+                  </div>
+                  <p class="text-[11px] text-slate-500 mt-0.5">Arsip naskah soal/kunci jawaban &amp; catatan materi pengayaan HOTS untuk mapel ini.</p>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <label class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 text-[11px] font-semibold cursor-pointer hover:bg-slate-100">
+                  <i data-lucide="paperclip" class="w-3.5 h-3.5"></i>
+                  <span>Lampirkan Soal / Kunci</span>
+                  <input id="inputAttachDocs" type="file" multiple accept=".pdf,.doc,.docx,.xlsx,.png,.jpg,.jpeg" class="hidden" />
+                </label>
+                <span id="attachedDocsLabel" class="text-[11px] text-slate-500 truncate max-w-[200px]">Belum ada lampiran</span>
+              </div>
+              <input id="inputPengayaanTopic" type="text" placeholder="Tulis fokus materi pengayaan (misal: Soal HOTS Pecahan / Menulis Cerita)..." class="w-full text-xs border border-slate-200 rounded-lg px-2.5 py-1.5 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+          </div>
+
+          <!-- Inline Kisi-Kisi Editor (Collapsible) -->
+          <div id="kisiEditorBox" class="hidden border border-indigo-200 rounded-xl overflow-hidden bg-white">
+            <div class="p-2.5 bg-indigo-50 border-b border-indigo-100 flex items-center justify-between">
+              <span class="text-xs font-bold text-indigo-950">Pemetaan Kisi-Kisi Per Nomor Soal</span>
+              <span class="text-[11px] text-indigo-700">Perubahan tersimpan otomatis</span>
+            </div>
+            <div class="max-h-64 overflow-y-auto">
+              <table class="w-full text-xs border-collapse">
+                <thead class="bg-slate-100 sticky top-0">
+                  <tr>
+                    <th class="border border-slate-200 px-2 py-1.5 text-center w-20">Soal</th>
+                    <th class="border border-slate-200 px-2 py-1.5 text-left">Materi Pokok</th>
+                    <th class="border border-slate-200 px-2 py-1.5 text-left">Tujuan Pembelajaran (TP)</th>
+                  </tr>
+                </thead>
+                <tbody id="kisiEditorBody" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabel Daftar Siswa Remedial -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-3.5 bg-rose-50/70 border-b border-rose-200 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold text-rose-900">A. Daftar Siswa Remedial (Nilai &lt; KKTP)</h3>
+            <p class="text-[11px] text-rose-700">Nomor soal salah &amp; materi remedial terdeteksi otomatis dari analisis jawaban siswa.</p>
+          </div>
+          <span id="remTableCountBadge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-600 text-white">0 Siswa</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs border-collapse">
+            <thead class="bg-slate-100 text-slate-700">
+              <tr>
+                <th class="border border-slate-200 px-2 py-2 text-center w-10">NO</th>
+                <th class="border border-slate-200 px-3 py-2 text-left min-w-[160px]">NAMA SISWA</th>
+                <th class="border border-slate-200 px-2 py-2 text-center">NILAI ASLI</th>
+                <th class="border border-slate-200 px-3 py-2 text-left min-w-[180px]">SOAL SALAH / BELUM MAKS</th>
+                <th class="border border-slate-200 px-3 py-2 text-left min-w-[180px]">MATERI / TP REMEDIAL</th>
+                <th class="border border-slate-200 px-2 py-2 text-left min-w-[150px]">BENTUK REMEDIAL</th>
+                <th class="border border-slate-200 px-2 py-2 text-center w-24">NILAI REM.</th>
+                <th class="border border-slate-200 px-2 py-2 text-center">NILAI AKHIR</th>
+              </tr>
+            </thead>
+            <tbody id="remedialTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tabel Daftar Siswa Pengayaan -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-3.5 bg-emerald-50/70 border-b border-emerald-200 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold text-emerald-900">B. Daftar Siswa Pengayaan (Nilai &ge; KKTP)</h3>
+            <p class="text-[11px] text-emerald-700">Siswa yang telah mencapai ketuntasan dan siap diberikan kegiatan pengayaan.</p>
+          </div>
+          <span id="pengayaanTableCountBadge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-600 text-white">0 Siswa</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs border-collapse">
+            <thead class="bg-slate-100 text-slate-700">
+              <tr>
+                <th class="border border-slate-200 px-2 py-2 text-center w-10">NO</th>
+                <th class="border border-slate-200 px-3 py-2 text-left min-w-[160px]">NAMA SISWA</th>
+                <th class="border border-slate-200 px-2 py-2 text-center">NILAI ASLI</th>
+                <th class="border border-slate-200 px-2 py-2 text-center">PREDIKAT</th>
+                <th class="border border-slate-200 px-2 py-2 text-left min-w-[170px]">BENTUK PENGAYAAN</th>
+                <th class="border border-slate-200 px-3 py-2 text-left min-w-[200px]">MATERI / CATATAN PENGAYAAN</th>
+              </tr>
+            </thead>
+            <tbody id="pengayaanTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
       </div>
     </section>
 
@@ -749,7 +963,13 @@
         students: DEFAULT_STUDENTS_NAMES.map((name, i) => ({ id: 's_' + (i + 1), name })),
         subjects: JSON.parse(JSON.stringify(DEFAULT_SUBJECTS)),
         // scores[examKey][subjectId][studentId] = { pg: [], isian: [], uraian: [] }
-        scores: {}
+        scores: {},
+        // kisiKisi[examKey][subjectId][qKey] = { materi: '', tp: '' }  (qKey e.g. 'pg_0', 'isian_0', 'uraian_0')
+        kisiKisi: {},
+        // remedial[examKey][subjectId][studentId] = { method: '', score: null, enrichMethod: '', enrichNote: '' }
+        remedial: {},
+        // docsMeta[examKey][subjectId] = { files: [], pengayaanTopic: '' }
+        docsMeta: {}
       };
     }
 
@@ -874,6 +1094,7 @@
       renderMapelBar();
       if (state.activeTab === 'input') renderInputTab();
       else if (state.activeTab === 'statistik') renderStatistikTab();
+      else if (state.activeTab === 'remedial') renderRemedialTab();
       else if (state.activeTab === 'rekap') renderRekapTab();
       else if (state.activeTab === 'siswa') renderSiswaTab();
       if (typeof lucide !== 'undefined') lucide.createIcons();
@@ -921,7 +1142,7 @@
           isActive ? activeBorder : 'border-transparent text-slate-500 hover:text-slate-800'
         }`;
       });
-      ['input', 'statistik', 'rekap', 'siswa'].forEach(t => {
+      ['input', 'statistik', 'remedial', 'rekap', 'siswa'].forEach(t => {
         document.getElementById('tab-' + t).classList.toggle('hidden', state.activeTab !== t);
       });
       document.getElementById('examPageBanner').classList.toggle('hidden', state.activeTab === 'siswa');
@@ -1368,6 +1589,226 @@
     }
 
     // =========================================================================
+    // 5B. TAB REMEDIAL & PENGAYAAN (Terkoneksi dari Analisis + Kelengkapan Kisi-Kisi)
+    // =========================================================================
+    function getKisiMap(subId) {
+      if (!state.kisiKisi) state.kisiKisi = {};
+      const ek = getExamKey();
+      if (!state.kisiKisi[ek]) state.kisiKisi[ek] = {};
+      if (!state.kisiKisi[ek][subId]) state.kisiKisi[ek][subId] = {};
+      return state.kisiKisi[ek][subId];
+    }
+
+    function getRemedialRec(subId, studentId) {
+      if (!state.remedial) state.remedial = {};
+      const ek = getExamKey();
+      if (!state.remedial[ek]) state.remedial[ek] = {};
+      if (!state.remedial[ek][subId]) state.remedial[ek][subId] = {};
+      if (!state.remedial[ek][subId][studentId]) {
+        state.remedial[ek][subId][studentId] = { method: 'Bimbingan Individu', score: null, enrichMethod: 'Soal Tantangan HOTS', enrichNote: '' };
+      }
+      return state.remedial[ek][subId][studentId];
+    }
+
+    function getDocsMeta(subId) {
+      if (!state.docsMeta) state.docsMeta = {};
+      const ek = getExamKey();
+      if (!state.docsMeta[ek]) state.docsMeta[ek] = {};
+      if (!state.docsMeta[ek][subId]) state.docsMeta[ek][subId] = { files: [], pengayaanTopic: '' };
+      return state.docsMeta[ek][subId];
+    }
+
+    function buildQuestionList(cfg) {
+      const list = [];
+      for (let i = 0; i < cfg.pg; i++) list.push({ key: `pg_${i}`, type: 'pg', idx: i, label: `PG ${i + 1}`, max: cfg.pgW });
+      for (let i = 0; i < cfg.isian; i++) list.push({ key: `isian_${i}`, type: 'isian', idx: i, label: `Isian ${i + 1}`, max: cfg.isianW });
+      for (let i = 0; i < cfg.uraian; i++) list.push({ key: `uraian_${i}`, type: 'uraian', idx: i, label: `Uraian ${i + 1}`, max: cfg.uraianW });
+      return list;
+    }
+
+    function renderRemedialTab() {
+      const sub = getSubject();
+      const cfg = getSubjectConfig(sub);
+      const kisi = getKisiMap(sub.id);
+      const docs = getDocsMeta(sub.id);
+      const qList = buildQuestionList(cfg);
+
+      document.getElementById('remMapelTitle').textContent = `Remedial & Pengayaan — ${sub.name} (${state.examType} ${state.semester})`;
+      document.getElementById('remMapelMeta').textContent = `Otomatis terhubung dari hasil analisis jawaban siswa • KKTP: ${sub.kktp}`;
+
+      const graded = state.students.map(st => ({ st, res: computeStudentResult(sub, st.id) })).filter(x => x.res.filled);
+      const remedialList = graded.filter(x => x.res.nilai < sub.kktp).sort((a, b) => a.res.nilai - b.res.nilai);
+      const pengayaanList = graded.filter(x => x.res.nilai >= sub.kktp).sort((a, b) => b.res.nilai - a.res.nilai);
+
+      // KPIs
+      document.getElementById('remKpiTotal').textContent = `${graded.length} / ${state.students.length}`;
+      document.getElementById('remKpiKktp').textContent = `KKTP: ${sub.kktp}`;
+      document.getElementById('remKpiRemedial').textContent = remedialList.length;
+      document.getElementById('remKpiPengayaan').textContent = pengayaanList.length;
+
+      // Top 3 hardest questions
+      if (graded.length === 0) {
+        document.getElementById('remKpiHardest').textContent = 'Belum ada nilai yang diinput.';
+      } else {
+        const qStats = qList.map(q => {
+          let sum = 0;
+          graded.forEach(x => {
+            const rec = getStudentScoreRecord(sub.id, x.st.id);
+            sum += Number(rec[q.type][q.idx] || 0);
+          });
+          const pct = q.max > 0 ? Math.round((sum / (graded.length * q.max)) * 100) : 0;
+          const m = kisi[q.key] && kisi[q.key].materi ? ` (${kisi[q.key].materi})` : '';
+          return { label: q.label, pct, m };
+        }).sort((a, b) => a.pct - b.pct).slice(0, 3);
+        document.getElementById('remKpiHardest').innerHTML = qStats.map(q => `<div>• ${escapeHtml(q.label)}: <span class="text-rose-700">${q.pct}%</span>${escapeHtml(q.m)}</div>`).join('');
+      }
+
+      // Kelengkapan badges
+      const bNilai = document.getElementById('chkBadgeNilai');
+      bNilai.textContent = `${graded.length}/${state.students.length}`;
+      bNilai.className = `px-2 py-0.5 rounded-full text-[10px] font-bold ${graded.length > 0 ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}`;
+      document.getElementById('chkDescKktp').textContent = `Batas tuntas ${sub.short}: KKTP ${sub.kktp} (Skor Maks ${getMaxScore(cfg)}).`;
+
+      const mappedCount = qList.filter(q => kisi[q.key] && (kisi[q.key].materi || kisi[q.key].tp)).length;
+      const bKisi = document.getElementById('chkBadgeKisi');
+      bKisi.textContent = mappedCount > 0 ? `${mappedCount}/${qList.length} Soal` : 'Belum Diisi';
+      bKisi.className = `px-2 py-0.5 rounded-full text-[10px] font-bold ${mappedCount > 0 ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}`;
+
+      const bDocs = document.getElementById('chkBadgeDocs');
+      if (docs.files.length > 0 || docs.pengayaanTopic) {
+        bDocs.textContent = 'Terlampir';
+        bDocs.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700';
+      } else {
+        bDocs.textContent = 'Opsional';
+        bDocs.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 text-slate-600';
+      }
+      document.getElementById('attachedDocsLabel').textContent = docs.files.length ? docs.files.map(f => f.name).join(', ') : 'Belum ada lampiran';
+      document.getElementById('inputPengayaanTopic').value = docs.pengayaanTopic || '';
+
+      // Kisi-kisi inline editor rows
+      document.getElementById('kisiEditorBody').innerHTML = qList.map(q => {
+        const entry = kisi[q.key] || { materi: '', tp: '' };
+        return `<tr>
+          <td class="border border-slate-200 px-2 py-1 text-center font-bold text-slate-600">${q.label}</td>
+          <td class="border border-slate-200 p-1"><input type="text" data-kisi-key="${q.key}" data-kisi-field="materi" value="${escapeHtml(entry.materi || '')}" placeholder="Materi pokok..." class="kisi-inp w-full px-2 py-1 text-xs border border-transparent focus:border-indigo-300 rounded focus:outline-none" /></td>
+          <td class="border border-slate-200 p-1"><input type="text" data-kisi-key="${q.key}" data-kisi-field="tp" value="${escapeHtml(entry.tp || '')}" placeholder="Tujuan pembelajaran..." class="kisi-inp w-full px-2 py-1 text-xs border border-transparent focus:border-indigo-300 rounded focus:outline-none" /></td>
+        </tr>`;
+      }).join('');
+
+      document.querySelectorAll('.kisi-inp').forEach(inp => {
+        inp.addEventListener('change', () => {
+          const k = inp.dataset.kisiKey;
+          const f = inp.dataset.kisiField;
+          if (!kisi[k]) kisi[k] = { materi: '', tp: '' };
+          kisi[k][f] = inp.value.trim();
+          saveState();
+          renderRemedialTab();
+        });
+      });
+
+      // Remedial Table
+      document.getElementById('remTableCountBadge').textContent = `${remedialList.length} Siswa`;
+      const remBody = document.getElementById('remedialTableBody');
+      if (remedialList.length === 0) {
+        remBody.innerHTML = `<tr><td colspan="8" class="p-6 text-center text-slate-400">${graded.length === 0 ? 'Belum ada nilai siswa yang diisi pada mapel ini.' : 'Hebat! Semua siswa yang dinilai sudah tuntas (≥ KKTP).'}</td></tr>`;
+      } else {
+        const methods = ['Bimbingan Individu', 'Pembelajaran Ulang', 'Tutor Sebaya', 'Tugas Terstruktur'];
+        remBody.innerHTML = remedialList.map((item, idx) => {
+          const rec = getStudentScoreRecord(sub.id, item.st.id);
+          const rData = getRemedialRec(sub.id, item.st.id);
+          const wrongQs = [];
+          const materis = new Set();
+          qList.forEach(q => {
+            const val = Number(rec[q.type][q.idx] || 0);
+            if (val < q.max) {
+              wrongQs.push(q.label);
+              if (kisi[q.key] && kisi[q.key].materi) materis.add(kisi[q.key].materi);
+              else if (kisi[q.key] && kisi[q.key].tp) materis.add(kisi[q.key].tp);
+            }
+          });
+          const remScore = rData.score !== null && rData.score !== '' ? Number(rData.score) : null;
+          const finalScore = remScore !== null ? (remScore >= sub.kktp ? sub.kktp : Math.max(item.res.nilai, remScore)) : item.res.nilai;
+          const isTuntasAfter = finalScore >= sub.kktp;
+
+          return `<tr class="hover:bg-rose-50/30">
+            <td class="border border-slate-200 px-2 py-2 text-center font-semibold text-slate-500">${idx + 1}</td>
+            <td class="border border-slate-200 px-3 py-2 font-bold text-slate-800 whitespace-nowrap">${escapeHtml(item.st.name)}</td>
+            <td class="border border-slate-200 px-2 py-2 text-center font-bold text-rose-600">${formatNilai(item.res.nilai)}</td>
+            <td class="border border-slate-200 px-3 py-2 text-[11px] text-slate-600">${wrongQs.length ? wrongQs.slice(0, 10).join(', ') + (wrongQs.length > 10 ? ` (+${wrongQs.length - 10} lainnya)` : '') : '-'}</td>
+            <td class="border border-slate-200 px-3 py-2 text-[11px] text-slate-700">${materis.size ? Array.from(materis).join('; ') : '<span class="text-slate-400 italic">Unggah/isi kisi-kisi untuk materi spesifik</span>'}</td>
+            <td class="border border-slate-200 p-1.5">
+              <select data-rem-st="${item.st.id}" class="rem-method-sel w-full text-xs border border-slate-200 rounded-lg px-2 py-1 bg-white">
+                ${methods.map(m => `<option value="${m}" ${rData.method === m ? 'selected' : ''}>${m}</option>`).join('')}
+              </select>
+            </td>
+            <td class="border border-slate-200 p-1.5 text-center">
+              <input type="number" min="0" max="100" data-rem-st="${item.st.id}" value="${remScore !== null ? remScore : ''}" placeholder="-" class="rem-score-inp w-16 text-center text-xs font-bold border border-slate-200 rounded-lg py-1 bg-white" />
+            </td>
+            <td class="border border-slate-200 px-2 py-2 text-center font-extrabold ${isTuntasAfter ? 'text-emerald-700 bg-emerald-50/50' : 'text-rose-600'}">
+              ${formatNilai(finalScore)} ${remScore !== null && isTuntasAfter ? '<div class="text-[9px] font-bold">Tuntas</div>' : ''}
+            </td>
+          </tr>`;
+        }).join('');
+
+        remBody.querySelectorAll('.rem-method-sel').forEach(sel => {
+          sel.addEventListener('change', () => {
+            getRemedialRec(sub.id, sel.dataset.remSt).method = sel.value;
+            saveState();
+          });
+        });
+        remBody.querySelectorAll('.rem-score-inp').forEach(inp => {
+          inp.addEventListener('change', () => {
+            const rData = getRemedialRec(sub.id, inp.dataset.remSt);
+            rData.score = inp.value === '' ? null : Math.max(0, Math.min(100, Number(inp.value)));
+            saveState();
+            renderRemedialTab();
+          });
+        });
+      }
+
+      // Pengayaan Table
+      document.getElementById('pengayaanTableCountBadge').textContent = `${pengayaanList.length} Siswa`;
+      const pengBody = document.getElementById('pengayaanTableBody');
+      if (pengayaanList.length === 0) {
+        pengBody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-slate-400">Belum ada siswa yang mencapai KKTP pada mapel ini.</td></tr>`;
+      } else {
+        const enrichMethods = ['Soal Tantangan HOTS', 'Tutor Sebaya', 'Proyek Mini / Eksplorasi', 'Membaca & Resume Mandiri'];
+        pengBody.innerHTML = pengayaanList.map((item, idx) => {
+          const rData = getRemedialRec(sub.id, item.st.id);
+          const predikat = item.res.nilai >= 85 ? 'Sangat Baik' : 'Baik';
+          const defaultNote = rData.enrichNote || docs.pengayaanTopic || '';
+          return `<tr class="hover:bg-emerald-50/30">
+            <td class="border border-slate-200 px-2 py-2 text-center font-semibold text-slate-500">${idx + 1}</td>
+            <td class="border border-slate-200 px-3 py-2 font-bold text-slate-800 whitespace-nowrap">${escapeHtml(item.st.name)}</td>
+            <td class="border border-slate-200 px-2 py-2 text-center font-bold text-emerald-700">${formatNilai(item.res.nilai)}</td>
+            <td class="border border-slate-200 px-2 py-2 text-center"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${item.res.nilai >= 85 ? 'bg-emerald-100 text-emerald-800' : 'bg-blue-100 text-blue-800'}">${predikat}</span></td>
+            <td class="border border-slate-200 p-1.5">
+              <select data-enr-st="${item.st.id}" class="enr-method-sel w-full text-xs border border-slate-200 rounded-lg px-2 py-1 bg-white">
+                ${enrichMethods.map(m => `<option value="${m}" ${rData.enrichMethod === m ? 'selected' : ''}>${m}</option>`).join('')}
+              </select>
+            </td>
+            <td class="border border-slate-200 p-1.5">
+              <input type="text" data-enr-st="${item.st.id}" value="${escapeHtml(defaultNote)}" placeholder="Materi / hasil pengayaan..." class="enr-note-inp w-full text-xs border border-slate-200 rounded-lg px-2 py-1 bg-white" />
+            </td>
+          </tr>`;
+        }).join('');
+
+        pengBody.querySelectorAll('.enr-method-sel').forEach(sel => {
+          sel.addEventListener('change', () => {
+            getRemedialRec(sub.id, sel.dataset.enrSt).enrichMethod = sel.value;
+            saveState();
+          });
+        });
+        pengBody.querySelectorAll('.enr-note-inp').forEach(inp => {
+          inp.addEventListener('change', () => {
+            getRemedialRec(sub.id, inp.dataset.enrSt).enrichNote = inp.value.trim();
+            saveState();
+          });
+        });
+      }
+    }
+
+    // =========================================================================
     // 6. TAB 3: REKAP SEMUA MAPEL
     // =========================================================================
     function renderRekapTab() {
@@ -1659,6 +2100,10 @@
 
       if (state.activeTab === 'rekap') {
         document.getElementById('printTableMount').innerHTML = document.querySelector('#tab-rekap table').outerHTML;
+      } else if (state.activeTab === 'remedial') {
+        const remTbl = document.querySelector('#tab-remedial table').outerHTML;
+        const pengTbl = document.querySelectorAll('#tab-remedial table')[1].outerHTML;
+        document.getElementById('printTableMount').innerHTML = `<h4 style="font-weight:bold;margin:8px 0 4px;">A. DAFTAR SISWA REMEDIAL (KKTP ${sub.kktp})</h4>${remTbl}<h4 style="font-weight:bold;margin:14px 0 4px;">B. DAFTAR SISWA PENGAYAAN</h4>${pengTbl}`;
       } else {
         // Print clean summary table for active subject
         let tbl = `<table><thead><tr><th>NO</th><th>NAMA SISWA</th><th>PG</th><th>ISIAN</th><th>URAIAN</th><th>SKOR</th><th>NILAI</th><th>KETUNTASAN</th></tr></thead><tbody>`;
@@ -2114,6 +2559,150 @@
       });
     });
 
+    // Remedial & Pengayaan listeners
+    document.getElementById('btnToggleKelengkapan').addEventListener('click', () => {
+      document.getElementById('kelengkapanBody').classList.toggle('hidden');
+    });
+    document.getElementById('btnGoInputFromRem').addEventListener('click', () => {
+      state.activeTab = 'input'; saveState(); renderAll();
+    });
+    document.getElementById('btnEditKktpFromRem').addEventListener('click', () => {
+      document.getElementById('btnAturMapelQuick').click();
+    });
+    document.getElementById('btnToggleKisiEditor').addEventListener('click', () => {
+      document.getElementById('kisiEditorBox').classList.toggle('hidden');
+    });
+    document.getElementById('inputPengayaanTopic').addEventListener('change', e => {
+      getDocsMeta(getSubject().id).pengayaanTopic = e.target.value.trim();
+      saveState();
+      renderRemedialTab();
+      showToast('Materi pengayaan disimpan');
+    });
+    document.getElementById('inputAttachDocs').addEventListener('change', e => {
+      const files = Array.from(e.target.files || []).map(f => ({ name: f.name, size: f.size }));
+      if (!files.length) return;
+      getDocsMeta(getSubject().id).files = files;
+      saveState();
+      renderRemedialTab();
+      showToast(`${files.length} dokumen pendukung dilampirkan`);
+      e.target.value = '';
+    });
+
+    document.getElementById('btnDownloadKisiTemplate').addEventListener('click', () => {
+      const sub = getSubject();
+      const cfg = getSubjectConfig(sub);
+      const qList = buildQuestionList(cfg);
+      const rows = [['KODE', 'NOMOR SOAL', 'MATERI POKOK', 'TUJUAN PEMBELAJARAN (TP)']];
+      qList.forEach(q => rows.push([q.key, q.label, '', '']));
+      if (typeof XLSX !== 'undefined') {
+        const wb = XLSX.utils.book_new();
+        const ws = XLSX.utils.aoa_to_sheet(rows);
+        ws['!cols'] = [{ wch: 12 }, { wch: 14 }, { wch: 28 }, { wch: 45 }];
+        XLSX.utils.book_append_sheet(wb, ws, 'Kisi-Kisi');
+        XLSX.writeFile(wb, `Template_KisiKisi_${sub.short}_${state.examType}.xlsx`);
+        showToast('Template Kisi-Kisi (.xlsx) berhasil diunduh');
+      } else {
+        const csv = rows.map(r => r.join(',')).join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Template_KisiKisi_${sub.short}.csv`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Template Kisi-Kisi CSV diunduh');
+      }
+    });
+
+    document.getElementById('inputUploadKisi').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const sub = getSubject();
+      const kisi = getKisiMap(sub.id);
+      const isCsv = file.name.toLowerCase().endsWith('.csv');
+
+      function applyKisiRows(rows) {
+        let count = 0;
+        for (let r = 1; r < rows.length; r++) {
+          const row = rows[r];
+          if (!row || !row.length) continue;
+          const code = String(row[0] || '').trim().toLowerCase();
+          const label = String(row[1] || '').trim().toLowerCase();
+          const materi = String(row[2] || '').trim();
+          const tp = String(row[3] || '').trim();
+          let key = code;
+          if (!key.match(/^(pg|isian|uraian)_\d+$/)) {
+            const m = label.match(/(pg|isian|uraian)\s*(\d+)/);
+            if (m) key = `${m[1]}_${Number(m[2]) - 1}`;
+          }
+          if (key && (materi || tp)) {
+            kisi[key] = { materi, tp };
+            count++;
+          }
+        }
+        saveState();
+        renderRemedialTab();
+        showToast(`${count} butir kisi-kisi berhasil diimpor`);
+      }
+
+      if (typeof XLSX !== 'undefined' && !isCsv) {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const wb = XLSX.read(new Uint8Array(ev.target.result), { type: 'array' });
+            const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, defval: '' });
+            applyKisiRows(rows);
+          } catch (err) { showToast('Gagal membaca file kisi-kisi'); }
+        };
+        reader.readAsArrayBuffer(file);
+      } else {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const rows = String(ev.target.result).split(/\r?\n/).map(l => l.split(/[;,\t]/));
+          applyKisiRows(rows);
+        };
+        reader.readAsText(file);
+      }
+      e.target.value = '';
+    });
+
+    document.getElementById('btnExportRemExcel').addEventListener('click', () => {
+      if (typeof XLSX === 'undefined') { showToast('Library Excel belum termuat'); return; }
+      const sub = getSubject();
+      const cfg = getSubjectConfig(sub);
+      const kisi = getKisiMap(sub.id);
+      const qList = buildQuestionList(cfg);
+      const graded = state.students.map(st => ({ st, res: computeStudentResult(sub, st.id) })).filter(x => x.res.filled);
+      const remRows = [['NO', 'NAMA SISWA', 'NILAI ASLI', 'SOAL SALAH', 'MATERI REMEDIAL', 'BENTUK REMEDIAL', 'NILAI REMEDIAL', 'NILAI AKHIR']];
+      graded.filter(x => x.res.nilai < sub.kktp).forEach((item, idx) => {
+        const rec = getStudentScoreRecord(sub.id, item.st.id);
+        const rData = getRemedialRec(sub.id, item.st.id);
+        const wrong = [], mats = new Set();
+        qList.forEach(q => {
+          if (Number(rec[q.type][q.idx] || 0) < q.max) {
+            wrong.push(q.label);
+            if (kisi[q.key] && (kisi[q.key].materi || kisi[q.key].tp)) mats.add(kisi[q.key].materi || kisi[q.key].tp);
+          }
+        });
+        const rScore = rData.score !== null && rData.score !== '' ? Number(rData.score) : '';
+        const finalS = rScore !== '' ? (rScore >= sub.kktp ? sub.kktp : Math.max(item.res.nilai, rScore)) : item.res.nilai;
+        remRows.push([idx + 1, item.st.name, Number(item.res.nilai.toFixed(2)), wrong.join(', '), Array.from(mats).join('; '), rData.method, rScore, Number(finalS.toFixed(2))]);
+      });
+
+      const pengRows = [['NO', 'NAMA SISWA', 'NILAI ASLI', 'BENTUK PENGAYAAN', 'MATERI / CATATAN']];
+      graded.filter(x => x.res.nilai >= sub.kktp).forEach((item, idx) => {
+        const rData = getRemedialRec(sub.id, item.st.id);
+        pengRows.push([idx + 1, item.st.name, Number(item.res.nilai.toFixed(2)), rData.enrichMethod, rData.enrichNote || getDocsMeta(sub.id).pengayaanTopic || '']);
+      });
+
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(remRows), 'Remedial');
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(pengRows), 'Pengayaan');
+      XLSX.writeFile(wb, `Remedial_Pengayaan_${sub.short}_${state.examType}.xlsx`);
+      showToast('File Excel Remedial & Pengayaan diunduh');
+    });
+
+    document.getElementById('btnPrintRem').addEventListener('click', handlePrint);
     document.getElementById('btnExportExcel').addEventListener('click', exportToExcel);
     document.getElementById('btnPrint').addEventListener('click', handlePrint);
 
