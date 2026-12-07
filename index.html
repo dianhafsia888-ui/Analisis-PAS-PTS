@@ -75,109 +75,176 @@
     </div>
   </div>
 
-  <!-- TOP HEADER -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 no-print shadow-sm">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+  <!-- APP SHELL: SIDEBAR + CONTENT -->
+  <div class="flex-1 flex min-h-screen">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebarBackdrop" class="fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-sm hidden lg:hidden no-print"></div>
+
+    <!-- SIDEBAR NAVIGASI (Kiri) -->
+    <aside id="appSidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-white border-r border-slate-200 flex flex-col transform -translate-x-full lg:translate-x-0 lg:static lg:inset-auto transition-transform duration-200 ease-out no-print">
       <!-- Brand -->
-      <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0">
-          <i data-lucide="clipboard-check" class="w-5 h-5"></i>
+      <div class="p-4 border-b border-slate-100 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0">
+            <i data-lucide="clipboard-check" class="w-5 h-5"></i>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-sm font-extrabold text-slate-900 truncate">Analisis PAS &amp; PTS</h1>
+            <p id="headerSubtitle" class="text-[11px] text-slate-500 truncate">SD Negeri 2 Bulusari • Kelas V</p>
+          </div>
         </div>
-        <div>
-          <h1 class="text-sm sm:text-base font-bold text-slate-900 leading-tight">Analisis PAS &amp; PTS</h1>
-          <p id="headerSubtitle" class="text-[11px] sm:text-xs text-slate-500 leading-tight">SD Negeri 2 Bulusari • Kelas V</p>
-        </div>
+        <button id="btnCloseSidebar" type="button" class="lg:hidden p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
       </div>
 
-      <!-- PAS / PTS Switcher & Semester -->
-      <div class="flex items-center gap-2 flex-wrap">
-        <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200" role="group" aria-label="Pilih Halaman Analisis">
-          <button id="btnModePAS" type="button" class="px-3 py-1.5 text-xs font-bold rounded-lg transition-all flex items-center gap-1.5">
+      <!-- Switcher Halaman PAS / PTS & Semester -->
+      <div class="p-3 border-b border-slate-100 space-y-2 bg-slate-50/60">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-1">Pilih Asesmen</div>
+        <div class="grid grid-cols-2 gap-1 bg-slate-200/70 p-1 rounded-xl" role="group" aria-label="Pilih Halaman Analisis">
+          <button id="btnModePAS" type="button" class="px-2 py-1.5 text-xs font-bold rounded-lg transition-all flex items-center justify-center gap-1">
             <i data-lucide="book-open-check" class="w-3.5 h-3.5"></i>
-            <span>Menu PAS</span>
+            <span>PAS</span>
           </button>
-          <button id="btnModePTS" type="button" class="px-3 py-1.5 text-xs font-bold rounded-lg transition-all flex items-center gap-1.5">
+          <button id="btnModePTS" type="button" class="px-2 py-1.5 text-xs font-bold rounded-lg transition-all flex items-center justify-center gap-1">
             <i data-lucide="file-check-2" class="w-3.5 h-3.5"></i>
-            <span>Menu PTS</span>
+            <span>PTS</span>
           </button>
         </div>
-        <select id="selectSemester" class="text-xs font-semibold bg-white border border-slate-200 rounded-xl px-2.5 py-2 text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-          <option value="Ganjil">Sem. I (Ganjil)</option>
-          <option value="Genap" selected>Sem. II (Genap)</option>
+        <select id="selectSemester" class="w-full text-xs font-semibold bg-white border border-slate-200 rounded-xl px-2.5 py-2 text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <option value="Ganjil">Semester I (Ganjil)</option>
+          <option value="Genap" selected>Semester II (Genap)</option>
         </select>
       </div>
 
-      <!-- Quick Actions -->
-      <div class="flex items-center gap-1.5">
-        <button id="btnInstallPwa" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-semibold transition-colors">
+      <!-- Menu Samping Warna Berbeda -->
+      <nav class="flex-1 p-3 space-y-1.5 overflow-y-auto">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-2 pb-1">Menu Utama</div>
+        <button data-tab="dashboard" class="nav-tab w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-left">
+          <span class="nav-icon w-7 h-7 rounded-lg flex items-center justify-center shrink-0"><i data-lucide="layout-dashboard" class="w-4 h-4"></i></span>
+          <span>Dashboard Utama</span>
+        </button>
+        <button data-tab="input" class="nav-tab w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-left">
+          <span class="nav-icon w-7 h-7 rounded-lg flex items-center justify-center shrink-0"><i data-lucide="edit-3" class="w-4 h-4"></i></span>
+          <span>Input Analisis</span>
+        </button>
+        <button data-tab="statistik" class="nav-tab w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-left">
+          <span class="nav-icon w-7 h-7 rounded-lg flex items-center justify-center shrink-0"><i data-lucide="bar-chart-3" class="w-4 h-4"></i></span>
+          <span>Analisis Soal</span>
+        </button>
+        <button data-tab="remedial" class="nav-tab w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-left">
+          <span class="nav-icon w-7 h-7 rounded-lg flex items-center justify-center shrink-0"><i data-lucide="heart-handshake" class="w-4 h-4"></i></span>
+          <span>Remedial &amp; Pengayaan</span>
+        </button>
+        <button data-tab="rekap" class="nav-tab w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-left">
+          <span class="nav-icon w-7 h-7 rounded-lg flex items-center justify-center shrink-0"><i data-lucide="table" class="w-4 h-4"></i></span>
+          <span>Rekap Mapel</span>
+        </button>
+        <button data-tab="siswa" class="nav-tab w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-left">
+          <span class="nav-icon w-7 h-7 rounded-lg flex items-center justify-center shrink-0"><i data-lucide="users" class="w-4 h-4"></i></span>
+          <span>Data Siswa &amp; Atur</span>
+        </button>
+      </nav>
+
+      <!-- Sidebar Footer Actions -->
+      <div class="p-3 border-t border-slate-100 space-y-1.5">
+        <button id="btnInstallPwa" type="button" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold transition-colors">
           <i data-lucide="smartphone" class="w-4 h-4"></i>
-          <span class="hidden sm:inline">Instal App</span>
+          <span>Instal Aplikasi (PWA)</span>
         </button>
-        <button id="btnExportExcel" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm transition-colors">
-          <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
-          <span class="hidden sm:inline">Ekspor Excel</span>
-          <span class="sm:hidden">Excel</span>
-        </button>
-        <button id="btnPrint" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold shadow-sm transition-colors">
-          <i data-lucide="printer" class="w-4 h-4"></i>
-          <span class="hidden sm:inline">Cetak</span>
-        </button>
-        <button id="btnLogout" type="button" class="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold transition-colors" title="Keluar / Kunci Aplikasi">
+        <button id="btnLogout" type="button" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold transition-colors">
           <i data-lucide="log-out" class="w-4 h-4"></i>
-          <span class="hidden md:inline">Keluar</span>
+          <span>Keluar (hendri)</span>
         </button>
       </div>
-    </div>
+    </aside>
 
-    <!-- MAIN TABS -->
-    <nav class="max-w-7xl mx-auto px-3 sm:px-6 border-t border-slate-100 flex items-center gap-1 overflow-x-auto no-scrollbar">
-      <button data-tab="input" class="nav-tab flex items-center gap-1.5 px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 whitespace-nowrap transition-colors">
-        <i data-lucide="edit-3" class="w-4 h-4"></i>
-        <span>Input Analisis</span>
-      </button>
-      <button data-tab="statistik" class="nav-tab flex items-center gap-1.5 px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 whitespace-nowrap transition-colors">
-        <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
-        <span>Analisis Soal</span>
-      </button>
-      <button data-tab="remedial" class="nav-tab flex items-center gap-1.5 px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 whitespace-nowrap transition-colors">
-        <i data-lucide="heart-handshake" class="w-4 h-4"></i>
-        <span>Remedial &amp; Pengayaan</span>
-      </button>
-      <button data-tab="rekap" class="nav-tab flex items-center gap-1.5 px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 whitespace-nowrap transition-colors">
-        <i data-lucide="table" class="w-4 h-4"></i>
-        <span>Rekap Mapel</span>
-      </button>
-      <button data-tab="siswa" class="nav-tab flex items-center gap-1.5 px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 whitespace-nowrap transition-colors">
-        <i data-lucide="users" class="w-4 h-4"></i>
-        <span>Data Siswa &amp; Atur</span>
-      </button>
-    </nav>
-  </header>
-
-  <!-- MAIN CONTENT -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 pb-24">
-
-    <!-- HALAMAN PAS / PTS BANNER (Membedakan Halaman PAS & Halaman PTS secara jelas) -->
-    <section id="examPageBanner" class="mb-4 rounded-2xl p-3.5 sm:p-4 text-white shadow-sm flex flex-wrap items-center justify-between gap-3 no-print bg-gradient-to-r from-indigo-600 to-blue-600">
-      <div class="flex items-center gap-3">
-        <div id="examBannerIconWrap" class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
-          <i data-lucide="book-open-check" class="w-5 h-5 text-white"></i>
-        </div>
-        <div>
-          <div class="flex items-center gap-2 flex-wrap">
-            <span id="examBannerTag" class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-white/20">Halaman PAS</span>
-            <h2 id="examBannerTitle" class="text-sm sm:text-base font-extrabold">Analisis Penilaian Akhir Semester (PAS / ASAS)</h2>
+    <!-- RIGHT WORKSPACE (Topbar + Main Content) -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Topbar Ringkas (Anti Tumpang Tindih) -->
+      <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-30 no-print">
+        <div class="px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <button id="btnOpenSidebar" type="button" class="lg:hidden p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 shrink-0" title="Buka Menu">
+              <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <h2 id="topbarTitle" class="text-sm sm:text-base font-extrabold text-slate-900 truncate">Dashboard Utama</h2>
+                <span id="topbarExamBadge" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-indigo-100 text-indigo-700 shrink-0">PAS • Genap</span>
+              </div>
+            </div>
           </div>
-          <p id="examBannerDesc" class="text-[11px] sm:text-xs text-white/85 mt-0.5">Data nilai PAS tersimpan terpisah dari PTS • Semester Genap</p>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="btnExportExcel" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm transition-colors">
+              <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+              <span class="hidden sm:inline">Ekspor Excel</span>
+            </button>
+            <button id="btnPrint" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold shadow-sm transition-colors">
+              <i data-lucide="printer" class="w-4 h-4"></i>
+              <span class="hidden sm:inline">Cetak</span>
+            </button>
+          </div>
         </div>
-      </div>
-      <div class="flex items-center gap-2">
-        <span id="examBannerProgress" class="px-3 py-1.5 rounded-xl bg-white/15 text-xs font-bold">0 / 9 Mapel Terisi</span>
-        <button id="btnSwitchOtherExam" type="button" class="px-3 py-1.5 rounded-xl bg-white text-slate-800 hover:bg-slate-100 text-xs font-bold shadow-sm transition-colors">
-          Pindah ke PTS &rarr;
-        </button>
-      </div>
-    </section>
+      </header>
+
+      <!-- MAIN CONTENT -->
+      <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-4 pb-24">
+
+        <!-- TAB 0: DASHBOARD UTAMA -->
+        <section id="tab-dashboard" class="space-y-4 no-print">
+          <!-- Welcome Banner -->
+          <div id="dashBanner" class="rounded-2xl p-4 sm:p-5 text-white shadow-sm bg-gradient-to-r from-indigo-600 to-blue-600 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span id="dashBannerTag" class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-white/20">Halaman PAS</span>
+              <h3 id="dashBannerTitle" class="text-base sm:text-lg font-extrabold mt-1">Dashboard Analisis PAS / ASAS</h3>
+              <p id="dashBannerDesc" class="text-xs text-white/85 mt-0.5">SD Negeri 2 Bulusari • Kelas V • Semester Genap</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="btnDashStartInput" type="button" class="px-4 py-2 rounded-xl bg-white text-slate-900 hover:bg-slate-100 text-xs font-bold shadow-sm transition-colors">
+                Mulai Input Nilai &rarr;
+              </button>
+              <button id="btnSwitchOtherExam" type="button" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition-colors">
+                Pindah ke PTS
+              </button>
+            </div>
+          </div>
+
+          <!-- 4 KPI Cards -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+              <p class="text-xs font-semibold text-slate-500">Total Siswa</p>
+              <p id="dashKpiStudents" class="text-2xl font-extrabold text-slate-900 mt-1">29</p>
+              <p class="text-[11px] text-slate-400 mt-0.5">Otomatis di semua mapel</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+              <p class="text-xs font-semibold text-slate-500">Progres Mapel</p>
+              <p id="dashKpiMapel" class="text-2xl font-extrabold text-indigo-600 mt-1">0 / 9</p>
+              <p class="text-[11px] text-slate-400 mt-0.5">Mapel sudah mulai diisi</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+              <p class="text-xs font-semibold text-slate-500">Rata-rata Kelas</p>
+              <p id="dashKpiAvg" class="text-2xl font-extrabold text-emerald-600 mt-1">-</p>
+              <p class="text-[11px] text-slate-400 mt-0.5">Rata-rata lintas mapel</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+              <p class="text-xs font-semibold text-slate-500">Akses Cepat</p>
+              <div class="flex flex-wrap gap-1.5 mt-2">
+                <button id="btnDashGoRem" type="button" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-bold border border-rose-200">Remedial</button>
+                <button id="btnDashGoRekap" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[11px] font-bold border border-emerald-200">Rekap</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Grid 9 Mapel -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-slate-900">Progres Per Mata Pelajaran</h3>
+              <span class="text-xs text-slate-500">Klik kartu mapel untuk langsung input nilai</span>
+            </div>
+            <div id="dashMapelGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+          </div>
+        </section>
 
     <!-- MAPEL BAR (Shown on Input & Statistik tabs) -->
     <section id="mapelBar" class="mb-4 no-print">
@@ -880,7 +947,9 @@
       <div id="printTableMount"></div>
       <div id="printFooter" class="mt-6 grid grid-cols-2 gap-8 text-xs"></div>
     </div>
-  </main>
+      </main>
+    </div>
+  </div>
 
   <!-- MODAL ATUR MAPEL (Jumlah Soal, Bobot, KKTP) -->
   <div id="modalMapelConfig" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 no-print">
@@ -1053,7 +1122,7 @@
       return {
         examType: 'PAS', // 'PAS' | 'PTS'
         semester: 'Genap', // 'Ganjil' | 'Genap'
-        activeTab: 'input', // 'input' | 'statistik' | 'rekap' | 'siswa'
+        activeTab: 'dashboard', // 'dashboard' | 'input' | 'statistik' | 'remedial' | 'rekap' | 'siswa'
         inputView: window.innerWidth < 768 ? 'card' : 'card',
         activeSubjectId: 'bind',
         activeStudentIdx: 0,
@@ -1195,11 +1264,21 @@
     // =========================================================================
     // 3. RENDERING UI
     // =========================================================================
+    const MENU_COLORS = {
+      dashboard: { title: 'Dashboard Utama',         active: 'bg-sky-600 text-white shadow-sm',     iconActive: 'bg-sky-500 text-white',     idle: 'text-slate-700 hover:bg-sky-50',     iconIdle: 'bg-sky-100 text-sky-600' },
+      input:     { title: 'Input Analisis',          active: 'bg-indigo-600 text-white shadow-sm',  iconActive: 'bg-indigo-500 text-white',  idle: 'text-slate-700 hover:bg-indigo-50',  iconIdle: 'bg-indigo-100 text-indigo-600' },
+      statistik: { title: 'Analisis Soal',           active: 'bg-amber-600 text-white shadow-sm',   iconActive: 'bg-amber-500 text-white',   idle: 'text-slate-700 hover:bg-amber-50',   iconIdle: 'bg-amber-100 text-amber-600' },
+      remedial:  { title: 'Remedial & Pengayaan',    active: 'bg-rose-600 text-white shadow-sm',    iconActive: 'bg-rose-500 text-white',    idle: 'text-slate-700 hover:bg-rose-50',    iconIdle: 'bg-rose-100 text-rose-600' },
+      rekap:     { title: 'Rekap Semua Mapel',       active: 'bg-emerald-600 text-white shadow-sm', iconActive: 'bg-emerald-500 text-white', idle: 'text-slate-700 hover:bg-emerald-50', iconIdle: 'bg-emerald-100 text-emerald-600' },
+      siswa:     { title: 'Data Siswa & Pengaturan', active: 'bg-purple-600 text-white shadow-sm',  iconActive: 'bg-purple-500 text-white',  idle: 'text-slate-700 hover:bg-purple-50',  iconIdle: 'bg-purple-100 text-purple-600' }
+    };
+
     function renderAll() {
       renderHeader();
       renderTabs();
       renderMapelBar();
-      if (state.activeTab === 'input') renderInputTab();
+      if (state.activeTab === 'dashboard') renderDashboardTab();
+      else if (state.activeTab === 'input') renderInputTab();
       else if (state.activeTab === 'statistik') renderStatistikTab();
       else if (state.activeTab === 'remedial') renderRemedialTab();
       else if (state.activeTab === 'rekap') renderRekapTab();
@@ -1213,47 +1292,96 @@
       const btnPTS = document.getElementById('btnModePTS');
       const isPAS = state.examType === 'PAS';
       if (isPAS) {
-        btnPAS.className = 'px-3 py-1.5 text-xs font-bold rounded-lg bg-indigo-600 text-white shadow-sm transition-all flex items-center gap-1.5';
-        btnPTS.className = 'px-3 py-1.5 text-xs font-bold rounded-lg text-slate-600 hover:text-slate-900 transition-all flex items-center gap-1.5';
+        btnPAS.className = 'px-2 py-1.5 text-xs font-bold rounded-lg bg-indigo-600 text-white shadow-sm transition-all flex items-center justify-center gap-1';
+        btnPTS.className = 'px-2 py-1.5 text-xs font-bold rounded-lg text-slate-600 hover:text-slate-900 transition-all flex items-center justify-center gap-1';
       } else {
-        btnPTS.className = 'px-3 py-1.5 text-xs font-bold rounded-lg bg-teal-600 text-white shadow-sm transition-all flex items-center gap-1.5';
-        btnPAS.className = 'px-3 py-1.5 text-xs font-bold rounded-lg text-slate-600 hover:text-slate-900 transition-all flex items-center gap-1.5';
+        btnPTS.className = 'px-2 py-1.5 text-xs font-bold rounded-lg bg-teal-600 text-white shadow-sm transition-all flex items-center justify-center gap-1';
+        btnPAS.className = 'px-2 py-1.5 text-xs font-bold rounded-lg text-slate-600 hover:text-slate-900 transition-all flex items-center justify-center gap-1';
       }
       document.getElementById('selectSemester').value = state.semester;
       document.getElementById('activeExamBadge').textContent = `${state.examType} • ${state.semester}`;
-
-      // Update Exam Page Banner
-      const banner = document.getElementById('examPageBanner');
-      const filledSubjects = state.subjects.filter(sub => countFilledStudents(sub) > 0).length;
-      document.getElementById('examBannerProgress').textContent = `${filledSubjects} / ${state.subjects.length} Mapel Terisi`;
-      if (isPAS) {
-        banner.className = 'mb-4 rounded-2xl p-3.5 sm:p-4 text-white shadow-sm flex flex-wrap items-center justify-between gap-3 no-print bg-gradient-to-r from-indigo-600 to-blue-600';
-        document.getElementById('examBannerTag').textContent = 'Halaman PAS';
-        document.getElementById('examBannerTitle').textContent = 'Analisis Penilaian Akhir Semester (PAS / ASAS)';
-        document.getElementById('examBannerDesc').textContent = `Data nilai PAS tersimpan terpisah dari PTS • Semester ${state.semester}`;
-        document.getElementById('btnSwitchOtherExam').textContent = 'Buka Halaman PTS \u2192';
-      } else {
-        banner.className = 'mb-4 rounded-2xl p-3.5 sm:p-4 text-white shadow-sm flex flex-wrap items-center justify-between gap-3 no-print bg-gradient-to-r from-teal-600 to-emerald-600';
-        document.getElementById('examBannerTag').textContent = 'Halaman PTS';
-        document.getElementById('examBannerTitle').textContent = 'Analisis Penilaian Tengah Semester (PTS / ASTS)';
-        document.getElementById('examBannerDesc').textContent = `Data nilai PTS tersimpan terpisah dari PAS • Semester ${state.semester}`;
-        document.getElementById('btnSwitchOtherExam').textContent = 'Buka Halaman PAS \u2192';
-      }
+      const tbBadge = document.getElementById('topbarExamBadge');
+      tbBadge.textContent = `${state.examType} • ${state.semester}`;
+      tbBadge.className = `px-2 py-0.5 rounded-md text-[10px] font-bold shrink-0 ${isPAS ? 'bg-indigo-100 text-indigo-700' : 'bg-teal-100 text-teal-700'}`;
+      document.getElementById('topbarTitle').textContent = (MENU_COLORS[state.activeTab] || MENU_COLORS.dashboard).title;
     }
 
     function renderTabs() {
-      const activeBorder = state.examType === 'PAS' ? 'border-indigo-600 text-indigo-600' : 'border-teal-600 text-teal-600';
       document.querySelectorAll('.nav-tab').forEach(btn => {
-        const isActive = btn.dataset.tab === state.activeTab;
-        btn.className = `nav-tab flex items-center gap-1.5 px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 whitespace-nowrap transition-colors ${
-          isActive ? activeBorder : 'border-transparent text-slate-500 hover:text-slate-800'
-        }`;
+        const tab = btn.dataset.tab;
+        const isActive = tab === state.activeTab;
+        const mc = MENU_COLORS[tab] || MENU_COLORS.dashboard;
+        btn.className = `nav-tab w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-left ${isActive ? mc.active : mc.idle}`;
+        const iconSpan = btn.querySelector('.nav-icon');
+        if (iconSpan) {
+          iconSpan.className = `nav-icon w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${isActive ? mc.iconActive : mc.iconIdle}`;
+        }
       });
-      ['input', 'statistik', 'remedial', 'rekap', 'siswa'].forEach(t => {
+      ['dashboard', 'input', 'statistik', 'remedial', 'rekap', 'siswa'].forEach(t => {
         document.getElementById('tab-' + t).classList.toggle('hidden', state.activeTab !== t);
       });
-      document.getElementById('examPageBanner').classList.toggle('hidden', state.activeTab === 'siswa');
-      document.getElementById('mapelBar').classList.toggle('hidden', state.activeTab === 'rekap' || state.activeTab === 'siswa');
+      document.getElementById('mapelBar').classList.toggle('hidden', state.activeTab === 'dashboard' || state.activeTab === 'rekap' || state.activeTab === 'siswa');
+    }
+
+    function renderDashboardTab() {
+      const isPAS = state.examType === 'PAS';
+      const dashBanner = document.getElementById('dashBanner');
+      dashBanner.className = `rounded-2xl p-4 sm:p-5 text-white shadow-sm flex flex-wrap items-center justify-between gap-3 ${isPAS ? 'bg-gradient-to-r from-indigo-600 to-blue-600' : 'bg-gradient-to-r from-teal-600 to-emerald-600'}`;
+      document.getElementById('dashBannerTag').textContent = isPAS ? 'Halaman PAS' : 'Halaman PTS';
+      document.getElementById('dashBannerTitle').textContent = isPAS ? 'Dashboard Analisis PAS / ASAS' : 'Dashboard Analisis PTS / ASTS';
+      document.getElementById('dashBannerDesc').textContent = `${state.school.name} • Kelas ${state.school.className} • Semester ${state.semester}`;
+      document.getElementById('btnSwitchOtherExam').textContent = isPAS ? 'Pindah ke PTS' : 'Pindah ke PAS';
+
+      document.getElementById('dashKpiStudents').textContent = state.students.length;
+      const filledSubjects = state.subjects.filter(sub => countFilledStudents(sub) > 0).length;
+      document.getElementById('dashKpiMapel').textContent = `${filledSubjects} / ${state.subjects.length}`;
+
+      let allNilais = [];
+      state.subjects.forEach(sub => {
+        state.students.forEach(st => {
+          const r = computeStudentResult(sub, st.id);
+          if (r.filled) allNilais.push(r.nilai);
+        });
+      });
+      document.getElementById('dashKpiAvg').textContent = allNilais.length ? formatNilai(allNilais.reduce((a, b) => a + b, 0) / allNilais.length) : '-';
+
+      const grid = document.getElementById('dashMapelGrid');
+      grid.innerHTML = state.subjects.map(sub => {
+        const theme = getSubjectTheme(sub.id);
+        const filled = countFilledStudents(sub);
+        const total = state.students.length;
+        const pct = total > 0 ? Math.round((filled / total) * 100) : 0;
+        const graded = state.students.map(st => computeStudentResult(sub, st.id)).filter(r => r.filled);
+        const avg = graded.length ? formatNilai(graded.reduce((a, b) => a + b.nilai, 0) / graded.length) : '-';
+        const remCnt = graded.filter(r => r.nilai < sub.kktp).length;
+        return `
+          <div class="rounded-2xl border border-slate-200 border-l-4 ${theme.borderL} p-3.5 bg-slate-50/40 hover:bg-white transition-all flex flex-col justify-between gap-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h4 class="text-sm font-bold text-slate-900">${escapeHtml(sub.name)}</h4>
+                <p class="text-[11px] text-slate-500">KKTP: ${sub.kktp} • Terisi: ${filled}/${total}</p>
+              </div>
+              <span class="px-2 py-0.5 rounded-lg text-[11px] font-bold ${theme.idle}">${avg === '-' ? 'Kosong' : 'Rata: ' + avg}</span>
+            </div>
+            <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+              <div class="h-full ${theme.dot}" style="width:${pct}%"></div>
+            </div>
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-500">${graded.length ? `Remedial: <strong class="text-rose-600">${remCnt}</strong>` : 'Belum ada nilai'}</span>
+              <button type="button" data-dash-sub="${sub.id}" class="btn-dash-open font-bold text-indigo-600 hover:underline">Input Nilai &rarr;</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.btn-dash-open').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeSubjectId = btn.dataset.dashSub;
+          state.activeTab = 'input';
+          saveState();
+          renderAll();
+        });
+      });
     }
 
     function renderMapelBar() {
@@ -2396,9 +2524,24 @@
     // =========================================================================
     // 9. EVENT LISTENERS
     // =========================================================================
+    function openMobileSidebar() {
+      document.getElementById('appSidebar').classList.remove('-translate-x-full');
+      document.getElementById('sidebarBackdrop').classList.remove('hidden');
+    }
+    function closeMobileSidebar() {
+      document.getElementById('appSidebar').classList.add('-translate-x-full');
+      document.getElementById('sidebarBackdrop').classList.add('hidden');
+    }
+    document.getElementById('btnOpenSidebar').addEventListener('click', openMobileSidebar);
+    document.getElementById('btnCloseSidebar').addEventListener('click', closeMobileSidebar);
+    document.getElementById('sidebarBackdrop').addEventListener('click', closeMobileSidebar);
+
+    document.getElementById('btnDashStartInput').addEventListener('click', () => { state.activeTab = 'input'; saveState(); renderAll(); });
+    document.getElementById('btnDashGoRem').addEventListener('click', () => { state.activeTab = 'remedial'; saveState(); renderAll(); });
+    document.getElementById('btnDashGoRekap').addEventListener('click', () => { state.activeTab = 'rekap'; saveState(); renderAll(); });
+
     function switchExamPage(type) {
       state.examType = type;
-      if (state.activeTab === 'siswa') state.activeTab = 'input';
       saveState();
       renderAll();
       showToast(`Berpindah ke Halaman Analisis ${type}`);
@@ -2428,7 +2571,7 @@
     document.getElementById('selectSemester').addEventListener('change', e => { state.semester = e.target.value; saveState(); renderAll(); });
 
     document.querySelectorAll('.nav-tab').forEach(btn => {
-      btn.addEventListener('click', () => { state.activeTab = btn.dataset.tab; saveState(); renderAll(); });
+      btn.addEventListener('click', () => { state.activeTab = btn.dataset.tab; saveState(); closeMobileSidebar(); renderAll(); });
     });
 
     document.getElementById('btnViewCard').addEventListener('click', () => { state.inputView = 'card'; saveState(); renderInputTab(); });
