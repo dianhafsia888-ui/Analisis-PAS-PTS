@@ -140,6 +140,10 @@
           <span class="nav-icon w-7 h-7 rounded-lg flex items-center justify-center shrink-0"><i data-lucide="table" class="w-4 h-4"></i></span>
           <span>Rekap Mapel</span>
         </button>
+        <button data-tab="ekspor" class="nav-tab w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-left">
+          <span class="nav-icon w-7 h-7 rounded-lg flex items-center justify-center shrink-0"><i data-lucide="printer" class="w-4 h-4"></i></span>
+          <span>Ekspor &amp; Cetak</span>
+        </button>
         <button data-tab="siswa" class="nav-tab w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-left">
           <span class="nav-icon w-7 h-7 rounded-lg flex items-center justify-center shrink-0"><i data-lucide="users" class="w-4 h-4"></i></span>
           <span>Data Siswa &amp; Atur</span>
@@ -175,16 +179,7 @@
               </div>
             </div>
           </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button id="btnExportExcel" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm transition-colors">
-              <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
-              <span class="hidden sm:inline">Ekspor Excel</span>
-            </button>
-            <button id="btnPrint" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold shadow-sm transition-colors">
-              <i data-lucide="printer" class="w-4 h-4"></i>
-              <span class="hidden sm:inline">Cetak</span>
-            </button>
-          </div>
+          <div class="text-xs font-semibold text-slate-400 hidden sm:block" id="topbarSchoolMini">SD Negeri 2 Bulusari</div>
         </div>
       </header>
 
@@ -788,6 +783,128 @@
       </div>
     </section>
 
+    <!-- TAB 3B: EKSPOR EXCEL & CETAK -->
+    <section id="tab-ekspor" class="hidden space-y-4 no-print">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- Kartu Ekspor Excel -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+              <i data-lucide="file-spreadsheet" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-slate-900">Ekspor ke Excel (.xlsx)</h3>
+              <p class="text-xs text-slate-500">Unduh hasil analisis sesuai format sekolah untuk arsip atau pengolahan lanjutan.</p>
+            </div>
+          </div>
+
+          <div class="space-y-3 pt-1">
+            <!-- Opsi 1: Semua Mapel + Rekap -->
+            <div class="rounded-xl border border-emerald-200 bg-emerald-50/50 p-3.5 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div class="text-xs font-bold text-emerald-950">1. Semua Mapel + Rekap Nilai Asli</div>
+                <p class="text-[11px] text-slate-600 mt-0.5">Berisi 9 sheet mata pelajaran lengkap + 1 sheet Rekap Nilai Asli.</p>
+              </div>
+              <button id="btnExportExcel" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm shrink-0">
+                Unduh Semua (.xlsx)
+              </button>
+            </div>
+
+            <!-- Opsi 2: 1 Mapel Pilihan -->
+            <div class="rounded-xl border border-slate-200 bg-slate-50/60 p-3.5 space-y-2.5">
+              <div>
+                <div class="text-xs font-bold text-slate-900">2. Ekspor 1 Mata Pelajaran Tertentu</div>
+                <p class="text-[11px] text-slate-500 mt-0.5">Pilih mapel yang ingin diunduh analisis jawabannya.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <select id="selectExportSingleMapel" class="flex-1 min-w-[160px] text-xs font-semibold border border-slate-200 rounded-xl px-3 py-2 bg-white"></select>
+                <button id="btnExportSingleExcel" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold shrink-0">
+                  Unduh 1 Mapel
+                </button>
+              </div>
+            </div>
+
+            <!-- Opsi 3: Remedial & Pengayaan -->
+            <div class="rounded-xl border border-slate-200 bg-slate-50/60 p-3.5 space-y-2.5">
+              <div>
+                <div class="text-xs font-bold text-slate-900">3. Ekspor Laporan Remedial &amp; Pengayaan</div>
+                <p class="text-[11px] text-slate-500 mt-0.5">Berisi daftar siswa remedial (beserta TP/materi) &amp; daftar siswa pengayaan.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <select id="selectExportRemMapel" class="flex-1 min-w-[160px] text-xs font-semibold border border-slate-200 rounded-xl px-3 py-2 bg-white"></select>
+                <button id="btnExportRemFromTab" type="button" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shrink-0">
+                  Unduh Remedial
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kartu Cetak Laporan -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-cyan-100 text-cyan-700 flex items-center justify-center shrink-0">
+              <i data-lucide="printer" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-slate-900">Cetak Laporan (A4 / Simpan PDF)</h3>
+              <p class="text-xs text-slate-500">Pilih dokumen yang ingin dicetak lengkap dengan kop dan tanda tangan.</p>
+            </div>
+          </div>
+
+          <div class="space-y-3 pt-1">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Pilih Dokumen yang Akan Dicetak</label>
+              <div class="space-y-2">
+                <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50/60 cursor-pointer hover:bg-cyan-50/40">
+                  <input type="radio" name="printScope" value="mapel" checked class="w-4 h-4 text-cyan-600" />
+                  <div>
+                    <div class="text-xs font-bold text-slate-800">Analisis Nilai 1 Mata Pelajaran</div>
+                    <div class="text-[11px] text-slate-500">Skor PG, Isian, Uraian, Nilai &amp; Ketuntasan siswa.</div>
+                  </div>
+                </label>
+                <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50/60 cursor-pointer hover:bg-cyan-50/40">
+                  <input type="radio" name="printScope" value="rekap" class="w-4 h-4 text-cyan-600" />
+                  <div>
+                    <div class="text-xs font-bold text-slate-800">Rekap Nilai Asli Semua Mapel</div>
+                    <div class="text-[11px] text-slate-500">Tabel rekap lintas 9 mapel, jumlah, rata-rata &amp; ranking.</div>
+                  </div>
+                </label>
+                <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50/60 cursor-pointer hover:bg-cyan-50/40">
+                  <input type="radio" name="printScope" value="remedial" class="w-4 h-4 text-cyan-600" />
+                  <div>
+                    <div class="text-xs font-bold text-slate-800">Program Remedial &amp; Pengayaan</div>
+                    <div class="text-[11px] text-slate-500">Daftar siswa remedial, soal salah, nilai akhir &amp; pengayaan.</div>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div id="printMapelPickerWrap">
+              <label for="selectPrintMapel" class="block text-xs font-bold text-slate-700 mb-1">Pilih Mata Pelajaran</label>
+              <select id="selectPrintMapel" class="w-full text-xs font-semibold border border-slate-200 rounded-xl px-3 py-2 bg-white"></select>
+            </div>
+
+            <div class="space-y-1.5 pt-1">
+              <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+                <input id="chkPrintSignature" type="checkbox" checked class="w-4 h-4 rounded text-cyan-600" />
+                <span>Sertakan tanda tangan Kepala Sekolah &amp; Guru Kelas</span>
+              </label>
+              <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer block">
+                <input id="chkPrintSummary" type="checkbox" checked class="w-4 h-4 rounded text-cyan-600" />
+                <span>Sertakan ringkasan Nilai Tertinggi, Terendah &amp; Rata-rata</span>
+              </label>
+            </div>
+
+            <button id="btnPrint" type="button" class="w-full py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs sm:text-sm font-bold shadow-sm flex items-center justify-center gap-2 transition-colors">
+              <i data-lucide="printer" class="w-4 h-4"></i>
+              <span>Cetak / Simpan PDF Sekarang</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- TAB 4: DATA SISWA & PENGATURAN -->
     <section id="tab-siswa" class="hidden space-y-4">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
@@ -1270,6 +1387,7 @@
       statistik: { title: 'Analisis Soal',           active: 'bg-amber-600 text-white shadow-sm',   iconActive: 'bg-amber-500 text-white',   idle: 'text-slate-300 hover:bg-slate-800 hover:text-white', iconIdle: 'bg-amber-500/15 text-amber-400' },
       remedial:  { title: 'Remedial & Pengayaan',    active: 'bg-rose-600 text-white shadow-sm',    iconActive: 'bg-rose-500 text-white',    idle: 'text-slate-300 hover:bg-slate-800 hover:text-white', iconIdle: 'bg-rose-500/15 text-rose-400' },
       rekap:     { title: 'Rekap Semua Mapel',       active: 'bg-emerald-600 text-white shadow-sm', iconActive: 'bg-emerald-500 text-white', idle: 'text-slate-300 hover:bg-slate-800 hover:text-white', iconIdle: 'bg-emerald-500/15 text-emerald-400' },
+      ekspor:    { title: 'Ekspor Excel & Cetak',    active: 'bg-cyan-600 text-white shadow-sm',    iconActive: 'bg-cyan-500 text-white',    idle: 'text-slate-300 hover:bg-slate-800 hover:text-white', iconIdle: 'bg-cyan-500/15 text-cyan-400' },
       siswa:     { title: 'Data Siswa & Pengaturan', active: 'bg-purple-600 text-white shadow-sm',  iconActive: 'bg-purple-500 text-white',  idle: 'text-slate-300 hover:bg-slate-800 hover:text-white', iconIdle: 'bg-purple-500/15 text-purple-400' }
     };
 
@@ -1282,6 +1400,7 @@
       else if (state.activeTab === 'statistik') renderStatistikTab();
       else if (state.activeTab === 'remedial') renderRemedialTab();
       else if (state.activeTab === 'rekap') renderRekapTab();
+      else if (state.activeTab === 'ekspor') renderEksporTab();
       else if (state.activeTab === 'siswa') renderSiswaTab();
       if (typeof lucide !== 'undefined') lucide.createIcons();
     }
@@ -1317,10 +1436,10 @@
           iconSpan.className = `nav-icon w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${isActive ? mc.iconActive : mc.iconIdle}`;
         }
       });
-      ['dashboard', 'input', 'statistik', 'remedial', 'rekap', 'siswa'].forEach(t => {
+      ['dashboard', 'input', 'statistik', 'remedial', 'rekap', 'ekspor', 'siswa'].forEach(t => {
         document.getElementById('tab-' + t).classList.toggle('hidden', state.activeTab !== t);
       });
-      document.getElementById('mapelBar').classList.toggle('hidden', state.activeTab === 'dashboard' || state.activeTab === 'rekap' || state.activeTab === 'siswa');
+      document.getElementById('mapelBar').classList.toggle('hidden', state.activeTab === 'dashboard' || state.activeTab === 'rekap' || state.activeTab === 'ekspor' || state.activeTab === 'siswa');
     }
 
     function renderDashboardTab() {
@@ -2354,6 +2473,61 @@
     // =========================================================================
     // 8. EXPORT EXCEL (.XLSX) & PRINT A4
     // =========================================================================
+    function renderEksporTab() {
+      const opts = state.subjects.map(sub => `<option value="${sub.id}">${escapeHtml(sub.name)}</option>`).join('');
+      const s1 = document.getElementById('selectExportSingleMapel');
+      const s2 = document.getElementById('selectExportRemMapel');
+      const s3 = document.getElementById('selectPrintMapel');
+      if (s1) { s1.innerHTML = opts; s1.value = state.activeSubjectId; }
+      if (s2) { s2.innerHTML = opts; s2.value = state.activeSubjectId; }
+      if (s3) { s3.innerHTML = opts; s3.value = state.activeSubjectId; }
+    }
+
+    function exportSingleSubjectExcel(subId) {
+      if (typeof XLSX === 'undefined') { exportCsvFallback(); return; }
+      const sub = getSubject(subId);
+      const cfg = getSubjectConfig(sub);
+      const max = getMaxScore(cfg);
+      const examLabel = state.examType === 'PAS' ? 'ASESMEN SUMATIF AKHIR SEMESTER (ASAS / PAS)' : 'ASESMEN SUMATIF TENGAH SEMESTER (ASTS / PTS)';
+      const rows = [
+        ['', 'ANALISIS JAWABAN SISWA'],
+        ['', `${examLabel} ${state.semester.toUpperCase()} — ${state.school.name}`],
+        [],
+        [1, 'KELAS', `: ${state.school.className}`],
+        [2, 'MAPEL', `: ${sub.name}`],
+        [3, 'SEMESTER', `: ${state.semester} (${state.school.year})`],
+        []
+      ];
+      const h1 = ['NO', 'NAMA SISWA'], h2 = ['', ''];
+      for (let i = 1; i <= cfg.pg; i++) { h1.push(i === 1 ? 'PILIHAN GANDA' : ''); h2.push(i); }
+      for (let i = 1; i <= cfg.isian; i++) { h1.push(i === 1 ? 'ISIAN' : ''); h2.push(i); }
+      for (let i = 1; i <= cfg.uraian; i++) { h1.push(i === 1 ? 'URAIAN' : ''); h2.push(i); }
+      h1.push('SKOR', 'NILAI'); h2.push('', '');
+      rows.push(h1, h2);
+      const nilais = [];
+      state.students.forEach((st, idx) => {
+        const rec = getStudentScoreRecord(sub.id, st.id);
+        const res = computeStudentResult(sub, st.id);
+        const r = [idx + 1, st.name];
+        for (let i = 0; i < cfg.pg; i++) r.push(rec.pg[i] ?? '');
+        for (let i = 0; i < cfg.isian; i++) r.push(rec.isian[i] ?? '');
+        for (let i = 0; i < cfg.uraian; i++) r.push(rec.uraian[i] ?? '');
+        r.push(res.filled ? res.total : '');
+        r.push(res.filled ? Number(res.nilai.toFixed(2)) : '');
+        if (res.filled) nilais.push(res.nilai);
+        rows.push(r);
+      });
+      rows.push([]);
+      const pad = new Array(2 + cfg.pg + cfg.isian + cfg.uraian).fill('');
+      rows.push(['NILAI TERTINGGI', ...pad.slice(1), max, nilais.length ? Number(Math.max(...nilais).toFixed(2)) : '']);
+      rows.push(['NILAI TERENDAH', ...pad.slice(1), '', nilais.length ? Number(Math.min(...nilais).toFixed(2)) : '']);
+      rows.push(['RATA-RATA', ...pad.slice(1), '', nilais.length ? Number((nilais.reduce((a, b) => a + b, 0) / nilais.length).toFixed(2)) : '']);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(rows), sub.short.substring(0, 31));
+      XLSX.writeFile(wb, `ANALISIS_${sub.short}_${state.examType}_${state.semester}.xlsx`);
+      showToast(`Excel ${sub.short} berhasil diunduh`);
+    }
+
     function exportToExcel() {
       if (typeof XLSX === 'undefined') {
         exportCsvFallback();
@@ -2466,26 +2640,45 @@
       showToast('File CSV berhasil diunduh');
     }
 
-    function handlePrint() {
-      const sub = getSubject();
+    function handlePrint(forcedScope) {
+      let scope = typeof forcedScope === 'string' ? forcedScope : '';
+      if (!scope) {
+        if (state.activeTab === 'rekap') scope = 'rekap';
+        else if (state.activeTab === 'remedial') scope = 'remedial';
+        else if (state.activeTab === 'ekspor') {
+          const rad = document.querySelector('input[name="printScope"]:checked');
+          scope = rad ? rad.value : 'mapel';
+        } else scope = 'mapel';
+      }
+      const targetSubId = (state.activeTab === 'ekspor' && document.getElementById('selectPrintMapel'))
+        ? document.getElementById('selectPrintMapel').value
+        : state.activeSubjectId;
+      const sub = getSubject(targetSubId);
+      const showSig = document.getElementById('chkPrintSignature') ? document.getElementById('chkPrintSignature').checked : true;
+      const showSum = document.getElementById('chkPrintSummary') ? document.getElementById('chkPrintSummary').checked : true;
+
       const examLabel = state.examType === 'PAS' ? 'ASESMEN SUMATIF AKHIR SEMESTER (PAS / ASAS)' : 'ASESMEN SUMATIF TENGAH SEMESTER (PTS / ASTS)';
       document.getElementById('printHeader').innerHTML = `
         <div class="font-bold text-sm uppercase">ANALISIS JAWABAN SISWA — ${examLabel}</div>
         <div class="font-bold text-xs">${escapeHtml(state.school.name)} • SEMESTER ${state.semester.toUpperCase()} (${escapeHtml(state.school.year)})</div>
-        <div class="text-xs mt-1">Kelas: ${escapeHtml(state.school.className)} ${state.activeTab !== 'rekap' ? ' | Mata Pelajaran: ' + escapeHtml(sub.name) : ' | REKAP SEMUA MAPEL'}</div>
+        <div class="text-xs mt-1">Kelas: ${escapeHtml(state.school.className)} ${scope === 'rekap' ? ' | REKAP SEMUA MAPEL' : ' | Mata Pelajaran: ' + escapeHtml(sub.name)}</div>
       `;
 
-      if (state.activeTab === 'rekap') {
+      if (scope === 'rekap') {
+        renderRekapTab();
         document.getElementById('printTableMount').innerHTML = document.querySelector('#tab-rekap table').outerHTML;
-      } else if (state.activeTab === 'remedial') {
+      } else if (scope === 'remedial') {
+        state.activeSubjectId = sub.id;
+        renderRemedialTab();
         const remTbl = document.querySelector('#tab-remedial table').outerHTML;
         const pengTbl = document.querySelectorAll('#tab-remedial table')[1].outerHTML;
         document.getElementById('printTableMount').innerHTML = `<h4 style="font-weight:bold;margin:8px 0 4px;">A. DAFTAR SISWA REMEDIAL (KKTP ${sub.kktp})</h4>${remTbl}<h4 style="font-weight:bold;margin:14px 0 4px;">B. DAFTAR SISWA PENGAYAAN</h4>${pengTbl}`;
       } else {
-        // Print clean summary table for active subject
         let tbl = `<table><thead><tr><th>NO</th><th>NAMA SISWA</th><th>PG</th><th>ISIAN</th><th>URAIAN</th><th>SKOR</th><th>NILAI</th><th>KETUNTASAN</th></tr></thead><tbody>`;
+        const nilais = [];
         state.students.forEach((st, idx) => {
           const r = computeStudentResult(sub, st.id);
+          if (r.filled) nilais.push(r.nilai);
           tbl += `<tr>
             <td style="text-align:center">${idx + 1}</td>
             <td>${escapeHtml(st.name)}</td>
@@ -2497,11 +2690,19 @@
             <td style="text-align:center">${!r.filled ? '-' : (r.nilai >= sub.kktp ? 'Tuntas' : 'Belum Tuntas')}</td>
           </tr>`;
         });
+        if (showSum && nilais.length) {
+          const mx = formatNilai(Math.max(...nilais));
+          const mn = formatNilai(Math.min(...nilais));
+          const av = formatNilai(nilais.reduce((a, b) => a + b, 0) / nilais.length);
+          tbl += `<tr><td colspan="6" style="text-align:right;font-weight:bold">NILAI TERTINGGI</td><td colspan="2" style="text-align:center;font-weight:bold">${mx}</td></tr>`;
+          tbl += `<tr><td colspan="6" style="text-align:right;font-weight:bold">NILAI TERENDAH</td><td colspan="2" style="text-align:center;font-weight:bold">${mn}</td></tr>`;
+          tbl += `<tr><td colspan="6" style="text-align:right;font-weight:bold">RATA-RATA</td><td colspan="2" style="text-align:center;font-weight:bold">${av}</td></tr>`;
+        }
         tbl += '</tbody></table>';
         document.getElementById('printTableMount').innerHTML = tbl;
       }
 
-      document.getElementById('printFooter').innerHTML = `
+      document.getElementById('printFooter').innerHTML = showSig ? `
         <div class="text-center">
           <div>Mengetahui,</div>
           <div>Kepala Sekolah</div>
@@ -2514,7 +2715,7 @@
           <div class="mt-12 font-bold underline">${escapeHtml(state.school.teacher)}</div>
           <div>${escapeHtml(state.school.teacherNip)}</div>
         </div>
-      `;
+      ` : '';
       window.print();
     }
 
@@ -3197,9 +3398,21 @@
       showToast('File Excel Remedial & Pengayaan diunduh');
     });
 
-    document.getElementById('btnPrintRem').addEventListener('click', handlePrint);
+    document.getElementById('btnExportSingleExcel').addEventListener('click', () => {
+      exportSingleSubjectExcel(document.getElementById('selectExportSingleMapel').value);
+    });
+    document.getElementById('btnExportRemFromTab').addEventListener('click', () => {
+      state.activeSubjectId = document.getElementById('selectExportRemMapel').value;
+      document.getElementById('btnExportRemExcel').click();
+    });
+    document.querySelectorAll('input[name="printScope"]').forEach(rad => {
+      rad.addEventListener('change', () => {
+        document.getElementById('printMapelPickerWrap').classList.toggle('hidden', rad.value === 'rekap' && rad.checked);
+      });
+    });
+    document.getElementById('btnPrintRem').addEventListener('click', () => handlePrint('remedial'));
     document.getElementById('btnExportExcel').addEventListener('click', exportToExcel);
-    document.getElementById('btnPrint').addEventListener('click', handlePrint);
+    document.getElementById('btnPrint').addEventListener('click', () => handlePrint());
 
     // PWA Install Prompt
     let deferredInstallPrompt = null;
