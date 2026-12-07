@@ -38,6 +38,43 @@
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
 
+  <!-- LOGIN OVERLAY -->
+  <div id="loginOverlay" class="fixed inset-0 z-50 bg-gradient-to-br from-indigo-600 via-blue-700 to-slate-900 flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 sm:p-8 shadow-2xl space-y-5">
+      <div class="text-center space-y-2">
+        <div class="w-14 h-14 rounded-2xl bg-indigo-600 text-white flex items-center justify-center mx-auto shadow-md">
+          <i data-lucide="shield-check" class="w-7 h-7"></i>
+        </div>
+        <h1 class="text-xl font-extrabold text-slate-900">Analisis PAS &amp; PTS</h1>
+        <p class="text-xs text-slate-500">Masuk untuk mengelola analisis jawaban siswa</p>
+      </div>
+      <form id="formLogin" class="space-y-3.5">
+        <div>
+          <label for="loginUsername" class="block text-xs font-bold text-slate-700 mb-1">Username</label>
+          <div class="relative">
+            <i data-lucide="user" class="w-4 h-4 text-slate-400 absolute left-3 top-3"></i>
+            <input id="loginUsername" type="text" autocomplete="username" placeholder="Masukkan username..." class="w-full pl-9 pr-3 py-2.5 text-sm border border-slate-200 rounded-xl bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" required />
+          </div>
+        </div>
+        <div>
+          <label for="loginPassword" class="block text-xs font-bold text-slate-700 mb-1">Password</label>
+          <div class="relative">
+            <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3 top-3"></i>
+            <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Masukkan password..." class="w-full pl-9 pr-10 py-2.5 text-sm border border-slate-200 rounded-xl bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" required />
+            <button id="btnTogglePass" type="button" class="absolute right-2.5 top-2.5 p-1 text-slate-400 hover:text-slate-600" title="Lihat Password">
+              <i data-lucide="eye" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+        <p id="loginError" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2">Username atau password salah.</p>
+        <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-md transition-colors flex items-center justify-center gap-2">
+          <i data-lucide="log-in" class="w-4 h-4"></i>
+          <span>Masuk Aplikasi</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
   <!-- TOP HEADER -->
   <header class="bg-white border-b border-slate-200 sticky top-0 z-40 no-print shadow-sm">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
@@ -84,6 +121,10 @@
         <button id="btnPrint" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold shadow-sm transition-colors">
           <i data-lucide="printer" class="w-4 h-4"></i>
           <span class="hidden sm:inline">Cetak</span>
+        </button>
+        <button id="btnLogout" type="button" class="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold transition-colors" title="Keluar / Kunci Aplikasi">
+          <i data-lucide="log-out" class="w-4 h-4"></i>
+          <span class="hidden md:inline">Keluar</span>
         </button>
       </div>
     </div>
@@ -149,7 +190,7 @@
     <!-- TAB 1: INPUT ANALISIS -->
     <section id="tab-input" class="space-y-4">
       <!-- Mode Switcher & Info Bar -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-3 sm:p-4 shadow-sm flex flex-wrap items-center justify-between gap-3 no-print">
+      <div id="inputMapelCard" class="bg-white rounded-2xl border border-slate-200 border-l-4 border-l-blue-600 p-3 sm:p-4 shadow-sm flex flex-wrap items-center justify-between gap-3 no-print">
         <div class="flex items-center gap-3">
           <div>
             <h2 id="inputMapelTitle" class="text-base sm:text-lg font-bold text-slate-900">Bahasa Indonesia</h2>
@@ -618,6 +659,24 @@
     // 1. DEFAULT DATA (Matched 100% to ANALISIS_ASAS_SEMESTER_2 K5_2025-2026.xlsx)
     // =========================================================================
     const STORAGE_KEY = 'analisis_pas_pts_v1';
+    const AUTH_KEY = 'analisis_pas_pts_auth_v1';
+    const AUTH_USER = 'hendri';
+    const AUTH_PASS = '4321';
+
+    const SUBJECT_COLORS = {
+      bind:      { active: 'bg-blue-600 border-blue-600 text-white shadow-sm',    badgeActive: 'bg-blue-500 text-white',    idle: 'bg-blue-50/70 border-blue-200 text-blue-800 hover:bg-blue-100',       dot: 'bg-blue-600',    borderL: 'border-l-blue-600',    th: 'bg-blue-50 text-blue-900' },
+      pancasila: { active: 'bg-rose-600 border-rose-600 text-white shadow-sm',    badgeActive: 'bg-rose-500 text-white',    idle: 'bg-rose-50/70 border-rose-200 text-rose-800 hover:bg-rose-100',       dot: 'bg-rose-600',    borderL: 'border-l-rose-600',    th: 'bg-rose-50 text-rose-900' },
+      mtk:       { active: 'bg-amber-600 border-amber-600 text-white shadow-sm',  badgeActive: 'bg-amber-500 text-white',   idle: 'bg-amber-50/70 border-amber-200 text-amber-800 hover:bg-amber-100',   dot: 'bg-amber-600',   borderL: 'border-l-amber-600',   th: 'bg-amber-50 text-amber-900' },
+      ipas:      { active: 'bg-emerald-600 border-emerald-600 text-white shadow-sm', badgeActive: 'bg-emerald-500 text-white', idle: 'bg-emerald-50/70 border-emerald-200 text-emerald-800 hover:bg-emerald-100', dot: 'bg-emerald-600', borderL: 'border-l-emerald-600', th: 'bg-emerald-50 text-emerald-900' },
+      lampung:   { active: 'bg-purple-600 border-purple-600 text-white shadow-sm', badgeActive: 'bg-purple-500 text-white', idle: 'bg-purple-50/70 border-purple-200 text-purple-800 hover:bg-purple-100', dot: 'bg-purple-600', borderL: 'border-l-purple-600', th: 'bg-purple-50 text-purple-900' },
+      pak:       { active: 'bg-cyan-600 border-cyan-600 text-white shadow-sm',    badgeActive: 'bg-cyan-500 text-white',    idle: 'bg-cyan-50/70 border-cyan-200 text-cyan-800 hover:bg-cyan-100',       dot: 'bg-cyan-600',    borderL: 'border-l-cyan-600',    th: 'bg-cyan-50 text-cyan-900' },
+      tari:      { active: 'bg-pink-600 border-pink-600 text-white shadow-sm',    badgeActive: 'bg-pink-500 text-white',    idle: 'bg-pink-50/70 border-pink-200 text-pink-800 hover:bg-pink-100',       dot: 'bg-pink-600',    borderL: 'border-l-pink-600',    th: 'bg-pink-50 text-pink-900' },
+      rupa:      { active: 'bg-orange-600 border-orange-600 text-white shadow-sm', badgeActive: 'bg-orange-500 text-white', idle: 'bg-orange-50/70 border-orange-200 text-orange-800 hover:bg-orange-100', dot: 'bg-orange-600', borderL: 'border-l-orange-600', th: 'bg-orange-50 text-orange-900' },
+      bing:      { active: 'bg-violet-600 border-violet-600 text-white shadow-sm', badgeActive: 'bg-violet-500 text-white', idle: 'bg-violet-50/70 border-violet-200 text-violet-800 hover:bg-violet-100', dot: 'bg-violet-600', borderL: 'border-l-violet-600', th: 'bg-violet-50 text-violet-900' }
+    };
+    function getSubjectTheme(subId) {
+      return SUBJECT_COLORS[subId] || SUBJECT_COLORS.bind;
+    }
 
     const DEFAULT_SUBJECTS = [
       { id: 'bind', name: 'Bahasa Indonesia', short: 'B.Ind', kktp: 65, pas: { pg: 30, pgW: 1, isian: 10, isianW: 2, uraian: 5, uraianW: 3 }, pts: { pg: 20, pgW: 1, isian: 10, isianW: 2, uraian: 5, uraianW: 3 } },
@@ -847,13 +906,15 @@
       container.innerHTML = state.subjects.map(sub => {
         const active = sub.id === state.activeSubjectId;
         const filled = countFilledStudents(sub);
+        const theme = getSubjectTheme(sub.id);
         return `
           <button type="button" data-sub="${sub.id}" class="mapel-pill shrink-0 px-3 py-2 rounded-xl border text-xs font-semibold flex items-center gap-2 transition-all ${
-            active ? (state.examType === 'PAS' ? 'bg-indigo-600 border-indigo-600 text-white shadow-sm' : 'bg-teal-600 border-teal-600 text-white shadow-sm') : 'bg-white border-slate-200 text-slate-700 hover:border-indigo-300'
+            active ? theme.active : theme.idle
           }">
+            <span class="w-2 h-2 rounded-full ${active ? 'bg-white' : theme.dot}"></span>
             <span>${escapeHtml(sub.short)}</span>
             <span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold ${
-              active ? 'bg-indigo-500 text-white' : (filled === totalSt && totalSt > 0 ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-500')
+              active ? theme.badgeActive : (filled === totalSt && totalSt > 0 ? 'bg-emerald-100 text-emerald-700' : 'bg-white/80 text-slate-600')
             }">${filled}/${totalSt}</span>
           </button>
         `;
@@ -874,6 +935,8 @@
       const sub = getSubject();
       const cfg = getSubjectConfig(sub);
       const max = getMaxScore(cfg);
+      const subTheme = getSubjectTheme(sub.id);
+      document.getElementById('inputMapelCard').className = `bg-white rounded-2xl border border-slate-200 border-l-4 ${subTheme.borderL} p-3 sm:p-4 shadow-sm flex flex-wrap items-center justify-between gap-3 no-print`;
       document.getElementById('inputMapelTitle').textContent = `${sub.name} (${state.examType} ${state.semester})`;
       document.getElementById('inputMapelMeta').textContent = `PG: ${cfg.pg} (×${cfg.pgW}) • Isian: ${cfg.isian} (×${cfg.isianW}) • Uraian: ${cfg.uraian} (×${cfg.uraianW}) • Skor Maks: ${max} • KKTP: ${sub.kktp}`;
 
@@ -1252,9 +1315,10 @@
         <th class="sticky-col-no bg-slate-100 border border-slate-200 px-2 py-2 text-center w-[42px]">NO</th>
         <th class="sticky-col-name bg-slate-100 border border-slate-200 px-3 py-2 text-left min-w-[170px]">NAMA SISWA</th>`;
       state.subjects.forEach(sub => {
-        h += `<th class="border border-slate-200 px-2 py-2 text-center min-w-[76px]">
+        const theme = getSubjectTheme(sub.id);
+        h += `<th class="border border-slate-200 px-2 py-2 text-center min-w-[76px] ${theme.th}">
           <div>${escapeHtml(sub.short)}</div>
-          <div class="text-[10px] font-normal text-slate-500">KKTP: ${sub.kktp}</div>
+          <div class="text-[10px] font-normal opacity-80">KKTP: ${sub.kktp}</div>
         </th>`;
       });
       h += `<th class="border border-slate-200 px-2 py-2 text-center bg-indigo-50 text-indigo-800">JML</th>
@@ -1997,6 +2061,43 @@
     document.getElementById('btnOkPwaModal').addEventListener('click', () => document.getElementById('modalInstallPwa').classList.add('hidden'));
 
     // Init
+    // Auth / Login
+    function checkAuth() {
+      let ok = false;
+      try { ok = localStorage.getItem(AUTH_KEY) === '1'; } catch (e) {}
+      document.getElementById('loginOverlay').classList.toggle('hidden', ok);
+    }
+
+    document.getElementById('btnTogglePass').addEventListener('click', () => {
+      const inp = document.getElementById('loginPassword');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    });
+
+    document.getElementById('formLogin').addEventListener('submit', e => {
+      e.preventDefault();
+      const u = document.getElementById('loginUsername').value.trim().toLowerCase();
+      const p = document.getElementById('loginPassword').value.trim();
+      const err = document.getElementById('loginError');
+      if (u === AUTH_USER && p === AUTH_PASS) {
+        err.classList.add('hidden');
+        try { localStorage.setItem(AUTH_KEY, '1'); } catch (ex) {}
+        document.getElementById('loginOverlay').classList.add('hidden');
+        document.getElementById('loginPassword').value = '';
+        showToast('Selamat datang, Pak Hendri!');
+      } else {
+        err.classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('btnLogout').addEventListener('click', () => {
+      try { localStorage.removeItem(AUTH_KEY); } catch (ex) {}
+      document.getElementById('loginUsername').value = '';
+      document.getElementById('loginPassword').value = '';
+      document.getElementById('loginError').classList.add('hidden');
+      document.getElementById('loginOverlay').classList.remove('hidden');
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    });
+
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
@@ -2004,6 +2105,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      checkAuth();
       renderAll();
     });
   </script>
