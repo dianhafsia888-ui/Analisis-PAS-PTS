@@ -246,46 +246,42 @@
           </div>
         </section>
 
-    <!-- MAPEL BAR (Ringkas & Kecil) -->
-    <section id="mapelBar" class="mb-3 no-print">
-      <div class="flex items-center justify-between mb-1.5">
-        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Mapel (<span id="activeExamBadge">PAS • Genap</span>)</span>
-        <button id="btnAturMapelQuick" type="button" class="text-[11px] font-semibold text-indigo-600 hover:text-indigo-800 inline-flex items-center gap-1">
+    <!-- MAPEL BAR (Kartu Mini Minimalis) -->
+    <section id="mapelBar" class="mb-2.5 no-print">
+      <div class="flex items-center justify-between mb-1">
+        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Mapel (<span id="activeExamBadge">PAS • Genap</span>)</span>
+        <button id="btnAturMapelQuick" type="button" class="text-[10px] font-semibold text-indigo-600 hover:text-indigo-800 inline-flex items-center gap-1">
           <i data-lucide="sliders-horizontal" class="w-3 h-3"></i>
           <span>Atur Soal &amp; KKTP</span>
         </button>
       </div>
-      <div id="mapelPills" class="grid grid-cols-3 sm:grid-cols-5 gap-1.5"></div>
+      <div id="mapelPills" class="flex flex-wrap gap-1.5"></div>
     </section>
 
     <!-- TAB 1: INPUT ANALISIS -->
-    <section id="tab-input" class="space-y-4">
-      <!-- Mode Switcher & Info Bar -->
-      <div id="inputMapelCard" class="bg-white rounded-2xl border border-slate-200 border-l-4 border-l-blue-600 p-3 sm:p-4 shadow-sm flex flex-wrap items-center justify-between gap-3 no-print">
-        <div class="flex items-center gap-3">
-          <div>
-            <h2 id="inputMapelTitle" class="text-base sm:text-lg font-bold text-slate-900">Bahasa Indonesia</h2>
-            <p id="inputMapelMeta" class="text-xs text-slate-500">PG: 30 (×1) • Isian: 10 (×2) • Uraian: 5 (×3) • Skor Maks: 65 • KKTP: 65</p>
-          </div>
+    <section id="tab-input" class="space-y-2.5">
+      <!-- Mode Switcher & Info Bar (Minimalis Kartu Kecil) -->
+      <div id="inputMapelCard" class="bg-white rounded-xl border border-slate-200 border-l-4 border-l-blue-600 px-3 py-2 shadow-sm flex flex-wrap items-center justify-between gap-2 no-print">
+        <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5 min-w-0">
+          <h2 id="inputMapelTitle" class="text-xs sm:text-sm font-extrabold text-slate-900">Bahasa Indonesia</h2>
+          <p id="inputMapelMeta" class="text-[11px] text-slate-500">PG 30 • Isian 10 • Uraian 5 • Maks 65 • KKTP 65</p>
         </div>
-        <div class="flex items-center gap-2">
-          <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
-            <button id="btnViewCard" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg flex items-center gap-1.5 transition-all">
-              <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
-              <span>Mode Kartu</span>
-            </button>
-            <button id="btnViewTable" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg flex items-center gap-1.5 transition-all">
-              <i data-lucide="grid" class="w-3.5 h-3.5"></i>
-              <span>Mode Tabel</span>
-            </button>
-          </div>
+        <div class="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200 shrink-0">
+          <button id="btnViewCard" type="button" class="px-2.5 py-1 text-[11px] font-bold rounded-md flex items-center gap-1 transition-all">
+            <i data-lucide="smartphone" class="w-3 h-3"></i>
+            <span>Kartu</span>
+          </button>
+          <button id="btnViewTable" type="button" class="px-2.5 py-1 text-[11px] font-bold rounded-md flex items-center gap-1 transition-all">
+            <i data-lucide="grid" class="w-3 h-3"></i>
+            <span>Tabel</span>
+          </button>
         </div>
       </div>
 
       <!-- CARD MODE (Best for HP & fast tapping) -->
       <div id="cardModeContainer" class="space-y-2.5 no-print">
         <!-- Student Navigator -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-3 sm:p-4 shadow-sm">
+        <div class="bg-white rounded-xl border border-slate-200 p-2.5 shadow-sm">
           <div class="flex items-center gap-2">
             <button id="btnPrevStudent" type="button" class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 shrink-0" title="Siswa Sebelumnya">
               <i data-lucide="chevron-left" class="w-5 h-5"></i>
@@ -1551,14 +1547,12 @@
         const filled = countFilledStudents(sub);
         const theme = getSubjectTheme(sub.id);
         return `
-          <button type="button" data-sub="${sub.id}" class="mapel-pill w-full px-2 py-1.5 rounded-lg border text-[11px] font-semibold flex items-center justify-between gap-1 transition-all ${
+          <button type="button" data-sub="${sub.id}" class="mapel-pill px-2 py-1 rounded-lg border text-[11px] font-semibold inline-flex items-center gap-1.5 transition-all ${
             active ? theme.active : theme.idle
           }">
-            <span class="flex items-center gap-1 min-w-0">
-              <span class="w-1.5 h-1.5 rounded-full shrink-0 ${active ? 'bg-white' : theme.dot}"></span>
-              <span class="truncate">${escapeHtml(sub.short)}</span>
-            </span>
-            <span class="px-1 py-0.5 rounded text-[9px] font-bold shrink-0 ${
+            <span class="w-1.5 h-1.5 rounded-full shrink-0 ${active ? 'bg-white' : theme.dot}"></span>
+            <span>${escapeHtml(sub.short)}</span>
+            <span class="px-1 py-0.2 rounded text-[9px] font-bold ${
               active ? theme.badgeActive : (filled === totalSt && totalSt > 0 ? 'bg-emerald-100 text-emerald-700' : 'bg-white/80 text-slate-600')
             }">${filled}/${totalSt}</span>
           </button>
@@ -1581,21 +1575,21 @@
       const cfg = getSubjectConfig(sub);
       const max = getMaxScore(cfg);
       const subTheme = getSubjectTheme(sub.id);
-      document.getElementById('inputMapelCard').className = `bg-white rounded-2xl border border-slate-200 border-l-4 ${subTheme.borderL} p-3 sm:p-4 shadow-sm flex flex-wrap items-center justify-between gap-3 no-print`;
-      document.getElementById('inputMapelTitle').textContent = `${sub.name} (${state.examType} ${state.semester})`;
-      document.getElementById('inputMapelMeta').textContent = `PG: ${cfg.pg} (×${cfg.pgW}) • Isian: ${cfg.isian} (×${cfg.isianW}) • Uraian: ${cfg.uraian} (×${cfg.uraianW}) • Skor Maks: ${max} • KKTP: ${sub.kktp}`;
+      document.getElementById('inputMapelCard').className = `bg-white rounded-xl border border-slate-200 border-l-4 ${subTheme.borderL} px-3 py-2 shadow-sm flex flex-wrap items-center justify-between gap-2 no-print`;
+      document.getElementById('inputMapelTitle').textContent = `${sub.name} (${state.examType})`;
+      document.getElementById('inputMapelMeta').textContent = `PG ${cfg.pg} • Isian ${cfg.isian} • Uraian ${cfg.uraian} • Maks ${max} • KKTP ${sub.kktp}`;
 
       const btnCard = document.getElementById('btnViewCard');
       const btnTable = document.getElementById('btnViewTable');
       if (state.inputView === 'card') {
-        btnCard.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg flex items-center gap-1.5 bg-white text-indigo-600 shadow-sm';
-        btnTable.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg flex items-center gap-1.5 text-slate-600';
+        btnCard.className = 'px-2.5 py-1 text-[11px] font-bold rounded-md flex items-center gap-1 bg-white text-indigo-600 shadow-sm';
+        btnTable.className = 'px-2.5 py-1 text-[11px] font-bold rounded-md flex items-center gap-1 text-slate-600';
         document.getElementById('cardModeContainer').classList.remove('hidden');
         document.getElementById('tableModeContainer').classList.add('hidden');
         renderCardMode(sub, cfg);
       } else {
-        btnTable.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg flex items-center gap-1.5 bg-white text-indigo-600 shadow-sm';
-        btnCard.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg flex items-center gap-1.5 text-slate-600';
+        btnTable.className = 'px-2.5 py-1 text-[11px] font-bold rounded-md flex items-center gap-1 bg-white text-indigo-600 shadow-sm';
+        btnCard.className = 'px-2.5 py-1 text-[11px] font-bold rounded-md flex items-center gap-1 text-slate-600';
         document.getElementById('cardModeContainer').classList.add('hidden');
         document.getElementById('tableModeContainer').classList.remove('hidden');
         renderTableMode(sub, cfg);
@@ -1839,8 +1833,10 @@
             }
           } else if (e.key === 'Enter') {
             e.preventDefault();
-            if (q + 1 < maxQ) focusCardItem(`.card-kb-row[data-kb-type="${type}"][data-kb-idx="${q + 1}"]`);
-            else if (type === 'isian' && cfg.uraian > 0) focusCardItem(`.card-kb-row[data-kb-type="uraian"][data-kb-idx="0"]`);
+            const cur = (rec[type][q] === undefined || rec[type][q] === null) ? 0 : Number(rec[type][q]);
+            rec[type][q] = cur >= maxW ? 0 : cur + 1;
+            saveState(); renderCardMode(sub, cfg); renderMapelBar();
+            focusCardItem(`.card-kb-row[data-kb-type="${type}"][data-kb-idx="${q}"]`);
           } else if (/^[0-9]$/.test(e.key)) {
             const num = Number(e.key);
             if (num <= maxW) {
@@ -2018,12 +2014,10 @@
             const type = inp.dataset.type;
             const q = Number(inp.dataset.q);
             const maxW = type === 'isian' ? cfg.isianW : cfg.uraianW;
-            let v = Number(inp.value || 0);
-            if (isNaN(v) || v < 0) v = 0;
-            if (v > maxW) v = maxW;
-            rec[type][q] = v;
+            const cur = (rec[type][q] === undefined || rec[type][q] === null) ? 0 : Number(rec[type][q]);
+            rec[type][q] = cur >= maxW ? 0 : cur + 1;
             saveState(); renderTableMode(sub, cfg); renderMapelBar();
-            focusTableCell(r, c + 1);
+            focusTableCell(r, c);
           }
         });
       });
