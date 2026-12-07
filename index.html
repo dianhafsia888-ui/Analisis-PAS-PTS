@@ -297,6 +297,28 @@
           <div id="uraianButtonsGrid" class="grid grid-cols-1 sm:grid-cols-5 gap-2.5"></div>
         </div>
 
+        <!-- Bottom Live Score & Nilai Summary -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="text-[11px] font-semibold text-slate-400 uppercase tracking-wide">Hasil Akhir Siswa</div>
+            <div id="bottomStudentName" class="text-sm font-bold text-slate-900">1. ADELLIA</div>
+            <div id="bottomBreakdown" class="text-xs text-slate-500 mt-0.5">PG: 0 • Isian: 0 • Uraian: 0</div>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <div class="px-3.5 py-2 rounded-xl bg-indigo-50 border border-indigo-100 text-center">
+              <div class="text-[10px] font-bold text-indigo-500 uppercase">Total Skor</div>
+              <div id="bottomScoreVal" class="text-base font-extrabold text-indigo-700">0 / 65</div>
+            </div>
+            <div class="px-4 py-2 rounded-xl bg-slate-900 text-white text-center min-w-[82px]">
+              <div class="text-[10px] font-bold text-slate-300 uppercase">Nilai</div>
+              <div id="bottomNilaiVal" class="text-lg font-extrabold">-</div>
+            </div>
+            <span id="bottomStatusBadge" class="inline-flex items-center px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-500">
+              Belum Diisi
+            </span>
+          </div>
+        </div>
+
         <!-- Bottom Action Bar for Next Student -->
         <div class="flex items-center justify-between gap-3 pt-1">
           <button id="btnPrevStudentBottom" type="button" class="px-4 py-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold shadow-sm flex items-center gap-1.5">
@@ -989,15 +1011,27 @@
       document.getElementById('cardScoreBadge').textContent = `Skor: ${res.total} / ${res.max}`;
       document.getElementById('cardNilaiBadge').textContent = res.filled ? `Nilai: ${formatNilai(res.nilai)}` : 'Nilai: -';
       const statusEl = document.getElementById('cardStatusBadge');
+      const bStatusEl = document.getElementById('bottomStatusBadge');
+      document.getElementById('bottomStudentName').textContent = `${state.activeStudentIdx + 1}. ${student.name}`;
+      document.getElementById('bottomBreakdown').textContent = `PG: ${res.pgSum} • Isian: ${res.isianSum} • Uraian: ${res.uraianSum}`;
+      document.getElementById('bottomScoreVal').textContent = `${res.total} / ${res.max}`;
+      document.getElementById('bottomNilaiVal').textContent = res.filled ? formatNilai(res.nilai) : '-';
+
       if (!res.filled) {
         statusEl.textContent = 'Belum Diisi';
         statusEl.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-500';
+        bStatusEl.textContent = 'Belum Diisi';
+        bStatusEl.className = 'inline-flex items-center px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-500';
       } else if (res.nilai >= sub.kktp) {
         statusEl.textContent = `Tuntas (≥ ${sub.kktp})`;
         statusEl.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700';
+        bStatusEl.textContent = `Tuntas (≥ ${sub.kktp})`;
+        bStatusEl.className = 'inline-flex items-center px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-100 text-emerald-700';
       } else {
         statusEl.textContent = `Belum Tuntas (< ${sub.kktp})`;
         statusEl.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-700';
+        bStatusEl.textContent = `Belum Tuntas (< ${sub.kktp})`;
+        bStatusEl.className = 'inline-flex items-center px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-100 text-rose-700';
       }
 
       // PG Grid
