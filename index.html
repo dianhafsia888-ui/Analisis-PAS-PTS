@@ -54,9 +54,15 @@
 
       <!-- PAS / PTS Switcher & Semester -->
       <div class="flex items-center gap-2 flex-wrap">
-        <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200" role="group" aria-label="Pilih Jenis Asesmen">
-          <button id="btnModePAS" type="button" class="px-3 py-1.5 text-xs font-bold rounded-lg transition-all">PAS / ASAS</button>
-          <button id="btnModePTS" type="button" class="px-3 py-1.5 text-xs font-bold rounded-lg transition-all">PTS / ASTS</button>
+        <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200" role="group" aria-label="Pilih Halaman Analisis">
+          <button id="btnModePAS" type="button" class="px-3 py-1.5 text-xs font-bold rounded-lg transition-all flex items-center gap-1.5">
+            <i data-lucide="book-open-check" class="w-3.5 h-3.5"></i>
+            <span>Menu PAS</span>
+          </button>
+          <button id="btnModePTS" type="button" class="px-3 py-1.5 text-xs font-bold rounded-lg transition-all flex items-center gap-1.5">
+            <i data-lucide="file-check-2" class="w-3.5 h-3.5"></i>
+            <span>Menu PTS</span>
+          </button>
         </div>
         <select id="selectSemester" class="text-xs font-semibold bg-white border border-slate-200 rounded-xl px-2.5 py-2 text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
           <option value="Ganjil">Sem. I (Ganjil)</option>
@@ -105,6 +111,28 @@
 
   <!-- MAIN CONTENT -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 pb-24">
+
+    <!-- HALAMAN PAS / PTS BANNER (Membedakan Halaman PAS & Halaman PTS secara jelas) -->
+    <section id="examPageBanner" class="mb-4 rounded-2xl p-3.5 sm:p-4 text-white shadow-sm flex flex-wrap items-center justify-between gap-3 no-print bg-gradient-to-r from-indigo-600 to-blue-600">
+      <div class="flex items-center gap-3">
+        <div id="examBannerIconWrap" class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
+          <i data-lucide="book-open-check" class="w-5 h-5 text-white"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="examBannerTag" class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-white/20">Halaman PAS</span>
+            <h2 id="examBannerTitle" class="text-sm sm:text-base font-extrabold">Analisis Penilaian Akhir Semester (PAS / ASAS)</h2>
+          </div>
+          <p id="examBannerDesc" class="text-[11px] sm:text-xs text-white/85 mt-0.5">Data nilai PAS tersimpan terpisah dari PTS • Semester Genap</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="examBannerProgress" class="px-3 py-1.5 rounded-xl bg-white/15 text-xs font-bold">0 / 9 Mapel Terisi</span>
+        <button id="btnSwitchOtherExam" type="button" class="px-3 py-1.5 rounded-xl bg-white text-slate-800 hover:bg-slate-100 text-xs font-bold shadow-sm transition-colors">
+          Pindah ke PTS &rarr;
+        </button>
+      </div>
+    </section>
 
     <!-- MAPEL BAR (Shown on Input & Statistik tabs) -->
     <section id="mapelBar" class="mb-4 no-print">
@@ -396,6 +424,21 @@
             </div>
           </div>
 
+          <!-- Multi-select bulk delete bar -->
+          <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl">
+            <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer select-none">
+              <input id="chkSelectAllStudents" type="checkbox" class="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+              <span>Pilih Semua</span>
+            </label>
+            <div class="flex items-center gap-2">
+              <span id="selectedStudentsCount" class="text-xs font-semibold text-slate-500">0 dipilih</span>
+              <button id="btnDeleteSelectedStudents" type="button" disabled class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-200 text-slate-400 cursor-not-allowed transition-colors">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                <span>Hapus Terpilih</span>
+              </button>
+            </div>
+          </div>
+
           <!-- Student list -->
           <div class="max-h-80 overflow-y-auto border border-slate-200 rounded-xl divide-y divide-slate-100" id="studentManagerList"></div>
         </div>
@@ -624,6 +667,7 @@
     }
 
     let state = loadState();
+    let selectedStudentIds = new Set();
     let chartDist = null;
     let chartButir = null;
     let confirmCallback = null;
@@ -752,27 +796,48 @@
       document.getElementById('headerSubtitle').textContent = `${state.school.name} • Kelas ${state.school.className}`;
       const btnPAS = document.getElementById('btnModePAS');
       const btnPTS = document.getElementById('btnModePTS');
-      if (state.examType === 'PAS') {
-        btnPAS.className = 'px-3 py-1.5 text-xs font-bold rounded-lg bg-indigo-600 text-white shadow-sm transition-all';
-        btnPTS.className = 'px-3 py-1.5 text-xs font-bold rounded-lg text-slate-600 hover:text-slate-900 transition-all';
+      const isPAS = state.examType === 'PAS';
+      if (isPAS) {
+        btnPAS.className = 'px-3 py-1.5 text-xs font-bold rounded-lg bg-indigo-600 text-white shadow-sm transition-all flex items-center gap-1.5';
+        btnPTS.className = 'px-3 py-1.5 text-xs font-bold rounded-lg text-slate-600 hover:text-slate-900 transition-all flex items-center gap-1.5';
       } else {
-        btnPTS.className = 'px-3 py-1.5 text-xs font-bold rounded-lg bg-indigo-600 text-white shadow-sm transition-all';
-        btnPAS.className = 'px-3 py-1.5 text-xs font-bold rounded-lg text-slate-600 hover:text-slate-900 transition-all';
+        btnPTS.className = 'px-3 py-1.5 text-xs font-bold rounded-lg bg-teal-600 text-white shadow-sm transition-all flex items-center gap-1.5';
+        btnPAS.className = 'px-3 py-1.5 text-xs font-bold rounded-lg text-slate-600 hover:text-slate-900 transition-all flex items-center gap-1.5';
       }
       document.getElementById('selectSemester').value = state.semester;
       document.getElementById('activeExamBadge').textContent = `${state.examType} • ${state.semester}`;
+
+      // Update Exam Page Banner
+      const banner = document.getElementById('examPageBanner');
+      const filledSubjects = state.subjects.filter(sub => countFilledStudents(sub) > 0).length;
+      document.getElementById('examBannerProgress').textContent = `${filledSubjects} / ${state.subjects.length} Mapel Terisi`;
+      if (isPAS) {
+        banner.className = 'mb-4 rounded-2xl p-3.5 sm:p-4 text-white shadow-sm flex flex-wrap items-center justify-between gap-3 no-print bg-gradient-to-r from-indigo-600 to-blue-600';
+        document.getElementById('examBannerTag').textContent = 'Halaman PAS';
+        document.getElementById('examBannerTitle').textContent = 'Analisis Penilaian Akhir Semester (PAS / ASAS)';
+        document.getElementById('examBannerDesc').textContent = `Data nilai PAS tersimpan terpisah dari PTS • Semester ${state.semester}`;
+        document.getElementById('btnSwitchOtherExam').textContent = 'Buka Halaman PTS \u2192';
+      } else {
+        banner.className = 'mb-4 rounded-2xl p-3.5 sm:p-4 text-white shadow-sm flex flex-wrap items-center justify-between gap-3 no-print bg-gradient-to-r from-teal-600 to-emerald-600';
+        document.getElementById('examBannerTag').textContent = 'Halaman PTS';
+        document.getElementById('examBannerTitle').textContent = 'Analisis Penilaian Tengah Semester (PTS / ASTS)';
+        document.getElementById('examBannerDesc').textContent = `Data nilai PTS tersimpan terpisah dari PAS • Semester ${state.semester}`;
+        document.getElementById('btnSwitchOtherExam').textContent = 'Buka Halaman PAS \u2192';
+      }
     }
 
     function renderTabs() {
+      const activeBorder = state.examType === 'PAS' ? 'border-indigo-600 text-indigo-600' : 'border-teal-600 text-teal-600';
       document.querySelectorAll('.nav-tab').forEach(btn => {
         const isActive = btn.dataset.tab === state.activeTab;
         btn.className = `nav-tab flex items-center gap-1.5 px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 whitespace-nowrap transition-colors ${
-          isActive ? 'border-indigo-600 text-indigo-600' : 'border-transparent text-slate-500 hover:text-slate-800'
+          isActive ? activeBorder : 'border-transparent text-slate-500 hover:text-slate-800'
         }`;
       });
       ['input', 'statistik', 'rekap', 'siswa'].forEach(t => {
         document.getElementById('tab-' + t).classList.toggle('hidden', state.activeTab !== t);
       });
+      document.getElementById('examPageBanner').classList.toggle('hidden', state.activeTab === 'siswa');
       document.getElementById('mapelBar').classList.toggle('hidden', state.activeTab === 'rekap' || state.activeTab === 'siswa');
     }
 
@@ -784,7 +849,7 @@
         const filled = countFilledStudents(sub);
         return `
           <button type="button" data-sub="${sub.id}" class="mapel-pill shrink-0 px-3 py-2 rounded-xl border text-xs font-semibold flex items-center gap-2 transition-all ${
-            active ? 'bg-indigo-600 border-indigo-600 text-white shadow-sm' : 'bg-white border-slate-200 text-slate-700 hover:border-indigo-300'
+            active ? (state.examType === 'PAS' ? 'bg-indigo-600 border-indigo-600 text-white shadow-sm' : 'bg-teal-600 border-teal-600 text-white shadow-sm') : 'bg-white border-slate-200 text-slate-700 hover:border-indigo-300'
           }">
             <span>${escapeHtml(sub.short)}</span>
             <span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold ${
@@ -1252,6 +1317,28 @@
     // =========================================================================
     // 7. TAB 4: DATA SISWA & PENGATURAN
     // =========================================================================
+    function updateBulkDeleteBar() {
+      const validIds = new Set(state.students.map(s => s.id));
+      selectedStudentIds.forEach(id => { if (!validIds.has(id)) selectedStudentIds.delete(id); });
+      const count = selectedStudentIds.size;
+      const total = state.students.length;
+      document.getElementById('selectedStudentsCount').textContent = `${count} dipilih`;
+      const chkAll = document.getElementById('chkSelectAllStudents');
+      chkAll.checked = total > 0 && count === total;
+      chkAll.indeterminate = count > 0 && count < total;
+      const btnDel = document.getElementById('btnDeleteSelectedStudents');
+      if (count > 0) {
+        btnDel.disabled = false;
+        btnDel.className = 'inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white shadow-sm transition-colors';
+        btnDel.innerHTML = `<i data-lucide="trash-2" class="w-3.5 h-3.5"></i><span>Hapus Terpilih (${count})</span>`;
+      } else {
+        btnDel.disabled = true;
+        btnDel.className = 'inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-200 text-slate-400 cursor-not-allowed transition-colors';
+        btnDel.innerHTML = `<i data-lucide="trash-2" class="w-3.5 h-3.5"></i><span>Hapus Terpilih</span>`;
+      }
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
     function renderSiswaTab() {
       document.getElementById('totalStudentsBadge').textContent = `${state.students.length} Siswa`;
       const list = document.getElementById('studentManagerList');
@@ -1259,8 +1346,9 @@
         list.innerHTML = '<p class="p-4 text-xs text-slate-400 text-center">Daftar siswa kosong. Tambahkan siswa di atas.</p>';
       } else {
         list.innerHTML = state.students.map((st, idx) => `
-          <div class="flex items-center justify-between gap-2 px-3 py-2 hover:bg-slate-50">
+          <div class="flex items-center justify-between gap-2 px-3 py-2 hover:bg-slate-50 ${selectedStudentIds.has(st.id) ? 'bg-rose-50/40' : ''}">
             <div class="flex items-center gap-2.5 min-w-0 flex-1">
+              <input type="checkbox" data-chk-st="${st.id}" ${selectedStudentIds.has(st.id) ? 'checked' : ''} class="chk-student w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 shrink-0 cursor-pointer" />
               <span class="text-xs font-bold text-slate-400 w-6 text-right shrink-0">${idx + 1}.</span>
               <input type="text" data-edit-st="${st.id}" value="${escapeHtml(st.name)}" class="edit-st-inp text-xs sm:text-sm font-semibold text-slate-800 bg-transparent border border-transparent focus:border-indigo-300 focus:bg-white rounded-lg px-2 py-1 w-full focus:outline-none" />
             </div>
@@ -1269,6 +1357,14 @@
             </button>
           </div>
         `).join('');
+
+        list.querySelectorAll('.chk-student').forEach(chk => {
+          chk.addEventListener('change', () => {
+            if (chk.checked) selectedStudentIds.add(chk.dataset.chkSt);
+            else selectedStudentIds.delete(chk.dataset.chkSt);
+            updateBulkDeleteBar();
+          });
+        });
 
         list.querySelectorAll('.edit-st-inp').forEach(inp => {
           inp.addEventListener('change', () => {
@@ -1304,6 +1400,7 @@
       document.getElementById('setTeacherNip').value = state.school.teacherNip;
       document.getElementById('setPrincipal').value = state.school.principal;
       document.getElementById('setPrincipalNip').value = state.school.principalNip;
+      updateBulkDeleteBar();
     }
 
     // =========================================================================
@@ -1472,8 +1569,35 @@
     // =========================================================================
     // 9. EVENT LISTENERS
     // =========================================================================
-    document.getElementById('btnModePAS').addEventListener('click', () => { state.examType = 'PAS'; saveState(); renderAll(); });
-    document.getElementById('btnModePTS').addEventListener('click', () => { state.examType = 'PTS'; saveState(); renderAll(); });
+    function switchExamPage(type) {
+      state.examType = type;
+      if (state.activeTab === 'siswa') state.activeTab = 'input';
+      saveState();
+      renderAll();
+      showToast(`Berpindah ke Halaman Analisis ${type}`);
+    }
+    document.getElementById('btnModePAS').addEventListener('click', () => switchExamPage('PAS'));
+    document.getElementById('btnModePTS').addEventListener('click', () => switchExamPage('PTS'));
+    document.getElementById('btnSwitchOtherExam').addEventListener('click', () => switchExamPage(state.examType === 'PAS' ? 'PTS' : 'PAS'));
+
+    document.getElementById('chkSelectAllStudents').addEventListener('change', e => {
+      if (e.target.checked) state.students.forEach(st => selectedStudentIds.add(st.id));
+      else selectedStudentIds.clear();
+      renderSiswaTab();
+    });
+
+    document.getElementById('btnDeleteSelectedStudents').addEventListener('click', () => {
+      const count = selectedStudentIds.size;
+      if (!count) return;
+      openConfirm('Hapus Banyak Siswa', `Hapus ${count} siswa yang dipilih dari semua mapel (PAS & PTS)? Data nilai mereka juga akan terhapus.`, () => {
+        state.students = state.students.filter(st => !selectedStudentIds.has(st.id));
+        selectedStudentIds.clear();
+        state.activeStudentIdx = 0;
+        saveState();
+        renderAll();
+        showToast(`${count} siswa berhasil dihapus`);
+      });
+    });
     document.getElementById('selectSemester').addEventListener('change', e => { state.semester = e.target.value; saveState(); renderAll(); });
 
     document.querySelectorAll('.nav-tab').forEach(btn => {
