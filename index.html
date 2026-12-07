@@ -341,7 +341,7 @@
             </div>
             <span id="cardPGSubtotal" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">0 / 30</span>
           </div>
-          <div id="pgButtonsGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-1.5"></div>
+          <div id="pgButtonsGrid" class="flex flex-wrap gap-2"></div>
         </div>
 
         <!-- Isian Section (Ringkas) -->
@@ -353,7 +353,7 @@
             </div>
             <span id="cardIsianSubtotal" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">0 / 20</span>
           </div>
-          <div id="isianButtonsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5"></div>
+          <div id="isianButtonsGrid" class="flex flex-wrap gap-2"></div>
         </div>
 
         <!-- Uraian Section (Ringkas) -->
@@ -365,7 +365,7 @@
             </div>
             <span id="cardUraianSubtotal" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">0 / 15</span>
           </div>
-          <div id="uraianButtonsGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-1.5"></div>
+          <div id="uraianButtonsGrid" class="flex flex-wrap gap-1.5"></div>
         </div>
 
         <!-- Bottom Live Score & Nilai Summary -->
@@ -1671,15 +1671,15 @@
             label = '0';
           }
           colBtns += `
-            <button type="button" data-pg-idx="${i}" class="pg-btn w-full h-8 px-2 rounded-lg border font-bold flex items-center justify-between transition-all active:scale-95 ${cls}">
-              <span class="text-[11px] opacity-85">${i + 1}</span>
+            <button type="button" data-pg-idx="${i}" class="pg-btn w-[66px] h-7 px-2 rounded-md border font-bold flex items-center justify-between transition-all active:scale-95 ${cls}">
+              <span class="text-[10px] opacity-85">${i + 1}</span>
               <span class="text-xs">${label}</span>
             </button>
           `;
         }
         pgHtml += `
-          <div class="flex flex-col gap-1 bg-slate-50/70 border border-slate-200/80 rounded-lg p-1.5">
-            <div class="text-[9px] font-bold text-slate-400 uppercase tracking-wider text-center">No. ${startIdx + 1}–${endIdx}</div>
+          <div class="flex flex-col gap-1 bg-slate-50/70 border border-slate-200/80 rounded-lg p-1.5 w-fit">
+            <div class="text-[9px] font-bold text-slate-400 uppercase text-center">${startIdx + 1}–${endIdx}</div>
             ${colBtns}
           </div>
         `;
@@ -1715,22 +1715,22 @@
           let pills = '';
           for (let s = 0; s <= cfg.isianW; s++) {
             const active = val === s;
-            pills += `<button type="button" data-type="isian" data-q="${i}" data-val="${s}" class="score-pill flex-1 min-w-[26px] py-1 rounded text-[11px] font-bold border transition-all ${
+            pills += `<button type="button" data-type="isian" data-q="${i}" data-val="${s}" class="score-pill w-7 h-6 rounded text-[11px] font-bold border transition-all ${
               active
                 ? (s === 0 ? 'bg-rose-500 border-rose-600 text-white' : (s === cfg.isianW ? 'bg-emerald-500 border-emerald-600 text-white' : 'bg-amber-500 border-amber-600 text-white'))
                 : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-100'
             }">${s}</button>`;
           }
           colCards += `
-            <div class="bg-white border border-slate-200 rounded-lg px-2 py-1 flex items-center justify-between gap-1.5">
-              <div class="text-[11px] font-bold text-slate-600 whitespace-nowrap">No.${i + 1}</div>
-              <div class="flex gap-1 flex-1 max-w-[140px]">${pills}</div>
+            <div class="bg-white border border-slate-200 rounded-md px-1.5 py-1 flex items-center gap-1.5 w-fit">
+              <div class="text-[10px] font-bold text-slate-600 w-7 text-center">${i + 1}</div>
+              <div class="flex gap-1">${pills}</div>
             </div>
           `;
         }
         isianHtml += `
-          <div class="flex flex-col gap-1 bg-slate-50/70 border border-slate-200/80 rounded-lg p-1.5">
-            <div class="text-[9px] font-bold text-slate-400 uppercase tracking-wider text-center">Isian ${startIdx + 1}–${endIdx}</div>
+          <div class="flex flex-col gap-1 bg-slate-50/70 border border-slate-200/80 rounded-lg p-1.5 w-fit">
+            <div class="text-[9px] font-bold text-slate-400 uppercase text-center">Isian ${startIdx + 1}–${endIdx}</div>
             ${colCards}
           </div>
         `;
@@ -1748,14 +1748,14 @@
         let pills = '';
         for (let s = 0; s <= cfg.uraianW; s++) {
           const active = val === s;
-          pills += `<button type="button" data-type="uraian" data-q="${i}" data-val="${s}" class="score-pill flex-1 py-1 rounded text-[11px] font-bold border transition-all ${
+          pills += `<button type="button" data-type="uraian" data-q="${i}" data-val="${s}" class="score-pill w-7 h-6 rounded text-[11px] font-bold border transition-all ${
             active
               ? (s === 0 ? 'bg-rose-500 border-rose-600 text-white' : (s === cfg.uraianW ? 'bg-emerald-500 border-emerald-600 text-white' : 'bg-amber-500 border-amber-600 text-white'))
               : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-100'
           }">${s}</button>`;
         }
         uraianHtml += `
-          <div class="bg-slate-50 border border-slate-200 rounded-lg p-1.5">
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-1.5 w-fit">
             <div class="text-[10px] font-bold text-slate-500 mb-1 text-center">No.${i + 1}</div>
             <div class="flex gap-1">${pills}</div>
           </div>
