@@ -248,6 +248,12 @@
               <button id="btnAllCorrectPG" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200">
                 PG Benar Semua
               </button>
+              <button id="btnAllCorrectIsian" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200">
+                Isian Benar Semua
+              </button>
+              <button id="btnAllCorrectUraian" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200">
+                Uraian Benar Semua
+              </button>
               <button id="btnClearStudent" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200">
                 Reset Siswa
               </button>
@@ -1716,6 +1722,30 @@
       renderInputTab();
       renderMapelBar();
       showToast('Semua PG ditandai benar');
+    });
+
+    document.getElementById('btnAllCorrectIsian').addEventListener('click', () => {
+      if (!state.students.length) return;
+      const sub = getSubject();
+      const cfg = getSubjectConfig(sub);
+      const rec = getStudentScoreRecord(sub.id, state.students[state.activeStudentIdx].id);
+      for (let i = 0; i < cfg.isian; i++) rec.isian[i] = cfg.isianW;
+      saveState();
+      renderInputTab();
+      renderMapelBar();
+      showToast('Semua Isian ditandai benar');
+    });
+
+    document.getElementById('btnAllCorrectUraian').addEventListener('click', () => {
+      if (!state.students.length) return;
+      const sub = getSubject();
+      const cfg = getSubjectConfig(sub);
+      const rec = getStudentScoreRecord(sub.id, state.students[state.activeStudentIdx].id);
+      for (let i = 0; i < cfg.uraian; i++) rec.uraian[i] = cfg.uraianW;
+      saveState();
+      renderInputTab();
+      renderMapelBar();
+      showToast('Semua Uraian ditandai benar');
     });
 
     document.getElementById('btnClearStudent').addEventListener('click', () => {
