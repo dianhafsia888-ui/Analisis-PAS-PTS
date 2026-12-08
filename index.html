@@ -92,8 +92,8 @@
     <!-- Mobile Sidebar Backdrop -->
     <div id="sidebarBackdrop" class="fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-sm hidden lg:hidden no-print"></div>
 
-    <!-- SIDEBAR NAVIGASI (Kiri - Serasi dengan Warna Kop Atas) -->
-    <aside id="appSidebar" class="fixed inset-y-0 left-0 z-40 w-52 bg-sky-600 text-white border-r border-white/15 flex flex-col transform -translate-x-full lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen lg:shrink-0 transition-all duration-200 ease-out no-print shadow-xl lg:shadow-none">
+    <!-- SIDEBAR NAVIGASI (Kiri - Profesional Deep Indigo-Blue) -->
+    <aside id="appSidebar" class="fixed inset-y-0 left-0 z-40 w-56 bg-gradient-to-b from-indigo-900 via-blue-900 to-slate-900 text-white border-r border-indigo-950/50 flex flex-col transform -translate-x-full lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen lg:shrink-0 transition-all duration-200 ease-out no-print shadow-xl lg:shadow-none">
       <!-- Brand -->
       <div class="h-12 px-3 bg-black/15 border-b border-white/15 flex items-center justify-between gap-1.5">
         <div class="flex items-center gap-2 min-w-0">
@@ -343,7 +343,7 @@
         <!-- 3 Kotak Berdampingan Satu Baris Lurus: PG | Isian | Uraian -->
         <div class="flex flex-col md:flex-row md:flex-nowrap items-stretch gap-2.5 overflow-x-auto pb-1">
           <!-- PG Section (Ringkas) -->
-          <div id="cardPGSection" class="bg-white rounded-xl border border-slate-200 p-2.5 shadow-sm shrink-0">
+          <div id="cardPGSection" class="bg-white rounded-xl border border-slate-200 border-t-4 border-t-blue-600 p-2.5 shadow-sm shrink-0">
             <div class="flex items-center justify-between gap-2 mb-2">
               <div>
                 <h3 class="text-xs font-bold text-slate-900">I. Pilihan Ganda</h3>
@@ -355,7 +355,7 @@
           </div>
 
           <!-- Isian Section (Ringkas) -->
-          <div id="cardIsianSection" class="bg-white rounded-xl border border-slate-200 p-2.5 shadow-sm shrink-0">
+          <div id="cardIsianSection" class="bg-white rounded-xl border border-slate-200 border-t-4 border-t-amber-500 p-2.5 shadow-sm shrink-0">
             <div class="flex items-center justify-between gap-2 mb-2">
               <div>
                 <h3 class="text-xs font-bold text-slate-900">II. Isian</h3>
@@ -367,7 +367,7 @@
           </div>
 
           <!-- Uraian Section (Ringkas) -->
-          <div id="cardUraianSection" class="bg-white rounded-xl border border-slate-200 p-2.5 shadow-sm shrink-0">
+          <div id="cardUraianSection" class="bg-white rounded-xl border border-slate-200 border-t-4 border-t-emerald-600 p-2.5 shadow-sm shrink-0">
             <div class="flex items-center justify-between gap-2 mb-2">
               <div>
                 <h3 class="text-xs font-bold text-slate-900">III. Uraian</h3>
@@ -427,7 +427,7 @@
         </div>
         <div class="overflow-x-auto max-h-[65vh]">
           <table id="gridTable" class="w-full text-xs border-collapse">
-            <thead id="gridTableHead" class="bg-slate-100 sticky top-0 z-30"></thead>
+            <thead id="gridTableHead" class="bg-slate-100 sticky top-0 z-10"></thead>
             <tbody id="gridTableBody" class="divide-y divide-slate-100"></tbody>
             <tfoot id="gridTableFoot" class="bg-slate-50 font-bold border-t-2 border-slate-300"></tfoot>
           </table>
@@ -791,7 +791,7 @@
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div class="overflow-x-auto max-h-[70vh]">
           <table class="w-full text-xs border-collapse">
-            <thead id="rekapTableHead" class="bg-slate-100 sticky top-0 z-30"></thead>
+            <thead id="rekapTableHead" class="bg-slate-100 sticky top-0 z-10"></thead>
             <tbody id="rekapTableBody" class="divide-y divide-slate-100"></tbody>
             <tfoot id="rekapTableFoot" class="bg-slate-50 font-bold border-t-2 border-slate-300"></tfoot>
           </table>
@@ -1467,9 +1467,6 @@
       document.getElementById('activeExamBadge').textContent = `${state.examType} • ${state.semester}`;
       const mc = MENU_COLORS[state.activeTab] || MENU_COLORS.dashboard;
       document.getElementById('appTopbar').className = `${mc.topbar} text-white border-b sticky top-0 z-30 no-print shadow-sm transition-colors duration-200`;
-      const sb = document.getElementById('appSidebar');
-      const isClosed = sb.classList.contains('-translate-x-full');
-      sb.className = `fixed inset-y-0 left-0 z-40 w-52 ${mc.sidebar} text-white border-r border-white/15 flex flex-col transform ${isClosed ? '-translate-x-full' : ''} lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen lg:shrink-0 transition-all duration-200 ease-out no-print shadow-xl lg:shadow-none`;
       const tbBadge = document.getElementById('topbarExamBadge');
       tbBadge.textContent = `${state.examType} • ${state.semester}`;
       tbBadge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/20 text-white shrink-0';
@@ -1528,7 +1525,7 @@
         const avg = graded.length ? formatNilai(graded.reduce((a, b) => a + b.nilai, 0) / graded.length) : '-';
         const remCnt = graded.filter(r => r.nilai < sub.kktp).length;
         return `
-          <button type="button" data-dash-sub="${sub.id}" class="btn-dash-open text-left rounded-xl border border-slate-200 border-l-4 ${theme.borderL} p-2.5 bg-white hover:bg-slate-50 hover:shadow-sm transition-all space-y-1.5">
+          <button type="button" data-dash-sub="${sub.id}" class="btn-dash-open text-left rounded-xl border border-slate-200 border-l-4 ${theme.borderL} p-2.5 bg-white hover:bg-slate-50 hover:-translate-y-0.5 hover:shadow-md transition-all space-y-1.5">
             <div class="flex items-center justify-between gap-1">
               <span class="text-xs font-bold text-slate-900 truncate">${escapeHtml(sub.short)}</span>
               <span class="px-1.5 py-0.5 rounded text-[10px] font-bold shrink-0 ${theme.idle}">${filled}/${total}</span>
