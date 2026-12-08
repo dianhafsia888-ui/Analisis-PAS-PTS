@@ -1673,6 +1673,36 @@
       return (cfg.pg * cfg.pgW) + (cfg.isian * cfg.isianW) + (cfg.uraian * cfg.uraianW);
     }
 
+    function removeStudentsByIds(idsSet) {
+      if (!idsSet || !idsSet.size) return;
+      if (!Array.isArray(state.deletedStudentIds)) state.deletedStudentIds = [];
+      idsSet.forEach(id => {
+        if (!state.deletedStudentIds.includes(id)) state.deletedStudentIds.push(id);
+      });
+      state.students = state.students.filter(st => !idsSet.has(st.id));
+      state.studentsUpdatedAt = Date.now();
+      // Purge deleted student scores & remedial data across ALL examKeys and ALL subjects
+      if (state.scores) {
+        Object.keys(state.scores).forEach(ek => {
+          Object.keys(state.scores[ek] || {}).forEach(subId => {
+            idsSet.forEach(id => {
+              if (state.scores[ek][subId]) delete state.scores[ek][subId][id];
+            });
+          });
+        });
+      }
+      if (state.remedial) {
+        Object.keys(state.remedial).forEach(ek => {
+          Object.keys(state.remedial[ek] || {}).forEach(subId => {
+            idsSet.forEach(id => {
+              if (state.remedial[ek][subId]) delete state.remedial[ek][subId][id];
+            });
+          });
+        });
+      }
+      state.activeStudentIdx = Math.min(state.activeStudentIdx, Math.max(0, state.students.length - 1));
+    }
+
     function getStudentScoreRecord(subId, studentId) {
       const ek = getExamKey();
       if (!state.scores[ek]) state.scores[ek] = {};
@@ -3322,10 +3352,19 @@
           state.activeStudentIdx = Math.min(keepStIdx, Math.max(0, state.students.length - 1));
           state.inputView = keepView;
         } else {
-          // Handshake Smart Merge: never wipe existing scores on either side!
+          // Handshake Smart Merge: respect deletions from either device!
+          const localDel = new Set(state.deletedStudentIds || []);
+          const remoteDel = new Set(remote.deletedStudentIds || []);
+          const mergedDel = new Set([...localDel, ...remoteDel]);
+          state.deletedStudentIds = Array.from(mergedDel);
+          if (mergedDel.size) {
+            state.students = state.students.filter(st => !mergedDel.has(st.id));
+          }
+
           const existingNames = new Set(state.students.map(st => st.name.trim().toLowerCase()));
           const remoteIdToLocalId = {};
           remote.students.forEach(rst => {
+            if (mergedDel.has(rst.id)) return;
             const match = state.students.find(lst => lst.id === rst.id || lst.name.trim().toLowerCase() === rst.name.trim().toLowerCase());
             if (match) {
               remoteIdToLocalId[rst.id] = match.id;
@@ -3610,10 +3649,11 @@
             const st = state.students.find(x => x.id === btn.dataset.delSt);
             if (!st) return;
             openConfirm('Hapus Siswa', `Hapus "${st.name}" dari semua mapel? Data nilai siswa ini juga akan terhapus.`, () => {
-              state.students = state.students.filter(x => x.id !== st.id);
+              removeStudentsByIds(new Set([st.id]));
+              selectedStudentIds.delete(st.id);
               saveState();
               renderAll();
-              showToast('Siswa dihapus');
+              showToast('Siswa dihapus dari semua mapel');
             });
           });
         });
@@ -4026,12 +4066,12 @@
       const count = selectedStudentIds.size;
       if (!count) return;
       openConfirm('Hapus Banyak Siswa', `Hapus ${count} siswa yang dipilih dari semua mapel (PAS & PTS)? Data nilai mereka juga akan terhapus.`, () => {
-        state.students = state.students.filter(st => !selectedStudentIds.has(st.id));
+        removeStudentsByIds(new Set(selectedStudentIds));
         selectedStudentIds.clear();
         state.activeStudentIdx = 0;
         saveState();
         renderAll();
-        showToast(`${count} siswa berhasil dihapus`);
+        showToast(`${count} siswa berhasil dihapus dari semua mapel`);
       });
     });
     document.getElementById('selectClassSidebar').addEventListener('change', e => {
@@ -4125,6 +4165,7 @@
       const name = inp.value.trim();
       if (!name) return;
       state.students.push({ id: 's_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), name });
+      state.studentsUpdatedAt = Date.now();
       inp.value = '';
       saveState();
       renderAll();
