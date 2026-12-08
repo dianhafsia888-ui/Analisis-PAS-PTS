@@ -939,12 +939,16 @@
       </div>
     </section>
 
-    <!-- TAB 3: REKAP SEMUA MAPEL -->
-    <section id="tab-rekap" class="hidden space-y-4">
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3 no-print">
-        <div>
-          <h2 class="text-base sm:text-lg font-bold text-slate-900">Rekap Nilai Asli Semua Mapel (<span id="rekapTitleBadge">PAS • Genap</span>)</h2>
-          <p class="text-xs text-slate-500">Nilai otomatis diambil dari hasil analisis tiap mapel. Angka merah menandakan di bawah KKTP.</p>
+    <!-- TAB 3: REKAP SEMUA MAPEL & NILAI GABUNGAN RAPOR -->
+    <section id="tab-rekap" class="hidden space-y-3">
+      <!-- Header & Sub-tab Switcher -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm flex flex-wrap items-center justify-between gap-3 no-print">
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+            <button id="btnRekapModeAsesmen" type="button" class="px-3 py-1.5 text-xs font-bold rounded-lg transition-all">Rekap Per Asesmen</button>
+            <button id="btnRekapModeRapor" type="button" class="px-3 py-1.5 text-xs font-bold rounded-lg transition-all">Rekap Gabungan (Rapor)</button>
+          </div>
+          <span id="rekapTitleBadge" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold">PAS • Genap</span>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <button id="btnBackupJsonRekap" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold">
@@ -963,13 +967,59 @@
         </div>
       </div>
 
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <!-- PANEL A: Rekap Per Asesmen (PAS / PTS / PH) -->
+      <div id="rekapPanelAsesmen" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div class="overflow-x-auto max-h-[70vh]">
           <table class="w-full text-xs border-collapse">
             <thead id="rekapTableHead" class="bg-slate-100 sticky top-0 z-10"></thead>
             <tbody id="rekapTableBody" class="divide-y divide-slate-100"></tbody>
             <tfoot id="rekapTableFoot" class="bg-slate-50 font-bold border-t-2 border-slate-300"></tfoot>
           </table>
+        </div>
+      </div>
+
+      <!-- PANEL B: Rekap Nilai Gabungan (UH/PH + PTS + PAS -> Rujukan Nilai Rapor) -->
+      <div id="rekapPanelRapor" class="hidden space-y-3">
+        <!-- Pengaturan Bobot & Tampilan Rapor -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm flex flex-wrap items-center justify-between gap-3 no-print">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div class="flex items-center gap-1.5 bg-amber-50 border border-amber-200 rounded-xl px-2.5 py-1.5">
+              <label for="wUH" class="text-[11px] font-bold text-amber-900">Bobot UH/PH (%)</label>
+              <input id="wUH" type="number" min="0" max="100" value="50" class="w-12 text-center text-xs font-extrabold border border-amber-200 rounded-lg py-0.5 bg-white" />
+            </div>
+            <div class="flex items-center gap-1.5 bg-teal-50 border border-teal-200 rounded-xl px-2.5 py-1.5">
+              <label for="wPTS" class="text-[11px] font-bold text-teal-900">Bobot PTS (%)</label>
+              <input id="wPTS" type="number" min="0" max="100" value="25" class="w-12 text-center text-xs font-extrabold border border-teal-200 rounded-lg py-0.5 bg-white" />
+            </div>
+            <div class="flex items-center gap-1.5 bg-indigo-50 border border-indigo-200 rounded-xl px-2.5 py-1.5">
+              <label for="wPAS" class="text-[11px] font-bold text-indigo-900">Bobot PAS (%)</label>
+              <input id="wPAS" type="number" min="0" max="100" value="25" class="w-12 text-center text-xs font-extrabold border border-indigo-200 rounded-lg py-0.5 bg-white" />
+            </div>
+            <span id="raporWeightTotalBadge" class="text-[11px] font-bold px-2 py-1 rounded-lg bg-emerald-100 text-emerald-700">Total: 100%</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="selectRaporViewScope" class="text-xs font-semibold border border-slate-200 rounded-xl px-2.5 py-1.5 bg-slate-50"></select>
+            <button id="btnExportRaporExcel" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm">
+              <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+              <span>Ekspor Excel Rapor</span>
+            </button>
+            <button id="btnPrintRapor" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold shadow-sm">
+              <i data-lucide="printer" class="w-4 h-4"></i>
+              <span>Cetak Rapor</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Tabel Rekap Gabungan Rapor -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="overflow-x-auto max-h-[70vh]">
+            <table id="raporTable" class="w-full text-xs border-collapse">
+              <thead id="raporTableHead" class="bg-slate-100 sticky top-0 z-10"></thead>
+              <tbody id="raporTableBody" class="divide-y divide-slate-100"></tbody>
+              <tfoot id="raporTableFoot" class="bg-slate-50 font-bold border-t-2 border-slate-300"></tfoot>
+            </table>
+          </div>
         </div>
       </div>
     </section>
@@ -1629,7 +1679,8 @@
         docsMeta: {},
         // answerKeys[examKey][subjectId] = ['A', 'B', ...]
         answerKeys: {},
-        omrCalib: { top: 48.5, bot: 61.5, left: 5.0, right: 95.5 }
+        omrCalib: { top: 48.5, bot: 61.5, left: 5.0, right: 95.5 },
+        raporWeights: { uh: 50, pts: 25, pas: 25 }
       };
     }
 
@@ -3372,8 +3423,184 @@
     // =========================================================================
     // 6. TAB 3: REKAP SEMUA MAPEL
     // =========================================================================
+    let rekapSubMode = 'asesmen'; // 'asesmen' | 'rapor'
+
+    function computeSubjectResultForExamKey(sub, studentId, examKey) {
+      const cfg = examKey.startsWith('PAS') ? sub.pas : (examKey.startsWith('PTS') ? sub.pts : (sub.ph || { pg: 10, pgW: 1, isian: 5, isianW: 2, uraian: 5, uraianW: 3 }));
+      const rec = state.scores?.[examKey]?.[sub.id]?.[studentId];
+      if (!rec) return { filled: false, nilai: 0 };
+      let filled = false;
+      for (let i = 0; i < cfg.pg; i++) if (rec.pg?.[i] !== undefined && rec.pg?.[i] !== null) { filled = true; break; }
+      if (!filled) for (let i = 0; i < cfg.isian; i++) if (rec.isian?.[i] !== undefined && rec.isian?.[i] !== null) { filled = true; break; }
+      if (!filled) for (let i = 0; i < cfg.uraian; i++) if (rec.uraian?.[i] !== undefined && rec.uraian?.[i] !== null) { filled = true; break; }
+      if (!filled) return { filled: false, nilai: 0 };
+      let tot = 0;
+      for (let i = 0; i < cfg.pg; i++) tot += Number(rec.pg?.[i] || 0);
+      for (let i = 0; i < cfg.isian; i++) tot += Number(rec.isian?.[i] || 0);
+      for (let i = 0; i < cfg.uraian; i++) tot += Number(rec.uraian?.[i] || 0);
+      const max = getMaxScore(cfg);
+      return { filled: true, nilai: max > 0 ? (tot / max) * 100 : 0 };
+    }
+
+    function computeCombinedRapor(sub, studentId) {
+      const sem = state.semester;
+      const w = state.raporWeights || { uh: 50, pts: 25, pas: 25 };
+      // Average all filled PH 1..5 in this semester
+      const phVals = [];
+      for (let n = 1; n <= 5; n++) {
+        const r = computeSubjectResultForExamKey(sub, studentId, `PH${n}_${sem}`);
+        if (r.filled) phVals.push(r.nilai);
+      }
+      const uhAvg = phVals.length ? (phVals.reduce((a, b) => a + b, 0) / phVals.length) : null;
+      const ptsRes = computeSubjectResultForExamKey(sub, studentId, `PTS_${sem}`);
+      const pasRes = computeSubjectResultForExamKey(sub, studentId, `PAS_${sem}`);
+      const ptsVal = ptsRes.filled ? ptsRes.nilai : null;
+      const pasVal = pasRes.filled ? pasRes.nilai : null;
+
+      let wSum = 0, weightedTotal = 0;
+      if (uhAvg !== null && w.uh > 0) { weightedTotal += uhAvg * w.uh; wSum += w.uh; }
+      if (ptsVal !== null && w.pts > 0) { weightedTotal += ptsVal * w.pts; wSum += w.pts; }
+      if (pasVal !== null && w.pas > 0) { weightedTotal += pasVal * w.pas; wSum += w.pas; }
+
+      const rapor = wSum > 0 ? (weightedTotal / wSum) : null;
+      return { uhAvg, ptsVal, pasVal, rapor, phCount: phVals.length };
+    }
+
+    function getPredikat(n) {
+      if (n === null) return '-';
+      if (n >= 90) return 'A (Sangat Baik)';
+      if (n >= 80) return 'B (Baik)';
+      if (n >= 65) return 'C (Cukup)';
+      return 'D (Perlu Bimbingan)';
+    }
+
+    function renderRaporTab() {
+      const w = state.raporWeights || { uh: 50, pts: 25, pas: 25 };
+      document.getElementById('wUH').value = w.uh;
+      document.getElementById('wPTS').value = w.pts;
+      document.getElementById('wPAS').value = w.pas;
+      const wSum = Number(w.uh) + Number(w.pts) + Number(w.pas);
+      const wBadge = document.getElementById('raporWeightTotalBadge');
+      wBadge.textContent = `Total: ${wSum}%`;
+      wBadge.className = `text-[11px] font-bold px-2 py-1 rounded-lg ${wSum === 100 ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}`;
+
+      const scopeSel = document.getElementById('selectRaporViewScope');
+      const curScope = scopeSel.value || 'all';
+      const activeSubs = getActiveSubjects();
+      scopeSel.innerHTML = `<option value="all">Semua Mapel (Ringkasan Rapor)</option>` + activeSubs.map(sub => `<option value="${sub.id}">Rincian: ${escapeHtml(sub.name)}</option>`).join('');
+      scopeSel.value = (curScope === 'all' || activeSubs.some(s => s.id === curScope)) ? curScope : 'all';
+
+      const filterText = (document.getElementById('searchRekapStudent').value || '').toLowerCase();
+      const thead = document.getElementById('raporTableHead');
+      const tbody = document.getElementById('raporTableBody');
+      const tfoot = document.getElementById('raporTableFoot');
+
+      if (scopeSel.value === 'all') {
+        let h = `<tr>
+          <th class="sticky-col-no bg-slate-100 border border-slate-200 px-2 py-2 text-center w-[42px]">NO</th>
+          <th class="sticky-col-name bg-slate-100 border border-slate-200 px-3 py-2 text-left min-w-[170px]">NAMA SISWA</th>`;
+        activeSubs.forEach(sub => {
+          const theme = getSubjectTheme(sub.id);
+          h += `<th class="border border-slate-200 px-2 py-2 text-center min-w-[78px] ${theme.th}">
+            <div>${escapeHtml(sub.short)}</div>
+            <div class="text-[10px] font-normal opacity-80">KKTP: ${sub.kktp}</div>
+          </th>`;
+        });
+        h += `<th class="border border-slate-200 px-2 py-2 text-center bg-indigo-50 text-indigo-800">JML</th>
+              <th class="border border-slate-200 px-2 py-2 text-center bg-indigo-50 text-indigo-800">RATA RAPOR</th>
+              <th class="sticky-col-right bg-indigo-100 border border-slate-200 px-2 py-2 text-center text-indigo-900">RANK</th></tr>`;
+        thead.innerHTML = h;
+
+        const studentStats = state.students.map(st => {
+          let jml = 0, cnt = 0;
+          const mapelVals = {};
+          activeSubs.forEach(sub => {
+            const c = computeCombinedRapor(sub, st.id);
+            mapelVals[sub.id] = c;
+            if (c.rapor !== null) { jml += c.rapor; cnt++; }
+          });
+          return { st, jml, rata: cnt > 0 ? jml / cnt : 0, cnt, mapelVals };
+        });
+        const ranked = [...studentStats].filter(x => x.cnt > 0).sort((a, b) => b.jml - a.jml);
+        const rankMap = {};
+        ranked.forEach((x, idx) => { rankMap[x.st.id] = idx + 1; });
+
+        const filtered = studentStats.filter(x => x.st.name.toLowerCase().includes(filterText));
+        tbody.innerHTML = filtered.map(item => {
+          const origIdx = state.students.findIndex(x => x.id === item.st.id);
+          let row = `<tr class="hover:bg-slate-50">
+            <td class="sticky-col-no bg-white border border-slate-200 px-2 py-1.5 text-center font-semibold text-slate-500">${origIdx + 1}</td>
+            <td class="sticky-col-name bg-white border border-slate-200 px-3 py-1.5 font-semibold text-slate-800 whitespace-nowrap">${escapeHtml(item.st.name)}</td>`;
+          activeSubs.forEach(sub => {
+            const c = item.mapelVals[sub.id];
+            const cls = c.rapor === null ? 'text-slate-300' : (c.rapor < sub.kktp ? 'text-rose-600 font-bold bg-rose-50/40' : 'text-emerald-700 font-bold');
+            row += `<td class="border border-slate-200 px-2 py-1.5 text-center ${cls}">${c.rapor !== null ? Math.round(c.rapor) : '-'}</td>`;
+          });
+          row += `<td class="border border-slate-200 px-2 py-1.5 text-center font-bold text-indigo-700">${item.cnt > 0 ? Math.round(item.jml) : '-'}</td>
+                  <td class="border border-slate-200 px-2 py-1.5 text-center font-extrabold text-indigo-800">${item.cnt > 0 ? formatNilai(item.rata) : '-'}</td>
+                  <td class="sticky-col-right bg-indigo-50 border border-slate-200 px-2 py-1.5 text-center font-extrabold text-indigo-900">${rankMap[item.st.id] || '-'}</td></tr>`;
+          return row;
+        }).join('') || `<tr><td colspan="20" class="p-6 text-center text-slate-400">Belum ada data siswa.</td></tr>`;
+
+        let f = `<tr><td colspan="2" class="border border-slate-200 px-3 py-2 text-right">RATA-RATA RAPOR MAPEL</td>`;
+        activeSubs.forEach(sub => {
+          const vals = studentStats.map(x => x.mapelVals[sub.id].rapor).filter(v => v !== null);
+          const avg = vals.length ? formatNilai(vals.reduce((a, b) => a + b, 0) / vals.length) : '-';
+          f += `<td class="border border-slate-200 px-2 py-2 text-center text-indigo-700">${avg}</td>`;
+        });
+        f += `<td colspan="3" class="border border-slate-200 px-2 py-2 bg-slate-100"></td></tr>`;
+        tfoot.innerHTML = f;
+      } else {
+        // Detail view for 1 selected subject: Rata UH | PTS | PAS -> Nilai Rapor | Predikat | Ketuntasan
+        const sub = getSubject(scopeSel.value);
+        thead.innerHTML = `<tr>
+          <th class="sticky-col-no bg-slate-100 border border-slate-200 px-2 py-2 text-center w-[42px]">NO</th>
+          <th class="sticky-col-name bg-slate-100 border border-slate-200 px-3 py-2 text-left min-w-[180px]">NAMA SISWA</th>
+          <th class="border border-slate-200 px-3 py-2 text-center bg-amber-50 text-amber-900">RATA UH/PH (${w.uh}%)</th>
+          <th class="border border-slate-200 px-3 py-2 text-center bg-teal-50 text-teal-900">PTS (${w.pts}%)</th>
+          <th class="border border-slate-200 px-3 py-2 text-center bg-indigo-50 text-indigo-900">PAS (${w.pas}%)</th>
+          <th class="border border-slate-200 px-3 py-2 text-center bg-emerald-100 text-emerald-900">NILAI RAPOR</th>
+          <th class="border border-slate-200 px-3 py-2 text-center">PREDIKAT</th>
+          <th class="border border-slate-200 px-3 py-2 text-center">KETUNTASAN (KKTP ${sub.kktp})</th>
+        </tr>`;
+        const filtered = state.students.filter(st => st.name.toLowerCase().includes(filterText));
+        tbody.innerHTML = filtered.map(st => {
+          const origIdx = state.students.findIndex(x => x.id === st.id);
+          const c = computeCombinedRapor(sub, st.id);
+          const rVal = c.rapor !== null ? Math.round(c.rapor) : null;
+          const tuntas = rVal !== null && rVal >= sub.kktp;
+          return `<tr class="hover:bg-slate-50">
+            <td class="sticky-col-no bg-white border border-slate-200 px-2 py-1.5 text-center font-semibold text-slate-500">${origIdx + 1}</td>
+            <td class="sticky-col-name bg-white border border-slate-200 px-3 py-1.5 font-semibold text-slate-800 whitespace-nowrap">${escapeHtml(st.name)}</td>
+            <td class="border border-slate-200 px-3 py-1.5 text-center">${c.uhAvg !== null ? formatNilai(c.uhAvg) : '-'}</td>
+            <td class="border border-slate-200 px-3 py-1.5 text-center">${c.ptsVal !== null ? formatNilai(c.ptsVal) : '-'}</td>
+            <td class="border border-slate-200 px-3 py-1.5 text-center">${c.pasVal !== null ? formatNilai(c.pasVal) : '-'}</td>
+            <td class="border border-slate-200 px-3 py-1.5 text-center font-extrabold ${rVal === null ? 'text-slate-400' : (tuntas ? 'text-emerald-700 bg-emerald-50/60' : 'text-rose-600 bg-rose-50/50')}">${rVal !== null ? rVal : '-'}</td>
+            <td class="border border-slate-200 px-3 py-1.5 text-center text-[11px] font-semibold">${getPredikat(rVal)}</td>
+            <td class="border border-slate-200 px-3 py-1.5 text-center">${rVal === null ? '-' : (tuntas ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700">Tuntas</span>' : '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700">Perlu Bimbingan</span>')}</td>
+          </tr>`;
+        }).join('') || `<tr><td colspan="8" class="p-6 text-center text-slate-400">Belum ada data siswa.</td></tr>`;
+        tfoot.innerHTML = '';
+      }
+    }
+
     function renderRekapTab() {
-      document.getElementById('rekapTitleBadge').textContent = `${state.examType} • ${state.semester}`;
+      document.getElementById('rekapTitleBadge').textContent = `${getExamShortLabel()} • ${state.semester}`;
+      const btnA = document.getElementById('btnRekapModeAsesmen');
+      const btnR = document.getElementById('btnRekapModeRapor');
+      if (rekapSubMode === 'asesmen') {
+        btnA.className = 'px-3 py-1.5 text-xs font-bold rounded-lg bg-emerald-600 text-white shadow-sm transition-all';
+        btnR.className = 'px-3 py-1.5 text-xs font-bold rounded-lg text-slate-600 hover:text-slate-900 transition-all';
+        document.getElementById('rekapPanelAsesmen').classList.remove('hidden');
+        document.getElementById('rekapPanelRapor').classList.add('hidden');
+      } else {
+        btnR.className = 'px-3 py-1.5 text-xs font-bold rounded-lg bg-indigo-600 text-white shadow-sm transition-all';
+        btnA.className = 'px-3 py-1.5 text-xs font-bold rounded-lg text-slate-600 hover:text-slate-900 transition-all';
+        document.getElementById('rekapPanelAsesmen').classList.add('hidden');
+        document.getElementById('rekapPanelRapor').classList.remove('hidden');
+        renderRaporTab();
+        return;
+      }
       const filterText = (document.getElementById('searchRekapStudent').value || '').toLowerCase();
       const thead = document.getElementById('rekapTableHead');
       const tbody = document.getElementById('rekapTableBody');
@@ -4324,6 +4551,116 @@
 
     document.getElementById('searchTableStudent').addEventListener('input', () => renderTableMode(getSubject(), getSubjectConfig(getSubject())));
     document.getElementById('searchRekapStudent').addEventListener('input', renderRekapTab);
+    document.getElementById('btnRekapModeAsesmen').addEventListener('click', () => { rekapSubMode = 'asesmen'; renderRekapTab(); });
+    document.getElementById('btnRekapModeRapor').addEventListener('click', () => { rekapSubMode = 'rapor'; renderRekapTab(); });
+    document.getElementById('selectRaporViewScope').addEventListener('change', renderRaporTab);
+    ['wUH', 'wPTS', 'wPAS'].forEach(id => {
+      document.getElementById(id).addEventListener('change', () => {
+        if (!state.raporWeights) state.raporWeights = { uh: 50, pts: 25, pas: 25 };
+        state.raporWeights.uh = Math.max(0, Math.min(100, Number(document.getElementById('wUH').value) || 0));
+        state.raporWeights.pts = Math.max(0, Math.min(100, Number(document.getElementById('wPTS').value) || 0));
+        state.raporWeights.pas = Math.max(0, Math.min(100, Number(document.getElementById('wPAS').value) || 0));
+        saveState();
+        renderRaporTab();
+      });
+    });
+
+    document.getElementById('btnPrintRapor').addEventListener('click', () => {
+      document.getElementById('printHeader').innerHTML = `
+        <div class="font-bold text-sm uppercase">REKAP NILAI GABUNGAN (RUJUKAN NILAI RAPOR)</div>
+        <div class="font-bold text-xs">${escapeHtml(state.school.name)} • SEMESTER ${state.semester.toUpperCase()} (${escapeHtml(state.school.year)})</div>
+        <div class="text-xs mt-1">Kelas: ${escapeHtml(state.school.className)}</div>
+      `;
+      document.getElementById('printTableMount').innerHTML = document.getElementById('raporTable').outerHTML;
+      document.getElementById('printFooter').innerHTML = `
+        <div class="text-center"><div>Mengetahui,</div><div>Kepala Sekolah</div><div class="mt-12 font-bold underline">${escapeHtml(state.school.principal)}</div><div>${escapeHtml(state.school.principalNip)}</div></div>
+        <div class="text-center"><div>${escapeHtml(state.school.placeDate)}</div><div>Guru Kelas</div><div class="mt-12 font-bold underline">${escapeHtml(state.school.teacher)}</div><div>${escapeHtml(state.school.teacherNip)}</div></div>
+      `;
+      window.print();
+    });
+
+    document.getElementById('btnExportRaporExcel').addEventListener('click', () => {
+      if (typeof XLSX === 'undefined') { showToast('Library Excel belum termuat'); return; }
+      const wb = XLSX.utils.book_new();
+      const activeSubs = getActiveSubjects();
+      const w = state.raporWeights || { uh: 50, pts: 25, pas: 25 };
+      const thinB = { top: { style: 'thin', color: { rgb: 'CBD5E1' } }, bottom: { style: 'thin', color: { rgb: 'CBD5E1' } }, left: { style: 'thin', color: { rgb: 'CBD5E1' } }, right: { style: 'thin', color: { rgb: 'CBD5E1' } } };
+
+      // Sheet 1: Ringkasan Nilai Rapor Semua Mapel
+      const rRows = [
+        ['REKAP NILAI GABUNGAN (RUJUKAN NILAI RAPOR)'],
+        [`${state.school.name} • Kelas ${state.school.className} • Semester ${state.semester} (${state.school.year})`],
+        [`Bobot Penilaian: UH/PH ${w.uh}% | PTS ${w.pts}% | PAS ${w.pas}%`],
+        [],
+        ['NO', 'NAMA SISWA', ...activeSubs.map(sub => `${sub.short} (${sub.kktp})`), 'JML', 'RATA RAPOR', 'RANK']
+      ];
+      const stStats = state.students.map(st => {
+        let jml = 0, cnt = 0;
+        const vals = activeSubs.map(sub => {
+          const c = computeCombinedRapor(sub, st.id);
+          if (c.rapor !== null) { const rv = Math.round(c.rapor); jml += rv; cnt++; return rv; }
+          return '';
+        });
+        return { st, vals, jml: cnt ? jml : '', rata: cnt ? Number((jml / cnt).toFixed(1)) : '', cnt };
+      });
+      const ranked = [...stStats].filter(x => x.cnt > 0).sort((a, b) => b.jml - a.jml);
+      const rMap = {};
+      ranked.forEach((x, i) => { rMap[x.st.id] = i + 1; });
+      stStats.forEach((x, idx) => rRows.push([idx + 1, x.st.name, ...x.vals, x.jml, x.rata, rMap[x.st.id] || '']));
+
+      const wsR = XLSX.utils.aoa_to_sheet(rRows);
+      const cols = [{ wch: 4 }, { wch: 26 }];
+      activeSubs.forEach(() => cols.push({ wch: 9 }));
+      cols.push({ wch: 7 }, { wch: 10 }, { wch: 6 });
+      wsR['!cols'] = cols;
+      const totC = 2 + activeSubs.length + 3;
+      wsR['!merges'] = [{ s: { r: 0, c: 0 }, e: { r: 0, c: totC - 1 } }, { s: { r: 1, c: 0 }, e: { r: 1, c: totC - 1 } }, { s: { r: 2, c: 0 }, e: { r: 2, c: totC - 1 } }];
+      if (wsR['A1']) wsR['A1'].s = { font: { bold: true, sz: 13, color: { rgb: '1E3A8A' } } };
+      for (let c = 0; c < totC; c++) {
+        const ref = XLSX.utils.encode_cell({ r: 4, c });
+        if (wsR[ref]) wsR[ref].s = { fill: { fgColor: { rgb: c >= 2 + activeSubs.length ? 'C7D2FE' : 'DBEAFE' } }, font: { bold: true, sz: 9.5, color: { rgb: '1E3A8A' } }, alignment: { horizontal: 'center', vertical: 'center', wrapText: true }, border: thinB };
+      }
+      for (let r = 5; r < 5 + stStats.length; r++) {
+        for (let c = 0; c < totC; c++) {
+          const ref = XLSX.utils.encode_cell({ r, c });
+          if (!wsR[ref]) wsR[ref] = { t: 's', v: '' };
+          wsR[ref].s = { fill: { fgColor: { rgb: r % 2 === 1 ? 'FFFFFF' : 'F8FAFC' } }, font: { bold: c >= 2 + activeSubs.length, sz: 9.5 }, alignment: { horizontal: c === 1 ? 'left' : 'center', vertical: 'center' }, border: thinB };
+        }
+      }
+      XLSX.utils.book_append_sheet(wb, wsR, 'Rekap Nilai Rapor');
+
+      // Detail sheets per mapel (UH | PTS | PAS -> Rapor)
+      activeSubs.forEach(sub => {
+        const dRows = [
+          [`RINCIAN NILAI RAPOR — ${sub.name.toUpperCase()} (KKTP ${sub.kktp})`],
+          [`Bobot: UH/PH ${w.uh}% | PTS ${w.pts}% | PAS ${w.pas}%`],
+          [],
+          ['NO', 'NAMA SISWA', 'RATA UH/PH', 'PTS', 'PAS', 'NILAI RAPOR', 'PREDIKAT', 'KETUNTASAN']
+        ];
+        state.students.forEach((st, idx) => {
+          const c = computeCombinedRapor(sub, st.id);
+          const rv = c.rapor !== null ? Math.round(c.rapor) : '';
+          dRows.push([idx + 1, st.name, c.uhAvg !== null ? Number(c.uhAvg.toFixed(1)) : '', c.ptsVal !== null ? Number(c.ptsVal.toFixed(1)) : '', c.pasVal !== null ? Number(c.pasVal.toFixed(1)) : '', rv, getPredikat(rv === '' ? null : rv), rv === '' ? '' : (rv >= sub.kktp ? 'Tuntas' : 'Perlu Bimbingan')]);
+        });
+        const wsD = XLSX.utils.aoa_to_sheet(dRows);
+        wsD['!cols'] = [{ wch: 4 }, { wch: 26 }, { wch: 11 }, { wch: 9 }, { wch: 9 }, { wch: 12 }, { wch: 18 }, { wch: 16 }];
+        for (let c = 0; c < 8; c++) {
+          const ref = XLSX.utils.encode_cell({ r: 3, c });
+          if (wsD[ref]) wsD[ref].s = { fill: { fgColor: { rgb: 'D1FAE5' } }, font: { bold: true, sz: 9.5, color: { rgb: '064E3B' } }, alignment: { horizontal: 'center', vertical: 'center' }, border: thinB };
+        }
+        for (let r = 4; r < 4 + state.students.length; r++) {
+          for (let c = 0; c < 8; c++) {
+            const ref = XLSX.utils.encode_cell({ r, c });
+            if (!wsD[ref]) wsD[ref] = { t: 's', v: '' };
+            wsD[ref].s = { fill: { fgColor: { rgb: r % 2 === 0 ? 'FFFFFF' : 'ECFDF5' } }, font: { bold: c === 5, sz: 9.5 }, alignment: { horizontal: c === 1 ? 'left' : 'center', vertical: 'center' }, border: thinB };
+          }
+        }
+        XLSX.utils.book_append_sheet(wb, wsD, sub.short.substring(0, 31));
+      });
+
+      XLSX.writeFile(wb, `REKAP_NILAI_RAPOR_${state.semester}_${state.school.className.replace(/[^a-zA-Z0-9]/g, '')}.xlsx`);
+      showToast('File Excel Rekap Nilai Rapor berhasil diunduh!');
+    });
 
     // Add student
     document.getElementById('formAddStudent').addEventListener('submit', e => {
