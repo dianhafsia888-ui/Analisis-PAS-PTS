@@ -273,7 +273,7 @@
           <span>Atur Soal &amp; KKTP</span>
         </button>
       </div>
-      <div id="mapelPills" class="grid grid-cols-5 sm:grid-cols-10 gap-1.5"></div>
+      <div id="mapelPills" class="grid grid-cols-5 sm:grid-cols-10 gap-1"></div>
     </section>
 
     <!-- TAB 1: INPUT ANALISIS -->
@@ -1565,11 +1565,11 @@
         const filled = countFilledStudents(sub);
         const theme = getSubjectTheme(sub.id);
         return `
-          <button type="button" data-sub="${sub.id}" class="mapel-pill aspect-square sm:aspect-[5/4] rounded-xl border text-white p-1.5 flex flex-col items-center justify-center text-center gap-1 transition-all ${theme.solid} ${
-            active ? 'ring-2 ring-offset-2 ring-slate-900 dark:ring-white scale-[1.03] shadow-md opacity-100' : 'opacity-80 hover:opacity-100'
+          <button type="button" data-sub="${sub.id}" class="mapel-pill h-11 rounded-lg border text-white px-1 py-1 flex flex-col items-center justify-center text-center gap-0.5 transition-all ${theme.solid} ${
+            active ? 'ring-2 ring-offset-1 ring-slate-900 dark:ring-white scale-[1.03] shadow-md opacity-100' : 'opacity-80 hover:opacity-100'
           }">
-            <span class="text-[10px] sm:text-[11px] font-extrabold leading-tight line-clamp-2">${escapeHtml(sub.short)}</span>
-            <span class="px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-black/25 text-white">${filled}/${totalSt}</span>
+            <span class="text-[10px] font-extrabold leading-none truncate w-full">${escapeHtml(sub.short)}</span>
+            <span class="px-1 rounded text-[8px] font-bold bg-black/25 text-white leading-tight">${filled}/${totalSt}</span>
           </button>
         `;
       }).join('');
