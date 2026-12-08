@@ -1606,15 +1606,39 @@
     let syncConn = null;
     let isApplyingRemoteSync = false;
 
+    function buildLightSyncPayload() {
+      const clone = JSON.parse(JSON.stringify(state));
+      // Strip heavy base64 dataUrl from docsMeta so WebRTC packets stay fast and never truncate
+      if (clone.docsMeta) {
+        Object.keys(clone.docsMeta).forEach(ek => {
+          Object.keys(clone.docsMeta[ek] || {}).forEach(subId => {
+            const dm = clone.docsMeta[ek][subId];
+            if (dm && Array.isArray(dm.kisiMedia)) dm.kisiMedia = dm.kisiMedia.map(m => ({ id: m.id, name: m.name, isPdf: m.isPdf }));
+            if (dm && Array.isArray(dm.soalMedia)) dm.soalMedia = dm.soalMedia.map(m => ({ id: m.id, name: m.name, isPdf: m.isPdf }));
+          });
+        });
+      }
+      return clone;
+    }
+
     function saveState() {
+      state.lastUpdated = Date.now();
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {}
       if (!isApplyingRemoteSync && syncConn && syncConn.open) {
         const autoChk = document.getElementById('chkAutoSync');
-        if (autoChk && autoChk.checked) {
+        if (!autoChk || autoChk.checked) {
           try {
-            syncConn.send({ type: 'SYNC_STATE', payload: state, mode: document.getElementById('selectSyncMergeMode')?.value || 'merge', ts: Date.now() });
+            syncConn.send({
+              type: 'SYNC_STATE',
+              payload: buildLightSyncPayload(),
+              mode: document.getElementById('selectSyncMergeMode')?.value || 'merge',
+              isLiveEdit: true,
+              ts: state.lastUpdated
+            });
+            const tbTxt = document.getElementById('topbarSyncText');
+            if (tbTxt) tbTxt.textContent = 'Tersinkron • ' + new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
           } catch (e) {}
         }
       }
@@ -3255,16 +3279,50 @@
     // =========================================================================
     // 6B. TAB SINKRONISASI HP <-> LAPTOP (PeerJS P2P + Smart Merge + Offline Code)
     // =========================================================================
-    function mergeSyncedState(remote, mode) {
+    function countNonEmptyScores(stObj) {
+      let c = 0;
+      if (!stObj || !stObj.scores) return 0;
+      Object.values(stObj.scores).forEach(subs => {
+        Object.values(subs || {}).forEach(studs => {
+          Object.values(studs || {}).forEach(rec => {
+            ['pg', 'isian', 'uraian'].forEach(t => {
+              if (Array.isArray(rec[t])) {
+                rec[t].forEach(v => { if (v !== undefined && v !== null) c++; });
+              }
+            });
+          });
+        });
+      });
+      return c;
+    }
+
+    function mergeSyncedState(remote, mode, isLiveEdit = false) {
       if (!remote || !Array.isArray(remote.students) || !Array.isArray(remote.subjects)) return false;
       isApplyingRemoteSync = true;
       try {
-        if (mode === 'replace') {
-          const curTab = state.activeTab;
-          state = remote;
-          state.activeTab = curTab;
+        const keepTab = state.activeTab;
+        const keepSub = state.activeSubjectId;
+        const keepStIdx = state.activeStudentIdx;
+        const keepView = state.inputView;
+
+        if (mode === 'replace' || isLiveEdit) {
+          // Live edit or full replace: apply remote data while preserving local docsMedia dataUrls & current UI view
+          const localDocs = state.docsMeta || {};
+          state.students = remote.students;
+          state.subjects = remote.subjects;
+          state.scores = remote.scores || {};
+          state.answerKeys = remote.answerKeys || {};
+          state.kisiKisi = remote.kisiKisi || {};
+          state.remedial = remote.remedial || {};
+          if (remote.school) state.school = { ...state.school, ...remote.school };
+          if (remote.omrCalib) state.omrCalib = remote.omrCalib;
+          state.docsMeta = localDocs;
+          state.activeTab = keepTab;
+          state.activeSubjectId = keepSub;
+          state.activeStudentIdx = Math.min(keepStIdx, Math.max(0, state.students.length - 1));
+          state.inputView = keepView;
         } else {
-          // Smart Merge: keep all students (match by name/id), merge non-empty scores, answerKeys, kisiKisi, remedial, docsMeta
+          // Handshake Smart Merge: never wipe existing scores on either side!
           const existingNames = new Set(state.students.map(st => st.name.trim().toLowerCase()));
           const remoteIdToLocalId = {};
           remote.students.forEach(rst => {
@@ -3278,7 +3336,6 @@
             }
           });
 
-          // Merge scores
           if (remote.scores) {
             if (!state.scores) state.scores = {};
             Object.keys(remote.scores).forEach(ek => {
@@ -3292,10 +3349,12 @@
                   ['pg', 'isian', 'uraian'].forEach(t => {
                     if (Array.isArray(rRec[t])) {
                       rRec[t].forEach((val, idx) => {
-                        if (val !== undefined && val !== null && (lRec[t][idx] === undefined || lRec[t][idx] === null || lRec[t][idx] === 0)) {
-                          lRec[t][idx] = val;
-                        } else if (val !== undefined && val !== null && val > 0) {
-                          lRec[t][idx] = val;
+                        if (val !== undefined && val !== null) {
+                          if (lRec[t][idx] === undefined || lRec[t][idx] === null) {
+                            lRec[t][idx] = val;
+                          } else if ((remote.lastUpdated || 0) > (state.lastUpdated || 0)) {
+                            lRec[t][idx] = val;
+                          }
                         }
                       });
                     }
@@ -3306,7 +3365,6 @@
             });
           }
 
-          // Merge answerKeys & kisiKisi
           if (remote.answerKeys) {
             if (!state.answerKeys) state.answerKeys = {};
             Object.keys(remote.answerKeys).forEach(ek => {
@@ -3319,7 +3377,15 @@
               state.kisiKisi[ek] = { ...(state.kisiKisi[ek] || {}), ...remote.kisiKisi[ek] };
             });
           }
-          if (remote.school) state.school = { ...state.school, ...remote.school };
+          if (remote.remedial) {
+            if (!state.remedial) state.remedial = {};
+            Object.keys(remote.remedial).forEach(ek => {
+              state.remedial[ek] = { ...(state.remedial[ek] || {}), ...remote.remedial[ek] };
+            });
+          }
+          if (remote.school && (remote.lastUpdated || 0) > (state.lastUpdated || 0)) {
+            state.school = { ...state.school, ...remote.school };
+          }
         }
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {
@@ -3405,14 +3471,20 @@
     }
 
     function attachSyncConnHandlers(conn) {
+      if (syncConn && syncConn !== conn) {
+        try { syncConn.close(); } catch (e) {}
+      }
       syncConn = conn;
       clearTimeout(syncReconnectTimer);
+
       conn.on('open', () => {
+        if (syncConn !== conn) return;
         updateSyncUiStatus('connected', 'Laptop & HP tersambung! Data otomatis tersimpan di kedua perangkat.');
-        // Auto-sync immediately upon connection / reconnect so offline/refresh edits merge cleanly!
+        // On initial connect: only push if local actually has data, and always request peer's data to merge safely!
         try {
-          const mode = document.getElementById('selectSyncMergeMode')?.value || 'merge';
-          conn.send({ type: 'SYNC_STATE', payload: state, mode, ts: Date.now(), silent: true });
+          if (countNonEmptyScores(state) > 0) {
+            conn.send({ type: 'SYNC_STATE', payload: buildLightSyncPayload(), mode: 'merge', isLiveEdit: false, ts: state.lastUpdated || Date.now(), silent: true });
+          }
           conn.send({ type: 'REQUEST_STATE' });
         } catch (e) {}
         clearInterval(syncKeepaliveTimer);
@@ -3420,29 +3492,34 @@
           if (syncConn && syncConn.open) {
             try { syncConn.send({ type: 'PING' }); } catch (e) {}
           }
-        }, 15000);
-        showToast('Perangkat tersambung & data tersinkron!');
+        }, 12000);
+        showToast('Perangkat tersambung & siap sinkron otomatis!');
       });
+
       conn.on('data', msg => {
-        if (!msg || !msg.type) return;
+        if (syncConn !== conn || !msg || !msg.type) return;
         if (msg.type === 'PING') { try { conn.send({ type: 'PONG' }); } catch (e) {} return; }
         if (msg.type === 'PONG') return;
         if (msg.type === 'SYNC_STATE') {
           const mode = msg.mode || (document.getElementById('selectSyncMergeMode')?.value || 'merge');
-          if (mergeSyncedState(msg.payload, mode)) {
+          if (mergeSyncedState(msg.payload, mode, Boolean(msg.isLiveEdit))) {
             renderAll();
-            const nowStr = new Date().toLocaleTimeString('id-ID');
+            const nowStr = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
             const info = document.getElementById('syncLastInfo');
             if (info) info.textContent = `Riwayat sinkronisasi: Tersimpan otomatis dari perangkat lawan pukul ${nowStr}.`;
-            if (!msg.silent) showToast('Data otomatis tersimpan dari perangkat lawan!');
+            const tbTxt = document.getElementById('topbarSyncText');
+            if (tbTxt) tbTxt.textContent = 'Tersinkron • ' + nowStr.slice(0, 5);
+            if (!msg.silent && !msg.isLiveEdit) showToast('Data berhasil disinkronkan!');
           }
         } else if (msg.type === 'REQUEST_STATE') {
           try {
-            conn.send({ type: 'SYNC_STATE', payload: state, mode: document.getElementById('selectSyncMergeMode')?.value || 'merge', ts: Date.now(), silent: true });
+            conn.send({ type: 'SYNC_STATE', payload: buildLightSyncPayload(), mode: 'merge', isLiveEdit: false, ts: state.lastUpdated || Date.now(), silent: true });
           } catch (e) {}
         }
       });
+
       conn.on('close', () => {
+        if (syncConn !== conn) return; // Ignore close event from older replaced connection!
         syncConn = null;
         clearInterval(syncKeepaliveTimer);
         if (getSavedSyncPair()) {
@@ -3452,7 +3529,9 @@
           updateSyncUiStatus('disconnected', 'Sambungan diputus.');
         }
       });
+
       conn.on('error', () => {
+        if (syncConn !== conn) return;
         if (getSavedSyncPair()) scheduleAutoReconnect();
       });
     }
@@ -4835,7 +4914,7 @@
     document.getElementById('btnPushSyncNow').addEventListener('click', () => {
       if (!syncConn || !syncConn.open) return;
       const mode = document.getElementById('selectSyncMergeMode').value;
-      syncConn.send({ type: 'SYNC_STATE', payload: state, mode, ts: Date.now() });
+      syncConn.send({ type: 'SYNC_STATE', payload: buildLightSyncPayload(), mode, isLiveEdit: mode === 'replace', ts: Date.now() });
       const nowStr = new Date().toLocaleTimeString('id-ID');
       document.getElementById('syncLastInfo').textContent = `Riwayat sinkronisasi: Mengirim data ke perangkat lawan pukul ${nowStr}.`;
       showToast('Seluruh data berhasil dikirim!');
