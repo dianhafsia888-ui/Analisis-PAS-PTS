@@ -145,15 +145,15 @@
         <div class="text-[10px] font-bold uppercase tracking-wider text-blue-200/70 px-2 pb-1">Menu Utama</div>
         <button data-tab="dashboard" class="nav-tab w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-xs font-semibold transition-all text-left">
           <span class="nav-icon w-6 h-6 rounded-md flex items-center justify-center shrink-0"><i data-lucide="layout-dashboard" class="w-4 h-4"></i></span>
-          <span>Dashboard Utama</span>
-        </button>
-        <button data-tab="input" class="nav-tab w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-xs font-semibold transition-all text-left">
-          <span class="nav-icon w-6 h-6 rounded-md flex items-center justify-center shrink-0"><i data-lucide="edit-3" class="w-4 h-4"></i></span>
-          <span>Input Analisis</span>
+          <span>Dashboard</span>
         </button>
         <button data-tab="scan" class="nav-tab w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-xs font-semibold transition-all text-left">
           <span class="nav-icon w-6 h-6 rounded-md flex items-center justify-center shrink-0"><i data-lucide="scan-line" class="w-4 h-4"></i></span>
           <span>Scan LJK</span>
+        </button>
+        <button data-tab="input" class="nav-tab w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-xs font-semibold transition-all text-left">
+          <span class="nav-icon w-6 h-6 rounded-md flex items-center justify-center shrink-0"><i data-lucide="edit-3" class="w-4 h-4"></i></span>
+          <span>Input Analisis</span>
         </button>
         <button data-tab="statistik" class="nav-tab w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-xs font-semibold transition-all text-left">
           <span class="nav-icon w-6 h-6 rounded-md flex items-center justify-center shrink-0"><i data-lucide="bar-chart-3" class="w-4 h-4"></i></span>
@@ -171,13 +171,9 @@
           <span class="nav-icon w-6 h-6 rounded-md flex items-center justify-center shrink-0"><i data-lucide="printer" class="w-4 h-4"></i></span>
           <span>Ekspor &amp; Cetak</span>
         </button>
-        <button data-tab="sinkron" class="nav-tab w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-xs font-semibold transition-all text-left">
-          <span class="nav-icon w-6 h-6 rounded-md flex items-center justify-center shrink-0"><i data-lucide="refresh-cw" class="w-4 h-4"></i></span>
-          <span>Sinkron HP &harr; Laptop</span>
-        </button>
         <button data-tab="siswa" class="nav-tab w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-xs font-semibold transition-all text-left">
-          <span class="nav-icon w-6 h-6 rounded-md flex items-center justify-center shrink-0"><i data-lucide="users" class="w-4 h-4"></i></span>
-          <span>Data Siswa &amp; Atur</span>
+          <span class="nav-icon w-6 h-6 rounded-md flex items-center justify-center shrink-0"><i data-lucide="settings" class="w-4 h-4"></i></span>
+          <span>Pengaturan</span>
         </button>
       </nav>
 
@@ -942,9 +938,20 @@
           <h2 class="text-base sm:text-lg font-bold text-slate-900">Rekap Nilai Asli Semua Mapel (<span id="rekapTitleBadge">PAS • Genap</span>)</h2>
           <p class="text-xs text-slate-500">Nilai otomatis diambil dari hasil analisis tiap mapel. Angka merah menandakan di bawah KKTP.</p>
         </div>
-        <div class="relative">
-          <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5"></i>
-          <input id="searchRekapStudent" type="text" placeholder="Cari nama siswa..." class="pl-8 pr-3 py-1.5 text-xs border border-slate-200 rounded-lg bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btnBackupJsonRekap" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>Backup JSON</span>
+          </button>
+          <label class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-semibold cursor-pointer">
+            <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+            <span>Impor JSON</span>
+            <input id="inputRestoreJsonRekap" type="file" accept=".json" class="hidden" />
+          </label>
+          <div class="relative">
+            <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5"></i>
+            <input id="searchRekapStudent" type="text" placeholder="Cari nama siswa..." class="pl-8 pr-3 py-1.5 text-xs border border-slate-200 rounded-lg bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
         </div>
       </div>
 
@@ -1081,8 +1088,110 @@
       </div>
     </section>
 
-    <!-- TAB 3C: SINKRONISASI HP <-> LAPTOP -->
-    <section id="tab-sinkron" class="hidden space-y-4 no-print">
+    <!-- TAB 4: PENGATURAN (Minimalis & Fungsional: Data Siswa | Sinkron HP-Laptop | Sekolah & Cadangan) -->
+    <section id="tab-siswa" class="hidden space-y-3 no-print">
+      <!-- Minimalist Sub-Tab Bar -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-1.5 shadow-sm inline-flex flex-wrap gap-1">
+        <button type="button" data-settab="data" class="set-subtab px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all">
+          <i data-lucide="users" class="w-3.5 h-3.5"></i>
+          <span>Data Siswa</span>
+        </button>
+        <button type="button" data-settab="sinkron" class="set-subtab px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all">
+          <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+          <span>Sinkron HP &harr; Laptop</span>
+        </button>
+        <button type="button" data-settab="sekolah" class="set-subtab px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all">
+          <i data-lucide="building-2" class="w-3.5 h-3.5"></i>
+          <span>Sekolah &amp; Cadangan</span>
+        </button>
+      </div>
+
+      <!-- Sub-tab 1: Data Siswa -->
+      <div id="setPanel-data" class="space-y-3">
+        <!-- Master Data Siswa -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">Daftar Siswa (Otomatis ke Semua Mapel)</h2>
+              <p class="text-xs text-slate-500">Tambah, ubah, atau tempel daftar nama siswa sekali saja—langsung muncul di semua mapel PAS &amp; PTS.</p>
+            </div>
+            <span id="totalStudentsBadge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700">29 Siswa</span>
+          </div>
+
+          <!-- Add single student -->
+          <form id="formAddStudent" class="flex gap-2">
+            <input id="inputNewStudent" type="text" placeholder="Ketik nama lengkap siswa baru..." class="flex-1 text-sm border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500" required />
+            <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shrink-0">
+              + Tambah
+            </button>
+          </form>
+
+          <!-- Import Massal (File Excel/CSV + Template) & Tempel Daftar -->
+          <div class="bg-indigo-50/60 rounded-xl p-3.5 border border-indigo-200 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-xs font-bold text-indigo-950 flex items-center gap-1.5">
+                  <i data-lucide="file-up" class="w-4 h-4 text-indigo-600"></i>
+                  <span>Impor Data Siswa Secara Massal</span>
+                </h3>
+                <p class="text-[11px] text-slate-600 mt-0.5">Unggah file Excel (<code class="bg-white px-1 rounded">.xlsx</code>/<code class="bg-white px-1 rounded">.csv</code>) sesuai template—otomatis masuk ke semua mapel.</p>
+              </div>
+              <button id="btnDownloadStudentTemplate" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-semibold shadow-sm shrink-0">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                <span>Unduh Template</span>
+              </button>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="selectImportMode" class="text-xs font-semibold bg-white border border-slate-200 rounded-lg px-2.5 py-2 text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="append">Tambahkan ke daftar</option>
+                <option value="replace">Ganti seluruh daftar</option>
+              </select>
+              <label class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold cursor-pointer shadow-sm transition-colors">
+                <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                <span>Pilih File Excel / CSV</span>
+                <input id="inputImportStudents" type="file" accept=".xlsx,.xls,.csv" class="hidden" />
+              </label>
+            </div>
+          </div>
+
+          <!-- Bulk paste -->
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 space-y-2">
+            <div class="flex items-center justify-between">
+              <label for="bulkStudentsText" class="text-xs font-bold text-slate-700">Atau Tempel Daftar Nama (1 nama per baris)</label>
+              <button id="btnToggleBulk" type="button" class="text-xs font-semibold text-indigo-600 hover:underline">Buka / Tutup</button>
+            </div>
+            <div id="bulkBox" class="hidden space-y-2">
+              <textarea id="bulkStudentsText" rows="5" placeholder="Contoh:&#10;ADELLIA&#10;AFZAHDAN AXELO PRADANA&#10;ALFIZA ANGGUN TRIANA" class="w-full text-xs border border-slate-200 rounded-xl p-2.5 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+              <div class="flex flex-wrap gap-2">
+                <button id="btnBulkAppend" type="button" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold">Tambahkan ke Daftar</button>
+                <button id="btnBulkReplace" type="button" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold">Ganti Semua Daftar</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Multi-select bulk delete bar -->
+          <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl">
+            <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer select-none">
+              <input id="chkSelectAllStudents" type="checkbox" class="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+              <span>Pilih Semua</span>
+            </label>
+            <div class="flex items-center gap-2">
+              <span id="selectedStudentsCount" class="text-xs font-semibold text-slate-500">0 dipilih</span>
+              <button id="btnDeleteSelectedStudents" type="button" disabled class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-200 text-slate-400 cursor-not-allowed transition-colors">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                <span>Hapus Terpilih</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Student list -->
+          <div class="max-h-80 overflow-y-auto border border-slate-200 rounded-xl divide-y divide-slate-100" id="studentManagerList"></div>
+        </div>
+
+      </div>
+
+      <!-- Sub-tab 2: Sinkron HP <-> Laptop -->
+      <div id="setPanel-sinkron" class="hidden space-y-3">
       <!-- Status Bar -->
       <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
@@ -1194,91 +1303,35 @@
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- TAB 4: DATA SISWA & PENGATURAN -->
-    <section id="tab-siswa" class="hidden space-y-4">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <!-- Master Data Siswa -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-4">
-          <div class="flex items-center justify-between">
-            <div>
-              <h2 class="text-base font-bold text-slate-900">Daftar Siswa (Otomatis ke Semua Mapel)</h2>
-              <p class="text-xs text-slate-500">Tambah, ubah, atau tempel daftar nama siswa sekali saja—langsung muncul di semua mapel PAS &amp; PTS.</p>
-            </div>
-            <span id="totalStudentsBadge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700">29 Siswa</span>
+      <!-- Kartu Backup & Impor JSON -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0">
+            <i data-lucide="database-backup" class="w-5 h-5"></i>
           </div>
-
-          <!-- Add single student -->
-          <form id="formAddStudent" class="flex gap-2">
-            <input id="inputNewStudent" type="text" placeholder="Ketik nama lengkap siswa baru..." class="flex-1 text-sm border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500" required />
-            <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shrink-0">
-              + Tambah
-            </button>
-          </form>
-
-          <!-- Import Massal (File Excel/CSV + Template) & Tempel Daftar -->
-          <div class="bg-indigo-50/60 rounded-xl p-3.5 border border-indigo-200 space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h3 class="text-xs font-bold text-indigo-950 flex items-center gap-1.5">
-                  <i data-lucide="file-up" class="w-4 h-4 text-indigo-600"></i>
-                  <span>Impor Data Siswa Secara Massal</span>
-                </h3>
-                <p class="text-[11px] text-slate-600 mt-0.5">Unggah file Excel (<code class="bg-white px-1 rounded">.xlsx</code>/<code class="bg-white px-1 rounded">.csv</code>) sesuai template—otomatis masuk ke semua mapel.</p>
-              </div>
-              <button id="btnDownloadStudentTemplate" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-semibold shadow-sm shrink-0">
-                <i data-lucide="download" class="w-3.5 h-3.5"></i>
-                <span>Unduh Template</span>
-              </button>
-            </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <select id="selectImportMode" class="text-xs font-semibold bg-white border border-slate-200 rounded-lg px-2.5 py-2 text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                <option value="append">Tambahkan ke daftar</option>
-                <option value="replace">Ganti seluruh daftar</option>
-              </select>
-              <label class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold cursor-pointer shadow-sm transition-colors">
-                <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-                <span>Pilih File Excel / CSV</span>
-                <input id="inputImportStudents" type="file" accept=".xlsx,.xls,.csv" class="hidden" />
-              </label>
-            </div>
+          <div>
+            <h3 class="text-sm font-bold text-slate-900">Backup &amp; Impor Data (.json)</h3>
+            <p class="text-xs text-slate-500">Simpan cadangan seluruh data siswa, nilai PAS/PTS, kunci jawaban &amp; kisi-kisi ke file JSON atau pulihkan kapan saja.</p>
           </div>
-
-          <!-- Bulk paste -->
-          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 space-y-2">
-            <div class="flex items-center justify-between">
-              <label for="bulkStudentsText" class="text-xs font-bold text-slate-700">Atau Tempel Daftar Nama (1 nama per baris)</label>
-              <button id="btnToggleBulk" type="button" class="text-xs font-semibold text-indigo-600 hover:underline">Buka / Tutup</button>
-            </div>
-            <div id="bulkBox" class="hidden space-y-2">
-              <textarea id="bulkStudentsText" rows="5" placeholder="Contoh:&#10;ADELLIA&#10;AFZAHDAN AXELO PRADANA&#10;ALFIZA ANGGUN TRIANA" class="w-full text-xs border border-slate-200 rounded-xl p-2.5 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
-              <div class="flex flex-wrap gap-2">
-                <button id="btnBulkAppend" type="button" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold">Tambahkan ke Daftar</button>
-                <button id="btnBulkReplace" type="button" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold">Ganti Semua Daftar</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Multi-select bulk delete bar -->
-          <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl">
-            <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer select-none">
-              <input id="chkSelectAllStudents" type="checkbox" class="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
-              <span>Pilih Semua</span>
-            </label>
-            <div class="flex items-center gap-2">
-              <span id="selectedStudentsCount" class="text-xs font-semibold text-slate-500">0 dipilih</span>
-              <button id="btnDeleteSelectedStudents" type="button" disabled class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-200 text-slate-400 cursor-not-allowed transition-colors">
-                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                <span>Hapus Terpilih</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Student list -->
-          <div class="max-h-80 overflow-y-auto border border-slate-200 rounded-xl divide-y divide-slate-100" id="studentManagerList"></div>
         </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btnBackupJsonEkspor" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold shadow-sm">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>Backup JSON</span>
+          </button>
+          <label class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm cursor-pointer">
+            <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+            <span>Impor JSON</span>
+            <input id="inputRestoreJsonEkspor" type="file" accept=".json" class="hidden" />
+          </label>
+        </div>
+      </div>
+      </div>
 
+      <!-- Sub-tab 3: Sekolah & Cadangan -->
+      <div id="setPanel-sekolah" class="hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <!-- Identitas Sekolah, Atur Mapel, Backup & Demo -->
         <div class="space-y-4">
           <!-- Identitas -->
@@ -1352,6 +1405,7 @@
               </button>
             </div>
           </div>
+        </div>
         </div>
       </div>
     </section>
@@ -1572,6 +1626,7 @@
 
     let state = loadState();
     let selectedStudentIds = new Set();
+    let activeSettingsSubtab = 'data';
     let chartDist = null;
     let chartButir = null;
     let confirmCallback = null;
@@ -1779,7 +1834,7 @@
       rekap:     { title: 'Rekap Semua Mapel',       topbar: 'bg-emerald-600 border-emerald-700', sidebar: 'bg-emerald-600', active: 'bg-white text-emerald-800 shadow-sm', iconActive: 'bg-emerald-100 text-emerald-700', idle: 'text-white/85 hover:bg-white/15 hover:text-white', iconIdle: 'bg-white/15 text-white' },
       ekspor:    { title: 'Ekspor Excel & Cetak',    topbar: 'bg-cyan-600 border-cyan-700',       sidebar: 'bg-cyan-600',    active: 'bg-white text-cyan-800 shadow-sm',    iconActive: 'bg-cyan-100 text-cyan-700',    idle: 'text-white/85 hover:bg-white/15 hover:text-white', iconIdle: 'bg-white/15 text-white' },
       sinkron:   { title: 'Sinkron HP & Laptop',     topbar: 'bg-teal-600 border-teal-700',       sidebar: 'bg-teal-600',    active: 'bg-white text-teal-800 shadow-sm',    iconActive: 'bg-teal-100 text-teal-700',    idle: 'text-white/85 hover:bg-white/15 hover:text-white', iconIdle: 'bg-white/15 text-white' },
-      siswa:     { title: 'Data Siswa & Pengaturan', topbar: 'bg-purple-600 border-purple-700',   sidebar: 'bg-purple-600',  active: 'bg-white text-purple-800 shadow-sm',  iconActive: 'bg-purple-100 text-purple-700',  idle: 'text-white/85 hover:bg-white/15 hover:text-white', iconIdle: 'bg-white/15 text-white' }
+      siswa:     { title: 'Pengaturan', topbar: 'bg-purple-600 border-purple-700',   sidebar: 'bg-purple-600',  active: 'bg-white text-purple-800 shadow-sm',  iconActive: 'bg-purple-100 text-purple-700',  idle: 'text-white/85 hover:bg-white/15 hover:text-white', iconIdle: 'bg-white/15 text-white' }
     };
 
     function renderAll() {
@@ -1834,10 +1889,14 @@
           iconSpan.className = `nav-icon w-6 h-6 rounded-md flex items-center justify-center shrink-0 ${isActive ? mc.iconActive : mc.iconIdle}`;
         }
       });
-      ['dashboard', 'input', 'scan', 'statistik', 'remedial', 'rekap', 'ekspor', 'sinkron', 'siswa'].forEach(t => {
+      if (state.activeTab === 'sinkron') {
+        state.activeTab = 'siswa';
+        activeSettingsSubtab = 'sinkron';
+      }
+      ['dashboard', 'input', 'scan', 'statistik', 'remedial', 'rekap', 'ekspor', 'siswa'].forEach(t => {
         document.getElementById('tab-' + t).classList.toggle('hidden', state.activeTab !== t);
       });
-      document.getElementById('mapelBar').classList.toggle('hidden', state.activeTab === 'dashboard' || state.activeTab === 'rekap' || state.activeTab === 'ekspor' || state.activeTab === 'sinkron' || state.activeTab === 'siswa');
+      document.getElementById('mapelBar').classList.toggle('hidden', state.activeTab === 'dashboard' || state.activeTab === 'rekap' || state.activeTab === 'ekspor' || state.activeTab === 'siswa');
     }
 
     function renderDashboardTab() {
@@ -3662,7 +3721,21 @@
       if (typeof lucide !== 'undefined') lucide.createIcons();
     }
 
+    function renderSettingsSubtabs() {
+      document.querySelectorAll('.set-subtab').forEach(btn => {
+        const isAct = btn.dataset.settab === activeSettingsSubtab;
+        btn.className = `set-subtab px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all ${
+          isAct ? 'bg-purple-600 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'
+        }`;
+      });
+      ['data', 'sinkron', 'sekolah'].forEach(k => {
+        document.getElementById('setPanel-' + k).classList.toggle('hidden', activeSettingsSubtab !== k);
+      });
+    }
+
     function renderSiswaTab() {
+      renderSettingsSubtabs();
+      renderSinkronTab();
       document.getElementById('totalStudentsBadge').textContent = `${state.students.length} Siswa`;
       const list = document.getElementById('studentManagerList');
       if (state.students.length === 0) {
@@ -4144,6 +4217,9 @@
     document.querySelectorAll('.nav-tab').forEach(btn => {
       btn.addEventListener('click', () => { state.activeTab = btn.dataset.tab; saveState(); closeMobileSidebar(); renderAll(); });
     });
+    document.querySelectorAll('.set-subtab').forEach(btn => {
+      btn.addEventListener('click', () => { activeSettingsSubtab = btn.dataset.settab; renderSettingsSubtabs(); });
+    });
 
     document.getElementById('btnViewCard').addEventListener('click', () => { state.inputView = 'card'; saveState(); renderInputTab(); });
     document.getElementById('btnViewTable').addEventListener('click', () => { state.inputView = 'table'; saveState(); renderInputTab(); });
@@ -4445,6 +4521,36 @@
     });
 
     // Backup / Restore / Demo / Reset
+    function triggerJsonBackup() {
+      document.getElementById('btnDownloadJson').click();
+    }
+    function handleJsonRestoreInput(fileInput) {
+      const file = fileInput.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (parsed && Array.isArray(parsed.students) && Array.isArray(parsed.subjects)) {
+            state = parsed;
+            saveState();
+            renderAll();
+            showToast('Data JSON berhasil diimpor & dipulihkan');
+          } else {
+            showToast('Format file cadangan JSON tidak valid');
+          }
+        } catch (err) {
+          showToast('Gagal membaca file JSON');
+        }
+      };
+      reader.readAsText(file);
+      fileInput.value = '';
+    }
+    document.getElementById('btnBackupJsonRekap').addEventListener('click', triggerJsonBackup);
+    document.getElementById('inputRestoreJsonRekap').addEventListener('change', e => handleJsonRestoreInput(e.target));
+    document.getElementById('btnBackupJsonEkspor').addEventListener('click', triggerJsonBackup);
+    document.getElementById('inputRestoreJsonEkspor').addEventListener('change', e => handleJsonRestoreInput(e.target));
+
     document.getElementById('btnDownloadJson').addEventListener('click', () => {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
@@ -4722,35 +4828,142 @@
       const sub = getSubject();
       const cfg = getSubjectConfig(sub);
       const kisi = getKisiMap(sub.id);
+      const docs = getDocsMeta(sub.id);
+      const remRule = docs.remRule || 'kktp';
       const qList = buildQuestionList(cfg);
       const graded = state.students.map(st => ({ st, res: computeStudentResult(sub, st.id) })).filter(x => x.res.filled);
-      const remRows = [['NO', 'NAMA SISWA', 'NILAI ASLI', 'SOAL SALAH', 'MATERI REMEDIAL', 'BENTUK REMEDIAL', 'NILAI REMEDIAL', 'NILAI AKHIR']];
-      graded.filter(x => x.res.nilai < sub.kktp).forEach((item, idx) => {
+      const examLabel = state.examType === 'PAS' ? 'PAS / ASAS' : 'PTS / ASTS';
+      const thinB = {
+        top: { style: 'thin', color: { rgb: 'CBD5E1' } },
+        bottom: { style: 'thin', color: { rgb: 'CBD5E1' } },
+        left: { style: 'thin', color: { rgb: 'CBD5E1' } },
+        right: { style: 'thin', color: { rgb: 'CBD5E1' } }
+      };
+
+      // --- SHEET 1: REMEDIAL ---
+      const remRows = [
+        ['PROGRAM PELAKSANAAN REMEDIAL SISWA'],
+        [`${state.school.name} • Kelas ${state.school.className} • ${examLabel} Semester ${state.semester} (${state.school.year})`],
+        [`Mata Pelajaran: ${sub.name} | KKTP: ${sub.kktp} | Tanggal Pelaksanaan: ${docs.remDate || '-'}`],
+        [],
+        ['NO', 'NAMA SISWA', 'NILAI ASLI', 'KELOMPOK', 'SOAL SALAH', 'MATERI / TP REMEDIAL', 'BENTUK REMEDIAL', 'NILAI REM.', 'NILAI AKHIR', 'KET.']
+      ];
+      const remItems = graded.filter(x => x.res.nilai < sub.kktp).sort((a, b) => a.res.nilai - b.res.nilai);
+      remItems.forEach((item, idx) => {
         const rec = getStudentScoreRecord(sub.id, item.st.id);
         const rData = getRemedialRec(sub.id, item.st.id);
         const wrong = [], mats = new Set();
         qList.forEach(q => {
           if (Number(rec[q.type][q.idx] || 0) < q.max) {
             wrong.push(q.label);
-            if (kisi[q.key] && (kisi[q.key].materi || kisi[q.key].tp)) mats.add(kisi[q.key].materi || kisi[q.key].tp);
+            if (kisi[q.key] && (kisi[q.key].materi || kisi[q.key].tp)) mats.add(kisi[q.key].tp || kisi[q.key].materi);
           }
         });
         const rScore = rData.score !== null && rData.score !== '' ? Number(rData.score) : '';
-        const finalS = rScore !== '' ? (rScore >= sub.kktp ? sub.kktp : Math.max(item.res.nilai, rScore)) : item.res.nilai;
-        remRows.push([idx + 1, item.st.name, Number(item.res.nilai.toFixed(2)), wrong.join(', '), Array.from(mats).join('; '), rData.method, rScore, Number(finalS.toFixed(2))]);
+        const finalS = computeFinalRemedialScore(item.res.nilai, rScore, sub.kktp, remRule);
+        const kel = item.res.nilai < (sub.kktp - 15) ? 'Kel. A (Intensif)' : 'Kel. B (Mandiri)';
+        const ket = finalS >= sub.kktp ? 'Tuntas' : 'Belum Tuntas';
+        remRows.push([idx + 1, item.st.name, Number(item.res.nilai.toFixed(1)), kel, wrong.join(', '), Array.from(mats).join('; ') || '-', rData.method, rScore, Number(finalS.toFixed(1)), ket]);
       });
+      if (!remItems.length) remRows.push(['-', 'Semua siswa yang dinilai sudah tuntas (>= KKTP)', '', '', '', '', '', '', '', 'Tuntas']);
+      remRows.push([]);
+      remRows.push(['', 'Mengetahui,', '', '', '', '', '', state.school.placeDate]);
+      remRows.push(['', 'Kepala Sekolah', '', '', '', '', '', 'Guru Kelas']);
+      remRows.push([]);
+      remRows.push([]);
+      remRows.push(['', state.school.principal, '', '', '', '', '', state.school.teacher]);
+      remRows.push(['', state.school.principalNip, '', '', '', '', '', state.school.teacherNip]);
 
-      const pengRows = [['NO', 'NAMA SISWA', 'NILAI ASLI', 'BENTUK PENGAYAAN', 'MATERI / CATATAN']];
-      graded.filter(x => x.res.nilai >= sub.kktp).forEach((item, idx) => {
+      const wsRem = XLSX.utils.aoa_to_sheet(remRows);
+      wsRem['!cols'] = [{ wch: 4 }, { wch: 26 }, { wch: 10 }, { wch: 16 }, { wch: 24 }, { wch: 32 }, { wch: 20 }, { wch: 10 }, { wch: 11 }, { wch: 12 }];
+      wsRem['!merges'] = [
+        { s: { r: 0, c: 0 }, e: { r: 0, c: 9 } },
+        { s: { r: 1, c: 0 }, e: { r: 1, c: 9 } },
+        { s: { r: 2, c: 0 }, e: { r: 2, c: 9 } }
+      ];
+      if (wsRem['A1']) wsRem['A1'].s = { font: { bold: true, sz: 13, color: { rgb: '881337' } } };
+      if (wsRem['A2']) wsRem['A2'].s = { font: { bold: true, sz: 10.5, color: { rgb: '334155' } } };
+      if (wsRem['A3']) wsRem['A3'].s = { font: { bold: true, sz: 10, color: { rgb: '475569' } } };
+      for (let c = 0; c < 10; c++) {
+        const ref = XLSX.utils.encode_cell({ r: 4, c });
+        if (wsRem[ref]) wsRem[ref].s = { fill: { fgColor: { rgb: 'FFE4E6' } }, font: { bold: true, sz: 9.5, color: { rgb: '881337' } }, alignment: { horizontal: 'center', vertical: 'center', wrapText: true }, border: thinB };
+      }
+      const remRowCount = Math.max(1, remItems.length);
+      for (let r = 5; r < 5 + remRowCount; r++) {
+        const isEven = (r - 5) % 2 === 1;
+        for (let c = 0; c < 10; c++) {
+          const ref = XLSX.utils.encode_cell({ r, c });
+          if (!wsRem[ref]) wsRem[ref] = { t: 's', v: '' };
+          let bg = isEven ? 'FFF1F2' : 'FFFFFF';
+          let fg = '0F172A';
+          if (c === 9 && wsRem[ref].v === 'Tuntas') { bg = 'D1FAE5'; fg = '065F46'; }
+          else if (c === 9 && wsRem[ref].v === 'Belum Tuntas') { bg = 'FECDD3'; fg = '9F1239'; }
+          wsRem[ref].s = {
+            fill: { fgColor: { rgb: bg } },
+            font: { bold: c === 8 || c === 9, sz: 9.5, color: { rgb: fg } },
+            alignment: { horizontal: (c === 1 || c === 4 || c === 5) ? 'left' : 'center', vertical: 'center', wrapText: true },
+            border: thinB
+          };
+        }
+      }
+
+      // --- SHEET 2: PENGAYAAN ---
+      const pengRows = [
+        ['PROGRAM PELAKSANAAN PENGAYAAN SISWA'],
+        [`${state.school.name} • Kelas ${state.school.className} • ${examLabel} Semester ${state.semester} (${state.school.year})`],
+        [`Mata Pelajaran: ${sub.name} | KKTP: ${sub.kktp} | Tanggal Pelaksanaan: ${docs.remDate || '-'}`],
+        [],
+        ['NO', 'NAMA SISWA', 'NILAI ASLI', 'PREDIKAT', 'BENTUK PENGAYAAN', 'MATERI / CATATAN PENGAYAAN']
+      ];
+      const pengItems = graded.filter(x => x.res.nilai >= sub.kktp).sort((a, b) => b.res.nilai - a.res.nilai);
+      pengItems.forEach((item, idx) => {
         const rData = getRemedialRec(sub.id, item.st.id);
-        pengRows.push([idx + 1, item.st.name, Number(item.res.nilai.toFixed(2)), rData.enrichMethod, rData.enrichNote || getDocsMeta(sub.id).pengayaanTopic || '']);
+        const pred = item.res.nilai >= 85 ? 'Sangat Baik' : 'Baik';
+        pengRows.push([idx + 1, item.st.name, Number(item.res.nilai.toFixed(1)), pred, rData.enrichMethod, rData.enrichNote || docs.pengayaanTopic || '-']);
       });
+      if (!pengItems.length) pengRows.push(['-', 'Belum ada siswa yang mencapai KKTP', '', '', '', '']);
+      pengRows.push([]);
+      pengRows.push(['', 'Mengetahui,', '', '', '', state.school.placeDate]);
+      pengRows.push(['', 'Kepala Sekolah', '', '', '', 'Guru Kelas']);
+      pengRows.push([]);
+      pengRows.push([]);
+      pengRows.push(['', state.school.principal, '', '', '', state.school.teacher]);
+      pengRows.push(['', state.school.principalNip, '', '', '', state.school.teacherNip]);
+
+      const wsPeng = XLSX.utils.aoa_to_sheet(pengRows);
+      wsPeng['!cols'] = [{ wch: 4 }, { wch: 28 }, { wch: 11 }, { wch: 14 }, { wch: 24 }, { wch: 38 }];
+      wsPeng['!merges'] = [
+        { s: { r: 0, c: 0 }, e: { r: 0, c: 5 } },
+        { s: { r: 1, c: 0 }, e: { r: 1, c: 5 } },
+        { s: { r: 2, c: 0 }, e: { r: 2, c: 5 } }
+      ];
+      if (wsPeng['A1']) wsPeng['A1'].s = { font: { bold: true, sz: 13, color: { rgb: '064E3B' } } };
+      if (wsPeng['A2']) wsPeng['A2'].s = { font: { bold: true, sz: 10.5, color: { rgb: '334155' } } };
+      if (wsPeng['A3']) wsPeng['A3'].s = { font: { bold: true, sz: 10, color: { rgb: '475569' } } };
+      for (let c = 0; c < 6; c++) {
+        const ref = XLSX.utils.encode_cell({ r: 4, c });
+        if (wsPeng[ref]) wsPeng[ref].s = { fill: { fgColor: { rgb: 'D1FAE5' } }, font: { bold: true, sz: 9.5, color: { rgb: '064E3B' } }, alignment: { horizontal: 'center', vertical: 'center', wrapText: true }, border: thinB };
+      }
+      const pengRowCount = Math.max(1, pengItems.length);
+      for (let r = 5; r < 5 + pengRowCount; r++) {
+        const isEven = (r - 5) % 2 === 1;
+        for (let c = 0; c < 6; c++) {
+          const ref = XLSX.utils.encode_cell({ r, c });
+          if (!wsPeng[ref]) wsPeng[ref] = { t: 's', v: '' };
+          wsPeng[ref].s = {
+            fill: { fgColor: { rgb: isEven ? 'ECFDF5' : 'FFFFFF' } },
+            font: { bold: c === 2, sz: 9.5, color: { rgb: '0F172A' } },
+            alignment: { horizontal: (c === 1 || c === 5) ? 'left' : 'center', vertical: 'center', wrapText: true },
+            border: thinB
+          };
+        }
+      }
 
       const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(remRows), 'Remedial');
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(pengRows), 'Pengayaan');
+      XLSX.utils.book_append_sheet(wb, wsRem, 'Remedial');
+      XLSX.utils.book_append_sheet(wb, wsPeng, 'Pengayaan');
       XLSX.writeFile(wb, `Remedial_Pengayaan_${sub.short}_${state.examType}.xlsx`);
-      showToast('File Excel Remedial & Pengayaan diunduh');
+      showToast('Excel Remedial & Pengayaan rapi & berwarna diunduh');
     });
 
     document.getElementById('btnExportSingleExcel').addEventListener('click', () => {
