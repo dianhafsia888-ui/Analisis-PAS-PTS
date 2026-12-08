@@ -7,9 +7,6 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Analisis PAS & PTS" />
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/png" href="./icon-192.png" />
-  <link rel="apple-touch-icon" href="./icon-192.png" />
   <title>Pengelolaan Nilai Kelas — SD Negeri 2 Bulusari</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -95,16 +92,13 @@
 
     <!-- SIDEBAR NAVIGASI (Kiri - Profesional Deep Indigo-Blue) -->
     <aside id="appSidebar" class="fixed inset-y-0 left-0 z-40 w-56 bg-gradient-to-b from-indigo-900 via-blue-900 to-slate-900 text-white border-r border-indigo-950/50 flex flex-col transform -translate-x-full lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen lg:shrink-0 transition-all duration-200 ease-out no-print shadow-xl lg:shadow-none">
-      <!-- Brand -->
+      <!-- Identitas Sekolah Ringkas (Minimalis) -->
       <div class="h-12 px-3 bg-black/15 border-b border-white/15 flex items-center justify-between gap-1.5">
         <div class="flex items-center gap-2 min-w-0">
           <div class="w-7 h-7 rounded-lg bg-white/20 text-white flex items-center justify-center shadow-sm shrink-0">
-            <i data-lucide="clipboard-check" class="w-4 h-4"></i>
+            <i data-lucide="school" class="w-4 h-4"></i>
           </div>
-          <div class="min-w-0">
-            <h1 class="text-xs font-extrabold text-white truncate">Pengelolaan Nilai Kelas</h1>
-            <p id="headerSubtitle" class="text-[10px] text-blue-100/80 truncate">SDN 2 Bulusari • K5</p>
-          </div>
+          <p id="headerSubtitle" class="text-[11px] font-bold text-white/95 truncate">SDN 2 Bulusari • K5</p>
         </div>
         <button id="btnCloseSidebar" type="button" class="lg:hidden p-1 rounded-lg hover:bg-white/15 text-blue-100">
           <i data-lucide="x" class="w-4 h-4"></i>
@@ -5834,12 +5828,6 @@
       try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
       applyTheme(next);
     });
-
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      });
-    }
 
     window.addEventListener('DOMContentLoaded', () => {
       let savedTheme = 'light';
