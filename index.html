@@ -114,16 +114,24 @@
       <!-- Switcher Halaman PAS / PTS & Semester -->
       <div class="p-2.5 border-b border-white/15 space-y-1.5 bg-black/10">
         <div class="text-[9px] font-bold uppercase tracking-wider text-blue-200/80 px-1">Asesmen &amp; Kelas</div>
-        <div class="grid grid-cols-2 gap-1 bg-black/20 p-1 rounded-xl" role="group" aria-label="Pilih Halaman Analisis">
-          <button id="btnModePAS" type="button" class="px-2 py-1.5 text-xs font-bold rounded-lg transition-all flex items-center justify-center gap-1">
-            <i data-lucide="book-open-check" class="w-3.5 h-3.5"></i>
+        <div class="grid grid-cols-3 gap-1 bg-black/20 p-1 rounded-xl" role="group" aria-label="Pilih Halaman Analisis">
+          <button id="btnModePAS" type="button" class="px-1.5 py-1.5 text-[11px] font-bold rounded-lg transition-all flex items-center justify-center gap-1">
             <span>PAS</span>
           </button>
-          <button id="btnModePTS" type="button" class="px-2 py-1.5 text-xs font-bold rounded-lg transition-all flex items-center justify-center gap-1">
-            <i data-lucide="file-check-2" class="w-3.5 h-3.5"></i>
+          <button id="btnModePTS" type="button" class="px-1.5 py-1.5 text-[11px] font-bold rounded-lg transition-all flex items-center justify-center gap-1">
             <span>PTS</span>
           </button>
+          <button id="btnModePH" type="button" class="px-1.5 py-1.5 text-[11px] font-bold rounded-lg transition-all flex items-center justify-center gap-1" title="Penilaian Harian / Asesmen Sumatif">
+            <span>PH</span>
+          </button>
         </div>
+        <select id="selectPhNumber" class="hidden w-full text-xs font-semibold bg-black/20 border border-white/20 rounded-xl px-2 py-1.5 text-white focus:outline-none focus:ring-2 focus:ring-white/40">
+          <option value="1" class="text-slate-900">PH 1 (Sumatif 1)</option>
+          <option value="2" class="text-slate-900">PH 2 (Sumatif 2)</option>
+          <option value="3" class="text-slate-900">PH 3 (Sumatif 3)</option>
+          <option value="4" class="text-slate-900">PH 4 (Sumatif 4)</option>
+          <option value="5" class="text-slate-900">PH 5 (Sumatif 5)</option>
+        </select>
         <div class="grid grid-cols-2 gap-1.5">
           <select id="selectClassSidebar" class="w-full text-xs font-semibold bg-black/20 border border-white/20 rounded-xl px-2 py-2 text-white focus:outline-none focus:ring-2 focus:ring-white/40">
             <option value="1" class="text-slate-900">Kelas I (1)</option>
@@ -1567,16 +1575,16 @@
     }
 
     const DEFAULT_SUBJECTS = [
-      { id: 'bind', name: 'Bahasa Indonesia', short: 'B.Ind', kktp: 65, pas: { pg: 30, pgW: 1, isian: 10, isianW: 2, uraian: 5, uraianW: 3 }, pts: { pg: 20, pgW: 1, isian: 10, isianW: 2, uraian: 5, uraianW: 3 } },
-      { id: 'pancasila', name: 'Pendidikan Pancasila', short: 'Pancasila', kktp: 65, pas: { pg: 30, pgW: 1, isian: 10, isianW: 2, uraian: 5, uraianW: 3 }, pts: { pg: 20, pgW: 1, isian: 10, isianW: 2, uraian: 5, uraianW: 3 } },
-      { id: 'mtk', name: 'Matematika', short: 'MTK', kktp: 60, pas: { pg: 25, pgW: 1, isian: 5, isianW: 2, uraian: 5, uraianW: 3 }, pts: { pg: 20, pgW: 1, isian: 5, isianW: 2, uraian: 5, uraianW: 3 } },
-      { id: 'ipas', name: 'IPAS', short: 'IPAS', kktp: 62, pas: { pg: 30, pgW: 1, isian: 10, isianW: 2, uraian: 5, uraianW: 3 }, pts: { pg: 20, pgW: 1, isian: 10, isianW: 2, uraian: 5, uraianW: 3 } },
-      { id: 'lampung', name: 'Bahasa Lampung', short: 'B.Lampung', kktp: 65, pas: { pg: 30, pgW: 1, isian: 10, isianW: 2, uraian: 5, uraianW: 3 }, pts: { pg: 20, pgW: 1, isian: 10, isianW: 2, uraian: 5, uraianW: 3 } },
-      { id: 'pak', name: 'PAK', short: 'PAK', kktp: 70, pas: { pg: 30, pgW: 1, isian: 10, isianW: 2, uraian: 5, uraianW: 3 }, pts: { pg: 20, pgW: 1, isian: 10, isianW: 2, uraian: 5, uraianW: 3 } },
-      { id: 'tari', name: 'Seni Tari', short: 'Seni Tari', kktp: 65, pas: { pg: 30, pgW: 1, isian: 10, isianW: 2, uraian: 5, uraianW: 3 }, pts: { pg: 20, pgW: 1, isian: 10, isianW: 2, uraian: 5, uraianW: 3 } },
-      { id: 'rupa', name: 'Seni Rupa', short: 'Seni Rupa', kktp: 65, pas: { pg: 30, pgW: 1, isian: 10, isianW: 2, uraian: 5, uraianW: 3 }, pts: { pg: 20, pgW: 1, isian: 10, isianW: 2, uraian: 5, uraianW: 3 } },
-      { id: 'bing', name: 'Bahasa Inggris', short: 'B.Inggris', kktp: 65, pas: { pg: 30, pgW: 1, isian: 10, isianW: 2, uraian: 5, uraianW: 3 }, pts: { pg: 20, pgW: 1, isian: 10, isianW: 2, uraian: 5, uraianW: 3 } },
-      { id: 'coding', name: 'Koding', short: 'Koding', kktp: 65, pas: { pg: 30, pgW: 1, isian: 10, isianW: 2, uraian: 5, uraianW: 3 }, pts: { pg: 20, pgW: 1, isian: 10, isianW: 2, uraian: 5, uraianW: 3 } }
+      { id: 'bind', name: 'Bahasa Indonesia', short: 'B.Ind', kktp: 65, pas: { pg: 30, pgW: 1, isian: 10, isianW: 2, uraian: 5, uraianW: 3 }, pts: { pg: 20, pgW: 1, isian: 10, isianW: 2, uraian: 5, uraianW: 3 }, ph: { pg: 10, pgW: 1, isian: 5, isianW: 2, uraian: 5, uraianW: 3 } },
+      { id: 'pancasila', name: 'Pendidikan Pancasila', short: 'Pancasila', kktp: 65, pas: { pg: 30, pgW: 1, isian: 10, isianW: 2, uraian: 5, uraianW: 3 }, pts: { pg: 20, pgW: 1, isian: 10, isianW: 2, uraian: 5, uraianW: 3 }, ph: { pg: 10, pgW: 1, isian: 5, isianW: 2, uraian: 5, uraianW: 3 } },
+      { id: 'mtk', name: 'Matematika', short: 'MTK', kktp: 60, pas: { pg: 25, pgW: 1, isian: 5, isianW: 2, uraian: 5, uraianW: 3 }, pts: { pg: 20, pgW: 1, isian: 5, isianW: 2, uraian: 5, uraianW: 3 }, ph: { pg: 10, pgW: 1, isian: 5, isianW: 2, uraian: 5, uraianW: 3 } },
+      { id: 'ipas', name: 'IPAS', short: 'IPAS', kktp: 62, pas: { pg: 30, pgW: 1, isian: 10, isianW: 2, uraian: 5, uraianW: 3 }, pts: { pg: 20, pgW: 1, isian: 10, isianW: 2, uraian: 5, uraianW: 3 }, ph: { pg: 10, pgW: 1, isian: 5, isianW: 2, uraian: 5, uraianW: 3 } },
+      { id: 'lampung', name: 'Bahasa Lampung', short: 'B.Lampung', kktp: 65, pas: { pg: 30, pgW: 1, isian: 10, isianW: 2, uraian: 5, uraianW: 3 }, pts: { pg: 20, pgW: 1, isian: 10, isianW: 2, uraian: 5, uraianW: 3 }, ph: { pg: 10, pgW: 1, isian: 5, isianW: 2, uraian: 5, uraianW: 3 } },
+      { id: 'pak', name: 'PAK', short: 'PAK', kktp: 70, pas: { pg: 30, pgW: 1, isian: 10, isianW: 2, uraian: 5, uraianW: 3 }, pts: { pg: 20, pgW: 1, isian: 10, isianW: 2, uraian: 5, uraianW: 3 }, ph: { pg: 10, pgW: 1, isian: 5, isianW: 2, uraian: 5, uraianW: 3 } },
+      { id: 'tari', name: 'Seni Tari', short: 'Seni Tari', kktp: 65, pas: { pg: 30, pgW: 1, isian: 10, isianW: 2, uraian: 5, uraianW: 3 }, pts: { pg: 20, pgW: 1, isian: 10, isianW: 2, uraian: 5, uraianW: 3 }, ph: { pg: 10, pgW: 1, isian: 5, isianW: 2, uraian: 5, uraianW: 3 } },
+      { id: 'rupa', name: 'Seni Rupa', short: 'Seni Rupa', kktp: 65, pas: { pg: 30, pgW: 1, isian: 10, isianW: 2, uraian: 5, uraianW: 3 }, pts: { pg: 20, pgW: 1, isian: 10, isianW: 2, uraian: 5, uraianW: 3 }, ph: { pg: 10, pgW: 1, isian: 5, isianW: 2, uraian: 5, uraianW: 3 } },
+      { id: 'bing', name: 'Bahasa Inggris', short: 'B.Inggris', kktp: 65, pas: { pg: 30, pgW: 1, isian: 10, isianW: 2, uraian: 5, uraianW: 3 }, pts: { pg: 20, pgW: 1, isian: 10, isianW: 2, uraian: 5, uraianW: 3 }, ph: { pg: 10, pgW: 1, isian: 5, isianW: 2, uraian: 5, uraianW: 3 } },
+      { id: 'coding', name: 'Koding', short: 'Koding', kktp: 65, pas: { pg: 30, pgW: 1, isian: 10, isianW: 2, uraian: 5, uraianW: 3 }, pts: { pg: 20, pgW: 1, isian: 10, isianW: 2, uraian: 5, uraianW: 3 }, ph: { pg: 10, pgW: 1, isian: 5, isianW: 2, uraian: 5, uraianW: 3 } }
     ];
 
     const DEFAULT_STUDENTS_NAMES = [
@@ -1591,7 +1599,8 @@
 
     function createDefaultState() {
       return {
-        examType: 'PAS', // 'PAS' | 'PTS'
+        examType: 'PAS', // 'PAS' | 'PTS' | 'PH'
+        phNumber: 1,
         semester: 'Genap', // 'Ganjil' | 'Genap'
         activeTab: 'dashboard', // 'dashboard' | 'input' | 'statistik' | 'remedial' | 'rekap' | 'siswa'
         inputView: window.innerWidth < 768 ? 'card' : 'card',
@@ -1637,6 +1646,10 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && Array.isArray(parsed.students) && Array.isArray(parsed.subjects)) {
+            parsed.subjects.forEach(sub => {
+              if (!sub.ph) sub.ph = { pg: 10, pgW: 1, isian: 5, isianW: 2, uraian: 5, uraianW: 3 };
+            });
+            if (!parsed.phNumber) parsed.phNumber = 1;
             if (!parsed.subjects.some(sub => sub.id === 'coding')) {
               const codingDef = DEFAULT_SUBJECTS.find(sub => sub.id === 'coding');
               if (codingDef) parsed.subjects.push(JSON.parse(JSON.stringify(codingDef)));
@@ -1703,7 +1716,11 @@
     // 2. HELPERS & CALCULATIONS
     // =========================================================================
     function getExamKey() {
+      if (state.examType === 'PH') return `PH${state.phNumber || 1}_${state.semester}`;
       return state.examType + '_' + state.semester;
+    }
+    function getExamShortLabel() {
+      return state.examType === 'PH' ? `PH ${state.phNumber || 1}` : state.examType;
     }
 
     const CLASS_LABELS = { 1: 'I (Satu)', 2: 'II (Dua)', 3: 'III (Tiga)', 4: 'IV (Empat)', 5: 'V (Lima)', 6: 'VI (Enam)' };
@@ -1721,7 +1738,10 @@
     }
 
     function getSubjectConfig(sub) {
-      return state.examType === 'PAS' ? sub.pas : sub.pts;
+      if (state.examType === 'PAS') return sub.pas;
+      if (state.examType === 'PTS') return sub.pts;
+      if (!sub.ph) sub.ph = { pg: 10, pgW: 1, isian: 5, isianW: 2, uraian: 5, uraianW: 3 };
+      return sub.ph;
     }
 
     function getMaxScore(cfg) {
@@ -1857,21 +1877,25 @@
       document.getElementById('headerSubtitle').textContent = `${state.school.name} • Kelas ${state.school.className}`;
       const btnPAS = document.getElementById('btnModePAS');
       const btnPTS = document.getElementById('btnModePTS');
-      const isPAS = state.examType === 'PAS';
-      if (isPAS) {
-        btnPAS.className = 'px-2 py-1.5 text-xs font-bold rounded-lg bg-white text-blue-800 shadow-sm transition-all flex items-center justify-center gap-1';
-        btnPTS.className = 'px-2 py-1.5 text-xs font-bold rounded-lg text-blue-200 hover:text-white transition-all flex items-center justify-center gap-1';
-      } else {
-        btnPTS.className = 'px-2 py-1.5 text-xs font-bold rounded-lg bg-teal-400 text-slate-900 shadow-sm transition-all flex items-center justify-center gap-1';
-        btnPAS.className = 'px-2 py-1.5 text-xs font-bold rounded-lg text-blue-200 hover:text-white transition-all flex items-center justify-center gap-1';
+      const btnPH = document.getElementById('btnModePH');
+      const phSel = document.getElementById('selectPhNumber');
+      const et = state.examType;
+      const idleCls = 'px-1.5 py-1.5 text-[11px] font-bold rounded-lg text-blue-200 hover:text-white transition-all flex items-center justify-center';
+      btnPAS.className = et === 'PAS' ? 'px-1.5 py-1.5 text-[11px] font-bold rounded-lg bg-white text-blue-800 shadow-sm transition-all flex items-center justify-center' : idleCls;
+      btnPTS.className = et === 'PTS' ? 'px-1.5 py-1.5 text-[11px] font-bold rounded-lg bg-teal-400 text-slate-900 shadow-sm transition-all flex items-center justify-center' : idleCls;
+      btnPH.className  = et === 'PH'  ? 'px-1.5 py-1.5 text-[11px] font-bold rounded-lg bg-amber-400 text-slate-900 shadow-sm transition-all flex items-center justify-center' : idleCls;
+      if (phSel) {
+        phSel.classList.toggle('hidden', et !== 'PH');
+        phSel.value = String(state.phNumber || 1);
       }
       document.getElementById('selectClassSidebar').value = String(getClassNumber());
       document.getElementById('selectSemester').value = state.semester;
-      document.getElementById('activeExamBadge').textContent = `${state.examType} • ${state.semester}`;
+      const shortEx = getExamShortLabel();
+      document.getElementById('activeExamBadge').textContent = `${shortEx} • ${state.semester}`;
       const mc = MENU_COLORS[state.activeTab] || MENU_COLORS.dashboard;
       document.getElementById('appTopbar').className = `${mc.topbar} text-white border-b sticky top-0 z-30 no-print shadow-sm transition-colors duration-200`;
       const tbBadge = document.getElementById('topbarExamBadge');
-      tbBadge.textContent = `${state.examType} • ${state.semester}`;
+      tbBadge.textContent = `${shortEx} • ${state.semester}`;
       tbBadge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/20 text-white shrink-0';
       document.getElementById('topbarTitle').textContent = mc.title;
       const mini = document.getElementById('topbarSchoolMini');
@@ -1900,13 +1924,14 @@
     }
 
     function renderDashboardTab() {
-      const isPAS = state.examType === 'PAS';
+      const et = state.examType;
       const dashBanner = document.getElementById('dashBanner');
-      dashBanner.className = `rounded-2xl p-3.5 text-white shadow-sm flex flex-wrap items-center justify-between gap-2 ${isPAS ? 'bg-gradient-to-r from-indigo-600 to-blue-600' : 'bg-gradient-to-r from-teal-600 to-emerald-600'}`;
-      document.getElementById('dashBannerTag').textContent = isPAS ? 'Halaman PAS' : 'Halaman PTS';
-      document.getElementById('dashBannerTitle').textContent = isPAS ? 'Dashboard Analisis PAS / ASAS' : 'Dashboard Analisis PTS / ASTS';
+      const gradCls = et === 'PAS' ? 'from-indigo-600 to-blue-600' : (et === 'PTS' ? 'from-teal-600 to-emerald-600' : 'from-amber-500 to-orange-600');
+      dashBanner.className = `rounded-2xl p-3.5 text-white shadow-sm flex flex-wrap items-center justify-between gap-2 bg-gradient-to-r ${gradCls}`;
+      document.getElementById('dashBannerTag').textContent = et === 'PH' ? `Halaman PH ${state.phNumber || 1}` : `Halaman ${et}`;
+      document.getElementById('dashBannerTitle').textContent = et === 'PAS' ? 'Dashboard Analisis PAS / ASAS' : (et === 'PTS' ? 'Dashboard Analisis PTS / ASTS' : `Dashboard Penilaian Harian / Sumatif ${state.phNumber || 1}`);
       document.getElementById('dashBannerDesc').textContent = `${state.school.name} • Kelas ${state.school.className} • Semester ${state.semester}`;
-      document.getElementById('btnSwitchOtherExam').textContent = isPAS ? 'Pindah ke PTS' : 'Pindah ke PAS';
+      document.getElementById('btnSwitchOtherExam').textContent = et === 'PAS' ? 'Pindah PTS' : (et === 'PTS' ? 'Pindah PH' : 'Pindah PAS');
 
       document.getElementById('dashKpiStudents').textContent = state.students.length;
       const activeSubs = getActiveSubjects();
@@ -3816,7 +3841,7 @@
     function buildStyledSubjectSheet(sub) {
       const cfg = getSubjectConfig(sub);
       const max = getMaxScore(cfg);
-      const examLabel = state.examType === 'PAS' ? 'ASESMEN SUMATIF AKHIR SEMESTER (ASAS / PAS)' : 'ASESMEN SUMATIF TENGAH SEMESTER (ASTS / PTS)';
+      const examLabel = state.examType === 'PAS' ? 'ASESMEN SUMATIF AKHIR SEMESTER (ASAS / PAS)' : (state.examType === 'PTS' ? 'ASESMEN SUMATIF TENGAH SEMESTER (ASTS / PTS)' : `PENILAIAN HARIAN / SUMATIF ${state.phNumber || 1}`);
       const rows = [
         ['', 'ANALISIS JAWABAN SISWA'],
         ['', `${examLabel} ${state.semester.toUpperCase()} — ${state.school.name}`],
@@ -3983,7 +4008,7 @@
         return;
       }
       const wb = XLSX.utils.book_new();
-      const examLabel = state.examType === 'PAS' ? 'ASESMEN SUMATIF AKHIR SEMESTER (ASAS / PAS)' : 'ASESMEN SUMATIF TENGAH SEMESTER (ASTS / PTS)';
+      const examLabel = state.examType === 'PAS' ? 'ASESMEN SUMATIF AKHIR SEMESTER (ASAS / PAS)' : (state.examType === 'PTS' ? 'ASESMEN SUMATIF TENGAH SEMESTER (ASTS / PTS)' : `PENILAIAN HARIAN / SUMATIF ${state.phNumber || 1}`);
       const activeSubsEx = getActiveSubjects();
 
       activeSubsEx.forEach(sub => {
@@ -4183,7 +4208,17 @@
     }
     document.getElementById('btnModePAS').addEventListener('click', () => switchExamPage('PAS'));
     document.getElementById('btnModePTS').addEventListener('click', () => switchExamPage('PTS'));
-    document.getElementById('btnSwitchOtherExam').addEventListener('click', () => switchExamPage(state.examType === 'PAS' ? 'PTS' : 'PAS'));
+    document.getElementById('btnModePH').addEventListener('click', () => switchExamPage('PH'));
+    document.getElementById('selectPhNumber').addEventListener('change', e => {
+      state.phNumber = Number(e.target.value) || 1;
+      saveState();
+      renderAll();
+      showToast(`Berpindah ke PH ${state.phNumber} (Sumatif ${state.phNumber})`);
+    });
+    document.getElementById('btnSwitchOtherExam').addEventListener('click', () => {
+      const next = state.examType === 'PAS' ? 'PTS' : (state.examType === 'PTS' ? 'PH' : 'PAS');
+      switchExamPage(next);
+    });
 
     document.getElementById('chkSelectAllStudents').addEventListener('change', e => {
       if (e.target.checked) state.students.forEach(st => selectedStudentIds.add(st.id));
