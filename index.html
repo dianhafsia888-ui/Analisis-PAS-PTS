@@ -546,20 +546,20 @@
           <!-- Fine-tune Grid Calibration Sliders -->
           <div id="scanCalibBox" class="hidden grid grid-cols-2 sm:grid-cols-4 gap-2 p-2 rounded-xl bg-slate-50 border border-slate-200 text-[10px]">
             <div>
-              <label class="font-bold text-slate-600">Atas (<span id="valTop">44</span>%)</label>
-              <input id="calTop" type="range" min="30" max="55" step="0.5" value="44" class="w-full" />
+              <label class="font-bold text-slate-600">Atas (<span id="valTop">48.5</span>%)</label>
+              <input id="calTop" type="range" min="35" max="60" step="0.5" value="48.5" class="w-full" />
             </div>
             <div>
-              <label class="font-bold text-slate-600">Bawah (<span id="valBot">61</span>%)</label>
-              <input id="calBot" type="range" min="50" max="75" step="0.5" value="61" class="w-full" />
+              <label class="font-bold text-slate-600">Bawah (<span id="valBot">61.5</span>%)</label>
+              <input id="calBot" type="range" min="50" max="75" step="0.5" value="61.5" class="w-full" />
             </div>
             <div>
-              <label class="font-bold text-slate-600">Kiri (<span id="valLeft">4.5</span>%)</label>
-              <input id="calLeft" type="range" min="1" max="15" step="0.5" value="4.5" class="w-full" />
+              <label class="font-bold text-slate-600">Kiri (<span id="valLeft">5</span>%)</label>
+              <input id="calLeft" type="range" min="1" max="15" step="0.5" value="5" class="w-full" />
             </div>
             <div>
-              <label class="font-bold text-slate-600">Kanan (<span id="valRight">95</span>%)</label>
-              <input id="calRight" type="range" min="85" max="99" step="0.5" value="95" class="w-full" />
+              <label class="font-bold text-slate-600">Kanan (<span id="valRight">95.5</span>%)</label>
+              <input id="calRight" type="range" min="85" max="99" step="0.5" value="95.5" class="w-full" />
             </div>
           </div>
 
@@ -1566,7 +1566,7 @@
         docsMeta: {},
         // answerKeys[examKey][subjectId] = ['A', 'B', ...]
         answerKeys: {},
-        omrCalib: { top: 44, bot: 61, left: 4.5, right: 95 }
+        omrCalib: { top: 48.5, bot: 61.5, left: 5.0, right: 95.5 }
       };
     }
 
@@ -2446,7 +2446,7 @@
       });
 
       // Calibration sliders
-      const cal = state.omrCalib || { top: 44, bot: 61, left: 4.5, right: 95 };
+      const cal = state.omrCalib || { top: 48.5, bot: 61.5, left: 5.0, right: 95.5 };
       document.getElementById('calTop').value = cal.top; document.getElementById('valTop').textContent = cal.top;
       document.getElementById('calBot').value = cal.bot; document.getElementById('valBot').textContent = cal.bot;
       document.getElementById('calLeft').value = cal.left; document.getElementById('valLeft').textContent = cal.left;
@@ -2454,38 +2454,63 @@
     }
 
     function autoDetectLjkCorners(img) {
-      // Sample downscaled canvas to locate 4 dark/blue corner registration squares
-      const w = 320, h = Math.round(320 * (img.height / img.width));
+      // 1. Downscale & locate bright white paper bounding box first (ignores dark table/cloth around paper)
+      const w = 360, h = Math.round(360 * (img.height / img.width));
       const c = document.createElement('canvas');
       c.width = w; c.height = h;
       const ctx = c.getContext('2d');
       ctx.drawImage(img, 0, 0, w, h);
       const data = ctx.getImageData(0, 0, w, h).data;
 
-      function findDarkestCorner(x0, x1, y0, y1) {
-        let bestX = (x0 + x1) / 2, bestY = (y0 + y1) / 2, bestScore = -1;
-        for (let y = y0; y < y1 - 6; y += 2) {
-          for (let x = x0; x < x1 - 6; x += 2) {
-            let blueDark = 0;
+      let pMinX = w, pMaxX = 0, pMinY = h, pMaxY = 0;
+      for (let y = 4; y < h - 4; y += 3) {
+        for (let x = 4; x < w - 4; x += 3) {
+          const i = (y * w + x) * 4;
+          const r = data[i], g = data[i + 1], b = data[i + 2];
+          const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+          const isWhitePaper = lum > 150 && Math.abs(r - g) < 35 && Math.abs(g - b) < 35;
+          if (isWhitePaper) {
+            if (x < pMinX) pMinX = x;
+            if (x > pMaxX) pMaxX = x;
+            if (y < pMinY) pMinY = y;
+            if (y > pMaxY) pMaxY = y;
+          }
+        }
+      }
+      if (pMaxX - pMinX < w * 0.4 || pMaxY - pMinY < h * 0.4) {
+        pMinX = Math.round(w * 0.05); pMaxX = Math.round(w * 0.95);
+        pMinY = Math.round(h * 0.05); pMaxY = Math.round(h * 0.95);
+      }
+      const pw = pMaxX - pMinX, ph = pMaxY - pMinY;
+
+      // 2. Search inside each corner of the detected paper for the blue/dark fiducial square
+      function findBlueAnchor(x0, x1, y0, y1, defX, defY) {
+        let bestX = defX, bestY = defY, bestScore = 0;
+        const cx0 = Math.max(2, Math.round(x0)), cx1 = Math.min(w - 8, Math.round(x1));
+        const cy0 = Math.max(2, Math.round(y0)), cy1 = Math.min(h - 8, Math.round(y1));
+        for (let y = cy0; y < cy1; y += 2) {
+          for (let x = cx0; x < cx1; x += 2) {
+            let score = 0;
             for (let dy = 0; dy < 6; dy += 2) {
               for (let dx = 0; dx < 6; dx += 2) {
                 const idx = ((y + dy) * w + (x + dx)) * 4;
                 const r = data[idx], g = data[idx + 1], b = data[idx + 2];
-                // Blue or dark anchor mark on light paper
                 const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-                if (lum < 145) blueDark += (b >= r ? 1.4 : 1.0);
+                // Blue anchor mark: blue stronger than red, and darker than paper
+                if (b > r + 14 && lum < 175) score += (b - r) * 0.12 + (180 - lum) * 0.05;
+                else if (lum < 110 && r < 110) score += 1.5;
               }
             }
-            if (blueDark > bestScore) { bestScore = blueDark; bestX = x + 3; bestY = y + 3; }
+            if (score > bestScore) { bestScore = score; bestX = x + 3; bestY = y + 3; }
           }
         }
         return { x: (bestX / w) * img.width, y: (bestY / h) * img.height };
       }
 
-      const tl = findDarkestCorner(Math.round(w * 0.02), Math.round(w * 0.22), Math.round(h * 0.03), Math.round(h * 0.22));
-      const tr = findDarkestCorner(Math.round(w * 0.78), Math.round(w * 0.98), Math.round(h * 0.03), Math.round(h * 0.22));
-      const br = findDarkestCorner(Math.round(w * 0.78), Math.round(w * 0.98), Math.round(h * 0.80), Math.round(h * 0.98));
-      const bl = findDarkestCorner(Math.round(w * 0.02), Math.round(w * 0.22), Math.round(h * 0.80), Math.round(h * 0.98));
+      const tl = findBlueAnchor(pMinX + pw * 0.01, pMinX + pw * 0.18, pMinY + ph * 0.02, pMinY + ph * 0.18, pMinX + pw * 0.06, pMinY + ph * 0.08);
+      const tr = findBlueAnchor(pMaxX - pw * 0.18, pMaxX - pw * 0.01, pMinY + ph * 0.02, pMinY + ph * 0.18, pMaxX - pw * 0.06, pMinY + ph * 0.08);
+      const br = findBlueAnchor(pMaxX - pw * 0.18, pMaxX - pw * 0.01, pMaxY - ph * 0.16, pMaxY - ph * 0.01, pMaxX - pw * 0.06, pMaxY - ph * 0.06);
+      const bl = findBlueAnchor(pMinX + pw * 0.01, pMinX + pw * 0.18, pMaxY - ph * 0.16, pMaxY - ph * 0.01, pMinX + pw * 0.06, pMaxY - ph * 0.06);
       return [tl, tr, br, bl];
     }
 
@@ -2511,7 +2536,7 @@
 
       const labels = ['TL', 'TR', 'BR', 'BL'];
       pts.forEach((p, idx) => {
-        ctx.fillStyle = '#ec4899';
+        ctx.fillStyle = dragCornerIdx === idx ? '#10b981' : '#ec4899';
         ctx.beginPath();
         ctx.arc(p.x, p.y, 9, 0, Math.PI * 2);
         ctx.fill();
@@ -2524,17 +2549,35 @@
         ctx.textBaseline = 'middle';
         ctx.fillText(labels[idx], p.x, p.y);
       });
+
+      // Draw 3x Zoom Loupe while dragging a corner so placement on the blue square is pinpoint accurate
+      if (dragCornerIdx !== -1) {
+        const cImg = scanCorners[dragCornerIdx];
+        const lSize = 96;
+        const lx = pts[dragCornerIdx].x > canvas.width / 2 ? 12 : canvas.width - lSize - 12;
+        const ly = 12;
+        ctx.save();
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(lx - 2, ly - 2, lSize + 4, lSize + 4);
+        const cropR = 32;
+        ctx.drawImage(scanImg, cImg.x - cropR, cImg.y - cropR, cropR * 2, cropR * 2, lx, ly, lSize, lSize);
+        ctx.strokeStyle = '#10b981';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(lx + lSize / 2, ly); ctx.lineTo(lx + lSize / 2, ly + lSize);
+        ctx.moveTo(lx, ly + lSize / 2); ctx.lineTo(lx + lSize, ly + lSize / 2);
+        ctx.stroke();
+        ctx.restore();
+      }
     }
 
     function solveHomography(src, dst) {
-      // Solve 8x8 linear system for perspective transform dst -> src
       const A = [], B = [];
       for (let i = 0; i < 4; i++) {
         const sx = src[i].x, sy = src[i].y, dx = dst[i].x, dy = dst[i].y;
         A.push([dx, dy, 1, 0, 0, 0, -sx * dx, -sx * dy]); B.push(sx);
         A.push([0, 0, 0, dx, dy, 1, -sy * dx, -sy * dy]); B.push(sy);
       }
-      // Gaussian elimination
       for (let i = 0; i < 8; i++) {
         let maxR = i;
         for (let r = i + 1; r < 8; r++) if (Math.abs(A[r][i]) > Math.abs(A[maxR][i])) maxR = r;
@@ -2553,7 +2596,7 @@
     }
 
     function warpLjkToNormalized() {
-      const W = 900, H = 1200;
+      const W = 960, H = 1280;
       const srcC = document.createElement('canvas');
       srcC.width = scanImg.width; srcC.height = scanImg.height;
       const sCtx = srcC.getContext('2d');
@@ -2573,12 +2616,21 @@
       for (let y = 0; y < H; y++) {
         for (let x = 0; x < W; x++) {
           const den = h[6] * x + h[7] * y + 1;
-          const sx = Math.round((h[0] * x + h[1] * y + h[2]) / den);
-          const sy = Math.round((h[3] * x + h[4] * y + h[5]) / den);
+          const fx = (h[0] * x + h[1] * y + h[2]) / den;
+          const fy = (h[3] * x + h[4] * y + h[5]) / den;
+          const sx = Math.floor(fx), sy = Math.floor(fy);
           const di = (y * W + x) * 4;
-          if (sx >= 0 && sx < sw && sy >= 0 && sy < sh) {
-            const si = (sy * sw + sx) * 4;
-            dd[di] = sd[si]; dd[di + 1] = sd[si + 1]; dd[di + 2] = sd[si + 2]; dd[di + 3] = 255;
+          if (sx >= 0 && sx < sw - 1 && sy >= 0 && sy < sh - 1) {
+            const dx = fx - sx, dy = fy - sy;
+            const i00 = (sy * sw + sx) * 4;
+            const i10 = i00 + 4;
+            const i01 = i00 + sw * 4;
+            const i11 = i01 + 4;
+            for (let ch = 0; ch < 3; ch++) {
+              const v = (sd[i00 + ch] * (1 - dx) + sd[i10 + ch] * dx) * (1 - dy) + (sd[i01 + ch] * (1 - dx) + sd[i11 + ch] * dx) * dy;
+              dd[di + ch] = v;
+            }
+            dd[di + 3] = 255;
           } else {
             dd[di] = 255; dd[di + 1] = 255; dd[di + 2] = 255; dd[di + 3] = 255;
           }
@@ -2593,18 +2645,16 @@
       const sub = getSubject();
       const cfg = getSubjectConfig(sub);
       const keyArr = getAnswerKey(sub.id);
-      const cal = state.omrCalib || { top: 44, bot: 61, left: 4.5, right: 95 };
+      const cal = state.omrCalib || { top: 48.5, bot: 61.5, left: 5.0, right: 95.5 };
 
       const fullWarp = warpLjkToNormalized();
       const W = fullWarp.width, H = fullWarp.height;
-      const fCtx = fullWarp.getContext('2d');
 
-      // Crop PG JAWABAN region for display
       const y0 = Math.round((cal.top / 100) * H);
       const y1 = Math.round((cal.bot / 100) * H);
       const x0 = Math.round((cal.left / 100) * W);
       const x1 = Math.round((cal.right / 100) * W);
-      const pgW = x1 - x0, pgH = y1 - y0;
+      const pgW = Math.max(100, x1 - x0), pgH = Math.max(40, y1 - y0);
 
       const wCanvas = document.getElementById('scanWarpedCanvas');
       wCanvas.width = pgW; wCanvas.height = pgH;
@@ -2618,7 +2668,14 @@
       isCanvas.width = W; isCanvas.height = iy1 - iy0;
       isCanvas.getContext('2d').drawImage(fullWarp, 0, iy0, W, iy1 - iy0, 0, 0, W, iy1 - iy0);
 
-      // LJK has 5 columns x 6 rows (No 1-30). Within each column: [No label ~18%] + [A, B, C, D boxes ~82%]
+      // Estimate clean paper brightness (80th percentile of PG region luminance)
+      const lums = [];
+      for (let i = 0; i < imgData.length; i += 16) {
+        lums.push(0.299 * imgData[i] + 0.587 * imgData[i + 1] + 0.114 * imgData[i + 2]);
+      }
+      lums.sort((a, b) => a - b);
+      const paperLum = lums[Math.floor(lums.length * 0.80)] || 210;
+
       const numCols = 5, numRows = 6;
       const colW = pgW / numCols;
       const rowH = pgH / numRows;
@@ -2631,63 +2688,62 @@
         const cxBase = col * colW;
         const cyBase = row * rowH;
 
-        const densities = [];
+        const inkScores = [];
         const boxes = [];
         for (let o = 0; o < 4; o++) {
-          // Box A, B, C, D positions inside the column
-          const bx = Math.round(cxBase + colW * (0.21 + o * 0.19));
-          const by = Math.round(cyBase + rowH * 0.22);
-          const bw = Math.max(8, Math.round(colW * 0.13));
-          const bh = Math.max(8, Math.round(rowH * 0.56));
+          // Box A, B, C, D positions inside each column
+          const bx = Math.round(cxBase + colW * (0.21 + o * 0.192));
+          const by = Math.round(cyBase + rowH * 0.18);
+          const bw = Math.max(8, Math.round(colW * 0.135));
+          const bh = Math.max(8, Math.round(rowH * 0.64));
           boxes.push({ bx, by, bw, bh });
 
-          let darkCount = 0, totalPx = 0;
-          let lumSum = 0;
-          for (let py = by; py < by + bh; py++) {
-            for (let px = bx; px < bx + bw; px++) {
+          // Sample inner 75% core (avoiding outer printed box border)
+          const ix0 = bx + Math.max(1, Math.round(bw * 0.14));
+          const ix1 = bx + bw - Math.max(1, Math.round(bw * 0.14));
+          const iy0b = by + Math.max(1, Math.round(bh * 0.14));
+          const iy1b = by + bh - Math.max(1, Math.round(bh * 0.14));
+
+          let excessSum = 0, darkPx = 0, totalPx = 0;
+          for (let py = iy0b; py < iy1b; py++) {
+            for (let px = ix0; px < ix1; px++) {
               if (px < 0 || px >= pgW || py < 0 || py >= pgH) continue;
               const idx = (py * pgW + px) * 4;
-              const lum = 0.299 * imgData[idx] + 0.587 * imgData[idx + 1] + 0.114 * imgData[idx + 2];
-              lumSum += lum;
+              const r = imgData[idx], g = imgData[idx + 1], b = imgData[idx + 2];
+              const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+              const diff = Math.max(0, paperLum - lum);
+              // Give slightly higher weight to neutral/dark pen/pencil strokes vs faint cyan print
+              const neutralBoost = (Math.abs(b - r) < 25 && lum < paperLum - 25) ? 1.25 : 1.0;
+              excessSum += diff * neutralBoost;
+              if (lum < paperLum - 32) darkPx++;
               totalPx++;
             }
           }
-          const avgLum = totalPx > 0 ? lumSum / totalPx : 255;
-          // Count pixels significantly darker than local paper brightness (detects X marks)
-          const thresh = Math.min(185, avgLum * 0.86);
-          for (let py = by; py < by + bh; py++) {
-            for (let px = bx; px < bx + bw; px++) {
-              if (px < 0 || px >= pgW || py < 0 || py >= pgH) continue;
-              const idx = (py * pgW + px) * 4;
-              const lum = 0.299 * imgData[idx] + 0.587 * imgData[idx + 1] + 0.114 * imgData[idx + 2];
-              if (lum < thresh) darkCount++;
-            }
-          }
-          densities.push(totalPx > 0 ? darkCount / totalPx : 0);
+          const avgExcess = totalPx > 0 ? excessSum / totalPx : 0;
+          const darkRatio = totalPx > 0 ? (darkPx / totalPx) * 100 : 0;
+          inkScores.push(avgExcess * 0.6 + darkRatio * 0.4);
         }
 
-        // Compare highest density vs second highest to pick marked X
-        const sorted = [...densities].map((d, idx) => ({ d, idx })).sort((a, b) => b.d - a.d);
-        const best = sorted[0], second = sorted[1];
+        const sorted = [...inkScores].map((sc, idx) => ({ sc, idx })).sort((a, b) => b.sc - a.sc);
+        const best = sorted[0], second = sorted[1], lowest = sorted[3];
         let picked = '?';
-        if (best.d > 0.08 && best.d > second.d * 1.18) {
+        // Require clear ink excess above the empty boxes in the same row
+        if (best.sc > lowest.sc + 4.5 && best.sc > second.sc * 1.12) {
           picked = opts[best.idx];
-        } else if (best.d > 0.06) {
+        } else if (best.sc > lowest.sc + 3.0 && best.sc > second.sc + 1.8) {
           picked = opts[best.idx];
         }
         scanDetectedChoices[q] = picked;
 
-        // Draw target boxes & detected highlight on warped preview
         boxes.forEach((b, o) => {
           const isPicked = opts[o] === picked;
           const isCorrect = keyArr[q] && isPicked && keyArr[q] === picked;
-          wCtx.strokeStyle = isPicked ? (keyArr[q] ? (isCorrect ? '#10b981' : '#f43f5e') : '#3b82f6') : 'rgba(148, 163, 184, 0.45)';
+          wCtx.strokeStyle = isPicked ? (keyArr[q] ? (isCorrect ? '#10b981' : '#f43f5e') : '#3b82f6') : 'rgba(148, 163, 184, 0.4)';
           wCtx.lineWidth = isPicked ? 2.5 : 1;
           wCtx.strokeRect(b.bx, b.by, b.bw, b.bh);
         });
       }
 
-      // Initialize Isian & Uraian from existing student record
       const student = state.students[state.activeStudentIdx];
       const existingRec = student ? getStudentScoreRecord(sub.id, student.id) : { isian: [], uraian: [] };
       scanIsianScores = Array.from({ length: cfg.isian }, (_, i) => Number(existingRec.isian[i] || 0));
@@ -4843,7 +4899,7 @@
 
     ['calTop', 'calBot', 'calLeft', 'calRight'].forEach(id => {
       document.getElementById(id).addEventListener('input', () => {
-        if (!state.omrCalib) state.omrCalib = { top: 44, bot: 61, left: 4.5, right: 95 };
+        if (!state.omrCalib) state.omrCalib = { top: 48.5, bot: 61.5, left: 5.0, right: 95.5 };
         state.omrCalib.top = Number(document.getElementById('calTop').value);
         state.omrCalib.bot = Number(document.getElementById('calBot').value);
         state.omrCalib.left = Number(document.getElementById('calLeft').value);
