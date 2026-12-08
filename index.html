@@ -10,7 +10,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
-  <title>Analisis Jawaban Siswa (PAS & PTS) — SD Negeri 2 Bulusari</title>
+  <title>Pengelolaan Nilai Kelas — SD Negeri 2 Bulusari</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -58,7 +58,7 @@
         <div class="w-14 h-14 rounded-2xl bg-indigo-600 text-white flex items-center justify-center mx-auto shadow-md">
           <i data-lucide="shield-check" class="w-7 h-7"></i>
         </div>
-        <h1 class="text-xl font-extrabold text-slate-900">Analisis PAS &amp; PTS</h1>
+        <h1 class="text-xl font-extrabold text-slate-900">Pengelolaan Nilai Kelas</h1>
         <p class="text-xs text-slate-500">Masuk untuk mengelola analisis jawaban siswa</p>
       </div>
       <form id="formLogin" class="space-y-3.5">
@@ -102,7 +102,7 @@
             <i data-lucide="clipboard-check" class="w-4 h-4"></i>
           </div>
           <div class="min-w-0">
-            <h1 class="text-xs font-extrabold text-white truncate">Analisis PAS/PTS</h1>
+            <h1 class="text-xs font-extrabold text-white truncate">Pengelolaan Nilai Kelas</h1>
             <p id="headerSubtitle" class="text-[10px] text-blue-100/80 truncate">SDN 2 Bulusari • K5</p>
           </div>
         </div>
@@ -111,27 +111,9 @@
         </button>
       </div>
 
-      <!-- Switcher Halaman PAS / PTS & Semester -->
-      <div class="p-2.5 border-b border-white/15 space-y-1.5 bg-black/10">
-        <div class="text-[9px] font-bold uppercase tracking-wider text-blue-200/80 px-1">Asesmen &amp; Kelas</div>
-        <div class="grid grid-cols-3 gap-1 bg-black/20 p-1 rounded-xl" role="group" aria-label="Pilih Halaman Analisis">
-          <button id="btnModePAS" type="button" class="px-1.5 py-1.5 text-[11px] font-bold rounded-lg transition-all flex items-center justify-center gap-1">
-            <span>PAS</span>
-          </button>
-          <button id="btnModePTS" type="button" class="px-1.5 py-1.5 text-[11px] font-bold rounded-lg transition-all flex items-center justify-center gap-1">
-            <span>PTS</span>
-          </button>
-          <button id="btnModePH" type="button" class="px-1.5 py-1.5 text-[11px] font-bold rounded-lg transition-all flex items-center justify-center gap-1" title="Penilaian Harian / Asesmen Sumatif">
-            <span>PH</span>
-          </button>
-        </div>
-        <select id="selectPhNumber" class="hidden w-full text-xs font-semibold bg-black/20 border border-white/20 rounded-xl px-2 py-1.5 text-white focus:outline-none focus:ring-2 focus:ring-white/40">
-          <option value="1" class="text-slate-900">PH 1 (Sumatif 1)</option>
-          <option value="2" class="text-slate-900">PH 2 (Sumatif 2)</option>
-          <option value="3" class="text-slate-900">PH 3 (Sumatif 3)</option>
-          <option value="4" class="text-slate-900">PH 4 (Sumatif 4)</option>
-          <option value="5" class="text-slate-900">PH 5 (Sumatif 5)</option>
-        </select>
+      <!-- Pilihan Kelas & Semester -->
+      <div class="p-2.5 border-b border-white/15 space-y-1.5 bg-black/15">
+        <div class="text-[9px] font-bold uppercase tracking-wider text-white/75 px-1">Kelas &amp; Semester</div>
         <div class="grid grid-cols-2 gap-1.5">
           <select id="selectClassSidebar" class="w-full text-xs font-semibold bg-black/20 border border-white/20 rounded-xl px-2 py-2 text-white focus:outline-none focus:ring-2 focus:ring-white/40">
             <option value="1" class="text-slate-900">Kelas I (1)</option>
@@ -200,33 +182,69 @@
 
     <!-- RIGHT WORKSPACE (Topbar + Main Content) -->
     <div class="flex-1 flex flex-col min-w-0">
-      <!-- Topbar Ringkas (Warna Kop Mengikuti Menu Aktif) -->
-      <header id="appTopbar" class="bg-sky-600 text-white border-b border-sky-700 sticky top-0 z-30 no-print shadow-sm transition-colors duration-200">
+      <!-- KOP APLIKASI TEGAS: Pengelolaan Nilai Kelas -->
+      <header id="appTopbar" class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30 no-print shadow-md">
         <div class="px-3 sm:px-6 h-12 flex items-center justify-between gap-2">
           <div class="flex items-center gap-2.5 min-w-0">
-            <button id="btnOpenSidebar" type="button" class="lg:hidden p-2 rounded-xl bg-white/15 hover:bg-white/25 text-white shrink-0" title="Buka Menu">
+            <button id="btnOpenSidebar" type="button" class="lg:hidden p-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white shrink-0" title="Buka Menu">
               <i data-lucide="menu" class="w-5 h-5"></i>
             </button>
-            <div class="min-w-0">
-              <div class="flex items-center gap-2">
-                <h2 id="topbarTitle" class="text-sm sm:text-base font-extrabold text-white truncate">Dashboard Utama</h2>
-                <span id="topbarExamBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/20 text-white shrink-0">PAS • Genap</span>
-              </div>
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="text-sm sm:text-base font-extrabold tracking-tight text-white truncate">Pengelolaan Nilai Kelas</span>
+              <span class="text-white/30 hidden sm:inline">|</span>
+              <span id="topbarTitle" class="text-xs font-bold px-2 py-0.5 rounded-md bg-white/15 text-blue-100 hidden sm:inline truncate">Dashboard</span>
+              <span id="topbarExamBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500 text-white shrink-0">PAS • Genap</span>
             </div>
           </div>
           <div class="flex items-center gap-2 shrink-0">
-            <span id="topbarSyncBadge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-400/25 text-white items-center gap-1">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse"></span>
+            <span id="topbarSyncBadge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/25 text-emerald-200 items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
               <span id="topbarSyncText">Tersinkron</span>
             </span>
-            <span class="text-xs font-semibold text-white/85 hidden sm:block" id="topbarSchoolMini">SD Negeri 2 Bulusari</span>
-            <button id="btnThemeToggle" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition-colors" title="Ganti Mode Terang / Gelap">
+            <span class="text-xs font-semibold text-slate-300 hidden md:block" id="topbarSchoolMini">SD Negeri 2 Bulusari</span>
+            <button id="btnThemeToggle" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-colors" title="Ganti Mode Terang / Gelap">
               <span id="themeIconWrap" class="inline-flex items-center"><i data-lucide="moon" class="w-3.5 h-3.5"></i></span>
               <span id="themeLabel" class="hidden sm:inline">Gelap</span>
             </button>
           </div>
         </div>
       </header>
+
+      <!-- KARTU MENU ASESMEN (PH, PTS, PAS) DI BAWAH KOP -->
+      <div class="bg-white dark:bg-slate-900 border-b border-slate-200 px-3 sm:px-6 py-2 no-print">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+          <div class="grid grid-cols-3 gap-2 flex-1 max-w-xl" role="group" aria-label="Kartu Menu Asesmen">
+            <button id="btnModePH" type="button" class="rounded-xl px-3 py-2 text-left transition-all border flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-xs font-extrabold leading-tight">PH / Sumatif</div>
+                <div class="text-[10px] opacity-85 truncate hidden sm:block">Penilaian Harian</div>
+              </div>
+              <i data-lucide="file-edit" class="w-4 h-4 shrink-0"></i>
+            </button>
+            <button id="btnModePTS" type="button" class="rounded-xl px-3 py-2 text-left transition-all border flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-xs font-extrabold leading-tight">PTS / ASTS</div>
+                <div class="text-[10px] opacity-85 truncate hidden sm:block">Tengah Semester</div>
+              </div>
+              <i data-lucide="file-check-2" class="w-4 h-4 shrink-0"></i>
+            </button>
+            <button id="btnModePAS" type="button" class="rounded-xl px-3 py-2 text-left transition-all border flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-xs font-extrabold leading-tight">PAS / ASAS</div>
+                <div class="text-[10px] opacity-85 truncate hidden sm:block">Akhir Semester</div>
+              </div>
+              <i data-lucide="book-open-check" class="w-4 h-4 shrink-0"></i>
+            </button>
+          </div>
+          <select id="selectPhNumber" class="hidden text-xs font-bold border border-amber-300 bg-amber-50 text-amber-900 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500">
+            <option value="1">PH 1 (Sumatif 1)</option>
+            <option value="2">PH 2 (Sumatif 2)</option>
+            <option value="3">PH 3 (Sumatif 3)</option>
+            <option value="4">PH 4 (Sumatif 4)</option>
+            <option value="5">PH 5 (Sumatif 5)</option>
+          </select>
+        </div>
+      </div>
 
       <!-- MAIN CONTENT -->
       <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-4 pb-24">
@@ -1931,23 +1949,41 @@
       const btnPH = document.getElementById('btnModePH');
       const phSel = document.getElementById('selectPhNumber');
       const et = state.examType;
-      const idleCls = 'px-1.5 py-1.5 text-[11px] font-bold rounded-lg text-blue-200 hover:text-white transition-all flex items-center justify-center';
-      btnPAS.className = et === 'PAS' ? 'px-1.5 py-1.5 text-[11px] font-bold rounded-lg bg-white text-blue-800 shadow-sm transition-all flex items-center justify-center' : idleCls;
-      btnPTS.className = et === 'PTS' ? 'px-1.5 py-1.5 text-[11px] font-bold rounded-lg bg-teal-400 text-slate-900 shadow-sm transition-all flex items-center justify-center' : idleCls;
-      btnPH.className  = et === 'PH'  ? 'px-1.5 py-1.5 text-[11px] font-bold rounded-lg bg-amber-400 text-slate-900 shadow-sm transition-all flex items-center justify-center' : idleCls;
+
+      // Distinct bold colors for PH (Amber), PTS (Teal), PAS (Indigo)
+      btnPH.className  = et === 'PH'
+        ? 'rounded-xl px-3 py-2 text-left transition-all border bg-amber-600 border-amber-700 text-white shadow-md scale-[1.02] flex items-center justify-between gap-2'
+        : 'rounded-xl px-3 py-2 text-left transition-all border bg-amber-50 border-amber-200 text-amber-800 hover:bg-amber-100 flex items-center justify-between gap-2';
+      btnPTS.className = et === 'PTS'
+        ? 'rounded-xl px-3 py-2 text-left transition-all border bg-teal-600 border-teal-700 text-white shadow-md scale-[1.02] flex items-center justify-between gap-2'
+        : 'rounded-xl px-3 py-2 text-left transition-all border bg-teal-50 border-teal-200 text-teal-800 hover:bg-teal-100 flex items-center justify-between gap-2';
+      btnPAS.className = et === 'PAS'
+        ? 'rounded-xl px-3 py-2 text-left transition-all border bg-indigo-600 border-indigo-700 text-white shadow-md scale-[1.02] flex items-center justify-between gap-2'
+        : 'rounded-xl px-3 py-2 text-left transition-all border bg-indigo-50 border-indigo-200 text-indigo-800 hover:bg-indigo-100 flex items-center justify-between gap-2';
+
       if (phSel) {
         phSel.classList.toggle('hidden', et !== 'PH');
         phSel.value = String(state.phNumber || 1);
       }
+
+      // Sync Left Sidebar color to match the selected Asesmen Card!
+      const sb = document.getElementById('appSidebar');
+      const isClosed = sb.classList.contains('-translate-x-full');
+      const sbTheme = et === 'PH'
+        ? 'bg-gradient-to-b from-amber-600 via-amber-700 to-orange-900 border-amber-900/40'
+        : (et === 'PTS'
+          ? 'bg-gradient-to-b from-teal-600 via-teal-700 to-emerald-900 border-teal-900/40'
+          : 'bg-gradient-to-b from-indigo-600 via-blue-700 to-indigo-950 border-indigo-950/50');
+      sb.className = `fixed inset-y-0 left-0 z-40 w-56 ${sbTheme} text-white border-r flex flex-col transform ${isClosed ? '-translate-x-full' : ''} lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen lg:shrink-0 transition-all duration-200 ease-out no-print shadow-xl lg:shadow-none`;
+
       document.getElementById('selectClassSidebar').value = String(getClassNumber());
       document.getElementById('selectSemester').value = state.semester;
       const shortEx = getExamShortLabel();
       document.getElementById('activeExamBadge').textContent = `${shortEx} • ${state.semester}`;
       const mc = MENU_COLORS[state.activeTab] || MENU_COLORS.dashboard;
-      document.getElementById('appTopbar').className = `${mc.topbar} text-white border-b sticky top-0 z-30 no-print shadow-sm transition-colors duration-200`;
       const tbBadge = document.getElementById('topbarExamBadge');
       tbBadge.textContent = `${shortEx} • ${state.semester}`;
-      tbBadge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/20 text-white shrink-0';
+      tbBadge.className = `px-2.5 py-0.5 rounded-full text-[10px] font-bold text-white shrink-0 ${et === 'PH' ? 'bg-amber-600' : (et === 'PTS' ? 'bg-teal-600' : 'bg-indigo-600')}`;
       document.getElementById('topbarTitle').textContent = mc.title;
       const mini = document.getElementById('topbarSchoolMini');
       if (mini) mini.textContent = state.school.name;

@@ -1,6 +1,6 @@
 {
-  "name": "Analisis PAS & PTS - SD Negeri 2 Bulusari",
-  "short_name": "Analisis PAS/PTS",
+  "name": "Pengelolaan Nilai Kelas - SD Negeri 2 Bulusari",
+  "short_name": "Pengelolaan Nilai",
   "description": "Aplikasi input analisis jawaban siswa PAS dan PTS untuk HP dan Laptop.",
   "start_url": "./",
   "scope": "./",
