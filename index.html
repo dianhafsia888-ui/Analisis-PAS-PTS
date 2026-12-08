@@ -3496,20 +3496,25 @@
       const tfoot = document.getElementById('raporTableFoot');
 
       if (scopeSel.value === 'all') {
-        let h = `<tr>
-          <th class="sticky-col-no bg-slate-100 border border-slate-200 px-2 py-2 text-center w-[42px]">NO</th>
-          <th class="sticky-col-name bg-slate-100 border border-slate-200 px-3 py-2 text-left min-w-[170px]">NAMA SISWA</th>`;
+        let h1 = `<tr>
+          <th rowspan="2" class="sticky-col-no bg-slate-100 border border-slate-200 px-2 py-2 text-center w-[42px]">NO</th>
+          <th rowspan="2" class="sticky-col-name bg-slate-100 border border-slate-200 px-3 py-2 text-left min-w-[165px]">NAMA SISWA</th>`;
+        let h2 = `<tr>`;
         activeSubs.forEach(sub => {
           const theme = getSubjectTheme(sub.id);
-          h += `<th class="border border-slate-200 px-2 py-2 text-center min-w-[78px] ${theme.th}">
-            <div>${escapeHtml(sub.short)}</div>
-            <div class="text-[10px] font-normal opacity-80">KKTP: ${sub.kktp}</div>
+          h1 += `<th colspan="4" class="border border-slate-200 px-2 py-1.5 text-center ${theme.th}">
+            ${escapeHtml(sub.short)} <span class="text-[10px] font-normal opacity-80">(KKTP ${sub.kktp})</span>
           </th>`;
+          h2 += `<th class="border border-slate-200 px-1.5 py-1 text-center text-[10px] bg-amber-50/70 text-amber-900 min-w-[38px]">UH</th>
+                 <th class="border border-slate-200 px-1.5 py-1 text-center text-[10px] bg-teal-50/70 text-teal-900 min-w-[38px]">PTS</th>
+                 <th class="border border-slate-200 px-1.5 py-1 text-center text-[10px] bg-indigo-50/70 text-indigo-900 min-w-[38px]">PAS</th>
+                 <th class="border border-slate-200 px-1.5 py-1 text-center text-[10px] bg-emerald-100 text-emerald-900 font-extrabold min-w-[40px]">NR</th>`;
         });
-        h += `<th class="border border-slate-200 px-2 py-2 text-center bg-indigo-50 text-indigo-800">JML</th>
-              <th class="border border-slate-200 px-2 py-2 text-center bg-indigo-50 text-indigo-800">RATA RAPOR</th>
-              <th class="sticky-col-right bg-indigo-100 border border-slate-200 px-2 py-2 text-center text-indigo-900">RANK</th></tr>`;
-        thead.innerHTML = h;
+        h1 += `<th rowspan="2" class="border border-slate-200 px-2 py-2 text-center bg-indigo-50 text-indigo-800">JML NR</th>
+               <th rowspan="2" class="border border-slate-200 px-2 py-2 text-center bg-indigo-50 text-indigo-800">RATA NR</th>
+               <th rowspan="2" class="sticky-col-right bg-indigo-100 border border-slate-200 px-2 py-2 text-center text-indigo-900">RANK</th></tr>`;
+        h2 += `</tr>`;
+        thead.innerHTML = h1 + h2;
 
         const studentStats = state.students.map(st => {
           let jml = 0, cnt = 0;
@@ -3517,7 +3522,7 @@
           activeSubs.forEach(sub => {
             const c = computeCombinedRapor(sub, st.id);
             mapelVals[sub.id] = c;
-            if (c.rapor !== null) { jml += c.rapor; cnt++; }
+            if (c.rapor !== null) { jml += Math.round(c.rapor); cnt++; }
           });
           return { st, jml, rata: cnt > 0 ? jml / cnt : 0, cnt, mapelVals };
         });
@@ -3533,20 +3538,30 @@
             <td class="sticky-col-name bg-white border border-slate-200 px-3 py-1.5 font-semibold text-slate-800 whitespace-nowrap">${escapeHtml(item.st.name)}</td>`;
           activeSubs.forEach(sub => {
             const c = item.mapelVals[sub.id];
-            const cls = c.rapor === null ? 'text-slate-300' : (c.rapor < sub.kktp ? 'text-rose-600 font-bold bg-rose-50/40' : 'text-emerald-700 font-bold');
-            row += `<td class="border border-slate-200 px-2 py-1.5 text-center ${cls}">${c.rapor !== null ? Math.round(c.rapor) : '-'}</td>`;
+            const nr = c.rapor !== null ? Math.round(c.rapor) : null;
+            const nrCls = nr === null ? 'text-slate-300' : (nr < sub.kktp ? 'text-rose-600 font-extrabold bg-rose-50/50' : 'text-emerald-700 font-extrabold bg-emerald-50/50');
+            row += `<td class="border border-slate-200 px-1.5 py-1.5 text-center text-slate-600">${c.uhAvg !== null ? Math.round(c.uhAvg) : '-'}</td>
+                    <td class="border border-slate-200 px-1.5 py-1.5 text-center text-slate-600">${c.ptsVal !== null ? Math.round(c.ptsVal) : '-'}</td>
+                    <td class="border border-slate-200 px-1.5 py-1.5 text-center text-slate-600">${c.pasVal !== null ? Math.round(c.pasVal) : '-'}</td>
+                    <td class="border border-slate-200 px-1.5 py-1.5 text-center ${nrCls}">${nr !== null ? nr : '-'}</td>`;
           });
-          row += `<td class="border border-slate-200 px-2 py-1.5 text-center font-bold text-indigo-700">${item.cnt > 0 ? Math.round(item.jml) : '-'}</td>
+          row += `<td class="border border-slate-200 px-2 py-1.5 text-center font-bold text-indigo-700">${item.cnt > 0 ? item.jml : '-'}</td>
                   <td class="border border-slate-200 px-2 py-1.5 text-center font-extrabold text-indigo-800">${item.cnt > 0 ? formatNilai(item.rata) : '-'}</td>
                   <td class="sticky-col-right bg-indigo-50 border border-slate-200 px-2 py-1.5 text-center font-extrabold text-indigo-900">${rankMap[item.st.id] || '-'}</td></tr>`;
           return row;
-        }).join('') || `<tr><td colspan="20" class="p-6 text-center text-slate-400">Belum ada data siswa.</td></tr>`;
+        }).join('') || `<tr><td colspan="50" class="p-6 text-center text-slate-400">Belum ada data siswa.</td></tr>`;
 
-        let f = `<tr><td colspan="2" class="border border-slate-200 px-3 py-2 text-right">RATA-RATA RAPOR MAPEL</td>`;
+        let f = `<tr><td colspan="2" class="border border-slate-200 px-3 py-2 text-right">RATA-RATA MAPEL</td>`;
         activeSubs.forEach(sub => {
-          const vals = studentStats.map(x => x.mapelVals[sub.id].rapor).filter(v => v !== null);
-          const avg = vals.length ? formatNilai(vals.reduce((a, b) => a + b, 0) / vals.length) : '-';
-          f += `<td class="border border-slate-200 px-2 py-2 text-center text-indigo-700">${avg}</td>`;
+          const uhs = studentStats.map(x => x.mapelVals[sub.id].uhAvg).filter(v => v !== null);
+          const ptss = studentStats.map(x => x.mapelVals[sub.id].ptsVal).filter(v => v !== null);
+          const pass = studentStats.map(x => x.mapelVals[sub.id].pasVal).filter(v => v !== null);
+          const nrs = studentStats.map(x => x.mapelVals[sub.id].rapor).filter(v => v !== null);
+          const avg = arr => arr.length ? formatNilai(arr.reduce((a, b) => a + b, 0) / arr.length) : '-';
+          f += `<td class="border border-slate-200 px-1 py-2 text-center text-slate-600">${avg(uhs)}</td>
+                <td class="border border-slate-200 px-1 py-2 text-center text-slate-600">${avg(ptss)}</td>
+                <td class="border border-slate-200 px-1 py-2 text-center text-slate-600">${avg(pass)}</td>
+                <td class="border border-slate-200 px-1 py-2 text-center text-emerald-800 bg-emerald-50 font-extrabold">${avg(nrs)}</td>`;
         });
         f += `<td colspan="3" class="border border-slate-200 px-2 py-2 bg-slate-100"></td></tr>`;
         tfoot.innerHTML = f;
@@ -4586,20 +4601,37 @@
       const w = state.raporWeights || { uh: 50, pts: 25, pas: 25 };
       const thinB = { top: { style: 'thin', color: { rgb: 'CBD5E1' } }, bottom: { style: 'thin', color: { rgb: 'CBD5E1' } }, left: { style: 'thin', color: { rgb: 'CBD5E1' } }, right: { style: 'thin', color: { rgb: 'CBD5E1' } } };
 
-      // Sheet 1: Ringkasan Nilai Rapor Semua Mapel
+      // Sheet 1: Ringkasan Nilai Rapor Semua Mapel (UH | PTS | PAS | NR)
+      const h1 = ['NO', 'NAMA SISWA'];
+      const h2 = ['', ''];
+      activeSubs.forEach(sub => {
+        h1.push(`${sub.short} (KKTP ${sub.kktp})`, '', '', '');
+        h2.push('UH', 'PTS', 'PAS', 'NR');
+      });
+      h1.push('JML NR', 'RATA NR', 'RANK');
+      h2.push('', '', '');
+
       const rRows = [
-        ['REKAP NILAI GABUNGAN (RUJUKAN NILAI RAPOR)'],
+        ['REKAP NILAI GABUNGAN UH, PTS & PAS (RUJUKAN NILAI RAPOR)'],
         [`${state.school.name} • Kelas ${state.school.className} • Semester ${state.semester} (${state.school.year})`],
         [`Bobot Penilaian: UH/PH ${w.uh}% | PTS ${w.pts}% | PAS ${w.pas}%`],
         [],
-        ['NO', 'NAMA SISWA', ...activeSubs.map(sub => `${sub.short} (${sub.kktp})`), 'JML', 'RATA RAPOR', 'RANK']
+        h1,
+        h2
       ];
       const stStats = state.students.map(st => {
         let jml = 0, cnt = 0;
-        const vals = activeSubs.map(sub => {
+        const vals = [];
+        activeSubs.forEach(sub => {
           const c = computeCombinedRapor(sub, st.id);
-          if (c.rapor !== null) { const rv = Math.round(c.rapor); jml += rv; cnt++; return rv; }
-          return '';
+          const nr = c.rapor !== null ? Math.round(c.rapor) : '';
+          if (nr !== '') { jml += nr; cnt++; }
+          vals.push(
+            c.uhAvg !== null ? Math.round(c.uhAvg) : '',
+            c.ptsVal !== null ? Math.round(c.ptsVal) : '',
+            c.pasVal !== null ? Math.round(c.pasVal) : '',
+            nr
+          );
         });
         return { st, vals, jml: cnt ? jml : '', rata: cnt ? Number((jml / cnt).toFixed(1)) : '', cnt };
       });
@@ -4610,21 +4642,53 @@
 
       const wsR = XLSX.utils.aoa_to_sheet(rRows);
       const cols = [{ wch: 4 }, { wch: 26 }];
-      activeSubs.forEach(() => cols.push({ wch: 9 }));
-      cols.push({ wch: 7 }, { wch: 10 }, { wch: 6 });
+      activeSubs.forEach(() => cols.push({ wch: 5 }, { wch: 5 }, { wch: 5 }, { wch: 5.5 }));
+      cols.push({ wch: 7 }, { wch: 8 }, { wch: 6 });
       wsR['!cols'] = cols;
-      const totC = 2 + activeSubs.length + 3;
-      wsR['!merges'] = [{ s: { r: 0, c: 0 }, e: { r: 0, c: totC - 1 } }, { s: { r: 1, c: 0 }, e: { r: 1, c: totC - 1 } }, { s: { r: 2, c: 0 }, e: { r: 2, c: totC - 1 } }];
+      const totC = 2 + activeSubs.length * 4 + 3;
+      const merges = [
+        { s: { r: 0, c: 0 }, e: { r: 0, c: totC - 1 } },
+        { s: { r: 1, c: 0 }, e: { r: 1, c: totC - 1 } },
+        { s: { r: 2, c: 0 }, e: { r: 2, c: totC - 1 } },
+        { s: { r: 4, c: 0 }, e: { r: 5, c: 0 } },
+        { s: { r: 4, c: 1 }, e: { r: 5, c: 1 } },
+        { s: { r: 4, c: totC - 3 }, e: { r: 5, c: totC - 3 } },
+        { s: { r: 4, c: totC - 2 }, e: { r: 5, c: totC - 2 } },
+        { s: { r: 4, c: totC - 1 }, e: { r: 5, c: totC - 1 } }
+      ];
+      activeSubs.forEach((_, idx) => {
+        const sc = 2 + idx * 4;
+        merges.push({ s: { r: 4, c: sc }, e: { r: 4, c: sc + 3 } });
+      });
+      wsR['!merges'] = merges;
       if (wsR['A1']) wsR['A1'].s = { font: { bold: true, sz: 13, color: { rgb: '1E3A8A' } } };
-      for (let c = 0; c < totC; c++) {
-        const ref = XLSX.utils.encode_cell({ r: 4, c });
-        if (wsR[ref]) wsR[ref].s = { fill: { fgColor: { rgb: c >= 2 + activeSubs.length ? 'C7D2FE' : 'DBEAFE' } }, font: { bold: true, sz: 9.5, color: { rgb: '1E3A8A' } }, alignment: { horizontal: 'center', vertical: 'center', wrapText: true }, border: thinB };
-      }
-      for (let r = 5; r < 5 + stStats.length; r++) {
+      for (let r = 4; r <= 5; r++) {
         for (let c = 0; c < totC; c++) {
           const ref = XLSX.utils.encode_cell({ r, c });
           if (!wsR[ref]) wsR[ref] = { t: 's', v: '' };
-          wsR[ref].s = { fill: { fgColor: { rgb: r % 2 === 1 ? 'FFFFFF' : 'F8FAFC' } }, font: { bold: c >= 2 + activeSubs.length, sz: 9.5 }, alignment: { horizontal: c === 1 ? 'left' : 'center', vertical: 'center' }, border: thinB };
+          let bg = '1E293B', fg = 'FFFFFF';
+          if (c >= 2 && c < totC - 3) {
+            const subPos = (c - 2) % 4;
+            if (r === 4) { bg = 'DBEAFE'; fg = '1E3A8A'; }
+            else if (subPos === 0) { bg = 'FEF3C7'; fg = '78350F'; }
+            else if (subPos === 1) { bg = 'CCFBF1'; fg = '134E4A'; }
+            else if (subPos === 2) { bg = 'E0E7FF'; fg = '312E81'; }
+            else { bg = 'D1FAE5'; fg = '064E3B'; }
+          } else if (c >= totC - 3) { bg = 'C7D2FE'; fg = '312E81'; }
+          wsR[ref].s = { fill: { fgColor: { rgb: bg } }, font: { bold: true, sz: 9, color: { rgb: fg } }, alignment: { horizontal: 'center', vertical: 'center', wrapText: true }, border: thinB };
+        }
+      }
+      for (let r = 6; r < 6 + stStats.length; r++) {
+        for (let c = 0; c < totC; c++) {
+          const ref = XLSX.utils.encode_cell({ r, c });
+          if (!wsR[ref]) wsR[ref] = { t: 's', v: '' };
+          const isNr = c >= 2 && c < totC - 3 && ((c - 2) % 4 === 3);
+          wsR[ref].s = {
+            fill: { fgColor: { rgb: isNr ? 'ECFDF5' : (r % 2 === 0 ? 'FFFFFF' : 'F8FAFC') } },
+            font: { bold: isNr || c >= totC - 3, sz: 9.5 },
+            alignment: { horizontal: c === 1 ? 'left' : 'center', vertical: 'center' },
+            border: thinB
+          };
         }
       }
       XLSX.utils.book_append_sheet(wb, wsR, 'Rekap Nilai Rapor');
