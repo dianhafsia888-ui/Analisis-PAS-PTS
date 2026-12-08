@@ -211,6 +211,10 @@
             </div>
           </div>
           <div class="flex items-center gap-2 shrink-0">
+            <span id="topbarSyncBadge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-400/25 text-white items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse"></span>
+              <span id="topbarSyncText">Tersinkron</span>
+            </span>
             <span class="text-xs font-semibold text-white/85 hidden sm:block" id="topbarSchoolMini">SD Negeri 2 Bulusari</span>
             <button id="btnThemeToggle" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition-colors" title="Ganti Mode Terang / Gelap">
               <span id="themeIconWrap" class="inline-flex items-center"><i data-lucide="moon" class="w-3.5 h-3.5"></i></span>
@@ -1093,10 +1097,15 @@
             <p id="syncConnDesc" class="text-xs text-slate-500 mt-0.5">Hubungkan Laptop &amp; HP Anda dengan 1 kode 4 digit agar data nilai, scan LJK, dan siswa selalu sama.</p>
           </div>
         </div>
-        <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer text-xs font-bold text-slate-700">
-          <input id="chkAutoSync" type="checkbox" checked class="w-4 h-4 rounded text-teal-600" />
-          <span>Sinkron Otomatis</span>
-        </label>
+        <div class="flex items-center gap-2 flex-wrap">
+          <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer text-xs font-bold text-slate-700">
+            <input id="chkAutoSync" type="checkbox" checked class="w-4 h-4 rounded text-teal-600" />
+            <span>Sinkron Otomatis</span>
+          </label>
+          <button id="btnDisconnectSync" type="button" class="hidden px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold">
+            Putuskan
+          </button>
+        </div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
@@ -3320,13 +3329,50 @@
       return true;
     }
 
+    const SYNC_PAIR_KEY = 'analisis_pas_pts_sync_pair_v1';
+    let syncKeepaliveTimer = null;
+    let syncReconnectTimer = null;
+
+    function getSavedSyncPair() {
+      try {
+        const raw = localStorage.getItem(SYNC_PAIR_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) { return null; }
+    }
+    function saveSyncPair(pair) {
+      try {
+        if (pair) localStorage.setItem(SYNC_PAIR_KEY, JSON.stringify(pair));
+        else localStorage.removeItem(SYNC_PAIR_KEY);
+      } catch (e) {}
+    }
+
     function updateSyncUiStatus(status, desc) {
       const badge = document.getElementById('syncConnBadge');
       const descEl = document.getElementById('syncConnDesc');
       const iconBox = document.getElementById('syncStatusIconBox');
       const btnPush = document.getElementById('btnPushSyncNow');
       const btnPull = document.getElementById('btnPullSyncNow');
+      const btnDisc = document.getElementById('btnDisconnectSync');
+      const tbSync = document.getElementById('topbarSyncBadge');
+      const tbSyncTxt = document.getElementById('topbarSyncText');
+
+      if (tbSync) {
+        if (status === 'connected') {
+          tbSync.classList.remove('hidden');
+          tbSync.classList.add('inline-flex');
+          tbSyncTxt.textContent = 'Tersinkron';
+        } else if (status === 'waiting') {
+          tbSync.classList.remove('hidden');
+          tbSync.classList.add('inline-flex');
+          tbSyncTxt.textContent = 'Menyambung...';
+        } else {
+          tbSync.classList.add('hidden');
+          tbSync.classList.remove('inline-flex');
+        }
+      }
+
       if (!badge) return;
+      if (btnDisc) btnDisc.classList.toggle('hidden', status === 'disconnected' && !getSavedSyncPair());
       if (status === 'connected') {
         badge.textContent = 'Tersambung ✓';
         badge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700';
@@ -3335,7 +3381,7 @@
         btnPush.className = 'py-2.5 px-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm transition-colors';
         btnPull.className = 'py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm transition-colors';
       } else if (status === 'waiting') {
-        badge.textContent = 'Menunggu Lawan...';
+        badge.textContent = 'Menyambung...';
         badge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-700';
         iconBox.className = 'w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0';
       } else {
@@ -3349,33 +3395,65 @@
       if (desc) descEl.textContent = desc;
     }
 
+    function scheduleAutoReconnect() {
+      const saved = getSavedSyncPair();
+      if (!saved || !saved.pin) return;
+      clearTimeout(syncReconnectTimer);
+      syncReconnectTimer = setTimeout(() => {
+        if (!syncConn || !syncConn.open) startPersistentSync(saved.role, saved.pin, true);
+      }, 4500);
+    }
+
     function attachSyncConnHandlers(conn) {
       syncConn = conn;
+      clearTimeout(syncReconnectTimer);
       conn.on('open', () => {
-        updateSyncUiStatus('connected', 'Perangkat Laptop & HP berhasil tersambung! Data siap disinkronkan.');
-        showToast('Perangkat berhasil tersambung!');
+        updateSyncUiStatus('connected', 'Laptop & HP tersambung! Data otomatis tersimpan di kedua perangkat.');
+        // Auto-sync immediately upon connection / reconnect so offline/refresh edits merge cleanly!
+        try {
+          const mode = document.getElementById('selectSyncMergeMode')?.value || 'merge';
+          conn.send({ type: 'SYNC_STATE', payload: state, mode, ts: Date.now(), silent: true });
+          conn.send({ type: 'REQUEST_STATE' });
+        } catch (e) {}
+        clearInterval(syncKeepaliveTimer);
+        syncKeepaliveTimer = setInterval(() => {
+          if (syncConn && syncConn.open) {
+            try { syncConn.send({ type: 'PING' }); } catch (e) {}
+          }
+        }, 15000);
+        showToast('Perangkat tersambung & data tersinkron!');
       });
       conn.on('data', msg => {
         if (!msg || !msg.type) return;
+        if (msg.type === 'PING') { try { conn.send({ type: 'PONG' }); } catch (e) {} return; }
+        if (msg.type === 'PONG') return;
         if (msg.type === 'SYNC_STATE') {
           const mode = msg.mode || (document.getElementById('selectSyncMergeMode')?.value || 'merge');
           if (mergeSyncedState(msg.payload, mode)) {
             renderAll();
             const nowStr = new Date().toLocaleTimeString('id-ID');
             const info = document.getElementById('syncLastInfo');
-            if (info) info.textContent = `Riwayat sinkronisasi: Menerima data dari perangkat lawan pukul ${nowStr}.`;
-            showToast('Data berhasil disinkronkan dari perangkat lawan!');
+            if (info) info.textContent = `Riwayat sinkronisasi: Tersimpan otomatis dari perangkat lawan pukul ${nowStr}.`;
+            if (!msg.silent) showToast('Data otomatis tersimpan dari perangkat lawan!');
           }
         } else if (msg.type === 'REQUEST_STATE') {
-          conn.send({ type: 'SYNC_STATE', payload: state, mode: document.getElementById('selectSyncMergeMode')?.value || 'merge', ts: Date.now() });
+          try {
+            conn.send({ type: 'SYNC_STATE', payload: state, mode: document.getElementById('selectSyncMergeMode')?.value || 'merge', ts: Date.now(), silent: true });
+          } catch (e) {}
         }
       });
       conn.on('close', () => {
         syncConn = null;
-        updateSyncUiStatus('disconnected', 'Sambungan terputus. Buat kode baru atau sambungkan ulang.');
+        clearInterval(syncKeepaliveTimer);
+        if (getSavedSyncPair()) {
+          updateSyncUiStatus('waiting', 'Sambungan terputus sementara, menyambungkan ulang otomatis...');
+          scheduleAutoReconnect();
+        } else {
+          updateSyncUiStatus('disconnected', 'Sambungan diputus.');
+        }
       });
       conn.on('error', () => {
-        updateSyncUiStatus('disconnected', 'Gagal menyambung. Pastikan kedua perangkat terhubung ke internet atau gunakan Sinkron Kode Offline.');
+        if (getSavedSyncPair()) scheduleAutoReconnect();
       });
     }
 
@@ -4680,31 +4758,50 @@
       showToast(`Hasil scan ${student.name} masuk ke Input Analisis!`);
     });
 
-    // Sinkronisasi P2P & Offline Event Listeners
+    // Sinkronisasi P2P Persisten (Tahan Refresh & Auto-Reconnect)
     const PEER_PREFIX = 'hendri-paspts-2026-';
-    document.getElementById('btnCreateSyncCode').addEventListener('click', () => {
+    function startPersistentSync(role, pin, isAuto = false) {
       if (typeof Peer === 'undefined') {
-        showToast('Fitur sambungan online memerlukan koneksi internet. Gunakan Kode Sinkron Offline di sebelah kanan.');
+        if (!isAuto) showToast('Fitur sambungan online memerlukan koneksi internet.');
         return;
       }
-      const pin = String(Math.floor(1000 + Math.random() * 9000));
-      document.getElementById('syncMyCode').textContent = pin;
+      saveSyncPair({ role, pin });
+      if (role === 'host') document.getElementById('syncMyCode').textContent = pin;
+      else document.getElementById('inputJoinSyncCode').value = pin;
+
       if (syncPeer) { try { syncPeer.destroy(); } catch (e) {} }
-      updateSyncUiStatus('waiting', `Menunggu perangkat lain memasukkan kode ${pin}...`);
+      updateSyncUiStatus('waiting', role === 'host' ? `Menunggu perangkat lain dengan kode ${pin}...` : `Menyambungkan otomatis ke kode ${pin}...`);
+
       try {
-        syncPeer = new Peer(PEER_PREFIX + pin);
+        syncPeer = role === 'host' ? new Peer(PEER_PREFIX + pin) : new Peer();
         syncPeer.on('open', () => {
-          showToast(`Kode sambungan ${pin} siap! Masukkan di HP/Laptop Anda.`);
+          if (role === 'host') {
+            if (!isAuto) showToast(`Kode sambungan ${pin} siap & tersimpan permanen!`);
+          } else {
+            const conn = syncPeer.connect(PEER_PREFIX + pin, { reliable: true });
+            attachSyncConnHandlers(conn);
+          }
         });
-        syncPeer.on('connection', conn => {
-          attachSyncConnHandlers(conn);
+        if (role === 'host') {
+          syncPeer.on('connection', conn => attachSyncConnHandlers(conn));
+        }
+        syncPeer.on('disconnected', () => {
+          if (getSavedSyncPair()) {
+            try { syncPeer.reconnect(); } catch (e) { scheduleAutoReconnect(); }
+          }
         });
-        syncPeer.on('error', err => {
-          updateSyncUiStatus('disconnected', 'Gagal membuat kode online (' + (err.type || 'offline') + '). Gunakan Sinkron Kode Offline.');
+        syncPeer.on('error', () => {
+          if (getSavedSyncPair()) scheduleAutoReconnect();
+          else updateSyncUiStatus('disconnected', 'Gagal menyambung. Coba ulangi atau gunakan Kode Offline.');
         });
       } catch (e) {
-        updateSyncUiStatus('disconnected', 'Tidak dapat terhubung ke jaringan sinkronisasi.');
+        if (getSavedSyncPair()) scheduleAutoReconnect();
       }
+    }
+
+    document.getElementById('btnCreateSyncCode').addEventListener('click', () => {
+      const pin = String(Math.floor(1000 + Math.random() * 9000));
+      startPersistentSync('host', pin, false);
     });
 
     document.getElementById('btnCopySyncPin').addEventListener('click', () => {
@@ -4715,29 +4812,24 @@
     });
 
     document.getElementById('btnJoinSyncCode').addEventListener('click', () => {
-      if (typeof Peer === 'undefined') {
-        showToast('Fitur sambungan online memerlukan koneksi internet.');
-        return;
-      }
       const pin = document.getElementById('inputJoinSyncCode').value.trim();
       if (!/^\d{4}$/.test(pin)) {
         showToast('Masukkan 4 digit angka kode sambungan');
         return;
       }
-      if (syncPeer) { try { syncPeer.destroy(); } catch (e) {} }
-      updateSyncUiStatus('waiting', `Menyambungkan ke kode ${pin}...`);
-      try {
-        syncPeer = new Peer();
-        syncPeer.on('open', () => {
-          const conn = syncPeer.connect(PEER_PREFIX + pin, { reliable: true });
-          attachSyncConnHandlers(conn);
-        });
-        syncPeer.on('error', () => {
-          updateSyncUiStatus('disconnected', 'Kode tidak ditemukan atau perangkat lawan belum online.');
-        });
-      } catch (e) {
-        updateSyncUiStatus('disconnected', 'Gagal menyambungkan.');
-      }
+      startPersistentSync('guest', pin, false);
+    });
+
+    document.getElementById('btnDisconnectSync').addEventListener('click', () => {
+      saveSyncPair(null);
+      clearTimeout(syncReconnectTimer);
+      clearInterval(syncKeepaliveTimer);
+      if (syncConn) { try { syncConn.close(); } catch (e) {} syncConn = null; }
+      if (syncPeer) { try { syncPeer.destroy(); } catch (e) {} syncPeer = null; }
+      document.getElementById('syncMyCode').textContent = '----';
+      document.getElementById('inputJoinSyncCode').value = '';
+      updateSyncUiStatus('disconnected', 'Sambungan diputus.');
+      showToast('Sambungan sinkronisasi diputus');
     });
 
     document.getElementById('btnPushSyncNow').addEventListener('click', () => {
@@ -4894,6 +4986,10 @@
       applyTheme(savedTheme);
       checkAuth();
       renderAll();
+      const savedPair = getSavedSyncPair();
+      if (savedPair && savedPair.pin) {
+        startPersistentSync(savedPair.role, savedPair.pin, true);
+      }
     });
   </script>
 </body>
