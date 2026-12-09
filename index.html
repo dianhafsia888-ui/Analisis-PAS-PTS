@@ -737,76 +737,6 @@
         </div>
       </div>
 
-      <!-- Generator Materi & Soal Remedial & Pengayaan -->
-      <div id="remGeneratorBox" class="hidden bg-white rounded-2xl border border-indigo-200 p-4 shadow-sm space-y-3 no-print">
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
-          <div class="flex items-center gap-2">
-            <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shrink-0">
-              <i data-lucide="sparkles" class="w-4 h-4"></i>
-            </div>
-            <div>
-              <h3 class="text-sm font-extrabold text-slate-900">Generator Materi &amp; Soal Remedial / Pengayaan</h3>
-              <p class="text-[11px] text-slate-500">Menyusun ringkasan materi, soal latihan terarah, dan kunci pembahasan sesuai analisis soal lemah &amp; kisi-kisi TP.</p>
-            </div>
-          </div>
-          <button id="btnCloseGenBox" type="button" class="text-xs font-semibold text-slate-500 hover:text-slate-800 px-2 py-1 rounded-lg hover:bg-slate-100">Tutup</button>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 items-end">
-          <div>
-            <label for="genTargetSelect" class="block text-[11px] font-bold text-slate-600 mb-1">Sasaran Materi &amp; Soal</label>
-            <select id="genTargetSelect" class="w-full text-xs font-semibold border border-slate-200 rounded-xl px-2.5 py-2 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
-              <option value="class">Seluruh Kelas (Otomatis Soal Lemah)</option>
-            </select>
-          </div>
-          <div>
-            <label for="genCountSelect" class="block text-[11px] font-bold text-slate-600 mb-1">Jumlah &amp; Komposisi Soal</label>
-            <select id="genCountSelect" class="w-full text-xs font-semibold border border-slate-200 rounded-xl px-2.5 py-2 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
-              <option value="5">5 Soal (3 PG, 1 Isian, 1 Uraian)</option>
-              <option value="10" selected>10 Soal (6 PG, 2 Isian, 2 Uraian)</option>
-              <option value="15">15 Soal (10 PG, 3 Isian, 2 Uraian)</option>
-            </select>
-          </div>
-          <div>
-            <label for="genTopicInput" class="block text-[11px] font-bold text-slate-600 mb-1">Fokus Topik / TP (Opsional)</label>
-            <input id="genTopicInput" type="text" placeholder="Otomatis dari Kisi-Kisi TP..." class="w-full text-xs border border-slate-200 rounded-xl px-2.5 py-2 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          </div>
-          <div class="flex items-center justify-between gap-2">
-            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 cursor-pointer select-none">
-              <input id="genIncludeKey" type="checkbox" checked class="w-4 h-4 rounded text-indigo-600 border-slate-300" />
-              <span>Kunci &amp; Bahas</span>
-            </label>
-            <button id="btnRunGenerateRemSoal" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition-colors shrink-0">
-              <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
-              <span>Buat Sekarang</span>
-            </button>
-          </div>
-        </div>
-
-        <div id="remGeneratorOutput" class="hidden pt-3 border-t border-slate-200 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
-              <button id="btnGenTabRem" type="button" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-rose-600 text-white shadow-sm transition-all">Paket Remedial</button>
-              <button id="btnGenTabEnr" type="button" class="px-3 py-1.5 text-xs font-bold rounded-lg text-slate-600 hover:text-slate-900 transition-all">Paket Pengayaan (HOTS)</button>
-            </div>
-            <div class="flex flex-wrap items-center gap-1.5">
-              <button id="btnCopyGenMateri" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">
-                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                <span>Salin Teks</span>
-              </button>
-              <button id="btnDownloadGenDoc" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">
-                <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
-                <span>Unduh Word (.doc)</span>
-              </button>
-              <button id="btnPrintGenMateri" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold">
-                <i data-lucide="printer" class="w-3.5 h-3.5"></i>
-                <span>Cetak A4</span>
-              </button>
-            </div>
-          </div>
-          <div id="remGenPreviewContent" class="rounded-xl border border-slate-200 bg-slate-50/60 p-4 text-xs leading-relaxed space-y-3 max-h-[540px] overflow-y-auto"></div>
-        </div>
-      </div>
 
       <!-- Kelengkapan Dokumen & Kisi-Kisi (Untuk Akurasi Remedial & Pengayaan) -->
       <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3 no-print">
@@ -966,6 +896,77 @@
               </table>
             </div>
           </div>
+        </div>
+      </div>
+
+      <!-- Generator Materi & Soal Remedial & Pengayaan -->
+      <div id="remGeneratorBox" class="hidden bg-white rounded-2xl border border-indigo-200 p-4 shadow-sm space-y-3 no-print">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shrink-0">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <h3 class="text-sm font-extrabold text-slate-900">Generator Materi &amp; Soal Remedial / Pengayaan</h3>
+              <p class="text-[11px] text-slate-500">Menyusun ringkasan materi, soal latihan terarah, dan kunci pembahasan sesuai analisis soal lemah &amp; kisi-kisi TP.</p>
+            </div>
+          </div>
+          <button id="btnCloseGenBox" type="button" class="text-xs font-semibold text-slate-500 hover:text-slate-800 px-2 py-1 rounded-lg hover:bg-slate-100">Tutup</button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 items-end">
+          <div>
+            <label for="genTargetSelect" class="block text-[11px] font-bold text-slate-600 mb-1">Sasaran Materi &amp; Soal</label>
+            <select id="genTargetSelect" class="w-full text-xs font-semibold border border-slate-200 rounded-xl px-2.5 py-2 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="class">Seluruh Kelas (Otomatis Soal Lemah)</option>
+            </select>
+          </div>
+          <div>
+            <label for="genCountSelect" class="block text-[11px] font-bold text-slate-600 mb-1">Jumlah &amp; Komposisi Soal</label>
+            <select id="genCountSelect" class="w-full text-xs font-semibold border border-slate-200 rounded-xl px-2.5 py-2 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="5">5 Soal (3 PG, 1 Isian, 1 Uraian)</option>
+              <option value="10" selected>10 Soal (6 PG, 2 Isian, 2 Uraian)</option>
+              <option value="15">15 Soal (10 PG, 3 Isian, 2 Uraian)</option>
+            </select>
+          </div>
+          <div>
+            <label for="genTopicInput" class="block text-[11px] font-bold text-slate-600 mb-1">Fokus Topik / TP (Opsional)</label>
+            <input id="genTopicInput" type="text" placeholder="Otomatis dari Kisi-Kisi TP..." class="w-full text-xs border border-slate-200 rounded-xl px-2.5 py-2 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 cursor-pointer select-none">
+              <input id="genIncludeKey" type="checkbox" checked class="w-4 h-4 rounded text-indigo-600 border-slate-300" />
+              <span>Kunci &amp; Bahas</span>
+            </label>
+            <button id="btnRunGenerateRemSoal" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition-colors shrink-0">
+              <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
+              <span>Buat Sekarang</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="remGeneratorOutput" class="hidden pt-3 border-t border-slate-200 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+              <button id="btnGenTabRem" type="button" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-rose-600 text-white shadow-sm transition-all">Paket Remedial</button>
+              <button id="btnGenTabEnr" type="button" class="px-3 py-1.5 text-xs font-bold rounded-lg text-slate-600 hover:text-slate-900 transition-all">Paket Pengayaan (HOTS)</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="btnCopyGenMateri" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                <span>Salin Teks</span>
+              </button>
+              <button id="btnDownloadGenDoc" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">
+                <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                <span>Unduh Word (.doc)</span>
+              </button>
+              <button id="btnPrintGenMateri" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold">
+                <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                <span>Cetak A4</span>
+              </button>
+            </div>
+          </div>
+          <div id="remGenPreviewContent" class="rounded-xl border border-slate-200 bg-slate-50/60 p-4 text-xs leading-relaxed space-y-3 max-h-[540px] overflow-y-auto"></div>
         </div>
       </div>
 
