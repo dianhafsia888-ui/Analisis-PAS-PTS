@@ -672,6 +672,10 @@
             <p id="remMapelMeta" class="text-xs text-slate-500">Otomatis terhubung dengan hasil analisis jawaban siswa &amp; KKTP mapel aktif.</p>
           </div>
           <div class="flex items-center gap-2 flex-wrap">
+            <button id="btnGenerateRemSoal" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white text-xs font-bold shadow-sm transition-all">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              <span>Generate Materi &amp; Soal</span>
+            </button>
             <button id="btnExportRemExcel" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm transition-colors">
               <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
               <span>Ekspor Excel Remedial</span>
@@ -730,6 +734,77 @@
         <div class="bg-amber-50/70 rounded-2xl border border-amber-200 p-4 shadow-sm">
           <p class="text-xs font-semibold text-amber-800">Soal Paling Banyak Salah</p>
           <p id="remKpiHardest" class="text-xs font-bold text-amber-900 mt-1.5 leading-snug">-</p>
+        </div>
+      </div>
+
+      <!-- Generator Materi & Soal Remedial & Pengayaan -->
+      <div id="remGeneratorBox" class="hidden bg-white rounded-2xl border border-indigo-200 p-4 shadow-sm space-y-3 no-print">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shrink-0">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <h3 class="text-sm font-extrabold text-slate-900">Generator Materi &amp; Soal Remedial / Pengayaan</h3>
+              <p class="text-[11px] text-slate-500">Menyusun ringkasan materi, soal latihan terarah, dan kunci pembahasan sesuai analisis soal lemah &amp; kisi-kisi TP.</p>
+            </div>
+          </div>
+          <button id="btnCloseGenBox" type="button" class="text-xs font-semibold text-slate-500 hover:text-slate-800 px-2 py-1 rounded-lg hover:bg-slate-100">Tutup</button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 items-end">
+          <div>
+            <label for="genTargetSelect" class="block text-[11px] font-bold text-slate-600 mb-1">Sasaran Materi &amp; Soal</label>
+            <select id="genTargetSelect" class="w-full text-xs font-semibold border border-slate-200 rounded-xl px-2.5 py-2 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="class">Seluruh Kelas (Otomatis Soal Lemah)</option>
+            </select>
+          </div>
+          <div>
+            <label for="genCountSelect" class="block text-[11px] font-bold text-slate-600 mb-1">Jumlah &amp; Komposisi Soal</label>
+            <select id="genCountSelect" class="w-full text-xs font-semibold border border-slate-200 rounded-xl px-2.5 py-2 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="5">5 Soal (3 PG, 1 Isian, 1 Uraian)</option>
+              <option value="10" selected>10 Soal (6 PG, 2 Isian, 2 Uraian)</option>
+              <option value="15">15 Soal (10 PG, 3 Isian, 2 Uraian)</option>
+            </select>
+          </div>
+          <div>
+            <label for="genTopicInput" class="block text-[11px] font-bold text-slate-600 mb-1">Fokus Topik / TP (Opsional)</label>
+            <input id="genTopicInput" type="text" placeholder="Otomatis dari Kisi-Kisi TP..." class="w-full text-xs border border-slate-200 rounded-xl px-2.5 py-2 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 cursor-pointer select-none">
+              <input id="genIncludeKey" type="checkbox" checked class="w-4 h-4 rounded text-indigo-600 border-slate-300" />
+              <span>Kunci &amp; Bahas</span>
+            </label>
+            <button id="btnRunGenerateRemSoal" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition-colors shrink-0">
+              <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
+              <span>Buat Sekarang</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="remGeneratorOutput" class="hidden pt-3 border-t border-slate-200 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+              <button id="btnGenTabRem" type="button" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-rose-600 text-white shadow-sm transition-all">Paket Remedial</button>
+              <button id="btnGenTabEnr" type="button" class="px-3 py-1.5 text-xs font-bold rounded-lg text-slate-600 hover:text-slate-900 transition-all">Paket Pengayaan (HOTS)</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="btnCopyGenMateri" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                <span>Salin Teks</span>
+              </button>
+              <button id="btnDownloadGenDoc" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">
+                <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                <span>Unduh Word (.doc)</span>
+              </button>
+              <button id="btnPrintGenMateri" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold">
+                <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                <span>Cetak A4</span>
+              </button>
+            </div>
+          </div>
+          <div id="remGenPreviewContent" class="rounded-xl border border-slate-200 bg-slate-50/60 p-4 text-xs leading-relaxed space-y-3 max-h-[540px] overflow-y-auto"></div>
         </div>
       </div>
 
@@ -3447,7 +3522,711 @@
           });
         });
       }
+      if (typeof syncGenTargetOptions === 'function') syncGenTargetOptions(sub, remedialList);
     }
+
+    // =========================================================================
+    // 5B. GENERATOR MATERI & SOAL REMEDIAL & PENGAYAAN (AKURAT & OFFLINE-READY)
+    // =========================================================================
+    let lastGeneratedPkg = null;
+    let activeGenView = 'remedial'; // 'remedial' | 'pengayaan'
+
+    function syncGenTargetOptions(sub, remedialList) {
+      const sel = document.getElementById('genTargetSelect');
+      if (!sel) return;
+      const prevVal = sel.value || 'class';
+      let opts = '<option value="class">Seluruh Kelas (Otomatis dari Soal Lemah)</option>';
+      (remedialList || []).forEach(item => {
+        opts += `<option value="${item.st.id}">Per Siswa: ${escapeHtml(item.st.name)} (Nilai ${formatNilai(item.res.nilai)})</option>`;
+      });
+      sel.innerHTML = opts;
+      if ([...sel.options].some(o => o.value === prevVal)) sel.value = prevVal;
+    }
+
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+    function gcd(a, b) { return b === 0 ? a : gcd(b, a % b); }
+    function lcm(a, b) { return Math.round((a * b) / gcd(a, b)); }
+    function makeMcqOptions(correctStr, distractors) {
+      const set = new Set([String(correctStr)]);
+      for (const d of distractors) {
+        const s = String(d);
+        if (s && s !== String(correctStr)) set.add(s);
+        if (set.size >= 4) break;
+      }
+      let pad = 1;
+      while (set.size < 4) {
+        const n = Number(correctStr);
+        set.add(!isNaN(n) ? String(n + pad * 2) : `${correctStr} (${pad})`);
+        pad++;
+      }
+      const arr = Array.from(set).slice(0, 4);
+      // deterministic-friendly shuffle
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      const letters = ['A', 'B', 'C', 'D'];
+      const ansIdx = arr.indexOf(String(correctStr));
+      return { options: arr.map((v, i) => `${letters[i]}. ${v}`), key: letters[ansIdx] };
+    }
+
+    function generateMathProblem(cls, topicHint, idx, mode) {
+      const t = (topicHint || '').toLowerCase();
+      const isHots = mode === 'pengayaan';
+      const pick = idx % 5;
+
+      // Pecahan / Persentase
+      if (t.includes('pecah') || t.includes('persen') || t.includes('desimal') || (cls >= 4 && pick === 0)) {
+        if (cls <= 3) {
+          const den = [2, 3, 4, 5][idx % 4];
+          const num = randInt(1, den - 1);
+          const mcq = makeMcqOptions(`${num}/${den}`, [`${den}/${num}`, `${num}/${den + 1}`, `1/${den + 2}`]);
+          return {
+            materi: 'Mengenal Pecahan Sederhana',
+            q: `Sebuah roti dipotong menjadi ${den} bagian sama besar. Jika ${num} bagian dimakan, bagian yang dimakan bernilai pecahan ....`,
+            ...mcq,
+            ansText: `${num}/${den}`,
+            explain: `Pembilang = bagian yang diambil (${num}), penyebut = seluruh bagian sama besar (${den}), jadi ${num}/${den}.`
+          };
+        }
+        const a = randInt(1, 3), b = [2, 4, 5][idx % 3];
+        const c = randInt(1, 3), d = [3, 4, 5][idx % 3];
+        const common = lcm(b, d);
+        const num = a * (common / b) + c * (common / d);
+        const g = gcd(num, common);
+        const simp = `${num / g}/${common / g}`;
+        const mcq = makeMcqOptions(simp, [`${a + c}/${b + d}`, `${num + 1}/${common}`, `${Math.max(1, num - 1)}/${common}`]);
+        return {
+          materi: 'Operasi Hitung Pecahan',
+          q: isHots
+            ? `Ibu membeli ${a}/${b} kg gula dan menambah lagi ${c}/${d} kg untuk membuat kue. Total gula Ibu sekarang adalah .... kg`
+            : `Hasil dari ${a}/${b} + ${c}/${d} dalam bentuk paling sederhana adalah ....`,
+          ...mcq,
+          ansText: simp,
+          explain: `Samakan penyebut dengan KPK(${b}, ${d}) = ${common}: ${a * (common / b)}/${common} + ${c * (common / d)}/${common} = ${num}/${common} = ${simp}.`
+        };
+      }
+
+      // KPK / FPB
+      if (t.includes('kpk') || t.includes('fpb') || t.includes('kelipatan') || (cls >= 4 && pick === 1)) {
+        const pairs = [[6, 8], [8, 12], [9, 12], [12, 18], [10, 15], [12, 16]];
+        const [x, y] = pairs[idx % pairs.length];
+        const useFpb = idx % 2 === 1;
+        const ans = useFpb ? gcd(x, y) : lcm(x, y);
+        const mcq = makeMcqOptions(ans, [ans + 2, ans * 2, Math.max(2, ans - 2), x + y]);
+        return {
+          materi: useFpb ? 'Faktor Persekutuan Terbesar (FPB)' : 'Kelipatan Persekutuan Terkecil (KPK)',
+          q: isHots
+            ? (useFpb
+              ? `Panitia menyiapkan ${x} buku dan ${y} pensil untuk dibagikan sama banyak ke beberapa siswa. Jumlah siswa terbanyak yang menerima bagian sama adalah ....`
+              : `Lampu A menyala setiap ${x} menit dan lampu B setiap ${y} menit. Jika menyala bersamaan pukul 07.00, keduanya menyala bersamaan lagi setelah .... menit`)
+            : `${useFpb ? 'FPB' : 'KPK'} dari bilangan ${x} dan ${y} adalah ....`,
+          ...mcq,
+          ansText: String(ans),
+          explain: `${useFpb ? 'FPB' : 'KPK'} dari ${x} dan ${y} = ${ans}.`
+        };
+      }
+
+      // Bangun Datar / Ruang
+      if (t.includes('luas') || t.includes('keliling') || t.includes('bangun') || t.includes('volume') || pick === 2) {
+        if (cls >= 5 && (t.includes('volume') || t.includes('kubus') || t.includes('balok') || idx % 2 === 0)) {
+          const p = randInt(6, 12), l = randInt(4, 8), tg = randInt(3, 7);
+          const vol = p * l * tg;
+          const mcq = makeMcqOptions(`${vol} cm³`, [`${p * l} cm³`, `${2 * (p + l + tg)} cm³`, `${vol + 24} cm³`]);
+          return {
+            materi: 'Volume Bangun Ruang Balok',
+            q: `Sebuah akuarium berbentuk balok berukuran panjang ${p} cm, lebar ${l} cm, dan tinggi ${tg} cm. Volume maksimal air yang dapat ditampung adalah ....`,
+            ...mcq,
+            ansText: `${vol} cm³`,
+            explain: `Volume balok = p × l × t = ${p} × ${l} × ${tg} = ${vol} cm³.`
+          };
+        }
+        const p = randInt(7, 18), l = randInt(4, 10);
+        const isLuas = idx % 2 === 0;
+        const ans = isLuas ? p * l : 2 * (p + l);
+        const unit = isLuas ? 'cm²' : 'cm';
+        const mcq = makeMcqOptions(`${ans} ${unit}`, [`${isLuas ? 2 * (p + l) : p * l} ${unit}`, `${p + l} ${unit}`, `${ans + 6} ${unit}`]);
+        return {
+          materi: 'Keliling dan Luas Bangun Datar',
+          q: `Sebuah taman berbentuk persegi panjang memiliki panjang ${p} cm dan lebar ${l} cm. ${isLuas ? 'Luas' : 'Keliling'} taman tersebut adalah ....`,
+          ...mcq,
+          ansText: `${ans} ${unit}`,
+          explain: isLuas ? `Luas = p × l = ${p} × ${l} = ${ans} cm².` : `Keliling = 2 × (p + l) = 2 × (${p} + ${l}) = ${ans} cm.`
+        };
+      }
+
+      // Rata-rata / Pengolahan Data (Kelas 5-6) atau Perkalian/Pembagian (Kelas 1-4)
+      if (cls >= 5 && (t.includes('rata') || t.includes('data') || pick === 3)) {
+        const base = randInt(70, 82);
+        const arr = [base - 4, base, base + 2, base + 2];
+        const sum = arr.reduce((a, b) => a + b, 0);
+        const avg = sum / arr.length;
+        const mcq = makeMcqOptions(avg, [avg + 2, avg - 2, base + 4]);
+        return {
+          materi: 'Pengolahan Data (Rata-Rata)',
+          q: `Nilai ulangan 4 siswa berturut-turut adalah ${arr.join(', ')}. Rata-rata nilai keempat siswa tersebut adalah ....`,
+          ...mcq,
+          ansText: String(avg),
+          explain: `Rata-rata = (${arr.join(' + ')}) / 4 = ${sum} / 4 = ${avg}.`
+        };
+      }
+
+      // Operasi Bilangan Cacah sesuai kelas
+      const a = cls <= 2 ? randInt(12, 45) : randInt(25, 120);
+      const b = cls <= 2 ? randInt(5, 25) : randInt(12, 65);
+      const c = cls <= 2 ? randInt(2, 9) : randInt(4, 15);
+      const ans = isHots ? (a + b) * c : (cls <= 2 ? a + b : a * c + b);
+      const mcq = makeMcqOptions(ans, [ans + c, Math.max(1, ans - b), ans + 10]);
+      return {
+        materi: 'Operasi Hitung Bilangan Cacah',
+        q: isHots
+          ? `Sebuah toko memiliki ${a} dus pensil dan membeli lagi ${b} dus. Jika setiap dus berisi ${c} batang pensil, jumlah seluruh pensil sekarang adalah ....`
+          : (cls <= 2 ? `Hasil dari ${a} + ${b} adalah ....` : `Hasil dari ${a} × ${c} + ${b} adalah ....`),
+        ...mcq,
+        ansText: String(ans),
+        explain: isHots
+          ? `(${a} + ${b}) × ${c} = ${a + b} × ${c} = ${ans}.`
+          : (cls <= 2 ? `${a} + ${b} = ${ans}.` : `Kerjakan perkalian dahulu: (${a} × ${c}) + ${b} = ${a * c} + ${b} = ${ans}.`)
+      };
+    }
+
+    const CURRICULUM_BANK = {
+      bind: {
+        summary: [
+          'Ide pokok adalah gagasan utama yang menjadi dasar pengembangan sebuah paragraf (biasanya terletak di awal/kalimat utama atau akhir paragraf).',
+          'Kalimat efektif memiliki struktur jelas (Subjek–Predikat–Objek/Keterangan), hemat kata, dan menggunakan ejaan/tanda baca sesuai EYD V.',
+          'Teks narasi menceritakan rangkaian peristiwa secara runtut (tokoh, latar, alur, amanat), sedangkan teks deskripsi menggambarkan objek secara rinci.'
+        ],
+        hotsSummary: [
+          'Evaluasi kritis: membandingkan dua informasi teks, menilai ketepatan argumen, serta menyusun paragraf persuasif/eksplanasi dengan diksi baku.',
+          'Menemukan makna tersirat (amanat/pesan moral) dan menyimpulkan hubungan sebab-akibat antarkejadian dalam bacaan.'
+        ],
+        pg: [
+          { materi: 'Ide Pokok Paragraf', q: 'Gagasan utama yang menjadi inti pembahasan dalam suatu paragraf disebut ....', opts: ['Ide pokok', 'Kalimat penjelas', 'Judul bacaan', 'Kata penghubung'], key: 'A', explain: 'Ide pokok (gagasan utama) adalah inti yang dibahas dalam sebuah paragraf dan dijelaskan oleh kalimat penjelas.' },
+          { materi: 'Kalimat Efektif & EYD', q: 'Penulisan kalimat di bawah ini yang paling tepat dan efektif adalah ....', opts: ['Para siswa-siswa masuk ke kelas.', 'Siswa kelas lima sedang membaca buku di perpustakaan.', 'Mereka semua pada berkumpul di halaman.', 'Adik pergi ke pasar membeli sayur-sayuran dan buah-buahan segar sekali.'], key: 'B', explain: 'Pilihan B tidak boros kata (tidak mengulang kata jamak seperti "para siswa-siswa" atau "mereka semua pada").' },
+          { materi: 'Unsur Intrinsik Cerita', q: 'Pesan kebaikan yang ingin disampaikan penulis kepada pembaca melalui cerita disebut ....', opts: ['Latar', 'Tokoh', 'Amanat', 'Alur'], key: 'C', explain: 'Amanat adalah pesan moral atau nasihat yang terkandung dalam cerita.' },
+          { materi: 'Tanda Baca', q: 'Penggunaan tanda koma (,) yang tepat terdapat pada kalimat ....', opts: ['Ibu membeli apel, jeruk, dan mangga.', 'Ayah pergi, ke kantor pagi ini.', 'Adik menangis karena, terjatuh.', 'Dia membaca buku, di ruang tamu.'], key: 'A', explain: 'Tanda koma dipakai di antara unsur-unsur dalam suatu pemerincian lebih dari dua unsur.' },
+          { materi: 'Kata Baku', q: 'Manakah penulisan kata baku yang benar sesuai KBBI?', opts: ['Apotik', 'Nasehat', 'Aktivitas', 'Praktek'], key: 'C', explain: 'Bentuk baku yang benar menurut KBBI adalah apotek, nasihat, aktivitas, dan praktik.' },
+          { materi: 'Antonim & Sinonim', q: 'Sinonim dari kata "cermat" adalah ....', opts: ['Ceroboh', 'Teliti', 'Cepat', 'Malas'], key: 'B', explain: 'Cermat memiliki makna yang sama (sinonim) dengan teliti dan saksama.' },
+          { materi: 'Teks Prosedur', q: 'Ciri utama teks prosedur adalah menggunakan kalimat ....', opts: ['Tanya', 'Perintah (imperatif)', 'Seru kekaguman', 'Perbandingan'], key: 'B', explain: 'Teks prosedur berisi langkah-langkah sehingga banyak menggunakan kata kerja perintah.' },
+          { materi: 'Majas / Gaya Bahasa', q: '"Angin berbisik lembut di telinga." Kalimat tersebut menggunakan majas ....', opts: ['Hiperbola', 'Personifikasi', 'Metafora', 'Simile'], key: 'B', explain: 'Personifikasi mengumpamakan benda mati (angin) seolah-olah memiliki sifat manusia (berbisik).' },
+          { materi: 'Surat Resmi & Pribadi', q: 'Bagian surat yang berisi maksud atau tujuan penulisan surat disebut ....', opts: ['Kepala surat', 'Salam pembuka', 'Isi surat', 'Tembusan'], key: 'C', explain: 'Isi surat memuat pokok pikiran dan tujuan pengirim menulis surat.' },
+          { materi: 'Menyimpulkan Bacaan', q: 'Langkah pertama yang paling tepat saat membuat ringkasan bacaan adalah ....', opts: ['Mengubah akhir cerita', 'Membaca teks secara saksama untuk menemukan gagasan pokok', 'Menghitung jumlah huruf', 'Menyalin seluruh paragraf tanpa diubah'], key: 'B', explain: 'Ringkasan disusun dengan membaca utuh lalu merangkai gagasan pokok tiap paragraf.' }
+        ],
+        isian: [
+          { materi: 'Unsur Cerita', q: 'Tempat, waktu, dan suasana terjadinya peristiwa dalam cerita disebut ....', ans: 'Latar (setting)', explain: 'Latar mencakup latar tempat, latar waktu, dan latar suasana.' },
+          { materi: 'Imbuhan', q: 'Kata dasar "tulis" jika mendapat awalan me- menjadi ....', ans: 'menulis', explain: 'Huruf t pada kata dasar tulis luluh saat bertemu awalan me-.' },
+          { materi: 'Kalimat Tanya', q: 'Kata tanya yang digunakan untuk menanyakan alasan atau sebab terjadinya peristiwa adalah ....', ans: 'Mengapa', explain: 'Mengapa menanyakan sebab/alasan, sedangkan bagaimana menanyakan cara/keadaan.' }
+        ],
+        uraian: [
+          { materi: 'Menulis Paragraf', q: 'Tulislah satu paragraf singkat (3 kalimat) bertema kebersihan lingkungan sekolah dengan memperhatikan huruf kapital dan tanda baca!', ans: 'Contoh: Setiap hari Jumat, siswa SD Negeri 2 Bulusari melaksanakan kerja bakti. Mereka membersihkan ruang kelas, taman, dan halaman sekolah bersama-sama. Lingkungan yang bersih membuat kegiatan belajar menjadi nyaman.', explain: 'Penilaian mencakup ketepatan huruf kapital, tanda titik/koma, dan kesesuaian tema.' },
+          { materi: 'HOTS Analisis Bacaan', q: 'Mengapa kita harus membedakan informasi fakta dan opini saat membaca berita? Jelaskan disertai masing-masing 1 contoh kalimat!', ans: 'Agar tidak mudah tertipu informasi yang belum tentu benar. Contoh fakta: Upacara bendera dimulai pukul 07.00 WIB. Contoh opini: Menurut saya, lomba kebersihan tahun ini sangat meriah.', explain: 'Fakta dapat dibuktikan kebenarannya secara objektif, sedangkan opini berupa pendapat pribadi.' }
+        ]
+      },
+      pancasila: {
+        summary: [
+          'Pancasila sebagai dasar negara terdiri atas 5 sila yang saling berkaitan dan diamalkan dalam kehidupan di rumah, sekolah, dan masyarakat.',
+          'Norma (agama, kesusilaan, kesopanan, hukum) menjaga ketertiban hidup bersama; hak dan kewajiban harus dijalankan secara seimbang.',
+          'Bhinneka Tunggal Ika mengajarkan sikap toleransi, musyawarah mufakat, dan gotong royong di tengah keberagaman budaya Indonesia.'
+        ],
+        hotsSummary: [
+          'Analisis studi kasus pelanggaran norma dan cara penyelesaian konflik melalui musyawarah yang adil sesuai nilai sila ke-4 dan ke-5.',
+          'Merancang aksi nyata gotong royong dan pelestarian budaya lokal di lingkungan sekolah.'
+        ],
+        pg: [
+          { materi: 'Pengamalan Sila ke-1', q: 'Menghormati teman yang sedang beribadah sesuai agamanya merupakan pengamalan Pancasila sila ke-....', opts: ['Satu', 'Dua', 'Tiga', 'Lima'], key: 'A', explain: 'Sila Ketuhanan Yang Maha Esa menekankan toleransi dan kebebasan beribadah.' },
+          { materi: 'Musyawarah (Sila ke-4)', q: 'Jika dalam musyawarah kelas terjadi perbedaan pendapat, sikap yang paling tepat adalah ....', opts: ['Memaksakan kehendak sendiri', 'Menghargai pendapat teman dan mencari mufakat bersama', 'Keluar dari ruang kelas', 'Mengabaikan hasil keputusan'], key: 'B', explain: 'Musyawarah mengutamakan kebersamaan, saling menghargai, dan menerima keputusan bersama.' },
+          { materi: 'Hak & Kewajiban', q: 'Berikut ini yang termasuk kewajiban siswa di sekolah adalah ....', opts: ['Mendapatkan nilai dari guru', 'Mengikuti pelajaran dan menaati tata tertib', 'Menggunakan fasilitas perpustakaan', 'Mendapat perlakuan adil'], key: 'B', explain: 'Kewajiban adalah sesuatu yang harus dilaksanakan dengan penuh tanggung jawab.' },
+          { materi: 'Persatuan (Sila ke-3)', q: 'Kegiatan kerja bakti membersihkan selokan kampung mencerminkan nilai ....', opts: ['Individualisme', 'Persatuan dan gotong royong', 'Persaingan tidak sehat', 'Kemewahan'], key: 'B', explain: 'Gotong royong memperkuat persatuan dan meringankan pekerjaan bersama.' },
+          { materi: 'Norma Masyarakat', q: 'Mengucapkan salam dan bersikap sopan kepada orang yang lebih tua termasuk norma ....', opts: ['Hukum', 'Kesopanan', 'Lalu lintas', 'Ekonomi'], key: 'B', explain: 'Norma kesopanan bersumber dari pergaulan masyarakat tentang tata krama.' },
+          { materi: 'Keberagaman Budaya', q: 'Semboyan "Bhinneka Tunggal Ika" memiliki arti ....', opts: ['Bersatu kita teguh', 'Berbeda-beda tetapi tetap satu jua', 'Maju terus pantang mundur', 'Gotong royong membangun negeri'], key: 'B', explain: 'Bhinneka Tunggal Ika berasal dari kitab Sutasoma yang bermakna persatuan dalam keberagaman.' },
+          { materi: 'Keadilan Sosial (Sila ke-5)', q: 'Sikap tidak pilih kasih dalam berteman dan berbagi tugas piket secara merata sesuai dengan sila ....', opts: ['Kemanusiaan yang Adil dan Beradab', 'Persatuan Indonesia', 'Keadilan Sosial bagi Seluruh Rakyat Indonesia', 'Ketuhanan Yang Maha Esa'], key: 'C', explain: 'Sila ke-5 menekankan perlakuan adil dan keseimbangan hak serta kewajiban.' },
+          { materi: 'Norma Hukum', q: 'Memakai helm saat dibonceng sepeda motor di jalan raya merupakan bentuk ketaatan terhadap norma ....', opts: ['Kesopanan', 'Agama', 'Hukum', 'Adat'], key: 'C', explain: 'Aturan lalu lintas ditetapkan oleh negara dan memiliki sanksi hukum yang tegas.' },
+          { materi: 'Lambang Sila Pancasila', q: 'Lambang rantai emas pada perisai Garuda Pancasila melambangkan sila ke-....', opts: ['1', '2', '3', '4'], key: 'B', explain: 'Rantai emas melambangkan sila ke-2: Kemanusiaan yang Adil dan Beradab.' },
+          { materi: 'Cinta Tanah Air', q: 'Contoh sikap bangga menggunakan produk buatan dalam negeri adalah ....', opts: ['Selalu membeli barang impor bermerek', 'Mengenakan batik dan hasil kerajinan daerah Indonesia', 'Malu berbahasa daerah', 'Merusak fasilitas umum'], key: 'B', explain: 'Menggunakan produk lokal mendukung pengrajin Indonesia dan wujud cinta tanah air.' }
+        ],
+        isian: [
+          { materi: 'Simbol Pancasila', q: 'Lambang sila keempat Pancasila adalah ....', ans: 'Kepala banteng', explain: 'Kepala banteng melambangkan musyawarah/berkumpul bersama.' },
+          { materi: 'Hak & Kewajiban', q: 'Sebelum menuntut hak, sebaiknya kita melaksanakan .... terlebih dahulu.', ans: 'kewajiban', explain: 'Pelaksanaan kewajiban yang baik akan mendukung terpenuhinya hak secara adil.' },
+          { materi: 'Persatuan', q: 'Semboyan persatuan bangsa Indonesia tertulis pada pita yang dicengkeram burung Garuda, yaitu ....', ans: 'Bhinneka Tunggal Ika', explain: 'Tertulis pada pita putih lambang negara Garuda Pancasila.' }
+        ],
+        uraian: [
+          { materi: 'Studi Kasus Sekolah', q: 'Di kelasmu ada dua kelompok siswa yang berbeda pendapat tentang jadwal piket. Bagaimana cara menyelesaikannya sesuai nilai Pancasila?', ans: 'Mengadakan musyawarah kelas yang dipimpin ketua kelas, mendengarkan alasan kedua pihak secara adil, lalu mengambil keputusan mufakat atau pemungutan suara yang dipatuhi bersama.', explain: 'Menerapkan sila ke-4 (musyawarah) dan sila ke-5 (keadilan).' },
+          { materi: 'HOTS Keberagaman', q: 'Jelaskan 2 manfaat menjaga toleransi antarumat beragama dan antarsuku di lingkungan sekolah!', ans: '1) Tercipta suasana belajar yang rukun, aman, dan nyaman. 2) Menghindari pertengkaran/perundungan serta menumbuhkan semangat saling membantu.', explain: 'Toleransi memperkuat persatuan bangsa sejak dini.' }
+        ]
+      },
+      ipas: {
+        summary: [
+          'Makhluk hidup berinteraksi dalam ekosistem (rantai makanan: produsen → konsumen → pengurai) dan memerlukan keseimbangan alam.',
+          'Perubahan wujud benda (mencair, membeku, menguap, mengembun, menyublim) serta energi (listrik, panas, cahaya, bunyi) terjadi di sekitar kita.',
+          'Organ tubuh manusia (pernapasan, pencernaan, peredaran darah) perlu dijaga kesehatannya dengan pola makan bergizi dan olahraga.'
+        ],
+        hotsSummary: [
+          'Menganalisis dampak terganggunya salah satu komponen rantai makanan terhadap keseimbangan ekosistem.',
+          'Merancang solusi hemat energi dan pengelolaan sampah ramah lingkungan (3R: Reduce, Reuse, Recycle).'
+        ],
+        pg: [
+          { materi: 'Fotosintesis Tumbuhan', q: 'Bagian tumbuhan yang berfungsi utama menyerap air dan zat hara dari dalam tanah adalah ....', opts: ['Daun', 'Akar', 'Bunga', 'Buah'], key: 'B', explain: 'Akar menyerap air dan mineral dari tanah, sedangkan daun tempat fotosintesis.' },
+          { materi: 'Rantai Makanan', q: 'Dalam rantai makanan: Padi → Tikus → Ular → Elang. Organisme yang berperan sebagai produsen adalah ....', opts: ['Tikus', 'Ular', 'Padi', 'Elang'], key: 'C', explain: 'Produsen adalah tumbuhan hijau (padi) yang mampu membuat makanan sendiri lewat fotosintesis.' },
+          { materi: 'Perubahan Wujud Benda', q: 'Peristiwa berubahnya es batu menjadi air ketika diletakkan di tempat terbuka disebut ....', opts: ['Membeku', 'Mencair', 'Menguap', 'Mengembun'], key: 'B', explain: 'Mencair adalah perubahan wujud dari padat menjadi cair karena menyerap kalor.' },
+          { materi: 'Sumber Energi', q: 'Perubahan energi yang terjadi pada setrika listrik saat digunakan adalah ....', opts: ['Listrik menjadi gerak', 'Listrik menjadi bunyi', 'Listrik menjadi panas', 'Kimia menjadi cahaya'], key: 'C', explain: 'Setrika mengubah energi listrik menjadi energi panas untuk merapikan pakaian.' },
+          { materi: 'Gaya & Gerak', q: 'Gaya yang menyebabkan benda jatuh selalu mengarah ke pusat bumi adalah gaya ....', opts: ['Gesek', 'Magnet', 'Gravitasi', 'Otot'], key: 'C', explain: 'Gaya gravitasi bumi menarik semua benda menuju ke bawah/pusat bumi.' },
+          { materi: 'Sistem Pernapasan', q: 'Organ pernapasan manusia tempat terjadinya pertukaran oksigen dan karbon dioksida adalah ....', opts: ['Kerongkongan', 'Alveolus (paru-paru)', 'Lambung', 'Ginjal'], key: 'B', explain: 'Di alveolus paru-paru terjadi pertukaran gas O₂ masuk ke darah dan CO₂ dikeluarkan.' },
+          { materi: 'Sifat Cahaya', q: 'Pensil yang dimasukkan ke dalam gelas berisi air terlihat seperti patah karena cahaya dapat ....', opts: ['Dipantulkan', 'Dibiaskan', 'Merambat lurus', 'Menembus benda gelap'], key: 'B', explain: 'Pembiasan cahaya terjadi saat cahaya melewati dua medium berbeda kerapatan (udara dan air).' },
+          { materi: 'Siklus Air', q: 'Proses penguapan air laut dan sungai akibat panas matahari dalam siklus air disebut ....', opts: ['Evaporasi', 'Kondensasi', 'Presipitasi', 'Infiltrasi'], key: 'A', explain: 'Evaporasi = penguapan, kondensasi = pengembunan awan, presipitasi = hujan.' },
+          { materi: 'Sumber Daya Alam', q: 'Contoh sumber daya alam yang dapat diperbarui adalah ....', opts: ['Minyak bumi', 'Batu bara', 'Air dan tumbuhan', 'Gas alam'], key: 'C', explain: 'Air, tumbuhan, dan hewan dapat pulih kembali secara alami, sedangkan tambang fosil terbatas.' },
+          { materi: 'Adaptasi Hewan', q: 'Bunglon mengubah warna kulitnya menyerupai tempat hinggapnya untuk melindungi diri. Kemampuan ini disebut ....', opts: ['Mimikri', 'Autotomi', 'Hibernasi', 'Ekolokasi'], key: 'A', explain: 'Mimikri adalah kemampuan mengubah warna kulit sesuai lingkungan.' }
+        ],
+        isian: [
+          { materi: 'Perubahan Wujud', q: 'Titik-titik air yang muncul di dinding luar gelas berisi es terjadi karena proses ....', ans: 'mengembun (kondensasi)', explain: 'Uap air di udara mendingin saat menyentuh dinding gelas dingin lalu berubah menjadi cair.' },
+          { materi: 'Energi Alternatif', q: 'Alat yang mengubah energi cahaya matahari menjadi energi listrik disebut ....', ans: 'panel surya', explain: 'Panel surya menangkap sinar matahari untuk menghasilkan arus listrik ramah lingkungan.' },
+          { materi: 'Ekosistem', q: 'Bakteri dan jamur dalam rantai makanan berperan sebagai ....', ans: 'pengurai (dekomposer)', explain: 'Pengurai menguraikan sisa makhluk hidup menjadi zat hara bagi tanah.' }
+        ],
+        uraian: [
+          { materi: 'HOTS Ekosistem', q: 'Pada sawah terdapat rantai makanan: Padi → Belalang → Katak → Ular. Apa yang terjadi jika populasi ular berkurang drastis akibat perburuan?', ans: 'Populasi katak akan meningkat tajam karena pemangsanya berkurang, sehingga belalang menurun drastis. Jika katak kekurangan makanan atau populasi belalang naik lagi saat katak turun, keseimbangan sawah terganggu.', explain: 'Perubahan satu populasi memengaruhi seluruh tingkat trofik.' },
+          { materi: 'Hemat Energi', q: 'Sebutkan 3 cara menghemat energi listrik di rumah dan di sekolah beserta manfaatnya!', ans: '1) Mematikan lampu dan kipas saat ruangan kosong. 2) Memanfaatkan cahaya matahari di siang hari. 3) Mencabut charger saat baterai penuh. Manfaatnya mengurangi biaya listrik dan menjaga kelestarian energi.', explain: 'Perilaku hemat energi mendukung kelestarian lingkungan.' }
+        ]
+      },
+      blampung: {
+        summary: [
+          'Bahasa Lampung mengenal dua dialek utama: Dialek A (Api) dan Dialek O (Nyo), serta penggunaan Aksara Lampung (Ka-Ga-Nga, 20 induk huruf) dan anak huruf (benah surat).',
+          'Ungkapan sopan santun (perwatin/piil pesenggiri) dan kosakata sehari-hari digunakan sesuai lawan bicara (ragam halus dan biasa).'
+        ],
+        hotsSummary: [
+          'Menulis kalimat sederhana menggunakan Aksara Lampung beserta anak huruf (bicek, tekelingai, bitan, tekenung).',
+          'Mengidentifikasi pesan moral dalam cerita rakyat Lampung dan menerapkannya dalam budaya Piil Pesenggiri.'
+        ],
+        pg: [
+          { materi: 'Aksara Lampung', q: 'Jumlah induk huruf (kelabai surat) pada Aksara Lampung adalah sebanyak .... huruf.', opts: ['18', '20', '22', '26'], key: 'B', explain: 'Induk huruf Aksara Lampung (Ka-Ga-Nga) berjumlah 20 huruf.' },
+          { materi: 'Dialek Bahasa Lampung', q: 'Bahasa Lampung terbagi menjadi dua dialek utama, yaitu ....', opts: ['Dialek A (Api) dan Dialek O (Nyo)', 'Dialek Jawa dan Sunda', 'Dialek Melayu dan Minang', 'Dialek Baru dan Lama'], key: 'A', explain: 'Dua dialek utama Bahasa Lampung adalah Dialek A (Api/Pesisir) dan Dialek O (Nyo/Pepadun).' },
+          { materi: 'Kosakata Sehari-hari', q: 'Arti kata "sekula" atau "sekolah" dalam ungkapan ajakan "Payu mit sekula" adalah ....', opts: ['Ayo pergi ke pasar', 'Ayo pergi ke sekolah', 'Ayo pulang ke rumah', 'Ayo belajar membaca'], key: 'B', explain: '"Payu" berarti ayo/mari, "mit" berarti pergi ke, "sekula" berarti sekolah.' },
+          { materi: 'Falsafah Lampung', q: 'Falsafah hidup masyarakat Lampung yang menjunjung harga diri, ramah tamah, dan gotong royong adalah ....', opts: ['Piil Pesenggiri', 'Tut Wuri Handayani', 'Bhinneka Tunggal Ika', 'Sakai Sambayan saja'], key: 'A', explain: 'Piil Pesenggiri adalah falsafah hidup utama masyarakat Lampung (termasuk Sakai Sambayan, Nengah Nyappur, Nemui Nyimah, Bejuluk Beadek).' },
+          { materi: 'Budaya Daerah', q: 'Ungkapan "Sakai Sambayan" dalam budaya Lampung memiliki makna ....', opts: ['Tolong-menolong dan gotong royong', 'Berjalan sendirian', 'Menutup diri dari tamu', 'Berlomba menjadi kaya'], key: 'A', explain: 'Sakai Sambayan berarti sikap saling membantu dan bergotong royong.' }
+        ],
+        isian: [
+          { materi: 'Aksara Lampung', q: 'Urutan tiga huruf pertama pada induk Aksara Lampung adalah Ka, Ga, dan ....', ans: 'Nga', explain: 'Urutan awal Aksara Lampung: Ka - Ga - Nga - Pa - Ba - Ma.' },
+          { materi: 'Sapaan Lampung', q: 'Kata tanya "Apa kabar?" dalam Bahasa Lampung dialek A adalah "Api ....?"', ans: 'kabar', explain: '"Api kabar?" digunakan untuk menanyakan kabar dengan ramah.' }
+        ],
+        uraian: [
+          { materi: 'HOTS Budaya Lampung', q: 'Jelaskan bagaimana cara menerapkan nilai "Nemui Nyimah" (ramah menerima tamu) di lingkungan sekolah!', ans: 'Menyambut tamu atau teman baru dengan senyum dan salam, bersikap sopan, serta membantu jika ada yang membutuhkan petunjuk atau bantuan di sekolah.', explain: 'Nemui Nyimah melatih keramahtamahan dan kepedulian sosial.' }
+        ]
+      },
+      pak: {
+        summary: [
+          'Menghayati kasih Tuhan terhadap sesama melalui sikap saling mengasihi, mengampuni, jujur, dan rendah hati.',
+          'Menjaga persatuan di tengah keberagaman sekolah sebagai wujud syukur atas ciptaan Tuhan.'
+        ],
+        hotsSummary: [
+          'Menerapkan nilai pengampunan dan pelayanan tanpa membeda-bedakan teman dalam studi kasus kehidupan sehari-hari.'
+        ],
+        pg: [
+          { materi: 'Kasih & Pengampunan', q: 'Jika ada teman yang tidak sengaja menjatuhkan buku kita lalu meminta maaf, sikap yang tepat adalah ....', opts: ['Memarahinya sepanjang hari', 'Memaafkan dengan tulus dan membantu merapikan', 'Membalas menjatuhkan bukunya', 'Mengadukan sambil mengejek'], key: 'B', explain: 'Mengampuni dan tetap berbuat baik mencerminkan kasih kepada sesama.' },
+          { materi: 'Syukur & Tanggung Jawab', q: 'Merawat tanaman dan menjaga kebersihan kelas merupakan wujud syukur kita kepada Tuhan dalam menjaga ....', opts: ['Harta pribadi', 'Alam ciptaan Tuhan', 'Permainan saja', 'Nama baik sendiri'], key: 'B', explain: 'Manusia dipanggil untuk merawat dan memelihara alam ciptaan Tuhan.' },
+          { materi: 'Kejujuran', q: 'Menemukan uang di halaman sekolah lalu menyerahkannya kepada guru piket menunjukkan sikap ....', opts: ['Jujur dan dapat dipercaya', 'Takut dihukum', 'Sombong', 'Ceroboh'], key: 'A', explain: 'Kejujuran adalah perbuatan mulia yang menyenangkan hati Tuhan dan sesama.' },
+          { materi: 'Kerukunan', q: 'Mengasihi sesama manusia berarti kita berteman dengan ....', opts: ['Teman yang kaya saja', 'Teman satu kelompok saja', 'Semua teman tanpa membeda-bedakan', 'Yang mau memberi hadiah saja'], key: 'C', explain: 'Kasih sejati tidak memandang latar belakang atau status.' },
+          { materi: 'Doa & Ibadah', q: 'Berdoa sebelum dan sesudah belajar menunjukkan bahwa kita ....', opts: ['Hanya ingin dipuji guru', 'Mengandalkan Tuhan dalam setiap kegiatan', 'Takut ujian', 'Mengisi waktu luang'], key: 'B', explain: 'Doa adalah ungkapan syukur dan permohonan bimbingan kepada Tuhan.' }
+        ],
+        isian: [
+          { materi: 'Sikap Terpuji', q: 'Sikap mau mengakui kesalahan dan tidak menyombongkan diri disebut ....', ans: 'rendah hati', explain: 'Rendah hati adalah lawan dari sombong.' },
+          { materi: 'Pelayanan', q: 'Membantu teman yang kesulitan belajar dengan ikhlas merupakan wujud kasih dan ....', ans: 'kepedulian / pelayanan', explain: 'Melayani sesama dapat dimulai dari hal sederhana di kelas.' }
+        ],
+        uraian: [
+          { materi: 'HOTS Penerapan Nilai', q: 'Ceritakan 2 contoh tindakan nyata yang dapat kamu lakukan minggu ini untuk menunjukkan kasih kepada orang tua dan guru!', ans: '1) Mendengarkan nasihat orang tua dan membantu merapikan kamar/rumah. 2) Menyapa guru dengan sopan, mengerjakan tugas tepat waktu, dan menjaga ketertiban kelas.', explain: 'Tindakan nyata menghubungkan nilai iman dengan perilaku sehari-hari.' }
+        ]
+      },
+      senitari: {
+        summary: [
+          'Unsur utama tari terdiri atas gerak (wiraga), irama/musik (wirama), dan penghayatan/ekspresi (wirasa).',
+          'Pola lantai (lurus, lengkung, diagonal, melingkar) dan properti tari membuat penampilan tari kelompok lebih rapi dan indah.'
+        ],
+        hotsSummary: [
+          'Merancang kombinasi pola lantai dan gerak tari kreasi daerah dengan iringan ketukan yang harmonis.'
+        ],
+        pg: [
+          { materi: 'Unsur Utama Tari', q: 'Unsur utama dalam seni tari yang berkaitan dengan gerakan tubuh penari disebut ....', opts: ['Wiraga', 'Wirama', 'Wirasa', 'Busana'], key: 'A', explain: 'Wiraga = raga/gerak, wirama = irama/musik, wirasa = penghayatan/ekspresi.' },
+          { materi: 'Pola Lantai', q: 'Formasi penari yang membentuk garis lurus dari depan ke belakang disebut pola lantai ....', opts: ['Melingkar', 'Vertikal', 'Horizontal', 'Zig-zag'], key: 'B', explain: 'Vertikal adalah garis lurus depan-belakang, sedangkan horizontal kiri-kanan.' },
+          { materi: 'Tari Daerah Lampung', q: 'Tari tradisional asal Lampung yang biasa dibawakan untuk menyambut tamu kehormatan adalah ....', opts: ['Tari Saman', 'Tari Sigeh Penguten', 'Tari Kecak', 'Tari Jaipong'], key: 'B', explain: 'Tari Sigeh Penguten (Sembah) adalah tari penyambutan tamu khas Lampung.' },
+          { materi: 'Properti Tari', q: 'Benda yang digunakan penari untuk mendukung gerak dan makna tarian (seperti kipas atau selendang) disebut ....', opts: ['Tata rias', 'Properti tari', 'Panggung', 'Pola lantai'], key: 'B', explain: 'Properti tari adalah perlengkapan yang dimainkan atau dibawa saat menari.' },
+          { materi: 'Iringan Tari', q: 'Selain alat musik daerah, iringan tari yang berasal dari tubuh penari sendiri (tepuk tangan, hentakan kaki) disebut musik ....', opts: ['Eksternal', 'Internal', 'Modern', 'Digital'], key: 'B', explain: 'Musik internal berasal dari bunyi tubuh penari itu sendiri.' }
+        ],
+        isian: [
+          { materi: 'Unsur Tari', q: 'Ekspresi wajah dan penghayatan perasaan penari saat menari disebut ....', ans: 'wirasa', explain: 'Wirasa membuat tarian terasa hidup dan bermakna.' },
+          { materi: 'Pola Lantai', q: 'Tari Kecak dari Bali umumnya menggunakan pola lantai berbentuk ....', ans: 'lingkaran (lengkung)', explain: 'Penari duduk membentuk lingkaran melingkari pusat pertunjukan.' }
+        ],
+        uraian: [
+          { materi: 'HOTS Koreografi Sederhana', q: 'Jika kamu diminta memimpin 4 teman menari berkelompok, pola lantai apa saja yang dapat digunakan agar tarian tidak membosankan? Jelaskan!', ans: 'Memulai dengan pola lantai horizontal (berjajar), berpindah ke diagonal/formasi V, lalu menutup dengan pola lingkaran agar panggung terlihat dinamis dan seimbang.', explain: 'Perpindahan pola lantai yang teratur memperindah tampilan kelompok.' }
+        ]
+      },
+      senirupa: {
+        summary: [
+          'Unsur seni rupa meliputi titik, garis, bidang, bentuk, ruang, warna (primer: merah, kuning, biru; sekunder: hijau, oranye, ungu), dan tekstur.',
+          'Prinsip komposisi meliputi keseimbangan (simetris/asimetris), kesatuan, irama, dan proporsi.'
+        ],
+        hotsSummary: [
+          'Menciptakan karya seni rupa terapan/dekoratif dari bahan daur ulang dengan perpaduan warna harmonis.'
+        ],
+        pg: [
+          { materi: 'Warna Primer', q: 'Tiga warna pokok (primer) yang tidak dapat diperoleh dari campuran warna lain adalah ....', opts: ['Merah, kuning, biru', 'Hijau, ungu, oranye', 'Hitam, putih, abu-abu', 'Merah, hijau, coklat'], key: 'A', explain: 'Warna primer terdiri dari merah, kuning, dan biru.' },
+          { materi: 'Warna Sekunder', q: 'Campuran antara warna biru dan kuning akan menghasilkan warna ....', opts: ['Ungu', 'Oranye', 'Hijau', 'Coklat'], key: 'C', explain: 'Biru + kuning = hijau; merah + kuning = oranye; merah + biru = ungu.' },
+          { materi: 'Unsur Seni Rupa', q: 'Kesan kasar atau halusnya permukaan suatu benda ketika diraba atau dilihat disebut ....', opts: ['Garis', 'Tekstur', 'Gelap terang', 'Bidang'], key: 'B', explain: 'Tekstur adalah nilai raba permukaan benda (nyata atau semu).' },
+          { materi: 'Karya 2D & 3D', q: 'Contoh karya seni rupa tiga dimensi yang memiliki panjang, lebar, dan tinggi adalah ....', opts: ['Lukisan', 'Poster', 'Patung dan vas bunga gerabah', 'Gambar komik'], key: 'C', explain: 'Karya 3 dimensi memiliki volume/ruang dan dapat dilihat dari berbagai sisi.' },
+          { materi: 'Prinsip Keseimbangan', q: 'Susunan gambar yang sisi kiri dan kanannya sama persis disebut keseimbangan ....', opts: ['Simetris', 'Asimetris', 'Acak', 'Kontras'], key: 'A', explain: 'Simetris berarti seimbang dan seragam antara sisi kiri dan kanan.' }
+        ],
+        isian: [
+          { materi: 'Campuran Warna', q: 'Hasil campuran warna merah dan kuning menghasilkan warna ....', ans: 'oranye (jingga)', explain: 'Merah + kuning membentuk warna sekunder oranye.' },
+          { materi: 'Dimensi Karya', q: 'Lukisan dan gambar ilustrasi termasuk karya seni rupa .... dimensi.', ans: 'dua (2)', explain: 'Karya 2 dimensi hanya memiliki panjang dan lebar pada bidang datar.' }
+        ],
+        uraian: [
+          { materi: 'HOTS Karya Daur Ulang', q: 'Sebutkan langkah-langkah membuat tempat pensil hias dari botol plastik bekas dengan memperhatikan unsur warna dan tekstur!', ans: '1) Bersihkan botol bekas dan potong bagian atasnya rapi. 2) Lapisi dengan kertas warna/kain flanel untuk tekstur lembut. 3) Tambahkan hiasan pola garis atau bentuk kontras yang serasi.', explain: 'Menggabungkan kreativitas daur ulang dengan prinsip seni rupa.' }
+        ]
+      },
+      binggris: {
+        summary: [
+          'Kosakata dasar sehari-hari (numbers, colors, days, family, classroom objects, food & drink, daily activities).',
+          'Struktur kalimat sederhana: Simple Present (I study, She reads), Present Continuous (is/am/are + V-ing), dan sapaan sopan (Greetings).'
+        ],
+        hotsSummary: [
+          'Menyusun dialog singkat memperkenalkan diri dan menceritakan kegiatan harian (Daily Routines) dalam bahasa Inggris.'
+        ],
+        pg: [
+          { materi: 'Greetings', q: 'When you meet your teacher at 07.30 in the morning, you say ....', opts: ['Good night', 'Good morning', 'Good evening', 'Goodbye'], key: 'B', explain: 'Good morning digunakan untuk menyapa pada pagi hari.' },
+          { materi: 'Daily Activities', q: 'Rani .... her homework every evening.', opts: ['do', 'does', 'doing', 'did'], key: 'B', explain: 'Subjek tunggal orang ketiga (Rani/She) pada Simple Present memakai "does".' },
+          { materi: 'Classroom Objects', q: '"Penghapus papan tulis" in English is ....', opts: ['Ruler', 'Board eraser', 'Pencil case', 'Sharpener'], key: 'B', explain: 'Board eraser = penghapus papan tulis; ruler = penggaris; sharpener = rautan.' },
+          { materi: 'Numbers & Time', q: 'It is 07.00 o\'clock. In Indonesian it means pukul ....', opts: ['Enam tepat', 'Tujuh tepat', 'Delapan tepat', 'Sembilan tepat'], key: 'B', explain: 'Seven o\'clock berarti pukul 07.00 tepat.' },
+          { materi: 'Present Continuous', q: 'Look! The students are .... football in the yard.', opts: ['play', 'plays', 'playing', 'played'], key: 'C', explain: 'Setelah to be "are" untuk aktivitas yang sedang berlangsung digunakan Verb-ing (playing).' }
+        ],
+        isian: [
+          { materi: 'Family', q: 'The mother of my mother is my ....', ans: 'grandmother', explain: 'Grandmother berarti nenek.' },
+          { materi: 'Days of the Week', q: 'Today is Monday. Tomorrow is ....', ans: 'Tuesday', explain: 'Setelah Senin (Monday) adalah Selasa (Tuesday).' }
+        ],
+        uraian: [
+          { materi: 'HOTS Writing', q: 'Write 3 simple English sentences about your daily morning routine before going to school!', ans: '1) I wake up at 5 o\'clock. 2) I take a bath and eat breakfast. 3) I go to school at half past six.', explain: 'Menggunakan kata kerja dasar (wake up, take a bath, go to school) dengan tepat.' }
+        ]
+      },
+      coding: {
+        summary: [
+          'Berpikir komputasional (Computational Thinking): Dekomposisi (memecah masalah), Pengenalan Pola, Abstraksi, dan Algoritma (langkah terurut).',
+          'Konsep dasar pemrograman visual: Sequence (urutan), Loop (perulangan), Conditional (percabangan Jika-Maka), dan Debugging (memperbaiki kesalahan).'
+        ],
+        hotsSummary: [
+          'Merancang algoritma efisien menggunakan perulangan (loop) dan kondisi (if-else) untuk menyelesaikan teka-teki logika.'
+        ],
+        pg: [
+          { materi: 'Algoritma', q: 'Urutan langkah-langkah logis dan terstruktur untuk menyelesaikan suatu masalah disebut ....', opts: ['Hardware', 'Algoritma', 'Monitor', 'Browser'], key: 'B', explain: 'Algoritma adalah urutan instruksi yang jelas dan logis.' },
+          { materi: 'Dekomposisi', q: 'Memecah masalah yang besar dan rumit menjadi bagian-bagian kecil agar mudah diselesaikan disebut ....', opts: ['Dekomposisi', 'Looping', 'Output', 'Enkripsi'], key: 'A', explain: 'Dekomposisi membagi masalah kompleks menjadi sub-masalah kecil.' },
+          { materi: 'Perulangan (Loop)', q: 'Jika robot harus melangkah maju sebanyak 5 kali berturut-turut, blok kode paling efisien yang digunakan adalah ....', opts: ['Repeat 5 times (Maju)', 'If-Else', 'Stop All', 'Tulis "Maju" 5 baris terpisah tanpa loop'], key: 'A', explain: 'Blok perulangan (Repeat/Loop) meringkas instruksi yang berulang.' },
+          { materi: 'Percabangan (Conditional)', q: 'Pernyataan "JIKA jalan di depan ada tembok, MAKA belok kanan" adalah contoh konsep ....', opts: ['Variabel', 'Kondisional (If-Then)', 'Penyimpanan', 'Animasi'], key: 'B', explain: 'Kondisional mengambil keputusan berdasarkan syarat tertentu.' },
+          { materi: 'Debugging', q: 'Proses mencari dan memperbaiki kesalahan (error) pada program komputer disebut ....', opts: ['Coding', 'Debugging', 'Uploading', 'Printing'], key: 'B', explain: 'Bug adalah kesalahan pada kode, dan debugging adalah proses memperbaikinya.' }
+        ],
+        isian: [
+          { materi: 'Logika Pemrograman', q: 'Kesalahan atau kekeliruan pada jalannya sebuah program komputer disebut ....', ans: 'bug', explain: 'Bug menyebabkan program berjalan tidak sesuai harapan.' },
+          { materi: 'Pola & Abstraksi', q: 'Fokus pada informasi penting dan mengabaikan detail yang tidak perlu disebut ....', ans: 'abstraksi', explain: 'Abstraksi menyederhanakan masalah agar mudah dirancang solusinya.' }
+        ],
+        uraian: [
+          { materi: 'HOTS Algoritma', q: 'Tuliskan algoritma sederhana (4–5 langkah) agar sebuah karakter di Scratch berjalan membentuk persegi!', ans: '1) Mulai (When green flag clicked). 2) Ulangi 4 kali (Repeat 4): 3) Maju 100 langkah (Move 100 steps). 4) Putar kanan 90 derajat (Turn right 90 degrees). 5) Selesai.', explain: 'Persegi memiliki 4 sisi sama panjang dan 4 sudut siku-siku (90°).' }
+        ]
+      }
+    };
+
+    function pickRelevantItems(pool, keywords, count) {
+      if (!pool || !pool.length) return [];
+      const kws = keywords.filter(k => k.length >= 3);
+      const scored = pool.map((item, idx) => {
+        const hay = `${item.materi || ''} ${item.q || ''}`.toLowerCase();
+        let score = 0;
+        kws.forEach(k => { if (hay.includes(k)) score += 2; });
+        return { item, score, idx };
+      }).sort((a, b) => b.score - a.score || a.idx - b.idx);
+      const out = [];
+      for (let i = 0; i < count; i++) {
+        out.push(scored[i % scored.length].item);
+      }
+      return out;
+    }
+
+    function generateRemEnrPackage() {
+      const sub = getSubject();
+      const cfg = getSubjectConfig(sub);
+      const kisi = getKisiMap(sub.id);
+      const docs = getDocsMeta(sub.id);
+      const qList = buildQuestionList(cfg);
+      const cls = getClassNumber();
+
+      const targetVal = document.getElementById('genTargetSelect').value || 'class';
+      const totalQ = Number(document.getElementById('genCountSelect').value) || 10;
+      const customTopic = (document.getElementById('genTopicInput').value || '').trim();
+      const includeKey = document.getElementById('genIncludeKey').checked;
+
+      const comp = totalQ === 5 ? { pg: 3, isian: 1, uraian: 1 }
+                 : totalQ === 15 ? { pg: 10, isian: 3, uraian: 2 }
+                 : { pg: 6, isian: 2, uraian: 2 };
+
+      const graded = state.students.map(st => ({ st, res: computeStudentResult(sub, st.id) })).filter(x => x.res.filled);
+      let targetLabel = 'Seluruh Siswa Remedial (Otomatis dari Soal Lemah)';
+      let weakItems = [];
+
+      if (targetVal !== 'class') {
+        const stObj = state.students.find(s => s.id === targetVal);
+        if (stObj) {
+          const res = computeStudentResult(sub, stObj.id);
+          targetLabel = `${stObj.name} (Nilai Awal: ${formatNilai(res.nilai)} | KKTP: ${sub.kktp})`;
+          const rec = getStudentScoreRecord(sub.id, stObj.id);
+          qList.forEach(q => {
+            const sc = Number(rec[q.type][q.idx] || 0);
+            if (sc < q.max) {
+              const k = kisi[q.key] || {};
+              weakItems.push({ label: q.label, pct: Math.round((sc / q.max) * 100), materi: k.materi || '', tp: k.tp || '', soal: k.soal || '', kunci: k.kunci || '' });
+            }
+          });
+        }
+      } else if (graded.length > 0) {
+        weakItems = qList.map(q => {
+          let sum = 0;
+          graded.forEach(x => { sum += Number(getStudentScoreRecord(sub.id, x.st.id)[q.type][q.idx] || 0); });
+          const pct = q.max > 0 ? Math.round((sum / (graded.length * q.max)) * 100) : 0;
+          const k = kisi[q.key] || {};
+          return { label: q.label, pct, materi: k.materi || '', tp: k.tp || '', soal: k.soal || '', kunci: k.kunci || '' };
+        }).sort((a, b) => a.pct - b.pct);
+        const low = weakItems.filter(w => w.pct < 65);
+        weakItems = (low.length > 0 ? low : weakItems).slice(0, 6);
+      }
+
+      // Build keyword & TP list from weakItems + customTopic + pengayaanTopic
+      const weakTps = [];
+      const weakMateris = [];
+      weakItems.forEach(w => {
+        if (w.materi && !weakMateris.includes(w.materi)) weakMateris.push(w.materi);
+        if (w.tp && !weakTps.includes(w.tp)) weakTps.push(w.tp);
+      });
+      const focusTopic = customTopic || weakMateris.join(', ') || `Materi Inti ${sub.name} Kelas ${cls}`;
+      const keywords = `${focusTopic} ${weakTps.join(' ')} ${docs.pengayaanTopic || ''}`.toLowerCase().split(/[^a-z0-9]+/);
+
+      // Generate Remedial & Pengayaan Questions
+      const remPg = [], remIsian = [], remUraian = [];
+      const enrPg = [], enrIsian = [], enrUraian = [];
+
+      if (sub.id === 'mtk') {
+        for (let i = 0; i < comp.pg; i++) {
+          remPg.push(generateMathProblem(cls, focusTopic, i, 'remedial'));
+          enrPg.push(generateMathProblem(Math.min(6, cls + 1), docs.pengayaanTopic || focusTopic, i + 2, 'pengayaan'));
+        }
+        for (let i = 0; i < comp.isian; i++) {
+          const m1 = generateMathProblem(cls, focusTopic, i + 3, 'remedial');
+          remIsian.push({ materi: m1.materi, q: m1.q.replace('adalah ....', 'adalah ....'), ans: m1.ansText, explain: m1.explain });
+          const m2 = generateMathProblem(Math.min(6, cls + 1), docs.pengayaanTopic || focusTopic, i + 4, 'pengayaan');
+          enrIsian.push({ materi: m2.materi, q: m2.q, ans: m2.ansText, explain: m2.explain });
+        }
+        for (let i = 0; i < comp.uraian; i++) {
+          const m1 = generateMathProblem(cls, focusTopic, i + 1, 'pengayaan');
+          remUraian.push({ materi: m1.materi, q: `Selesaikan dengan langkah cara yang jelas: ${m1.q.replace('....', '')}`, ans: m1.ansText, explain: m1.explain });
+          const m2 = generateMathProblem(Math.min(6, cls + 1), docs.pengayaanTopic || focusTopic, i + 5, 'pengayaan');
+          enrUraian.push({ materi: `${m2.materi} (HOTS)`, q: `Analisis & selesaikan masalah berikut dengan langkah lengkap: ${m2.q.replace('....', '')}`, ans: m2.ansText, explain: m2.explain });
+        }
+      } else {
+        const bank = CURRICULUM_BANK[sub.id] || CURRICULUM_BANK.bind;
+        remPg.push(...pickRelevantItems(bank.pg, keywords, comp.pg));
+        remIsian.push(...pickRelevantItems(bank.isian, keywords, comp.isian));
+        remUraian.push(...pickRelevantItems(bank.uraian, keywords, comp.uraian));
+
+        const hotsKw = `${docs.pengayaanTopic || ''} hots analisis ${focusTopic}`.toLowerCase().split(/[^a-z0-9]+/);
+        enrPg.push(...pickRelevantItems(bank.pg, hotsKw, Math.min(comp.pg, 5)));
+        enrIsian.push(...pickRelevantItems(bank.isian, hotsKw, comp.isian));
+        enrUraian.push(...pickRelevantItems(bank.uraian, hotsKw, Math.max(2, comp.uraian)));
+      }
+
+      const bankRef = CURRICULUM_BANK[sub.id];
+      const remSummary = [
+        ...(weakMateris.length ? [`Fokus perbaikan pada topik: ${weakMateris.join('; ')}.`] : []),
+        ...(weakTps.length ? [`Tujuan Pembelajaran (TP) yang diperkuat: ${weakTps.join('; ')}.`] : []),
+        ...(sub.id === 'mtk'
+          ? [
+              'Pahami konsep dasar dan tulis informasi yang diketahui serta ditanyakan sebelum menghitung.',
+              'Pada operasi campuran, kerjakan tanda kurung terlebih dahulu, lalu perkalian/pembagian sebelum penjumlahan/pengurangan.',
+              'Pada pecahan, samakan penyebut menggunakan KPK sebelum menjumlahkan atau mengurangkan pembilang.'
+            ]
+          : (bankRef ? bankRef.summary : []))
+      ];
+
+      const enrSummary = [
+        `Fokus Pengayaan (HOTS): ${docs.pengayaanTopic || customTopic || `Pendalaman & Penalaran ${sub.name} Kelas ${cls}`}.`,
+        ...(sub.id === 'mtk'
+          ? [
+              'Siswa pengayaan dilatih menyelesaikan soal cerita multi-langkah, perbandingan/rasio, serta pemecahan masalah terbuka.',
+              'Dorong siswa memeriksa kembali kewajaran jawaban dan menjelaskan strategi penyelesaiannya.'
+            ]
+          : (bankRef ? bankRef.hotsSummary : []))
+      ];
+
+      lastGeneratedPkg = {
+        sub,
+        cls,
+        examLabel: `${getExamShortLabel()} • ${state.semester}`,
+        targetLabel,
+        focusTopic,
+        includeKey,
+        weakItems,
+        kisiMappedItems: weakItems.filter(w => w.soal),
+        remedial: { summary: remSummary, pg: remPg, isian: remIsian, uraian: remUraian },
+        pengayaan: { summary: enrSummary, pg: enrPg, isian: enrIsian, uraian: enrUraian }
+      };
+
+      document.getElementById('remGeneratorOutput').classList.remove('hidden');
+      renderGeneratedPreview();
+      showToast('Materi & soal Remedial/Pengayaan berhasil di-generate!');
+    }
+
+    function buildGeneratedHtml(pkg, kind, forPrint) {
+      const data = kind === 'pengayaan' ? pkg.pengayaan : pkg.remedial;
+      const titleBadge = kind === 'pengayaan' ? 'PROGRAM PENGAYAAN (HOTS)' : 'PROGRAM REMEDIAL & PENGUATAN';
+      const weakStr = pkg.weakItems.length
+        ? pkg.weakItems.map(w => `${w.label} (${w.pct}%)${w.materi ? ' - ' + w.materi : ''}`).join(', ')
+        : 'Umum sesuai Kurikulum Merdeka';
+
+      let html = `
+        <div class="${forPrint ? '' : 'bg-white rounded-xl border border-slate-200 p-4 space-y-3'}">
+          <div style="border-bottom:2px solid #1e293b;padding-bottom:8px;margin-bottom:10px;">
+            <div style="font-size:11px;font-weight:700;color:#4f46e5;text-transform:uppercase;">${escapeHtml(pkg.schoolName || state.school.name)} • ${escapeHtml(titleBadge)}</div>
+            <div style="font-size:15px;font-weight:800;margin-top:2px;">Lembar Materi &amp; Latihan Soal — ${escapeHtml(pkg.sub.name)} (Kelas ${pkg.cls})</div>
+            <div style="font-size:11px;color:#475569;margin-top:3px;">
+              <strong>Asesmen:</strong> ${escapeHtml(pkg.examLabel)} &nbsp;|&nbsp;
+              <strong>Sasaran:</strong> ${escapeHtml(kind === 'pengayaan' ? 'Siswa Tuntas (≥ KKTP ' + pkg.sub.kktp + ')' : pkg.targetLabel)}
+            </div>
+            ${kind === 'remedial' ? `<div style="font-size:11px;color:#b91c1c;margin-top:2px;"><strong>Analisis Soal Lemah:</strong> ${escapeHtml(weakStr)}</div>` : ''}
+          </div>
+
+          <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:10px 12px;margin-bottom:12px;">
+            <div style="font-size:12px;font-weight:800;margin-bottom:4px;">I. RINGKASAN MATERI ${kind === 'pengayaan' ? 'PENDALAMAN' : 'PENGUATAN'}</div>
+            <ul style="margin:0;padding-left:18px;font-size:11.5px;line-height:1.55;">
+              ${data.summary.map(s => `<li>${escapeHtml(s)}</li>`).join('')}
+            </ul>
+          </div>`;
+
+      if (kind === 'remedial' && pkg.kisiMappedItems.length > 0) {
+        html += `
+          <div style="background:#fff1f2;border:1px solid #fecdd3;border-radius:8px;padding:10px 12px;margin-bottom:12px;">
+            <div style="font-size:12px;font-weight:800;color:#9f1239;margin-bottom:4px;">II. BEDAH BUTIR SOAL ASESMEN YANG PERLU DIPERBAIKI (DARI BANK SOAL)</div>
+            <ol style="margin:0;padding-left:18px;font-size:11.5px;line-height:1.5;">
+              ${pkg.kisiMappedItems.map(w => `<li><strong>${escapeHtml(w.label)}</strong> ${w.materi ? `[${escapeHtml(w.materi)}]` : ''}: ${escapeHtml(w.soal)}${pkg.includeKey && w.kunci ? ` <em>(Kunci: ${escapeHtml(w.kunci)})</em>` : ''}</li>`).join('')}
+            </ol>
+          </div>`;
+      }
+
+      const secNum = (kind === 'remedial' && pkg.kisiMappedItems.length > 0) ? 'III' : 'II';
+      html += `<div style="font-size:12px;font-weight:800;margin-bottom:6px;">${secNum}. LATIHAN SOAL TERARAH</div>`;
+
+      if (data.pg.length) {
+        html += `<div style="font-size:11.5px;font-weight:700;margin:6px 0 4px;">A. Pilihan Ganda</div><ol style="margin:0 0 10px 0;padding-left:18px;font-size:11.5px;line-height:1.55;">`;
+        data.pg.forEach(item => {
+          const opts = item.options || item.opts.map((o, i) => `${['A','B','C','D'][i]}. ${o}`);
+          html += `<li style="margin-bottom:6px;"><div>${escapeHtml(item.q)}</div><div style="margin-top:2px;display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;">${opts.map(o => `<span>${escapeHtml(o)}</span>`).join('')}</div></li>`;
+        });
+        html += `</ol>`;
+      }
+
+      if (data.isian.length) {
+        html += `<div style="font-size:11.5px;font-weight:700;margin:6px 0 4px;">B. Isian Singkat</div><ol style="margin:0 0 10px 0;padding-left:18px;font-size:11.5px;line-height:1.55;">`;
+        data.isian.forEach(item => {
+          html += `<li style="margin-bottom:4px;">${escapeHtml(item.q)}</li>`;
+        });
+        html += `</ol>`;
+      }
+
+      if (data.uraian.length) {
+        html += `<div style="font-size:11.5px;font-weight:700;margin:6px 0 4px;">C. Uraian</div><ol style="margin:0 0 10px 0;padding-left:18px;font-size:11.5px;line-height:1.55;">`;
+        data.uraian.forEach(item => {
+          html += `<li style="margin-bottom:4px;">${escapeHtml(item.q)}</li>`;
+        });
+        html += `</ol>`;
+      }
+
+      if (pkg.includeKey) {
+        html += `<div style="margin-top:12px;padding-top:10px;border-top:1.5px dashed #94a3b8;font-size:11px;line-height:1.5;">
+          <div style="font-weight:800;color:#0f172a;margin-bottom:4px;">KUNCI JAWABAN &amp; PEMBAHASAN (PEGANGAN GURU)</div>`;
+        if (data.pg.length) {
+          html += `<div><strong>PG:</strong> ${data.pg.map((it, i) => `${i + 1}. ${escapeHtml(it.key)} (${escapeHtml(it.explain)})`).join(' | ')}</div>`;
+        }
+        if (data.isian.length) {
+          html += `<div style="margin-top:3px;"><strong>Isian:</strong> ${data.isian.map((it, i) => `${i + 1}. ${escapeHtml(it.ans)} — ${escapeHtml(it.explain)}`).join(' | ')}</div>`;
+        }
+        if (data.uraian.length) {
+          html += `<div style="margin-top:3px;"><strong>Uraian:</strong> ${data.uraian.map((it, i) => `${i + 1}. ${escapeHtml(it.ans)} (${escapeHtml(it.explain)})`).join(' | ')}</div>`;
+        }
+        html += `</div>`;
+      }
+
+      html += `</div>`;
+      return html;
+    }
+
+    function renderGeneratedPreview() {
+      if (!lastGeneratedPkg) return;
+      const btnRem = document.getElementById('btnGenTabRem');
+      const btnEnr = document.getElementById('btnGenTabEnr');
+      btnRem.className = activeGenView === 'remedial'
+        ? 'px-3 py-1.5 text-xs font-bold rounded-lg bg-rose-600 text-white shadow-sm transition-all'
+        : 'px-3 py-1.5 text-xs font-bold rounded-lg text-slate-600 hover:text-slate-900 transition-all';
+      btnEnr.className = activeGenView === 'pengayaan'
+        ? 'px-3 py-1.5 text-xs font-bold rounded-lg bg-emerald-600 text-white shadow-sm transition-all'
+        : 'px-3 py-1.5 text-xs font-bold rounded-lg text-slate-600 hover:text-slate-900 transition-all';
+      document.getElementById('remGenPreviewContent').innerHTML = buildGeneratedHtml(lastGeneratedPkg, activeGenView, false);
+    }
+
+    document.getElementById('btnGenerateRemSoal').addEventListener('click', () => {
+      const box = document.getElementById('remGeneratorBox');
+      box.classList.remove('hidden');
+      generateRemEnrPackage();
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+    document.getElementById('btnCloseGenBox').addEventListener('click', () => {
+      document.getElementById('remGeneratorBox').classList.add('hidden');
+    });
+    document.getElementById('btnRunGenerateRemSoal').addEventListener('click', generateRemEnrPackage);
+    document.getElementById('genIncludeKey').addEventListener('change', () => {
+      if (!lastGeneratedPkg) return;
+      lastGeneratedPkg.includeKey = document.getElementById('genIncludeKey').checked;
+      renderGeneratedPreview();
+    });
+    document.getElementById('btnGenTabRem').addEventListener('click', () => { activeGenView = 'remedial'; renderGeneratedPreview(); });
+    document.getElementById('btnGenTabEnr').addEventListener('click', () => { activeGenView = 'pengayaan'; renderGeneratedPreview(); });
+
+    document.getElementById('btnCopyGenMateri').addEventListener('click', () => {
+      const el = document.getElementById('remGenPreviewContent');
+      if (!el || !el.innerText.trim()) return;
+      navigator.clipboard?.writeText(el.innerText).then(() => showToast('Materi & soal disalin ke clipboard!')).catch(() => showToast('Gagal menyalin teks.', true));
+    });
+
+    document.getElementById('btnPrintGenMateri').addEventListener('click', () => {
+      if (!lastGeneratedPkg) return;
+      const bodyHtml = buildGeneratedHtml(lastGeneratedPkg, activeGenView, true);
+      const printSec = document.getElementById('printArea');
+      if (printSec) {
+        printSec.innerHTML = bodyHtml;
+        window.print();
+      } else {
+        const w = window.open('', '_blank');
+        if (w) {
+          w.document.write(`<html><head><title>Cetak Materi & Soal</title><style>body{font-family:Arial,sans-serif;padding:20px;color:#0f172a;}</style></head><body>${bodyHtml}</body></html>`);
+          w.document.close();
+          w.print();
+        }
+      }
+    });
+
+    document.getElementById('btnDownloadGenDoc').addEventListener('click', () => {
+      if (!lastGeneratedPkg) return;
+      const bodyHtml = buildGeneratedHtml(lastGeneratedPkg, activeGenView, true);
+      const docHtml = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>Materi & Soal</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;}</style></head><body>${bodyHtml}</body></html>`;
+      const blob = new Blob(['﻿', docHtml], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${activeGenView === 'pengayaan' ? 'Pengayaan' : 'Remedial'}_${lastGeneratedPkg.sub.short}_Kelas${lastGeneratedPkg.cls}.doc`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Dokumen Word (.doc) berhasil diunduh!');
+    });
 
     // =========================================================================
     // 6. TAB 3: REKAP SEMUA MAPEL
