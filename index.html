@@ -611,53 +611,50 @@
 
     <!-- TAB 1: INPUT ANALISIS -->
     <section id="tab-input" class="space-y-2.5">
-      <!-- Mode Switcher & Info Bar (Minimalis Kartu Kecil) -->
+      <!-- Mode Switcher & Student Navigator Bar (Satu Baris Ringkas) -->
       <div id="inputMapelCard" class="bg-white rounded-xl border border-slate-200 border-l-4 border-l-blue-600 px-3 py-2 shadow-sm flex flex-wrap items-center justify-between gap-2 no-print">
-        <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5 min-w-0">
-          <h2 id="inputMapelTitle" class="text-xs sm:text-sm font-extrabold text-slate-900">Bahasa Indonesia</h2>
-          <p id="inputMapelMeta" class="text-[11px] text-slate-500">PG 30 • Isian 10 • Uraian 5 • Maks 65 • KKTP 65</p>
+        <div class="hidden">
+          <h2 id="inputMapelTitle">Bahasa Indonesia</h2>
+          <p id="inputMapelMeta">PG 30 • Isian 10 • Uraian 5 • Maks 65 • KKTP 65</p>
         </div>
-        <div class="flex items-center gap-1.5 shrink-0">
-          <button id="btnGoScanFromInput" type="button" class="px-2.5 py-1 rounded-lg bg-fuchsia-600 hover:bg-fuchsia-700 text-white text-[11px] font-bold flex items-center gap-1 shadow-sm transition-colors">
-            <i data-lucide="scan-line" class="w-3 h-3"></i>
+        <div id="cardStudentNavWrap" class="flex items-center gap-1.5 w-full sm:w-auto max-w-md min-w-0">
+          <button id="btnPrevStudent" type="button" class="p-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 shrink-0" title="Siswa Sebelumnya">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          </button>
+          <div class="flex-1 sm:w-72 md:w-80 min-w-0">
+            <select id="selectStudent" aria-label="Pilih Siswa" class="w-full text-xs sm:text-sm font-bold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+          </div>
+          <button id="btnNextStudent" type="button" class="p-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 shrink-0" title="Siswa Berikutnya">
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0 ml-auto">
+          <button id="btnGoScanFromInput" type="button" class="px-2.5 py-1.5 rounded-lg bg-fuchsia-600 hover:bg-fuchsia-700 text-white text-[11px] font-bold flex items-center gap-1 shadow-sm transition-colors">
+            <i data-lucide="scan-line" class="w-3.5 h-3.5"></i>
             <span>Scan LJK</span>
           </button>
           <div class="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200 shrink-0">
-          <button id="btnViewCard" type="button" class="px-2.5 py-1 text-[11px] font-bold rounded-md flex items-center gap-1 transition-all">
-            <i data-lucide="smartphone" class="w-3 h-3"></i>
-            <span>Kartu</span>
-          </button>
-          <button id="btnViewTable" type="button" class="px-2.5 py-1 text-[11px] font-bold rounded-md flex items-center gap-1 transition-all">
-            <i data-lucide="grid" class="w-3 h-3"></i>
-            <span>Tabel</span>
-          </button>
-          <button id="btnViewDirectPH" type="button" class="hidden px-2.5 py-1 text-[11px] font-bold rounded-md flex items-center gap-1 transition-all" title="Input Nilai Harian Jadi (tanpa analisis soal)">
-            <i data-lucide="check-square" class="w-3 h-3"></i>
-            <span>Nilai Jadi</span>
-          </button>
-        </div>
+            <button id="btnViewCard" type="button" class="px-2.5 py-1 text-[11px] font-bold rounded-md flex items-center gap-1 transition-all">
+              <i data-lucide="smartphone" class="w-3 h-3"></i>
+              <span>Kartu</span>
+            </button>
+            <button id="btnViewTable" type="button" class="px-2.5 py-1 text-[11px] font-bold rounded-md flex items-center gap-1 transition-all">
+              <i data-lucide="grid" class="w-3 h-3"></i>
+              <span>Tabel</span>
+            </button>
+            <button id="btnViewDirectPH" type="button" class="hidden px-2.5 py-1 text-[11px] font-bold rounded-md flex items-center gap-1 transition-all" title="Input Nilai Harian Jadi (tanpa analisis soal)">
+              <i data-lucide="check-square" class="w-3 h-3"></i>
+              <span>Nilai Jadi</span>
+            </button>
+          </div>
         </div>
       </div>
 
       <!-- CARD MODE (Best for HP & fast tapping) -->
       <div id="cardModeContainer" class="space-y-2.5 no-print">
-        <!-- Student Navigator -->
-        <div class="bg-white rounded-xl border border-slate-200 p-2.5 shadow-sm">
-          <div class="flex items-center gap-2">
-            <button id="btnPrevStudent" type="button" class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 shrink-0" title="Siswa Sebelumnya">
-              <i data-lucide="chevron-left" class="w-5 h-5"></i>
-            </button>
-            <div class="flex-1 min-w-0">
-              <label for="selectStudent" class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wide mb-0.5">Pilih Siswa</label>
-              <select id="selectStudent" class="w-full text-sm sm:text-base font-bold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
-            </div>
-            <button id="btnNextStudent" type="button" class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 shrink-0" title="Siswa Berikutnya">
-              <i data-lucide="chevron-right" class="w-5 h-5"></i>
-            </button>
-          </div>
-
-          <!-- Quick Student Score Summary & Shortcuts -->
-          <div class="mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+        <!-- Quick Student Score Summary & Shortcuts -->
+        <div class="bg-white rounded-xl border border-slate-200 px-3 py-2.5 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2 flex-wrap">
               <span id="cardScoreBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700">
                 Skor: 0 / 65
@@ -2670,6 +2667,8 @@
       if (btnDirect) btnDirect.className = (activeView === 'direct' ? activeBtnCls : idleBtnCls) + (isPH ? '' : ' hidden');
 
       document.getElementById('cardModeContainer').classList.toggle('hidden', activeView !== 'card');
+      const navWrap = document.getElementById('cardStudentNavWrap');
+      if (navWrap) navWrap.classList.toggle('hidden', activeView !== 'card');
       document.getElementById('tableModeContainer').classList.toggle('hidden', activeView !== 'table');
       const directBox = document.getElementById('directPhModeContainer');
       if (directBox) directBox.classList.toggle('hidden', activeView !== 'direct');
