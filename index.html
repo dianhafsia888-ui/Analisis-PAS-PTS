@@ -18,55 +18,21 @@
   <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"></script>
   <style>
-    :root {
-      --bg-app: #f8fafc;
-      --bg-card: #ffffff;
-      --bg-subtle: #f1f5f9;
-      --border-subtle: #e2e8f0;
-      --text-main: #0f172a;
-      --text-muted: #64748b;
-      --primary: #4f46e5;
-      --primary-hover: #4338ca;
-      --radius-card: 12px;
-      --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.05);
-    }
-    html.dark {
-      --bg-app: #0b1120;
-      --bg-card: #111827;
-      --bg-subtle: #1e293b;
-      --border-subtle: #1f2937;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.35);
-    }
-    body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: var(--bg-app) !important;
-      color: var(--text-main) !important;
-    }
-    main .rounded-2xl {
-      border-radius: var(--radius-card);
-      box-shadow: var(--shadow-card);
-    }
-    html.dark body { background-color: var(--bg-app) !important; color: var(--text-main) !important; }
-    html.dark .bg-white { background-color: var(--bg-card) !important; }
-    html.dark .bg-slate-50, html.dark .bg-slate-50\/70, html.dark .bg-slate-50\/60, html.dark .bg-slate-50\/40 { background-color: var(--bg-app) !important; }
-    html.dark .bg-slate-100, html.dark .bg-slate-100\/80 { background-color: var(--bg-subtle) !important; }
-    html.dark .border-slate-200, html.dark .border-slate-200\/80, html.dark .border-slate-100 { border-color: var(--border-subtle) !important; }
-    html.dark .text-slate-900, html.dark .text-slate-800 { color: var(--text-main) !important; }
+    html.dark body { background-color: #0f172a !important; color: #e2e8f0 !important; }
+    html.dark .bg-white { background-color: #1e293b !important; }
+    html.dark .bg-slate-50, html.dark .bg-slate-50\/70, html.dark .bg-slate-50\/60, html.dark .bg-slate-50\/40 { background-color: #0f172a !important; }
+    html.dark .bg-slate-100, html.dark .bg-slate-100\/80 { background-color: #1e293b !important; }
+    html.dark .border-slate-200, html.dark .border-slate-200\/80, html.dark .border-slate-100 { border-color: #334155 !important; }
+    html.dark .text-slate-900, html.dark .text-slate-800 { color: #f1f5f9 !important; }
     html.dark .text-slate-700, html.dark .text-slate-600 { color: #cbd5e1 !important; }
-    html.dark .text-slate-500, html.dark .text-slate-400 { color: var(--text-muted) !important; }
-    html.dark input, html.dark select, html.dark textarea { background-color: var(--bg-app) !important; color: var(--text-main) !important; border-color: #334155 !important; }
+    html.dark .text-slate-500, html.dark .text-slate-400 { color: #94a3b8 !important; }
+    html.dark input, html.dark select, html.dark textarea { background-color: #0f172a !important; color: #f1f5f9 !important; border-color: #334155 !important; }
     #appTopbar select { background-color: transparent !important; color: #ffffff !important; border-color: transparent !important; }
-    #appSidebar select { background-color: rgba(0, 0, 0, 0.24) !important; color: #ffffff !important; border-color: rgba(255, 255, 255, 0.2) !important; }
+    #appSidebar select { background-color: rgba(0, 0, 0, 0.22) !important; color: #ffffff !important; border-color: rgba(255, 255, 255, 0.2) !important; }
     #appTopbar select#selectPhNumber { background-color: rgba(245, 158, 11, 0.22) !important; border-color: rgba(251, 191, 36, 0.5) !important; color: #fef3c7 !important; }
-    html.dark .sticky-col-no, html.dark .sticky-col-name, html.dark .sticky-col-right { background-color: var(--bg-card) !important; }
-    html.dark thead th { background-color: var(--bg-subtle) !important; color: var(--text-main) !important; }
-    @media (max-width: 768px) {
-      .nav-tab, .kop-subtab, #btnModePH, #btnModePTS, #btnModePAS, #btnLogout, #btnThemeToggle, #btnInstallPwa {
-        min-height: 44px;
-      }
-    }
+    html.dark .sticky-col-no, html.dark .sticky-col-name, html.dark .sticky-col-right { background-color: #1e293b !important; }
+    html.dark thead th { background-color: #0f172a !important; color: #e2e8f0 !important; }
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .sticky-col-no { position: sticky; left: 0; z-index: 20; }
@@ -81,6 +47,247 @@
       th, td { border: 1px solid #333 !important; padding: 3px 4px !important; font-size: 8.5pt !important; }
     }
     .print-only { display: none; }
+  </style>
+  <style id="ui-refresh">
+/* =====================================================================
+   UI REFRESH — lapisan tampilan bersih & profesional
+   Hanya mengubah visual (warna, jarak, tipografi). Tidak mengubah
+   markup, ID, maupun logika JavaScript. Semua aturan dibungkus
+   @media screen agar hasil cetak/ekspor tetap seperti semula.
+   Untuk mengganti warna utama, ubah --ui-primary dan turunannya.
+   ===================================================================== */
+@media screen {
+  :root {
+    --ui-bg: #f5f6f8;
+    --ui-surface: #ffffff;
+    --ui-surface-2: #f8f9fb;
+    --ui-line: #e6e8ec;
+    --ui-line-strong: #d5d9e0;
+    --ui-text: #1b1f27;
+    --ui-text-2: #3d4554;
+    --ui-muted: #667085;
+    --ui-faint: #98a2b3;
+    --ui-primary: #4f46e5;
+    --ui-primary-hover: #4338ca;
+    --ui-primary-soft: #eef0ff;
+    --ui-primary-ink: #3730a3;
+    --ui-ring: rgba(79, 70, 229, .22);
+    --ui-shadow: 0 1px 2px rgba(16, 24, 40, .05);
+    --ui-radius: 14px;
+    --ui-radius-sm: 10px;
+  }
+  html.dark {
+    --ui-bg: #0e1320;
+    --ui-surface: #161c2b;
+    --ui-surface-2: #1b2234;
+    --ui-line: #262f43;
+    --ui-line-strong: #34405a;
+    --ui-text: #e8ecf3;
+    --ui-text-2: #c4cbd8;
+    --ui-muted: #98a3b6;
+    --ui-faint: #6f7b91;
+    --ui-primary: #6366f1;
+    --ui-primary-hover: #7578f3;
+    --ui-primary-soft: rgba(99, 102, 241, .18);
+    --ui-primary-ink: #c7caff;
+    --ui-ring: rgba(129, 140, 248, .3);
+    --ui-shadow: none;
+  }
+
+  /* ---------- Dasar ---------- */
+  html body { background: var(--ui-bg) !important; color: var(--ui-text) !important; font-feature-settings: "cv11", "ss01"; -webkit-font-smoothing: antialiased; }
+  html body .font-black, html body .font-extrabold { font-weight: 700 !important; }
+  html body .uppercase { text-transform: none !important; }
+  html body .tracking-wider, html body .tracking-wide { letter-spacing: 0 !important; }
+  html body .text-\[9px\], html body .text-\[10px\] { font-size: 11px !important; }
+  html body .text-\[11px\] { font-size: 12px !important; }
+  html body .text-\[9\.5px\] { font-size: 11px !important; }
+  html body button:focus-visible, html body a:focus-visible, html body summary:focus-visible { outline: 2px solid var(--ui-primary); outline-offset: 2px; }
+  html body input:focus, html body select:focus, html body textarea:focus { outline: none !important; border-color: var(--ui-primary) !important; box-shadow: 0 0 0 3px var(--ui-ring) !important; }
+  html body ::-webkit-scrollbar { width: 10px; height: 10px; }
+  html body ::-webkit-scrollbar-thumb { background: var(--ui-line-strong); border-radius: 999px; border: 2px solid transparent; background-clip: content-box; }
+  html body ::-webkit-scrollbar-track { background: transparent; }
+
+  /* ---------- Sidebar ---------- */
+  html body #appSidebar { background: var(--ui-surface) !important; color: var(--ui-text) !important; border-color: var(--ui-line) !important; box-shadow: none !important; }
+  html body #appSidebar > div:first-child { background: transparent !important; border-color: var(--ui-line) !important; height: 60px; padding-left: 16px; padding-right: 12px; }
+  html body #appSidebar > div:first-child > div > div:first-child { background: var(--ui-primary) !important; color: #fff !important; box-shadow: none !important; --tw-ring-shadow: 0 0 #0000 !important; border-radius: 10px; }
+  html body #appSidebar h1 { color: var(--ui-text) !important; font-size: 13px !important; line-height: 1.25 !important; font-weight: 700 !important; }
+  html body #appSidebar #headerSubtitle { color: var(--ui-muted) !important; font-size: 11.5px !important; font-weight: 500 !important; }
+  html body #appSidebar [class*="text-white"] { color: var(--ui-muted) !important; }
+  html body #appSidebar button[class*="bg-white/"] { background: transparent !important; }
+  html body #appSidebar nav { padding: 12px 10px !important; }
+  html body #appSidebar nav div[class*="text-["] { color: var(--ui-faint) !important; font-size: 11.5px !important; font-weight: 600 !important; padding-left: 10px !important; padding-right: 10px !important; margin-top: 6px; }
+  html body #appSidebar nav > div.pt-1\.5, html body #appSidebar nav > div.pt-2 { padding-left: 0 !important; padding-right: 0 !important; }
+  html body #appSidebar nav .pt-2 { margin-top: 10px !important; padding-top: 12px !important; }
+  html body #appSidebar .border-t, html body #appSidebar [class*="border-white"] { border-color: var(--ui-line) !important; }
+
+  /* butir menu: dasar */
+  html body #appSidebar .nav-tab,
+  html body #appSidebar #btnModePH,
+  html body #appSidebar #btnModePTS,
+  html body #appSidebar #btnModePAS { color: var(--ui-text-2) !important; background: transparent !important; box-shadow: none !important; font-size: 13px !important; font-weight: 500 !important; padding: 8px 10px !important; border-radius: 10px !important; }
+  html body #appSidebar .nav-tab:hover,
+  html body #appSidebar #btnModePH:hover,
+  html body #appSidebar #btnModePTS:hover,
+  html body #appSidebar #btnModePAS:hover { background: var(--ui-surface-2) !important; color: var(--ui-text) !important; }
+  html body #appSidebar .nav-tab span:not(.nav-icon),
+  html body #appSidebar #btnModePH span.truncate,
+  html body #appSidebar #btnModePTS span.truncate,
+  html body #appSidebar #btnModePAS span.truncate { color: inherit !important; }
+  html body #appSidebar #btnModePTS, html body #appSidebar #btnModePAS { justify-content: flex-start !important; gap: 8px !important; }
+  @media (min-width: 1024px) { html body #appSidebar.lg\:w-56 { width: 256px !important; } }
+  /* butir menu: aktif */
+  html body #appSidebar .nav-tab.bg-white,
+  html body #appSidebar #btnModePH.bg-white,
+  html body #appSidebar #btnModePTS.bg-white,
+  html body #appSidebar #btnModePAS.bg-white { background: var(--ui-primary-soft) !important; color: var(--ui-primary-ink) !important; font-weight: 600 !important; }
+  /* ikon menu */
+  html body #appSidebar .nav-icon,
+  html body #appSidebar .exam-icon { background: transparent !important; color: var(--ui-faint) !important; width: 22px !important; height: 22px !important; }
+  html body #appSidebar .nav-icon *, html body #appSidebar .exam-icon * { color: inherit !important; }
+  html body #appSidebar .bg-white .nav-icon,
+  html body #appSidebar .bg-white .exam-icon { color: var(--ui-primary) !important; }
+  /* pilihan kelas & semester */
+  html body #appSidebar select { background: var(--ui-surface-2) !important; color: var(--ui-text) !important; border: 1px solid var(--ui-line) !important; border-radius: 10px !important; font-size: 13px !important; font-weight: 500 !important; padding: 7px 8px !important; }
+  html body #appSidebar select#selectPhNumber { background: var(--ui-surface-2) !important; border-color: var(--ui-line) !important; color: var(--ui-text) !important; }
+  html body #appSidebar select option { color: var(--ui-text) !important; background: var(--ui-surface) !important; }
+  /* kaki sidebar */
+  html body #appSidebar > div:last-child { border-color: var(--ui-line) !important; }
+  html body #appSidebar > div:last-child button { background: transparent !important; color: var(--ui-text-2) !important; border: 1px solid var(--ui-line) !important; font-size: 13px !important; font-weight: 500 !important; border-radius: 10px !important; }
+  html body #appSidebar > div:last-child button:hover { background: var(--ui-surface-2) !important; }
+  html body #appSidebar > div:last-child button [class*="bg-white"] { background: var(--ui-primary-soft) !important; color: var(--ui-primary-ink) !important; }
+  html body #appSidebar #btnToggleDesktopSidebar, html body #appSidebar #btnCloseSidebar { background: transparent !important; border: 0 !important; color: var(--ui-faint) !important; }
+  html body #appSidebar #btnToggleDesktopSidebar:hover, html body #appSidebar #btnCloseSidebar:hover { background: var(--ui-surface-2) !important; }
+  html body #btnExpandSidebar { background: var(--ui-surface-2) !important; color: var(--ui-muted) !important; border: 1px solid var(--ui-line); }
+
+  /* ---------- Topbar ---------- */
+  html body #appTopbar { background: var(--ui-surface) !important; color: var(--ui-text) !important; border-color: var(--ui-line) !important; box-shadow: none !important; }
+  html body #appTopbar > div { min-height: 56px; }
+  html body #appTopbar [class*="text-white"] { color: var(--ui-text-2) !important; }
+  html body #appTopbar #btnOpenSidebar { background: var(--ui-surface-2) !important; border: 1px solid var(--ui-line); }
+  html body #appTopbar .kop-subtab { background: transparent !important; color: var(--ui-muted) !important; box-shadow: none !important; font-size: 13px !important; font-weight: 500 !important; padding: 7px 12px !important; border-radius: 10px !important; }
+  html body #appTopbar .kop-subtab:hover { background: var(--ui-surface-2) !important; color: var(--ui-text) !important; }
+  html body #appTopbar .kop-subtab.bg-white { background: var(--ui-primary-soft) !important; color: var(--ui-primary-ink) !important; font-weight: 600 !important; }
+  html body #appTopbar .kop-subtab.bg-white * { color: inherit !important; }
+  html body #appTopbar [class*="bg-white/"][class*="border"] { background: var(--ui-surface-2) !important; border-color: var(--ui-line) !important; color: var(--ui-text-2) !important; font-weight: 500 !important; }
+  html body #appTopbar #btnLogout { background: transparent !important; border: 1px solid var(--ui-line-strong) !important; color: #b42318 !important; font-weight: 600 !important; }
+  html body #appTopbar #btnLogout * { color: #b42318 !important; }
+  html body #appTopbar #btnLogout:hover { background: #fef3f2 !important; }
+  html.dark body #appTopbar #btnLogout:hover { background: rgba(240, 68, 56, .12) !important; }
+  html.dark body #appTopbar #btnLogout, html.dark body #appTopbar #btnLogout * { color: #fda29b !important; }
+  html body #appTopbar select { background: var(--ui-surface-2) !important; color: var(--ui-text) !important; border: 1px solid var(--ui-line) !important; border-radius: 10px !important; }
+  html body #appTopbar select#selectPhNumber { background: var(--ui-surface-2) !important; border-color: var(--ui-line) !important; color: var(--ui-text) !important; }
+
+  /* judul halaman aktif */
+  html body #subMenuBar { background: transparent !important; border: 0 !important; padding-top: 22px !important; padding-bottom: 0 !important; }
+  html body #subMenuBar h2 { font-size: 22px !important; line-height: 1.2 !important; font-weight: 700 !important; letter-spacing: -0.01em; color: var(--ui-text) !important; }
+  html body #subMenuDot { display: none !important; }
+  html body #topbarExamBadge { background: var(--ui-primary-soft) !important; color: var(--ui-primary-ink) !important; font-size: 12px !important; font-weight: 600 !important; padding: 4px 10px !important; }
+
+  /* ---------- Area konten ---------- */
+  html body main { padding-top: 16px !important; max-width: 72rem; }
+  html body main section[id^="tab-"] > * + * { margin-top: 16px !important; }
+  html body main section[id^="tab-"] { --tw-space-y-reverse: 0; }
+
+  /* kartu */
+  html body main .bg-white,
+  html body main .dark\:bg-slate-800 { background: var(--ui-surface) !important; }
+  html body main .rounded-2xl, html body main .rounded-3xl { border-radius: var(--ui-radius) !important; }
+  html body main .bg-white.border, html body main .bg-white[class*="border-slate"] { border-color: var(--ui-line) !important; }
+  html body main .shadow-sm, html body main .shadow, html body main .shadow-md { box-shadow: var(--ui-shadow) !important; }
+  html body main [class*="border-slate-2"], html body main [class*="border-slate-1"] { border-color: var(--ui-line) !important; }
+  html body main .divide-y > * { border-color: var(--ui-line) !important; }
+  html body main .text-slate-900, html body main .text-slate-800 { color: var(--ui-text) !important; }
+  html body main .text-slate-700, html body main .text-slate-600 { color: var(--ui-text-2) !important; }
+  html body main .text-slate-500 { color: var(--ui-muted) !important; }
+  html body main .text-slate-400 { color: var(--ui-faint) !important; }
+  html body main .bg-slate-50, html body main [class*="bg-slate-50/"] { background: var(--ui-surface-2) !important; }
+
+  /* banner dashboard → kartu netral */
+  html body #dashBanner { background: var(--ui-surface) !important; color: var(--ui-text) !important; border: 1px solid var(--ui-line); box-shadow: var(--ui-shadow) !important; padding: 18px 20px !important; }
+  html body #dashBanner [class*="text-white"] { color: var(--ui-muted) !important; }
+  html body #dashBanner h3 { color: var(--ui-text) !important; font-size: 17px !important; }
+  html body #dashBanner #dashBannerTag { background: var(--ui-primary-soft) !important; color: var(--ui-primary-ink) !important; font-size: 12px !important; font-weight: 600 !important; padding: 2px 8px !important; border-radius: 6px !important; }
+  html body #dashBanner #btnDashStartInput { background: var(--ui-primary) !important; color: #fff !important; box-shadow: none !important; font-size: 13px !important; padding: 8px 14px !important; border-radius: 10px !important; }
+  html body #dashBanner #btnDashStartInput:hover { background: var(--ui-primary-hover) !important; }
+  html body #dashBanner #btnSwitchOtherExam { background: transparent !important; color: var(--ui-text-2) !important; border: 1px solid var(--ui-line-strong); font-size: 13px !important; padding: 8px 14px !important; border-radius: 10px !important; }
+  html body #dashBanner #btnSwitchOtherExam:hover { background: var(--ui-surface-2) !important; }
+
+  /* kartu statistik: angka besar netral */
+  html body #tab-dashboard .text-2xl { font-size: 26px !important; letter-spacing: -0.01em; }
+  html body #tab-dashboard .text-emerald-600, html body #tab-dashboard .text-indigo-600 { color: var(--ui-text) !important; }
+
+  /* grid mapel dashboard → kartu putih bersih, warna hanya di titik & progress */
+  html body #dashMapelGrid > button { background: var(--ui-surface) !important; border: 1px solid var(--ui-line) !important; color: var(--ui-text) !important; border-radius: 12px !important; padding: 12px !important; box-shadow: none !important; }
+  html body #dashMapelGrid > button:hover { border-color: var(--ui-line-strong) !important; box-shadow: var(--ui-shadow) !important; transform: none !important; }
+  html body #dashMapelGrid > button [class*="text-"] { color: inherit !important; }
+  html body #dashMapelGrid > button span.truncate { font-weight: 600 !important; font-size: 13px !important; }
+  html body #dashMapelGrid > button [class*="bg-white"] { background: var(--ui-surface-2) !important; color: var(--ui-muted) !important; }
+  html body #dashMapelGrid > button .text-\[11px\] { color: var(--ui-muted) !important; }
+  html body #dashMapelGrid > button .text-\[11px\] .font-bold { color: var(--ui-primary) !important; }
+  html body #dashMapelGrid > button .overflow-hidden { background: var(--ui-line) !important; height: 5px !important; }
+
+  /* tombol Remedial / Rekap di kartu mapel */
+  html body #btnDashGoRem, html body #btnDashGoRekap { background: transparent !important; color: var(--ui-text-2) !important; border: 1px solid var(--ui-line-strong); font-size: 12px !important; font-weight: 500 !important; padding: 5px 12px !important; border-radius: 8px !important; }
+  html body #btnDashGoRem:hover, html body #btnDashGoRekap:hover { background: var(--ui-surface-2) !important; }
+
+  /* ---------- Bar mapel (pill) ---------- */
+  html body #mapelBar { background: color-mix(in srgb, var(--ui-bg) 94%, transparent) !important; border: 0 !important; padding-top: 10px !important; padding-bottom: 10px !important; }
+  html body #mapelBar > div:first-child span { color: var(--ui-muted) !important; font-size: 12px !important; font-weight: 500 !important; }
+  html body #btnAturMapelQuick { color: var(--ui-primary) !important; font-size: 12px !important; font-weight: 600 !important; }
+  html body #btnAturMapelQuick:hover { color: var(--ui-primary-hover) !important; }
+  html body #mapelPills { gap: 6px !important; }
+  html body #mapelPills .mapel-pill { height: 46px !important; background: var(--ui-surface) !important; border: 1px solid var(--ui-line) !important; color: var(--ui-text-2) !important; border-radius: 10px !important; opacity: 1 !important; transform: none !important; box-shadow: none !important; }
+  html body #mapelPills .mapel-pill:hover { border-color: var(--ui-line-strong) !important; background: var(--ui-surface-2) !important; }
+  html body #mapelPills .mapel-pill > span:first-child { font-size: 12px !important; font-weight: 600 !important; color: inherit !important; line-height: 1.2 !important; }
+  html body #mapelPills .mapel-pill > span:last-child { font-size: 11px !important; font-weight: 500 !important; color: var(--ui-faint) !important; margin-top: 2px !important; }
+  html body #mapelPills .mapel-pill.ring-2 { background: var(--ui-primary-soft) !important; border-color: var(--ui-primary) !important; color: var(--ui-primary-ink) !important; --tw-ring-shadow: 0 0 #0000 !important; --tw-ring-offset-shadow: 0 0 #0000 !important; }
+  html body #mapelPills .mapel-pill.ring-2 > span:last-child { color: var(--ui-primary) !important; }
+
+  /* ---------- Tombol ---------- */
+  html body main button.bg-fuchsia-600, html body main label.bg-fuchsia-600, html body main label.bg-indigo-600, html body main label.bg-blue-600, html body main label.bg-teal-600,
+  html body main button.bg-purple-600, html body main button.bg-violet-500, html body main button.bg-violet-600,
+  html body main button.bg-blue-600, html body main button.bg-indigo-600, html body main button.bg-indigo-700,
+  html body main button.bg-teal-600, html body main button.bg-cyan-600, html body main button.bg-orange-500 { background: var(--ui-primary) !important; color: #fff !important; box-shadow: none !important; }
+  html body main button.bg-fuchsia-600:hover, html body main label.bg-fuchsia-600:hover,
+  html body main button.bg-purple-600:hover, html body main button.bg-blue-600:hover,
+  html body main button.bg-indigo-600:hover, html body main button.bg-indigo-700:hover,
+  html body main button.bg-teal-600:hover, html body main button.bg-cyan-600:hover { background: var(--ui-primary-hover) !important; }
+  html body main button.bg-emerald-600, html body main button.bg-emerald-500 { box-shadow: none !important; }
+  html body main button.bg-rose-600, html body main button.bg-rose-500 { box-shadow: none !important; }
+  html body main button, html body main label.cursor-pointer { border-radius: var(--ui-radius-sm); }
+  /* tombol gelap pekat → tombol sekunder netral */
+  html body main button.bg-slate-900, html body main button.bg-slate-800, html body main button.bg-slate-700 { background: var(--ui-surface) !important; color: var(--ui-text-2) !important; border: 1px solid var(--ui-line-strong) !important; box-shadow: none !important; }
+  html body main button.bg-slate-900:hover, html body main button.bg-slate-800:hover, html body main button.bg-slate-700:hover { background: var(--ui-surface-2) !important; }
+  /* chip kecil berwarna lembut → netral lembut */
+  html body main button[class*="bg-rose-50"], html body main button[class*="bg-emerald-50"], html body main button[class*="bg-amber-50"], html body main button[class*="bg-sky-50"], html body main button[class*="bg-violet-50"], html body main button[class*="bg-indigo-50"] { box-shadow: none !important; font-weight: 500 !important; }
+
+  /* ---------- Form ---------- */
+  html body main input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]),
+  html body main select, html body main textarea { border: 1px solid var(--ui-line-strong) !important; border-radius: var(--ui-radius-sm) !important; background: var(--ui-surface) !important; color: var(--ui-text) !important; box-shadow: none; }
+  html body main label.block, html body main label.text-xs:not(.cursor-pointer) { color: var(--ui-text-2); font-weight: 500; }
+  html body main label.cursor-pointer[class*="bg-"][class*="text-white"] { color: #fff !important; }
+
+  /* ---------- Tabel ---------- */
+  html body main table { border-collapse: separate; border-spacing: 0; }
+  html body main thead th { background: var(--ui-surface-2) !important; color: var(--ui-muted) !important; font-weight: 600 !important; font-size: 12px !important; border-bottom: 1px solid var(--ui-line) !important; text-transform: none !important; letter-spacing: 0 !important; }
+  html body main tbody td, html body main tbody th { border-color: var(--ui-line) !important; }
+  html body main tbody tr:hover > td { background-color: var(--ui-surface-2); }
+  html body main tbody tr:hover > td.sticky-col-no, html body main tbody tr:hover > td.sticky-col-name, html body main tbody tr:hover > td.sticky-col-right { background-color: var(--ui-surface-2) !important; }
+  html body .sticky-col-no, html body .sticky-col-name, html body .sticky-col-right { background-color: var(--ui-surface) !important; }
+
+  /* ---------- Login ---------- */
+  html body #loginOverlay { background: var(--ui-bg) !important; }
+  html body #loginOverlay > div { background: var(--ui-surface) !important; border: 1px solid var(--ui-line); box-shadow: 0 8px 30px rgba(16, 24, 40, .08) !important; border-radius: 18px !important; }
+  html body #loginOverlay h1 { color: var(--ui-text) !important; }
+  html body #loginOverlay .bg-indigo-600 { background: var(--ui-primary) !important; box-shadow: none !important; }
+  html body #loginOverlay input { background: var(--ui-surface) !important; border: 1px solid var(--ui-line-strong) !important; color: var(--ui-text) !important; }
+
+  /* ---------- Jendela dialog ---------- */
+  html body .fixed.inset-0[class*="bg-slate-900/"] { background: rgba(15, 20, 32, .45) !important; }
+  html body .fixed.inset-0 > .bg-white { border: 1px solid var(--ui-line); box-shadow: 0 12px 40px rgba(16, 24, 40, .16) !important; border-radius: 16px !important; }
+}
   </style>
 </head>
 <body class="bg-slate-100/80 text-slate-800 min-h-screen flex flex-col antialiased">
@@ -151,33 +358,30 @@
         </button>
       </div>
 
-      <!-- Sidebar Navigasi SaaS Terstruktur -->
-      <nav class="flex-1 p-2.5 space-y-3 overflow-y-auto">
-        <!-- Grup 1: Menu Utama -->
-        <div class="space-y-1">
-          <div class="text-[10px] font-bold uppercase tracking-wider text-white/60 px-2.5 pb-0.5">Menu Utama</div>
-          <button data-tab="dashboard" class="nav-tab w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs font-semibold transition-all text-left">
-            <span class="nav-icon w-6 h-6 rounded-md flex items-center justify-center shrink-0"><i data-lucide="layout-dashboard" class="w-4 h-4"></i></span>
-            <span>Dashboard</span>
-          </button>
-          <button data-tab="scan" class="nav-tab w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs font-semibold transition-all text-left">
-            <span class="nav-icon w-6 h-6 rounded-md flex items-center justify-center shrink-0"><i data-lucide="scan-line" class="w-4 h-4"></i></span>
-            <span>Scan LJK</span>
-          </button>
-        </div>
+      <!-- Menu Samping Warna Berbeda -->
+      <nav class="flex-1 p-2 space-y-1 overflow-y-auto">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-white/70 px-2 pb-1">Menu Utama</div>
+        <button data-tab="dashboard" class="nav-tab w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-xs font-semibold transition-all text-left">
+          <span class="nav-icon w-6 h-6 rounded-md flex items-center justify-center shrink-0"><i data-lucide="layout-dashboard" class="w-4 h-4"></i></span>
+          <span>Dashboard</span>
+        </button>
+        <button data-tab="scan" class="nav-tab w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-xs font-semibold transition-all text-left">
+          <span class="nav-icon w-6 h-6 rounded-md flex items-center justify-center shrink-0"><i data-lucide="scan-line" class="w-4 h-4"></i></span>
+          <span>Scan LJK</span>
+        </button>
 
-        <!-- Grup 2: Penilaian -->
-        <div class="space-y-1 pt-2 border-t border-white/10">
-          <div class="text-[10px] font-bold uppercase tracking-wider text-white/60 px-2.5 pb-0.5">Penilaian</div>
+        <!-- Menu Penilaian: PH, PTS, PAS -->
+        <div class="pt-1.5 pb-1 space-y-1">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-white/70 px-2 pb-0.5">Menu Penilaian</div>
           <div class="space-y-1">
             <button id="btnModePH" type="button" class="w-full px-2.5 py-2 rounded-lg flex items-center justify-between gap-2 text-left text-xs font-bold transition-all">
-              <span class="flex items-center gap-2.5 min-w-0">
+              <span class="flex items-center gap-2 min-w-0">
                 <span class="exam-icon w-6 h-6 rounded-md bg-white/15 text-white flex items-center justify-center shrink-0"><i data-lucide="file-edit" class="w-3.5 h-3.5"></i></span>
                 <span class="truncate">PH / Sumatif</span>
               </span>
             </button>
             <div id="phNumberWrap" class="hidden pl-8 pr-1">
-              <select id="selectPhNumber" class="w-full text-[11px] font-bold rounded-lg px-2 py-1.5 focus:outline-none cursor-pointer">
+              <select id="selectPhNumber" class="w-full text-[11px] font-bold rounded-lg px-2 py-1 focus:outline-none cursor-pointer">
                 <option value="1" class="text-slate-900 bg-white">PH 1 (Sumatif 1)</option>
                 <option value="2" class="text-slate-900 bg-white">PH 2 (Sumatif 2)</option>
                 <option value="3" class="text-slate-900 bg-white">PH 3 (Sumatif 3)</option>
@@ -186,52 +390,46 @@
               </select>
             </div>
           </div>
-          <button id="btnModePTS" type="button" class="w-full px-2.5 py-2 rounded-lg flex items-center gap-2.5 text-left text-xs font-bold transition-all">
+          <button id="btnModePTS" type="button" class="w-full px-2.5 py-2 rounded-lg flex items-center gap-2 text-left text-xs font-bold transition-all">
             <span class="exam-icon w-6 h-6 rounded-md bg-white/15 text-white flex items-center justify-center shrink-0"><i data-lucide="file-check-2" class="w-3.5 h-3.5"></i></span>
             <span class="truncate">PTS / ASTS</span>
           </button>
-          <button id="btnModePAS" type="button" class="w-full px-2.5 py-2 rounded-lg flex items-center gap-2.5 text-left text-xs font-bold transition-all">
+          <button id="btnModePAS" type="button" class="w-full px-2.5 py-2 rounded-lg flex items-center gap-2 text-left text-xs font-bold transition-all">
             <span class="exam-icon w-6 h-6 rounded-md bg-white/15 text-white flex items-center justify-center shrink-0"><i data-lucide="book-open-check" class="w-3.5 h-3.5"></i></span>
             <span class="truncate">PAS / ASAS</span>
           </button>
         </div>
 
-        <!-- Grup 3: Laporan -->
-        <div class="space-y-1 pt-2 border-t border-white/10">
-          <div class="text-[10px] font-bold uppercase tracking-wider text-white/60 px-2.5 pb-0.5">Laporan</div>
-          <button data-tab="rapor" class="nav-tab w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs font-semibold transition-all text-left">
-            <span class="nav-icon w-6 h-6 rounded-md flex items-center justify-center shrink-0"><i data-lucide="award" class="w-4 h-4"></i></span>
-            <span>Nilai Raport</span>
-          </button>
-          <button data-tab="ekspor" class="nav-tab w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs font-semibold transition-all text-left">
-            <span class="nav-icon w-6 h-6 rounded-md flex items-center justify-center shrink-0"><i data-lucide="printer" class="w-4 h-4"></i></span>
-            <span>Ekspor &amp; Cetak</span>
-          </button>
-        </div>
+        <button data-tab="rapor" class="nav-tab w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-xs font-semibold transition-all text-left">
+          <span class="nav-icon w-6 h-6 rounded-md flex items-center justify-center shrink-0"><i data-lucide="award" class="w-4 h-4"></i></span>
+          <span>Nilai Raport</span>
+        </button>
 
-        <!-- Grup 4: Sistem -->
-        <div class="space-y-1.5 pt-2 border-t border-white/10">
-          <div class="text-[10px] font-bold uppercase tracking-wider text-white/60 px-2.5 pb-0.5">Sistem</div>
-          <button data-tab="siswa" class="nav-tab w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs font-semibold transition-all text-left">
-            <span class="nav-icon w-6 h-6 rounded-md flex items-center justify-center shrink-0"><i data-lucide="settings" class="w-4 h-4"></i></span>
-            <span>Pengaturan</span>
-          </button>
-          <div class="px-1 pt-1 space-y-1">
-            <div class="text-[10px] font-semibold text-white/65 px-1">Kelas &amp; Semester</div>
-            <div class="grid grid-cols-2 gap-1.5">
-              <select id="selectClassSidebar" title="Pilih Kelas" class="w-full text-[11px] font-bold rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-white/40 cursor-pointer">
-                <option value="1" class="text-slate-900 bg-white">Kelas 1</option>
-                <option value="2" class="text-slate-900 bg-white">Kelas 2</option>
-                <option value="3" class="text-slate-900 bg-white">Kelas 3</option>
-                <option value="4" class="text-slate-900 bg-white">Kelas 4</option>
-                <option value="5" selected class="text-slate-900 bg-white">Kelas 5</option>
-                <option value="6" class="text-slate-900 bg-white">Kelas 6</option>
-              </select>
-              <select id="selectSemester" title="Pilih Semester" class="w-full text-[11px] font-bold rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-white/40 cursor-pointer">
-                <option value="Ganjil" class="text-slate-900 bg-white">Sem. I</option>
-                <option value="Genap" selected class="text-slate-900 bg-white">Sem. II</option>
-              </select>
-            </div>
+        <button data-tab="ekspor" class="nav-tab w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-xs font-semibold transition-all text-left">
+          <span class="nav-icon w-6 h-6 rounded-md flex items-center justify-center shrink-0"><i data-lucide="printer" class="w-4 h-4"></i></span>
+          <span>Ekspor &amp; Cetak</span>
+        </button>
+        <button data-tab="siswa" class="nav-tab w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-xs font-semibold transition-all text-left">
+          <span class="nav-icon w-6 h-6 rounded-md flex items-center justify-center shrink-0"><i data-lucide="settings" class="w-4 h-4"></i></span>
+          <span>Pengaturan</span>
+        </button>
+
+        <!-- Kelas & Semester di bawah menu Pengaturan -->
+        <div class="pt-2 mt-2 border-t border-white/15 px-1 space-y-1.5">
+          <div class="text-[9px] font-bold uppercase tracking-wider text-white/75 px-1">Kelas &amp; Semester</div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <select id="selectClassSidebar" title="Pilih Kelas" class="w-full text-[11px] font-bold rounded-xl px-2 py-2 focus:outline-none focus:ring-2 focus:ring-white/40 cursor-pointer">
+              <option value="1" class="text-slate-900 bg-white">Kelas 1</option>
+              <option value="2" class="text-slate-900 bg-white">Kelas 2</option>
+              <option value="3" class="text-slate-900 bg-white">Kelas 3</option>
+              <option value="4" class="text-slate-900 bg-white">Kelas 4</option>
+              <option value="5" selected class="text-slate-900 bg-white">Kelas 5</option>
+              <option value="6" class="text-slate-900 bg-white">Kelas 6</option>
+            </select>
+            <select id="selectSemester" title="Pilih Semester" class="w-full text-[11px] font-bold rounded-xl px-2 py-2 focus:outline-none focus:ring-2 focus:ring-white/40 cursor-pointer">
+              <option value="Ganjil" class="text-slate-900 bg-white">Sem. I</option>
+              <option value="Genap" selected class="text-slate-900 bg-white">Sem. II</option>
+            </select>
           </div>
         </div>
       </nav>
@@ -309,7 +507,7 @@
       </div>
 
       <!-- MAIN CONTENT -->
-      <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 pb-24 space-y-4">
+      <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-4 pb-24">
 
         <!-- TAB 0: DASHBOARD UTAMA (Sederhana, Berimbang & Profesional) -->
         <section id="tab-dashboard" class="space-y-3 no-print">
@@ -332,46 +530,48 @@
             </div>
           </div>
 
-          <!-- 4 Kartu Statistik Rapi dalam Satu Baris -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-            <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col justify-between">
-              <p class="text-xs font-semibold text-slate-500">Jumlah Siswa</p>
-              <p id="dashKpiStudents" class="text-2xl font-extrabold text-slate-900 mt-1.5">0</p>
-              <p class="text-[11px] text-slate-400 mt-1">Terdaftar di kelas</p>
-            </div>
-            <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col justify-between">
-              <p class="text-xs font-semibold text-slate-500">Mapel Terisi</p>
-              <p id="dashKpiMapel" class="text-2xl font-extrabold text-indigo-600 mt-1.5">0 / 9</p>
-              <p class="text-[11px] text-slate-400 mt-1">Progres input nilai</p>
-            </div>
-            <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col justify-between">
-              <p class="text-xs font-semibold text-slate-500">Rata-rata Kelas</p>
-              <p id="dashKpiAvg" class="text-2xl font-extrabold text-emerald-600 mt-1.5">-</p>
-              <p class="text-[11px] text-slate-400 mt-1">Semua mapel terisi</p>
+          <!-- KPI + Matrik Donat Berimbang -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
+            <div class="lg:col-span-2 grid grid-cols-3 gap-2.5">
+              <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm flex flex-col justify-between">
+                <p class="text-[11px] font-semibold text-slate-500">Jumlah Siswa</p>
+                <p id="dashKpiStudents" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
+                <p class="text-[10px] text-slate-400 mt-0.5">Terdaftar di kelas</p>
+              </div>
+              <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm flex flex-col justify-between">
+                <p class="text-[11px] font-semibold text-slate-500">Mapel Terisi</p>
+                <p id="dashKpiMapel" class="text-2xl font-extrabold text-indigo-600 mt-1">0 / 9</p>
+                <p class="text-[10px] text-slate-400 mt-0.5">Progres input nilai</p>
+              </div>
+              <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm flex flex-col justify-between">
+                <p class="text-[11px] font-semibold text-slate-500">Rata-rata Kelas</p>
+                <p id="dashKpiAvg" class="text-2xl font-extrabold text-emerald-600 mt-1">-</p>
+                <p class="text-[10px] text-slate-400 mt-0.5">Semua mapel terisi</p>
+              </div>
             </div>
 
             <!-- Matrik Donat Ketuntasan -->
-            <div class="bg-white rounded-2xl border border-slate-200 p-3.5 flex items-center gap-3">
-              <div class="relative w-20 h-20 shrink-0">
+            <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm flex items-center gap-3.5">
+              <div class="relative w-24 h-24 shrink-0">
                 <canvas id="dashDonutChart"></canvas>
                 <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                  <span id="dashDonutCenterPct" class="text-xs font-extrabold text-slate-900">0%</span>
-                  <span class="text-[8px] font-semibold text-slate-400">Tuntas</span>
+                  <span id="dashDonutCenterPct" class="text-sm font-extrabold text-slate-900">0%</span>
+                  <span class="text-[9px] font-semibold text-slate-400">Tuntas</span>
                 </div>
               </div>
-              <div class="flex-1 min-w-0 space-y-1">
-                <div class="text-xs font-bold text-slate-800">Matrik Ketuntasan</div>
-                <div class="space-y-0.5 text-[11px]">
-                  <div class="flex items-center justify-between gap-1">
-                    <span class="flex items-center gap-1 text-slate-600"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Tuntas</span>
+              <div class="flex-1 min-w-0 space-y-1.5">
+                <div class="text-xs font-extrabold text-slate-800">Matrik Ketuntasan</div>
+                <div class="space-y-1 text-[11px]">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="flex items-center gap-1.5 text-slate-600"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Tuntas (&ge; KKTP)</span>
                     <strong id="dashDonutTuntas" class="text-emerald-700">0</strong>
                   </div>
-                  <div class="flex items-center justify-between gap-1">
-                    <span class="flex items-center gap-1 text-slate-600"><span class="w-2 h-2 rounded-full bg-rose-500"></span>Remedial</span>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="flex items-center gap-1.5 text-slate-600"><span class="w-2 h-2 rounded-full bg-rose-500"></span>Remedial</span>
                     <strong id="dashDonutRem" class="text-rose-600">0</strong>
                   </div>
-                  <div class="flex items-center justify-between gap-1">
-                    <span class="flex items-center gap-1 text-slate-600"><span class="w-2 h-2 rounded-full bg-slate-300"></span>Kosong</span>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="flex items-center gap-1.5 text-slate-600"><span class="w-2 h-2 rounded-full bg-slate-300"></span>Belum Dinilai</span>
                     <strong id="dashDonutEmpty" class="text-slate-500">0</strong>
                   </div>
                 </div>
@@ -379,16 +579,16 @@
             </div>
           </div>
 
-          <!-- Grid Mapel (2-3 Kolom Rapi dengan Tombol Sekunder Kalem) -->
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+          <!-- Grid Mapel (Kotak Kecil Berimbang & Berwarna Soft) -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm space-y-2.5">
             <div class="flex items-center justify-between gap-2">
-              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Mata Pelajaran</h3>
-              <div class="flex items-center gap-2">
-                <button id="btnDashGoRem" type="button" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition-colors">Remedial</button>
-                <button id="btnDashGoRekap" type="button" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition-colors">Rekap</button>
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Mata Pelajaran</h3>
+              <div class="flex items-center gap-1.5">
+                <button id="btnDashGoRem" type="button" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-bold">Remedial</button>
+                <button id="btnDashGoRekap" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[11px] font-bold">Rekap</button>
               </div>
             </div>
-            <div id="dashMapelGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+            <div id="dashMapelGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5"></div>
           </div>
         </section>
 
@@ -413,7 +613,7 @@
           <p id="inputMapelMeta" class="text-[11px] text-slate-500">PG 30 • Isian 10 • Uraian 5 • Maks 65 • KKTP 65</p>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
-          <button id="btnGoScanFromInput" type="button" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition-colors">
+          <button id="btnGoScanFromInput" type="button" class="px-2.5 py-1 rounded-lg bg-fuchsia-600 hover:bg-fuchsia-700 text-white text-[11px] font-bold flex items-center gap-1 shadow-sm transition-colors">
             <i data-lucide="scan-line" class="w-3 h-3"></i>
             <span>Scan LJK</span>
           </button>
