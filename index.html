@@ -94,18 +94,24 @@
 
     <!-- SIDEBAR NAVIGASI (Kiri - Profesional Deep Indigo-Blue) -->
     <aside id="appSidebar" class="fixed inset-y-0 left-0 z-40 w-56 bg-gradient-to-b from-indigo-900 via-blue-900 to-slate-900 text-white border-r border-indigo-950/50 flex flex-col transform -translate-x-full lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen lg:shrink-0 transition-all duration-200 ease-out no-print shadow-xl lg:shadow-none">
-      <!-- Logo & Judul PENGELOLAAN NILAI KELAS (Kapital & Tegas, tanpa nama sekolah) -->
-      <div class="h-14 px-3 bg-black/15 border-b border-white/15 flex items-center justify-between gap-1.5">
+      <!-- Logo Tegas & Judul PENGELOLAAN NILAI KELAS + Tombol Tutup Bilah Kiri -->
+      <div class="h-14 px-3 bg-black/20 border-b border-white/15 flex items-center justify-between gap-1.5">
         <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-8 h-8 rounded-xl bg-white text-indigo-700 flex items-center justify-center shadow-sm shrink-0">
-            <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+          <div class="w-9 h-9 rounded-xl bg-white text-indigo-800 flex items-center justify-center shadow-md ring-2 ring-white/40 shrink-0">
+            <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2L4 5.5v6.2c0 5.1 3.4 9.7 8 10.8 4.6-1.1 8-5.7 8-10.8V5.5L12 2z" fill="currentColor" fill-opacity="0.14"/>
+              <path d="M9 12.2l2.1 2.1 4.4-4.6"/>
+            </svg>
           </div>
           <div class="min-w-0">
             <h1 class="text-[11px] font-black uppercase tracking-wider text-white leading-tight">PENGELOLAAN NILAI KELAS</h1>
-            <p id="headerSubtitle" class="text-[10px] font-medium text-white/80 truncate">Kelas 5 • Sem. II</p>
+            <p id="headerSubtitle" class="text-[10px] font-semibold text-white/80 truncate">Kelas 5 • Sem. II</p>
           </div>
         </div>
-        <button id="btnCloseSidebar" type="button" class="lg:hidden p-1 rounded-lg hover:bg-white/15 text-white/85">
+        <button id="btnToggleDesktopSidebar" type="button" class="hidden lg:inline-flex p-1.5 rounded-lg bg-white/10 hover:bg-white/25 text-white/90 shrink-0 transition-colors" title="Tutup Bilah Menu Kiri">
+          <i data-lucide="panel-left-close" class="w-4 h-4"></i>
+        </button>
+        <button id="btnCloseSidebar" type="button" class="lg:hidden p-1 rounded-lg hover:bg-white/15 text-white/85 shrink-0">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
@@ -160,10 +166,7 @@
           <i data-lucide="smartphone" class="w-4 h-4"></i>
           <span>Instal Aplikasi (PWA)</span>
         </button>
-        <button id="btnLogout" type="button" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl bg-rose-500/25 hover:bg-rose-500/40 text-rose-100 text-xs font-semibold transition-colors">
-          <i data-lucide="log-out" class="w-4 h-4"></i>
-          <span>Keluar (hendri)</span>
-        </button>
+
       </div>
     </aside>
 
@@ -175,6 +178,9 @@
           <div class="flex items-center gap-2 flex-1 min-w-[260px]">
             <button id="btnOpenSidebar" type="button" class="lg:hidden p-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white shrink-0" title="Buka Menu">
               <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+            <button id="btnExpandSidebar" type="button" class="hidden p-1.5 rounded-lg bg-white/20 hover:bg-white/30 text-white shrink-0" title="Buka Bilah Menu Kiri">
+              <i data-lucide="panel-left-open" class="w-4 h-4"></i>
             </button>
             <div class="grid grid-cols-3 gap-1.5 sm:gap-2 flex-1 max-w-lg" role="group" aria-label="Kartu Menu Asesmen">
               <button id="btnModePH" type="button" class="rounded-xl px-2.5 sm:px-3 py-1.5 text-left transition-all border flex items-center justify-between gap-1.5">
@@ -227,6 +233,10 @@
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse"></span>
               <span id="topbarSyncText">Tersinkron</span>
             </span>
+            <button id="btnLogout" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-rose-500/90 hover:bg-rose-600 border border-rose-300/40 text-white text-xs font-bold shadow-sm transition-colors shrink-0" title="Keluar dari akun">
+              <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+              <span class="hidden sm:inline">Keluar</span>
+            </button>
           </div>
         </div>
       </header>
@@ -1289,6 +1299,28 @@
 
       <!-- Sub-tab 1: Data Siswa -->
       <div id="setPanel-data" class="space-y-3">
+        <!-- Pengaturan Kelas & Semester Aktif -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Kelas &amp; Semester Aktif</h3>
+            <p class="text-[11px] text-slate-500">Pilih jenjang kelas (1–6) dan semester yang sedang dikelola.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="selectClassDataSiswa" class="text-xs font-bold border border-slate-200 rounded-xl px-3 py-2 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="1">Kelas I (1)</option>
+              <option value="2">Kelas II (2)</option>
+              <option value="3">Kelas III (3)</option>
+              <option value="4">Kelas IV (4)</option>
+              <option value="5">Kelas V (5)</option>
+              <option value="6">Kelas VI (6)</option>
+            </select>
+            <select id="selectSemesterDataSiswa" class="text-xs font-bold border border-slate-200 rounded-xl px-3 py-2 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="Ganjil">Semester I (Ganjil)</option>
+              <option value="Genap">Semester II (Genap)</option>
+            </select>
+          </div>
+        </div>
+
         <!-- Master Data Siswa -->
         <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-4">
           <div class="flex items-center justify-between">
@@ -2081,7 +2113,7 @@
         phSel.value = String(state.phNumber || 1);
       }
 
-      // Sync Left Sidebar color to match the selected Asesmen Card!
+      // Sync Left Sidebar color & desktop collapse state
       const sb = document.getElementById('appSidebar');
       const isClosed = sb.classList.contains('-translate-x-full');
       const sbTheme = et === 'PH'
@@ -2089,10 +2121,21 @@
         : (et === 'PTS'
           ? 'bg-gradient-to-b from-teal-600 via-teal-700 to-emerald-900 border-teal-900/40'
           : 'bg-gradient-to-b from-indigo-600 via-blue-700 to-indigo-950 border-indigo-950/50');
-      sb.className = `fixed inset-y-0 left-0 z-40 w-56 ${sbTheme} text-white border-r flex flex-col transform ${isClosed ? '-translate-x-full' : ''} lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen lg:shrink-0 transition-all duration-200 ease-out no-print shadow-xl lg:shadow-none`;
+      const desktopCls = sidebarCollapsed
+        ? 'lg:w-0 lg:min-w-0 lg:overflow-hidden lg:border-0 lg:opacity-0 lg:pointer-events-none'
+        : 'lg:w-56 lg:translate-x-0 lg:opacity-100';
+      sb.className = `fixed inset-y-0 left-0 z-40 w-56 ${sbTheme} text-white border-r flex flex-col transform ${isClosed ? '-translate-x-full' : ''} ${desktopCls} lg:sticky lg:top-0 lg:h-screen lg:shrink-0 transition-all duration-200 ease-out no-print shadow-xl lg:shadow-none`;
 
-      document.getElementById('selectClassSidebar').value = String(getClassNumber());
+      const expBtn = document.getElementById('btnExpandSidebar');
+      if (expBtn) expBtn.className = sidebarCollapsed ? 'hidden lg:inline-flex p-1.5 rounded-lg bg-white/20 hover:bg-white/30 text-white shrink-0' : 'hidden';
+
+      const clsVal = String(getClassNumber());
+      document.getElementById('selectClassSidebar').value = clsVal;
       document.getElementById('selectSemester').value = state.semester;
+      const clsData = document.getElementById('selectClassDataSiswa');
+      const semData = document.getElementById('selectSemesterDataSiswa');
+      if (clsData) clsData.value = clsVal;
+      if (semData) semData.value = state.semester;
       const shortEx = getExamShortLabel();
       document.getElementById('activeExamBadge').textContent = `${shortEx} • ${state.semester}`;
       const mc = MENU_COLORS[state.activeTab] || MENU_COLORS.dashboard;
@@ -5381,16 +5424,36 @@
         showToast(`${count} siswa berhasil dihapus dari semua mapel`);
       });
     });
-    document.getElementById('selectClassSidebar').addEventListener('change', e => {
-      const lvl = Number(e.target.value) || 5;
+    const SIDEBAR_COLLAPSE_KEY = 'analisis_pas_pts_sidebar_v1';
+    let sidebarCollapsed = false;
+    try { sidebarCollapsed = localStorage.getItem(SIDEBAR_COLLAPSE_KEY) === '1'; } catch (e) {}
+
+    function setSidebarCollapsed(collapsed) {
+      sidebarCollapsed = !!collapsed;
+      try { localStorage.setItem(SIDEBAR_COLLAPSE_KEY, sidebarCollapsed ? '1' : '0'); } catch (e) {}
+      renderHeader();
+    }
+    document.getElementById('btnToggleDesktopSidebar').addEventListener('click', () => setSidebarCollapsed(true));
+    document.getElementById('btnExpandSidebar').addEventListener('click', () => setSidebarCollapsed(false));
+
+    function handleClassChange(val) {
+      const lvl = Number(val) || 5;
       state.school.classLevel = lvl;
       state.school.className = CLASS_LABELS[lvl] || 'V (Lima)';
       if (lvl < 5 && state.activeSubjectId === 'coding') state.activeSubjectId = 'bind';
       saveState();
       renderAll();
       showToast(`Kelas diubah ke Kelas ${state.school.className}${lvl >= 5 ? ' (Mapel Koding aktif)' : ''}`);
-    });
-    document.getElementById('selectSemester').addEventListener('change', e => { state.semester = e.target.value; saveState(); renderAll(); });
+    }
+    function handleSemesterChange(val) {
+      state.semester = val;
+      saveState();
+      renderAll();
+    }
+    document.getElementById('selectClassSidebar').addEventListener('change', e => handleClassChange(e.target.value));
+    document.getElementById('selectSemester').addEventListener('change', e => handleSemesterChange(e.target.value));
+    document.getElementById('selectClassDataSiswa').addEventListener('change', e => handleClassChange(e.target.value));
+    document.getElementById('selectSemesterDataSiswa').addEventListener('change', e => handleSemesterChange(e.target.value));
 
     document.querySelectorAll('.nav-tab').forEach(btn => {
       btn.addEventListener('click', () => { state.activeTab = btn.dataset.tab; saveState(); closeMobileSidebar(); renderAll(); });
