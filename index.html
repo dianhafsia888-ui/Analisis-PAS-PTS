@@ -261,6 +261,7 @@
   /* tombol gelap pekat → tombol sekunder netral */
   html body main button.bg-slate-900, html body main button.bg-slate-800, html body main button.bg-slate-700 { background: var(--ui-surface) !important; color: var(--ui-text-2) !important; border: 1px solid var(--ui-line-strong) !important; box-shadow: none !important; }
   html body main button.bg-slate-900:hover, html body main button.bg-slate-800:hover, html body main button.bg-slate-700:hover { background: var(--ui-surface-2) !important; }
+  html body main #cardScoreBadge { background: #0f172a !important; color: #ffffff !important; border: 1px solid #0f172a !important; }
   /* chip kecil berwarna lembut → netral lembut */
   html body main button[class*="bg-rose-50"], html body main button[class*="bg-emerald-50"], html body main button[class*="bg-amber-50"], html body main button[class*="bg-sky-50"], html body main button[class*="bg-violet-50"], html body main button[class*="bg-indigo-50"] { box-shadow: none !important; font-weight: 500 !important; }
 
@@ -611,85 +612,79 @@
 
     <!-- TAB 1: INPUT ANALISIS -->
     <section id="tab-input" class="space-y-2.5">
-      <!-- Mode Switcher & Student Navigator Bar (Satu Baris Ringkas) -->
-      <div id="inputMapelCard" class="bg-white rounded-xl border border-slate-200 border-l-4 border-l-blue-600 px-3 py-2 shadow-sm flex flex-wrap items-center justify-between gap-2 no-print">
+      <!-- Mode Switcher & Student Navigator Bar (Ringkas) -->
+      <div id="inputMapelCard" class="bg-white rounded-xl border border-slate-200 border-l-4 border-l-blue-600 px-3 py-2 shadow-sm space-y-2 no-print">
         <div class="hidden">
           <h2 id="inputMapelTitle">Bahasa Indonesia</h2>
           <p id="inputMapelMeta">PG 30 • Isian 10 • Uraian 5 • Maks 65 • KKTP 65</p>
         </div>
-        <div id="cardStudentNavWrap" class="flex items-center gap-1.5 w-full sm:w-auto max-w-md min-w-0">
-          <button id="btnPrevStudent" type="button" class="p-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 shrink-0" title="Siswa Sebelumnya">
-            <i data-lucide="chevron-left" class="w-4 h-4"></i>
-          </button>
-          <div class="flex-1 sm:w-72 md:w-80 min-w-0">
-            <select id="selectStudent" aria-label="Pilih Siswa" class="w-full text-xs sm:text-sm font-bold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div id="cardStudentNavWrap" class="flex items-center gap-1.5 w-full sm:w-auto max-w-sm min-w-0">
+            <button id="btnPrevStudent" type="button" class="p-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 shrink-0" title="Siswa Sebelumnya">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            </button>
+            <div class="flex-1 sm:w-64 md:w-72 min-w-0">
+              <select id="selectStudent" aria-label="Pilih Siswa" class="w-full text-xs sm:text-sm font-bold text-slate-900 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+            </div>
+            <button id="btnNextStudent" type="button" class="p-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 shrink-0" title="Siswa Berikutnya">
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
           </div>
-          <button id="btnNextStudent" type="button" class="p-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 shrink-0" title="Siswa Berikutnya">
-            <i data-lucide="chevron-right" class="w-4 h-4"></i>
-          </button>
+          <div class="flex items-center gap-1.5 shrink-0 ml-auto">
+            <button id="btnGoScanFromInput" type="button" class="px-2.5 py-1.5 rounded-lg bg-fuchsia-600 hover:bg-fuchsia-700 text-white text-[11px] font-bold flex items-center gap-1 shadow-sm transition-colors">
+              <i data-lucide="scan-line" class="w-3.5 h-3.5"></i>
+              <span>Scan LJK</span>
+            </button>
+            <div class="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200 shrink-0">
+              <button id="btnViewCard" type="button" class="px-2.5 py-1 text-[11px] font-bold rounded-md flex items-center gap-1 transition-all">
+                <i data-lucide="smartphone" class="w-3 h-3"></i>
+                <span>Kartu</span>
+              </button>
+              <button id="btnViewTable" type="button" class="px-2.5 py-1 text-[11px] font-bold rounded-md flex items-center gap-1 transition-all">
+                <i data-lucide="grid" class="w-3 h-3"></i>
+                <span>Tabel</span>
+              </button>
+              <button id="btnViewDirectPH" type="button" class="hidden px-2.5 py-1 text-[11px] font-bold rounded-md flex items-center gap-1 transition-all" title="Input Nilai Harian Jadi (tanpa analisis soal)">
+                <i data-lucide="check-square" class="w-3 h-3"></i>
+                <span>Nilai Jadi</span>
+              </button>
+            </div>
+          </div>
         </div>
-        <div class="flex items-center gap-1.5 shrink-0 ml-auto">
-          <button id="btnGoScanFromInput" type="button" class="px-2.5 py-1.5 rounded-lg bg-fuchsia-600 hover:bg-fuchsia-700 text-white text-[11px] font-bold flex items-center gap-1 shadow-sm transition-colors">
-            <i data-lucide="scan-line" class="w-3.5 h-3.5"></i>
-            <span>Scan LJK</span>
+
+        <!-- Baris Kedua: Tombol Aksi Ringkas (di bawah nama) + Kolom Skor Hitam di Sampingnya -->
+        <div id="cardQuickBar" class="pt-1.5 border-t border-slate-100 flex flex-wrap items-center justify-start gap-1.5">
+          <button id="btnFillRemainingZero" type="button" class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-50 text-amber-700 hover:bg-amber-100 border border-amber-200">
+            Kosong=0
           </button>
-          <div class="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200 shrink-0">
-            <button id="btnViewCard" type="button" class="px-2.5 py-1 text-[11px] font-bold rounded-md flex items-center gap-1 transition-all">
-              <i data-lucide="smartphone" class="w-3 h-3"></i>
-              <span>Kartu</span>
-            </button>
-            <button id="btnViewTable" type="button" class="px-2.5 py-1 text-[11px] font-bold rounded-md flex items-center gap-1 transition-all">
-              <i data-lucide="grid" class="w-3 h-3"></i>
-              <span>Tabel</span>
-            </button>
-            <button id="btnViewDirectPH" type="button" class="hidden px-2.5 py-1 text-[11px] font-bold rounded-md flex items-center gap-1 transition-all" title="Input Nilai Harian Jadi (tanpa analisis soal)">
-              <i data-lucide="check-square" class="w-3 h-3"></i>
-              <span>Nilai Jadi</span>
-            </button>
+          <button id="btnAllCorrectAll" type="button" class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200">
+            Benar Semua
+          </button>
+          <button id="btnClearStudent" type="button" class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200">
+            Reset
+          </button>
+          <span id="cardScoreBadge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-slate-950 text-white">
+            Skor: 0 / 65
+          </span>
+          <span id="cardNilaiBadge" class="hidden">Nilai: -</span>
+          <span id="cardStatusBadge" class="hidden">Belum Diisi</span>
+        </div>
+
+        <!-- Quick Direct PH Score Box inside Card Mode -->
+        <div id="cardDirectPhBox" class="hidden pt-1.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+          <div class="text-[11px] text-slate-600">
+            <span class="font-bold text-indigo-800">Nilai Harian Jadi (Opsional):</span>
+            <span>Isi 0–100 jika tidak memakai analisis soal.</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <input id="inputCardDirectPh" type="number" min="0" max="100" step="0.5" placeholder="0 - 100" class="w-20 px-2 py-1 text-xs font-bold text-center border border-slate-300 rounded-lg bg-white" />
+            <button id="btnClearCardDirectPh" type="button" class="px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700">Hapus</button>
           </div>
         </div>
       </div>
 
       <!-- CARD MODE (Best for HP & fast tapping) -->
       <div id="cardModeContainer" class="space-y-2.5 no-print">
-        <!-- Quick Student Score Summary & Shortcuts -->
-        <div class="bg-white rounded-xl border border-slate-200 px-3 py-2.5 shadow-sm">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2 flex-wrap">
-              <span id="cardScoreBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700">
-                Skor: 0 / 65
-              </span>
-              <span id="cardNilaiBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700">
-                Nilai: -
-              </span>
-              <span id="cardStatusBadge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-500">
-                Belum Diisi
-              </span>
-            </div>
-            <div class="flex items-center gap-1.5 flex-wrap">
-              <button id="btnFillRemainingZero" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-50 text-amber-700 hover:bg-amber-100 border border-amber-200">
-                Sisa Kosong = 0
-              </button>
-              <button id="btnAllCorrectAll" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200">
-                Jawaban Benar Semua
-              </button>
-              <button id="btnClearStudent" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200">
-                Reset Siswa
-              </button>
-            </div>
-          </div>
-          <!-- Quick Direct PH Score Box inside Card Mode -->
-          <div id="cardDirectPhBox" class="hidden mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
-            <div class="text-xs text-slate-600">
-              <span class="font-bold text-indigo-800">Nilai Harian Jadi (Opsional):</span>
-              <span>Isi 0–100 jika tidak memakai analisis butir soal.</span>
-            </div>
-            <div class="flex items-center gap-1.5">
-              <input id="inputCardDirectPh" type="number" min="0" max="100" step="0.5" placeholder="0 - 100" class="w-24 px-2.5 py-1.5 text-sm font-bold text-center border border-slate-300 rounded-lg bg-white" />
-              <button id="btnClearCardDirectPh" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700">Hapus</button>
-            </div>
-          </div>
-        </div>
 
         <!-- 3 Kotak Berdampingan Satu Baris Lurus: PG | Isian | Uraian -->
         <div class="flex flex-col md:flex-row md:flex-nowrap items-stretch gap-2.5 overflow-x-auto pb-1">
@@ -702,7 +697,7 @@
               </div>
               <span id="cardPGSubtotal" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-blue-50 text-blue-700">0 / 30</span>
             </div>
-            <div id="pgButtonsGrid" class="flex flex-nowrap gap-1.5"></div>
+            <div id="pgButtonsGrid" class="flex flex-nowrap gap-1"></div>
           </div>
 
           <!-- Isian Section (Ringkas) -->
@@ -2646,7 +2641,7 @@
       const cfg = getSubjectConfig(sub);
       const max = getMaxScore(cfg);
       const subTheme = getSubjectTheme(sub.id);
-      document.getElementById('inputMapelCard').className = `bg-white rounded-xl border border-slate-200 border-l-4 ${subTheme.borderL} px-3 py-2 shadow-sm flex flex-wrap items-center justify-between gap-2 no-print`;
+      document.getElementById('inputMapelCard').className = `bg-white rounded-xl border border-slate-200 border-l-4 ${subTheme.borderL} px-3 py-2 shadow-sm space-y-2 no-print`;
       document.getElementById('inputMapelTitle').textContent = `${sub.name} (${state.examType})`;
       document.getElementById('inputMapelMeta').textContent = `PG ${cfg.pg} • Isian ${cfg.isian} • Uraian ${cfg.uraian} • Maks ${max} • KKTP ${sub.kktp}`;
 
@@ -2668,7 +2663,13 @@
 
       document.getElementById('cardModeContainer').classList.toggle('hidden', activeView !== 'card');
       const navWrap = document.getElementById('cardStudentNavWrap');
+      const quickBar = document.getElementById('cardQuickBar');
       if (navWrap) navWrap.classList.toggle('hidden', activeView !== 'card');
+      if (quickBar) quickBar.classList.toggle('hidden', activeView !== 'card');
+      if (activeView !== 'card') {
+        const dph = document.getElementById('cardDirectPhBox');
+        if (dph) dph.classList.add('hidden');
+      }
       document.getElementById('tableModeContainer').classList.toggle('hidden', activeView !== 'table');
       const directBox = document.getElementById('directPhModeContainer');
       if (directBox) directBox.classList.toggle('hidden', activeView !== 'direct');
@@ -2916,8 +2917,7 @@
       const sel = document.getElementById('selectStudent');
       sel.innerHTML = state.students.map((st, idx) => {
         const res = computeStudentResult(sub, st.id);
-        const tag = res.filled ? `✓ Nilai: ${formatNilai(res.nilai)}` : 'Belum diisi';
-        return `<option value="${idx}">${idx + 1}. ${escapeHtml(st.name)} (${tag})</option>`;
+        return `<option value="${idx}">${idx + 1}. ${escapeHtml(st.name)}${res.filled ? ' ✓' : ''}</option>`;
       }).join('');
       sel.value = String(state.activeStudentIdx);
 
@@ -2941,18 +2941,15 @@
       document.getElementById('bottomNilaiVal').textContent = res.filled ? formatNilai(res.nilai) : '-';
 
       if (!res.filled) {
-        statusEl.textContent = 'Belum Diisi';
-        statusEl.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-500';
+        statusEl.className = 'hidden';
         bStatusEl.textContent = 'Belum Diisi';
         bStatusEl.className = 'inline-flex items-center px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-500';
       } else if (res.nilai >= sub.kktp) {
-        statusEl.textContent = `Tuntas (≥ ${sub.kktp})`;
-        statusEl.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700';
+        statusEl.className = 'hidden';
         bStatusEl.textContent = `Tuntas (≥ ${sub.kktp})`;
         bStatusEl.className = 'inline-flex items-center px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-100 text-emerald-700';
       } else {
-        statusEl.textContent = `Belum Tuntas (< ${sub.kktp})`;
-        statusEl.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-700';
+        statusEl.className = 'hidden';
         bStatusEl.textContent = `Belum Tuntas (< ${sub.kktp})`;
         bStatusEl.className = 'inline-flex items-center px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-100 text-rose-700';
       }
@@ -2980,14 +2977,14 @@
             label = '0';
           }
           colBtns += `
-            <button type="button" data-pg-idx="${i}" class="pg-btn w-[66px] h-7 px-2 rounded-md border font-bold flex items-center justify-between transition-all active:scale-95 ${cls}">
-              <span class="text-[10px] opacity-85">${i + 1}</span>
-              <span class="text-xs">${label}</span>
+            <button type="button" data-pg-idx="${i}" class="pg-btn w-[42px] h-5 px-1 rounded border font-bold flex items-center justify-between transition-all active:scale-95 ${cls}">
+              <span class="text-[9px] opacity-85">${i + 1}</span>
+              <span class="text-[10px]">${label}</span>
             </button>
           `;
         }
         pgHtml += `
-          <div class="flex flex-col gap-1 bg-slate-50/70 border border-slate-200/80 rounded-lg p-1.5 w-fit">
+          <div class="flex flex-col gap-0.5 bg-slate-50/70 border border-slate-200/80 rounded-lg p-1 w-fit">
             <div class="text-[9px] font-bold text-slate-400 uppercase text-center">${startIdx + 1}–${endIdx}</div>
             ${colBtns}
           </div>
