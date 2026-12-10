@@ -67,11 +67,13 @@
     --ui-text-2: #3d4554;
     --ui-muted: #667085;
     --ui-faint: #98a2b3;
-    --ui-primary: #4f46e5;
-    --ui-primary-hover: #4338ca;
-    --ui-primary-soft: #eef0ff;
-    --ui-primary-ink: #3730a3;
-    --ui-ring: rgba(79, 70, 229, .22);
+    --ui-primary: #3730a3;
+    --ui-primary-hover: #312e81;
+    --ui-primary-soft: #e0e7ff;
+    --ui-primary-ink: #1e1b4b;
+    --ui-sidebar-bg: #1e1b4b;
+    --ui-topbar-bg: #312e81;
+    --ui-ring: rgba(55, 48, 163, .22);
     --ui-shadow: 0 1px 2px rgba(16, 24, 40, .05);
     --ui-radius: 14px;
     --ui-radius-sm: 10px;
@@ -86,10 +88,12 @@
     --ui-text-2: #c4cbd8;
     --ui-muted: #98a3b6;
     --ui-faint: #6f7b91;
-    --ui-primary: #6366f1;
-    --ui-primary-hover: #7578f3;
-    --ui-primary-soft: rgba(99, 102, 241, .18);
-    --ui-primary-ink: #c7caff;
+    --ui-primary: #4f46e5;
+    --ui-primary-hover: #6366f1;
+    --ui-primary-soft: rgba(99, 102, 241, .2);
+    --ui-primary-ink: #e0e7ff;
+    --ui-sidebar-bg: #11162a;
+    --ui-topbar-bg: #1a1f38;
     --ui-ring: rgba(129, 140, 248, .3);
     --ui-shadow: none;
   }
@@ -108,76 +112,73 @@
   html body ::-webkit-scrollbar-thumb { background: var(--ui-line-strong); border-radius: 999px; border: 2px solid transparent; background-clip: content-box; }
   html body ::-webkit-scrollbar-track { background: transparent; }
 
-  /* ---------- Sidebar ---------- */
-  html body #appSidebar { background: var(--ui-surface) !important; color: var(--ui-text) !important; border-color: var(--ui-line) !important; box-shadow: none !important; }
-  html body #appSidebar > div:first-child { background: transparent !important; border-color: var(--ui-line) !important; height: 60px; padding-left: 16px; padding-right: 12px; }
-  html body #appSidebar > div:first-child > div > div:first-child { background: var(--ui-primary) !important; color: #fff !important; box-shadow: none !important; --tw-ring-shadow: 0 0 #0000 !important; border-radius: 10px; }
-  html body #appSidebar h1 { color: var(--ui-text) !important; font-size: 13px !important; line-height: 1.25 !important; font-weight: 700 !important; }
-  html body #appSidebar #headerSubtitle { color: var(--ui-muted) !important; font-size: 11.5px !important; font-weight: 500 !important; }
-  html body #appSidebar [class*="text-white"] { color: var(--ui-muted) !important; }
-  html body #appSidebar button[class*="bg-white/"] { background: transparent !important; }
+  /* ---------- Sidebar (Solid Navy Indigo Tegas & Elegan) ---------- */
+  html body #appSidebar { background: var(--ui-sidebar-bg) !important; color: #ffffff !important; border-color: rgba(255,255,255,0.10) !important; box-shadow: none !important; }
+  html body #appSidebar > div:first-child { background: rgba(0,0,0,0.12) !important; border-color: rgba(255,255,255,0.10) !important; height: 60px; padding-left: 16px; padding-right: 12px; }
+  html body #appSidebar > div:first-child > div > div:first-child { background: #ffffff !important; color: #1e1b4b !important; box-shadow: none !important; --tw-ring-shadow: 0 0 #0000 !important; border-radius: 10px; }
+  html body #appSidebar h1 { color: #ffffff !important; font-size: 13px !important; line-height: 1.25 !important; font-weight: 700 !important; }
+  html body #appSidebar #headerSubtitle { color: rgba(224,231,255,0.78) !important; font-size: 11.5px !important; font-weight: 500 !important; }
   html body #appSidebar nav { padding: 12px 10px !important; }
-  html body #appSidebar nav div[class*="text-["] { color: var(--ui-faint) !important; font-size: 11.5px !important; font-weight: 600 !important; padding-left: 10px !important; padding-right: 10px !important; margin-top: 6px; }
+  html body #appSidebar nav div[class*="text-["] { color: rgba(199,210,254,0.65) !important; font-size: 11px !important; font-weight: 600 !important; padding-left: 10px !important; padding-right: 10px !important; margin-top: 6px; }
   html body #appSidebar nav > div.pt-1\.5, html body #appSidebar nav > div.pt-2 { padding-left: 0 !important; padding-right: 0 !important; }
   html body #appSidebar nav .pt-2 { margin-top: 10px !important; padding-top: 12px !important; }
-  html body #appSidebar .border-t, html body #appSidebar [class*="border-white"] { border-color: var(--ui-line) !important; }
+  html body #appSidebar .border-t, html body #appSidebar [class*="border-white"] { border-color: rgba(255,255,255,0.12) !important; }
 
   /* butir menu: dasar */
   html body #appSidebar .nav-tab,
   html body #appSidebar #btnModePH,
   html body #appSidebar #btnModePTS,
-  html body #appSidebar #btnModePAS { color: var(--ui-text-2) !important; background: transparent !important; box-shadow: none !important; font-size: 13px !important; font-weight: 500 !important; padding: 8px 10px !important; border-radius: 10px !important; }
+  html body #appSidebar #btnModePAS { color: rgba(255,255,255,0.88) !important; background: transparent !important; box-shadow: none !important; font-size: 13px !important; font-weight: 500 !important; padding: 8px 10px !important; border-radius: 10px !important; }
   html body #appSidebar .nav-tab:hover,
   html body #appSidebar #btnModePH:hover,
   html body #appSidebar #btnModePTS:hover,
-  html body #appSidebar #btnModePAS:hover { background: var(--ui-surface-2) !important; color: var(--ui-text) !important; }
+  html body #appSidebar #btnModePAS:hover { background: rgba(255,255,255,0.10) !important; color: #ffffff !important; }
   html body #appSidebar .nav-tab span:not(.nav-icon),
   html body #appSidebar #btnModePH span.truncate,
   html body #appSidebar #btnModePTS span.truncate,
   html body #appSidebar #btnModePAS span.truncate { color: inherit !important; }
   html body #appSidebar #btnModePTS, html body #appSidebar #btnModePAS { justify-content: flex-start !important; gap: 8px !important; }
   @media (min-width: 1024px) { html body #appSidebar.lg\:w-56 { width: 256px !important; } }
-  /* butir menu: aktif */
+  /* butir menu: aktif (Putih Tegas) */
   html body #appSidebar .nav-tab.bg-white,
   html body #appSidebar #btnModePH.bg-white,
   html body #appSidebar #btnModePTS.bg-white,
-  html body #appSidebar #btnModePAS.bg-white { background: var(--ui-primary-soft) !important; color: var(--ui-primary-ink) !important; font-weight: 600 !important; }
+  html body #appSidebar #btnModePAS.bg-white { background: #ffffff !important; color: #1e1b4b !important; font-weight: 700 !important; box-shadow: 0 2px 6px rgba(0,0,0,0.18) !important; }
   /* ikon menu */
   html body #appSidebar .nav-icon,
-  html body #appSidebar .exam-icon { background: transparent !important; color: var(--ui-faint) !important; width: 22px !important; height: 22px !important; }
+  html body #appSidebar .exam-icon { background: rgba(255,255,255,0.12) !important; color: #e0e7ff !important; width: 24px !important; height: 24px !important; }
   html body #appSidebar .nav-icon *, html body #appSidebar .exam-icon * { color: inherit !important; }
   html body #appSidebar .bg-white .nav-icon,
-  html body #appSidebar .bg-white .exam-icon { color: var(--ui-primary) !important; }
+  html body #appSidebar .bg-white .exam-icon { background: #e0e7ff !important; color: #312e81 !important; }
   /* pilihan kelas & semester */
-  html body #appSidebar select { background: var(--ui-surface-2) !important; color: var(--ui-text) !important; border: 1px solid var(--ui-line) !important; border-radius: 10px !important; font-size: 13px !important; font-weight: 500 !important; padding: 7px 8px !important; }
-  html body #appSidebar select#selectPhNumber { background: var(--ui-surface-2) !important; border-color: var(--ui-line) !important; color: var(--ui-text) !important; }
+  html body #appSidebar select { background: rgba(255,255,255,0.12) !important; color: #ffffff !important; border: 1px solid rgba(255,255,255,0.18) !important; border-radius: 10px !important; font-size: 13px !important; font-weight: 600 !important; padding: 7px 8px !important; }
+  html body #appSidebar select#selectPhNumber { background: rgba(255,255,255,0.14) !important; border-color: rgba(255,255,255,0.22) !important; color: #ffffff !important; }
   html body #appSidebar select option { color: var(--ui-text) !important; background: var(--ui-surface) !important; }
   /* kaki sidebar */
-  html body #appSidebar > div:last-child { border-color: var(--ui-line) !important; }
-  html body #appSidebar > div:last-child button { background: transparent !important; color: var(--ui-text-2) !important; border: 1px solid var(--ui-line) !important; font-size: 13px !important; font-weight: 500 !important; border-radius: 10px !important; }
-  html body #appSidebar > div:last-child button:hover { background: var(--ui-surface-2) !important; }
-  html body #appSidebar > div:last-child button [class*="bg-white"] { background: var(--ui-primary-soft) !important; color: var(--ui-primary-ink) !important; }
-  html body #appSidebar #btnToggleDesktopSidebar, html body #appSidebar #btnCloseSidebar { background: transparent !important; border: 0 !important; color: var(--ui-faint) !important; }
-  html body #appSidebar #btnToggleDesktopSidebar:hover, html body #appSidebar #btnCloseSidebar:hover { background: var(--ui-surface-2) !important; }
-  html body #btnExpandSidebar { background: var(--ui-surface-2) !important; color: var(--ui-muted) !important; border: 1px solid var(--ui-line); }
+  html body #appSidebar > div:last-child { border-color: rgba(255,255,255,0.12) !important; }
+  html body #appSidebar > div:last-child button { background: rgba(255,255,255,0.08) !important; color: rgba(255,255,255,0.92) !important; border: 1px solid rgba(255,255,255,0.14) !important; font-size: 13px !important; font-weight: 500 !important; border-radius: 10px !important; }
+  html body #appSidebar > div:last-child button:hover { background: rgba(255,255,255,0.16) !important; }
+  html body #appSidebar > div:last-child button [class*="bg-white"] { background: rgba(255,255,255,0.20) !important; color: #ffffff !important; }
+  html body #appSidebar #btnToggleDesktopSidebar, html body #appSidebar #btnCloseSidebar { background: transparent !important; border: 0 !important; color: rgba(255,255,255,0.72) !important; }
+  html body #appSidebar #btnToggleDesktopSidebar:hover, html body #appSidebar #btnCloseSidebar:hover { background: rgba(255,255,255,0.14) !important; color: #ffffff !important; }
+  html body #btnExpandSidebar { background: rgba(255,255,255,0.16) !important; color: #ffffff !important; border: 1px solid rgba(255,255,255,0.20); }
 
-  /* ---------- Topbar ---------- */
-  html body #appTopbar { background: var(--ui-surface) !important; color: var(--ui-text) !important; border-color: var(--ui-line) !important; box-shadow: none !important; }
+  /* ---------- Topbar (Solid Royal Indigo Tegas & Elegan) ---------- */
+  html body #appTopbar { background: var(--ui-topbar-bg) !important; color: #ffffff !important; border-color: rgba(255,255,255,0.12) !important; box-shadow: 0 1px 3px rgba(15,23,42,0.12) !important; }
   html body #appTopbar > div { min-height: 56px; }
-  html body #appTopbar [class*="text-white"] { color: var(--ui-text-2) !important; }
-  html body #appTopbar #btnOpenSidebar { background: var(--ui-surface-2) !important; border: 1px solid var(--ui-line); }
-  html body #appTopbar .kop-subtab { background: transparent !important; color: var(--ui-muted) !important; box-shadow: none !important; font-size: 13px !important; font-weight: 500 !important; padding: 7px 12px !important; border-radius: 10px !important; }
-  html body #appTopbar .kop-subtab:hover { background: var(--ui-surface-2) !important; color: var(--ui-text) !important; }
-  html body #appTopbar .kop-subtab.bg-white { background: var(--ui-primary-soft) !important; color: var(--ui-primary-ink) !important; font-weight: 600 !important; }
+  html body #appTopbar #btnOpenSidebar { background: rgba(255,255,255,0.14) !important; border: 1px solid rgba(255,255,255,0.20); color: #ffffff !important; }
+  html body #appTopbar .kop-subtab { background: rgba(255,255,255,0.12) !important; color: rgba(255,255,255,0.92) !important; box-shadow: none !important; font-size: 13px !important; font-weight: 600 !important; padding: 7px 12px !important; border-radius: 10px !important; }
+  html body #appTopbar .kop-subtab:hover { background: rgba(255,255,255,0.22) !important; color: #ffffff !important; }
+  html body #appTopbar .kop-subtab.bg-white { background: #ffffff !important; color: #1e1b4b !important; font-weight: 700 !important; box-shadow: 0 1px 4px rgba(0,0,0,0.16) !important; }
   html body #appTopbar .kop-subtab.bg-white * { color: inherit !important; }
-  html body #appTopbar [class*="bg-white/"][class*="border"] { background: var(--ui-surface-2) !important; border-color: var(--ui-line) !important; color: var(--ui-text-2) !important; font-weight: 500 !important; }
-  html body #appTopbar #btnLogout { background: transparent !important; border: 1px solid var(--ui-line-strong) !important; color: #b42318 !important; font-weight: 600 !important; }
-  html body #appTopbar #btnLogout * { color: #b42318 !important; }
-  html body #appTopbar #btnLogout:hover { background: #fef3f2 !important; }
-  html.dark body #appTopbar #btnLogout:hover { background: rgba(240, 68, 56, .12) !important; }
-  html.dark body #appTopbar #btnLogout, html.dark body #appTopbar #btnLogout * { color: #fda29b !important; }
-  html body #appTopbar select { background: var(--ui-surface-2) !important; color: var(--ui-text) !important; border: 1px solid var(--ui-line) !important; border-radius: 10px !important; }
-  html body #appTopbar select#selectPhNumber { background: var(--ui-surface-2) !important; border-color: var(--ui-line) !important; color: var(--ui-text) !important; }
+  html body #appTopbar #kopPageBadge { background: rgba(255,255,255,0.18) !important; color: #ffffff !important; }
+  html body #appTopbar #topbarTeacherName, html body #appTopbar #topbarSyncText { color: #ffffff !important; }
+  html body #appTopbar [class*="bg-white/"][class*="border"] { background: rgba(255,255,255,0.14) !important; border-color: rgba(255,255,255,0.22) !important; color: #ffffff !important; font-weight: 600 !important; }
+  html body #appTopbar #btnLogout { background: #dc2626 !important; border: 1px solid #b91c1c !important; color: #ffffff !important; font-weight: 700 !important; }
+  html body #appTopbar #btnLogout * { color: #ffffff !important; }
+  html body #appTopbar #btnLogout:hover { background: #b91c1c !important; }
+  html body #appTopbar select { background: rgba(255,255,255,0.14) !important; color: #ffffff !important; border: 1px solid rgba(255,255,255,0.22) !important; border-radius: 10px !important; }
+  html body #appTopbar select#selectPhNumber { background: rgba(255,255,255,0.14) !important; border-color: rgba(255,255,255,0.22) !important; color: #ffffff !important; }
 
   /* judul halaman aktif */
   html body #subMenuBar { background: transparent !important; border: 0 !important; padding-top: 22px !important; padding-bottom: 0 !important; }
@@ -204,15 +205,15 @@
   html body main .text-slate-400 { color: var(--ui-faint) !important; }
   html body main .bg-slate-50, html body main [class*="bg-slate-50/"] { background: var(--ui-surface-2) !important; }
 
-  /* banner dashboard → kartu netral */
-  html body #dashBanner { background: var(--ui-surface) !important; color: var(--ui-text) !important; border: 1px solid var(--ui-line); box-shadow: var(--ui-shadow) !important; padding: 18px 20px !important; }
-  html body #dashBanner [class*="text-white"] { color: var(--ui-muted) !important; }
-  html body #dashBanner h3 { color: var(--ui-text) !important; font-size: 17px !important; }
-  html body #dashBanner #dashBannerTag { background: var(--ui-primary-soft) !important; color: var(--ui-primary-ink) !important; font-size: 12px !important; font-weight: 600 !important; padding: 2px 8px !important; border-radius: 6px !important; }
-  html body #dashBanner #btnDashStartInput { background: var(--ui-primary) !important; color: #fff !important; box-shadow: none !important; font-size: 13px !important; padding: 8px 14px !important; border-radius: 10px !important; }
-  html body #dashBanner #btnDashStartInput:hover { background: var(--ui-primary-hover) !important; }
-  html body #dashBanner #btnSwitchOtherExam { background: transparent !important; color: var(--ui-text-2) !important; border: 1px solid var(--ui-line-strong); font-size: 13px !important; padding: 8px 14px !important; border-radius: 10px !important; }
-  html body #dashBanner #btnSwitchOtherExam:hover { background: var(--ui-surface-2) !important; }
+  /* banner dashboard → solid royal indigo tegas tanpa gradasi */
+  html body #dashBanner { background: var(--ui-topbar-bg) !important; color: #ffffff !important; border: 1px solid rgba(255,255,255,0.12); box-shadow: var(--ui-shadow) !important; padding: 18px 20px !important; }
+  html body #dashBanner [class*="text-white"] { color: rgba(224,231,255,0.88) !important; }
+  html body #dashBanner h3 { color: #ffffff !important; font-size: 17px !important; }
+  html body #dashBanner #dashBannerTag { background: rgba(255,255,255,0.18) !important; color: #ffffff !important; font-size: 12px !important; font-weight: 600 !important; padding: 2px 8px !important; border-radius: 6px !important; }
+  html body #dashBanner #btnDashStartInput { background: #ffffff !important; color: #1e1b4b !important; box-shadow: none !important; font-size: 13px !important; font-weight: 700 !important; padding: 8px 14px !important; border-radius: 10px !important; }
+  html body #dashBanner #btnDashStartInput:hover { background: #e0e7ff !important; }
+  html body #dashBanner #btnSwitchOtherExam { background: rgba(255,255,255,0.14) !important; color: #ffffff !important; border: 1px solid rgba(255,255,255,0.25); font-size: 13px !important; padding: 8px 14px !important; border-radius: 10px !important; }
+  html body #dashBanner #btnSwitchOtherExam:hover { background: rgba(255,255,255,0.22) !important; }
 
   /* kartu statistik: angka besar netral */
   html body #tab-dashboard .text-2xl { font-size: 26px !important; letter-spacing: -0.01em; }
@@ -463,7 +464,7 @@
             <button id="btnExpandSidebar" type="button" class="hidden p-1.5 rounded-lg bg-white/20 hover:bg-white/30 text-white shrink-0" title="Buka Bilah Menu Kiri">
               <i data-lucide="panel-left-open" class="w-4 h-4"></i>
             </button>
-            <div class="flex flex-wrap items-center gap-1 sm:gap-1.5 min-w-0" role="tablist" aria-label="Menu Asesmen">
+            <div id="kopAssessmentNav" class="flex flex-wrap items-center gap-1 sm:gap-1.5 min-w-0" role="tablist" aria-label="Menu Asesmen">
               <button type="button" data-subtab="input" class="kop-subtab px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold inline-flex items-center gap-1.5 transition-all">
                 <i data-lucide="edit-3" class="w-3.5 h-3.5 shrink-0"></i><span>Input Analisis</span>
               </button>
@@ -476,6 +477,10 @@
               <button type="button" data-subtab="rekap" class="kop-subtab px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold inline-flex items-center gap-1.5 transition-all">
                 <i data-lucide="table" class="w-3.5 h-3.5 shrink-0"></i><span>Rekap Mapel</span>
               </button>
+            </div>
+            <div id="kopPageContext" class="hidden items-center gap-2 min-w-0">
+              <span id="kopPageTitle" class="text-xs sm:text-sm font-bold text-white truncate">Dashboard</span>
+              <span id="kopPageBadge" class="px-2 py-0.5 rounded-md bg-white/15 text-[11px] font-semibold text-white shrink-0">PH 1 • Genap</span>
             </div>
           </div>
           <div class="flex items-center gap-2 shrink-0 ml-auto">
@@ -626,6 +631,10 @@
             <i data-lucide="grid" class="w-3 h-3"></i>
             <span>Tabel</span>
           </button>
+          <button id="btnViewDirectPH" type="button" class="hidden px-2.5 py-1 text-[11px] font-bold rounded-md flex items-center gap-1 transition-all" title="Input Nilai Harian Jadi (tanpa analisis soal)">
+            <i data-lucide="check-square" class="w-3 h-3"></i>
+            <span>Nilai Jadi</span>
+          </button>
         </div>
         </div>
       </div>
@@ -670,6 +679,17 @@
               <button id="btnClearStudent" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200">
                 Reset Siswa
               </button>
+            </div>
+          </div>
+          <!-- Quick Direct PH Score Box inside Card Mode -->
+          <div id="cardDirectPhBox" class="hidden mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+            <div class="text-xs text-slate-600">
+              <span class="font-bold text-indigo-800">Nilai Harian Jadi (Opsional):</span>
+              <span>Isi 0–100 jika tidak memakai analisis butir soal.</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <input id="inputCardDirectPh" type="number" min="0" max="100" step="0.5" placeholder="0 - 100" class="w-24 px-2.5 py-1.5 text-sm font-bold text-center border border-slate-300 rounded-lg bg-white" />
+              <button id="btnClearCardDirectPh" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700">Hapus</button>
             </div>
           </div>
         </div>
@@ -764,6 +784,40 @@
             <thead id="gridTableHead" class="bg-slate-100 sticky top-0 z-10"></thead>
             <tbody id="gridTableBody" class="divide-y divide-slate-100"></tbody>
             <tfoot id="gridTableFoot" class="bg-slate-50 font-bold border-t-2 border-slate-300"></tfoot>
+          </table>
+        </div>
+      </div>
+
+      <!-- DIRECT PH MODE (Input Nilai Harian Jadi Tanpa Analisis) -->
+      <div id="directPhModeContainer" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden no-print">
+        <div class="p-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p class="text-xs font-bold text-slate-800">Input Nilai Harian Jadi (Tanpa Analisis Soal)</p>
+            <p id="directPhSummary" class="text-[11px] text-slate-500">Masukkan nilai akhir 0–100. Otomatis masuk ke Nilai Raport (UH), Rekap Mapel, dan Remedial.</p>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <div class="relative">
+              <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5"></i>
+              <input id="searchDirectPhStudent" type="text" placeholder="Cari nama siswa..." class="pl-8 pr-3 py-1.5 text-xs border border-slate-200 rounded-lg bg-white" />
+            </div>
+            <button id="btnClearAllDirectPH" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200">
+              Reset Nilai Jadi Mapel Ini
+            </button>
+          </div>
+        </div>
+        <div class="overflow-x-auto max-h-[65vh]">
+          <table class="w-full text-xs border-collapse">
+            <thead class="bg-slate-100 sticky top-0 z-10">
+              <tr>
+                <th class="px-3 py-2.5 text-center w-12">No</th>
+                <th class="px-3 py-2.5 text-left min-w-[200px]">Nama Siswa</th>
+                <th class="px-3 py-2.5 text-center w-36">Nilai Jadi (0–100)</th>
+                <th class="px-3 py-2.5 text-center w-36">Status KKTP</th>
+                <th class="px-3 py-2.5 text-center w-36">Sumber Nilai</th>
+                <th class="px-3 py-2.5 text-center w-20">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="directPhTableBody" class="divide-y divide-slate-100"></tbody>
           </table>
         </div>
       </div>
@@ -2254,7 +2308,12 @@
       return state.scores[ek][subId][studentId];
     }
 
+    function isDirectScoreValid(rec) {
+      return rec && rec.directNilai !== undefined && rec.directNilai !== null && rec.directNilai !== '' && !isNaN(Number(rec.directNilai));
+    }
+
     function hasAnyScore(rec, cfg) {
+      if (state.examType === 'PH' && isDirectScoreValid(rec)) return true;
       for (let i = 0; i < cfg.pg; i++) if (rec.pg[i] !== undefined && rec.pg[i] !== null) return true;
       for (let i = 0; i < cfg.isian; i++) if (rec.isian[i] !== undefined && rec.isian[i] !== null) return true;
       for (let i = 0; i < cfg.uraian; i++) if (rec.uraian[i] !== undefined && rec.uraian[i] !== null) return true;
@@ -2264,6 +2323,10 @@
     function computeStudentResult(sub, studentId) {
       const cfg = getSubjectConfig(sub);
       const rec = getStudentScoreRecord(sub.id, studentId);
+      if (state.examType === 'PH' && isDirectScoreValid(rec)) {
+        const dn = Math.max(0, Math.min(100, Number(rec.directNilai)));
+        return { filled: true, isDirect: true, pgSum: 0, isianSum: 0, uraianSum: 0, total: dn, max: 100, nilai: dn };
+      }
       const filled = hasAnyScore(rec, cfg);
       let pgSum = 0, isianSum = 0, uraianSum = 0;
       for (let i = 0; i < cfg.pg; i++) pgSum += Number(rec.pg[i] || 0);
@@ -2272,7 +2335,7 @@
       const total = pgSum + isianSum + uraianSum;
       const max = getMaxScore(cfg);
       const nilai = max > 0 ? (total / max) * 100 : 0;
-      return { filled, pgSum, isianSum, uraianSum, total, max, nilai };
+      return { filled, isDirect: false, pgSum, isianSum, uraianSum, total, max, nilai };
     }
 
     function formatNilai(n) {
@@ -2416,6 +2479,18 @@
           iconSpan.className = `nav-icon w-6 h-6 rounded-md flex items-center justify-center shrink-0 ${isActive ? mc.iconActive : mc.iconIdle}`;
         }
       });
+      const isAssessmentTab = ['input', 'statistik', 'remedial', 'rekap'].includes(state.activeTab);
+      const kopNav = document.getElementById('kopAssessmentNav');
+      const kopCtx = document.getElementById('kopPageContext');
+      if (kopNav) kopNav.classList.toggle('hidden', !isAssessmentTab);
+      if (kopCtx) {
+        kopCtx.classList.toggle('hidden', isAssessmentTab);
+        kopCtx.classList.toggle('flex', !isAssessmentTab);
+        const kopTitle = document.getElementById('kopPageTitle');
+        const kopBadge = document.getElementById('kopPageBadge');
+        if (kopTitle) kopTitle.textContent = (MENU_COLORS[state.activeTab]?.title) || 'Pengelolaan Nilai';
+        if (kopBadge) kopBadge.textContent = `${getExamShortLabel()} • ${state.semester}`;
+      }
       document.querySelectorAll('.kop-subtab').forEach(btn => {
         const isKopActive = btn.dataset.subtab === state.activeTab;
         btn.className = isKopActive
@@ -2577,19 +2652,131 @@
 
       const btnCard = document.getElementById('btnViewCard');
       const btnTable = document.getElementById('btnViewTable');
-      if (state.inputView === 'card') {
-        btnCard.className = 'px-2.5 py-1 text-[11px] font-bold rounded-md flex items-center gap-1 bg-white text-indigo-600 shadow-sm';
-        btnTable.className = 'px-2.5 py-1 text-[11px] font-bold rounded-md flex items-center gap-1 text-slate-600';
-        document.getElementById('cardModeContainer').classList.remove('hidden');
-        document.getElementById('tableModeContainer').classList.add('hidden');
-        renderCardMode(sub, cfg);
-      } else {
-        btnTable.className = 'px-2.5 py-1 text-[11px] font-bold rounded-md flex items-center gap-1 bg-white text-indigo-600 shadow-sm';
-        btnCard.className = 'px-2.5 py-1 text-[11px] font-bold rounded-md flex items-center gap-1 text-slate-600';
-        document.getElementById('cardModeContainer').classList.add('hidden');
-        document.getElementById('tableModeContainer').classList.remove('hidden');
+      const btnDirect = document.getElementById('btnViewDirectPH');
+      const isPH = state.examType === 'PH';
+      if (btnDirect) btnDirect.classList.toggle('hidden', !isPH);
+
+      let activeView = state.inputView;
+      if (!isPH && activeView === 'direct') activeView = 'card';
+
+      const activeBtnCls = 'px-2.5 py-1 text-[11px] font-bold rounded-md flex items-center gap-1 bg-white text-indigo-700 shadow-sm';
+      const idleBtnCls = 'px-2.5 py-1 text-[11px] font-bold rounded-md flex items-center gap-1 text-slate-600';
+
+      btnCard.className = activeView === 'card' ? activeBtnCls : idleBtnCls;
+      btnTable.className = activeView === 'table' ? activeBtnCls : idleBtnCls;
+      if (btnDirect) btnDirect.className = (activeView === 'direct' ? activeBtnCls : idleBtnCls) + (isPH ? '' : ' hidden');
+
+      document.getElementById('cardModeContainer').classList.toggle('hidden', activeView !== 'card');
+      document.getElementById('tableModeContainer').classList.toggle('hidden', activeView !== 'table');
+      const directBox = document.getElementById('directPhModeContainer');
+      if (directBox) directBox.classList.toggle('hidden', activeView !== 'direct');
+
+      if (activeView === 'direct') {
+        renderDirectPhMode(sub, cfg);
+      } else if (activeView === 'table') {
         renderTableMode(sub, cfg);
+      } else {
+        renderCardMode(sub, cfg);
       }
+    }
+
+    function renderDirectPhMode(sub, cfg) {
+      const tbody = document.getElementById('directPhTableBody');
+      if (!tbody) return;
+      const query = (document.getElementById('searchDirectPhStudent')?.value || '').trim().toLowerCase();
+      const rows = state.students.map((st, idx) => ({ st, idx })).filter(x => !query || x.st.name.toLowerCase().includes(query));
+
+      let filledCount = 0, tuntasCount = 0, sumNilai = 0;
+      state.students.forEach(st => {
+        const res = computeStudentResult(sub, st.id);
+        if (res.filled) {
+          filledCount++;
+          sumNilai += res.nilai;
+          if (res.nilai >= sub.kktp) tuntasCount++;
+        }
+      });
+      const avgText = filledCount ? formatNilai(sumNilai / filledCount) : '-';
+      const sumEl = document.getElementById('directPhSummary');
+      if (sumEl) {
+        sumEl.textContent = `Terisi: ${filledCount}/${state.students.length} siswa • Rata-rata: ${avgText} • Tuntas (≥ ${sub.kktp}): ${tuntasCount} • Otomatis masuk Nilai Raport & Remedial.`;
+      }
+
+      if (rows.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" class="px-4 py-8 text-center text-slate-400">Tidak ada data siswa yang cocok.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = rows.map(({ st, idx }) => {
+        const rec = getStudentScoreRecord(sub.id, st.id);
+        const res = computeStudentResult(sub, st.id);
+        const hasDirect = isDirectScoreValid(rec);
+        const inputVal = hasDirect ? rec.directNilai : '';
+        const statusBadge = !res.filled
+          ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-500">Belum Diisi</span>'
+          : (res.nilai >= sub.kktp
+              ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700">Tuntas (${formatNilai(res.nilai)})</span>`
+              : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700">Remedial (${formatNilai(res.nilai)})</span>`);
+        const sourceBadge = hasDirect
+          ? '<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-indigo-100 text-indigo-800">Nilai Jadi</span>'
+          : (res.filled
+              ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-amber-100 text-amber-800">Analisis (${formatNilai(res.nilai)})</span>`
+              : '<span class="text-[11px] text-slate-400">-</span>');
+
+        return `<tr class="hover:bg-slate-50">
+          <td class="px-3 py-2 text-center font-semibold text-slate-500">${idx + 1}</td>
+          <td class="px-3 py-2 font-semibold text-slate-800">${escapeHtml(st.name)}</td>
+          <td class="px-3 py-2 text-center">
+            <input type="number" min="0" max="100" step="0.5" data-direct-st="${st.id}" value="${inputVal}" placeholder="${!hasDirect && res.filled ? formatNilai(res.nilai) : '0 - 100'}" class="direct-ph-input w-24 px-2 py-1.5 text-center font-bold border border-slate-300 rounded-lg bg-white" />
+          </td>
+          <td class="px-3 py-2 text-center">${statusBadge}</td>
+          <td class="px-3 py-2 text-center">${sourceBadge}</td>
+          <td class="px-3 py-2 text-center">
+            <button type="button" data-clear-direct="${st.id}" class="px-2 py-1 rounded-md text-[11px] font-semibold text-rose-600 hover:bg-rose-50 ${hasDirect ? '' : 'opacity-40 pointer-events-none'}">Hapus</button>
+          </td>
+        </tr>`;
+      }).join('');
+
+      const inputs = Array.from(tbody.querySelectorAll('.direct-ph-input'));
+      inputs.forEach((inp, rowIdx) => {
+        inp.addEventListener('change', () => {
+          const stId = inp.dataset.directSt;
+          const rec = getStudentScoreRecord(sub.id, stId);
+          const raw = inp.value.trim();
+          if (raw === '') {
+            delete rec.directNilai;
+          } else {
+            const val = Math.max(0, Math.min(100, Number(raw)));
+            rec.directNilai = isNaN(val) ? null : val;
+            if (rec.directNilai === null) delete rec.directNilai;
+          }
+          saveState();
+          renderDirectPhMode(sub, cfg);
+          renderMapelBar();
+        });
+        inp.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === 'ArrowDown') {
+            e.preventDefault();
+            inp.dispatchEvent(new Event('change'));
+            const nextInp = document.querySelectorAll('.direct-ph-input')[rowIdx + 1];
+            if (nextInp) { nextInp.focus(); nextInp.select(); }
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            inp.dispatchEvent(new Event('change'));
+            const prevInp = document.querySelectorAll('.direct-ph-input')[rowIdx - 1];
+            if (prevInp) { prevInp.focus(); prevInp.select(); }
+          }
+        });
+      });
+
+      tbody.querySelectorAll('[data-clear-direct]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const rec = getStudentScoreRecord(sub.id, btn.dataset.clearDirect);
+          delete rec.directNilai;
+          saveState();
+          renderDirectPhMode(sub, cfg);
+          renderMapelBar();
+        });
+      });
     }
 
     function renderCardMode(sub, cfg) {
@@ -2615,14 +2802,20 @@
       const rec = getStudentScoreRecord(sub.id, student.id);
       const res = computeStudentResult(sub, student.id);
 
-      document.getElementById('cardScoreBadge').textContent = `Skor: ${res.total} / ${res.max}`;
-      document.getElementById('cardNilaiBadge').textContent = `Nilai: ${formatNilai(res.nilai)}`;
+      document.getElementById('cardScoreBadge').textContent = res.isDirect ? 'Mode: Nilai Jadi' : `Skor: ${res.total} / ${res.max}`;
+      document.getElementById('cardNilaiBadge').textContent = `Nilai: ${res.filled ? formatNilai(res.nilai) : '-'}`;
+      const cardDirectBox = document.getElementById('cardDirectPhBox');
+      const cardDirectInp = document.getElementById('inputCardDirectPh');
+      if (cardDirectBox && cardDirectInp) {
+        cardDirectBox.classList.toggle('hidden', state.examType !== 'PH');
+        cardDirectInp.value = isDirectScoreValid(rec) ? rec.directNilai : '';
+      }
       const statusEl = document.getElementById('cardStatusBadge');
       const bStatusEl = document.getElementById('bottomStatusBadge');
       document.getElementById('bottomStudentName').textContent = `${state.activeStudentIdx + 1}. ${student.name}`;
-      document.getElementById('bottomBreakdown').textContent = `PG: ${res.pgSum} • Isian: ${res.isianSum} • Uraian: ${res.uraianSum}`;
-      document.getElementById('bottomScoreVal').textContent = `${res.total} / ${res.max}`;
-      document.getElementById('bottomNilaiVal').textContent = formatNilai(res.nilai);
+      document.getElementById('bottomBreakdown').textContent = res.isDirect ? 'Nilai Harian Jadi (Tanpa Analisis Soal)' : `PG: ${res.pgSum} • Isian: ${res.isianSum} • Uraian: ${res.uraianSum}`;
+      document.getElementById('bottomScoreVal').textContent = res.isDirect ? 'Nilai Jadi' : `${res.total} / ${res.max}`;
+      document.getElementById('bottomNilaiVal').textContent = res.filled ? formatNilai(res.nilai) : '-';
 
       if (!res.filled) {
         statusEl.textContent = 'Belum Diisi';
@@ -4637,6 +4830,9 @@
       const cfg = examKey.startsWith('PAS') ? sub.pas : (examKey.startsWith('PTS') ? sub.pts : (sub.ph || { pg: 10, pgW: 1, isian: 5, isianW: 2, uraian: 5, uraianW: 3 }));
       const rec = state.scores?.[examKey]?.[sub.id]?.[studentId];
       if (!rec) return { filled: false, nilai: 0 };
+      if (examKey.startsWith('PH') && isDirectScoreValid(rec)) {
+        return { filled: true, nilai: Math.max(0, Math.min(100, Number(rec.directNilai))) };
+      }
       let filled = false;
       for (let i = 0; i < cfg.pg; i++) if (rec.pg?.[i] !== undefined && rec.pg?.[i] !== null) { filled = true; break; }
       if (!filled) for (let i = 0; i < cfg.isian; i++) if (rec.isian?.[i] !== undefined && rec.isian?.[i] !== null) { filled = true; break; }
@@ -5725,6 +5921,43 @@
 
     document.getElementById('btnViewCard').addEventListener('click', () => { state.inputView = 'card'; saveState(); renderInputTab(); });
     document.getElementById('btnViewTable').addEventListener('click', () => { state.inputView = 'table'; saveState(); renderInputTab(); });
+    document.getElementById('btnViewDirectPH')?.addEventListener('click', () => { state.inputView = 'direct'; saveState(); renderInputTab(); });
+    document.getElementById('searchDirectPhStudent')?.addEventListener('input', () => renderDirectPhMode(getSubject(), getSubjectConfig(getSubject())));
+    document.getElementById('btnClearAllDirectPH')?.addEventListener('click', () => {
+      const sub = getSubject();
+      openConfirm('Reset Nilai Jadi', `Hapus semua Nilai Harian Jadi untuk ${sub.name} (${getExamShortLabel()})?`, () => {
+        const ek = getExamKey();
+        if (state.scores[ek] && state.scores[ek][sub.id]) {
+          Object.keys(state.scores[ek][sub.id]).forEach(stId => {
+            delete state.scores[ek][sub.id][stId].directNilai;
+          });
+        }
+        saveState();
+        renderInputTab();
+        renderMapelBar();
+        showToast('Nilai Harian Jadi mapel ini direset');
+      });
+    });
+    document.getElementById('inputCardDirectPh')?.addEventListener('change', e => {
+      if (!state.students.length) return;
+      const sub = getSubject();
+      const rec = getStudentScoreRecord(sub.id, state.students[state.activeStudentIdx].id);
+      const raw = e.target.value.trim();
+      if (raw === '') delete rec.directNilai;
+      else rec.directNilai = Math.max(0, Math.min(100, Number(raw)));
+      saveState();
+      renderInputTab();
+      renderMapelBar();
+    });
+    document.getElementById('btnClearCardDirectPh')?.addEventListener('click', () => {
+      if (!state.students.length) return;
+      const sub = getSubject();
+      const rec = getStudentScoreRecord(sub.id, state.students[state.activeStudentIdx].id);
+      delete rec.directNilai;
+      saveState();
+      renderInputTab();
+      renderMapelBar();
+    });
 
     document.getElementById('selectStudent').addEventListener('change', e => {
       state.activeStudentIdx = Number(e.target.value);
