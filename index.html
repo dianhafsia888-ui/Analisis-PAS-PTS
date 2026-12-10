@@ -129,92 +129,40 @@
           <span>Scan LJK</span>
         </button>
 
-        <!-- Menu Penilaian: PH, PTS, PAS (masing-masing berisi Input Analisis, Analisis Soal, Remedial & Pengayaan) -->
-        <div class="pt-1.5 pb-1 space-y-1.5">
-          <div class="text-[10px] font-bold uppercase tracking-wider text-white/70 px-2">Menu Penilaian</div>
-
-          <!-- PH / Sumatif -->
-          <div class="rounded-xl bg-black/15 border border-white/15 overflow-hidden">
-            <button id="btnModePH" type="button" class="w-full px-2.5 py-2 flex items-center justify-between gap-2 text-left text-xs font-bold transition-all">
+        <!-- Menu Penilaian: PH, PTS, PAS -->
+        <div class="pt-1.5 pb-1 space-y-1">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-white/70 px-2 pb-0.5">Menu Penilaian</div>
+          <div class="space-y-1">
+            <button id="btnModePH" type="button" class="w-full px-2.5 py-2 rounded-lg flex items-center justify-between gap-2 text-left text-xs font-bold transition-all">
               <span class="flex items-center gap-2 min-w-0">
                 <span class="exam-icon w-6 h-6 rounded-md bg-white/15 text-white flex items-center justify-center shrink-0"><i data-lucide="file-edit" class="w-3.5 h-3.5"></i></span>
                 <span class="truncate">PH / Sumatif</span>
               </span>
-              <span id="chevWrapPH" role="button" tabindex="0" title="Buka / Tutup Submenu PH" class="p-1 -mr-1 rounded-md hover:bg-black/15 shrink-0"><i id="chevPH" data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform"></i></span>
             </button>
-            <div id="subMenuPH" class="hidden px-2 pb-2 pt-1 space-y-1 border-t border-white/10">
-              <select id="selectPhNumber" class="w-full text-[11px] font-bold rounded-lg px-2 py-1 mb-1 focus:outline-none cursor-pointer">
+            <div id="phNumberWrap" class="hidden pl-8 pr-1">
+              <select id="selectPhNumber" class="w-full text-[11px] font-bold rounded-lg px-2 py-1 focus:outline-none cursor-pointer">
                 <option value="1" class="text-slate-900 bg-white">PH 1 (Sumatif 1)</option>
                 <option value="2" class="text-slate-900 bg-white">PH 2 (Sumatif 2)</option>
                 <option value="3" class="text-slate-900 bg-white">PH 3 (Sumatif 3)</option>
                 <option value="4" class="text-slate-900 bg-white">PH 4 (Sumatif 4)</option>
                 <option value="5" class="text-slate-900 bg-white">PH 5 (Sumatif 5)</option>
               </select>
-              <button type="button" data-exam="PH" data-subtab="input" class="nav-subtab w-full flex items-center gap-2 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all text-left">
-                <i data-lucide="edit-3" class="w-3.5 h-3.5 shrink-0"></i><span>Input Analisis</span>
-              </button>
-              <button type="button" data-exam="PH" data-subtab="statistik" class="nav-subtab w-full flex items-center gap-2 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all text-left">
-                <i data-lucide="bar-chart-3" class="w-3.5 h-3.5 shrink-0"></i><span>Analisis Soal</span>
-              </button>
-              <button type="button" data-exam="PH" data-subtab="remedial" class="nav-subtab w-full flex items-center gap-2 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all text-left">
-                <i data-lucide="heart-handshake" class="w-3.5 h-3.5 shrink-0"></i><span>Remedial &amp; Pengayaan</span>
-              </button>
-              <button type="button" data-exam="PH" data-subtab="rekap" class="nav-subtab w-full flex items-center gap-2 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all text-left">
-                <i data-lucide="table" class="w-3.5 h-3.5 shrink-0"></i><span>Rekap Mapel</span>
-              </button>
             </div>
           </div>
-
-          <!-- PTS / ASTS -->
-          <div class="rounded-xl bg-black/15 border border-white/15 overflow-hidden">
-            <button id="btnModePTS" type="button" class="w-full px-2.5 py-2 flex items-center justify-between gap-2 text-left text-xs font-bold transition-all">
-              <span class="flex items-center gap-2 min-w-0">
-                <span class="exam-icon w-6 h-6 rounded-md bg-white/15 text-white flex items-center justify-center shrink-0"><i data-lucide="file-check-2" class="w-3.5 h-3.5"></i></span>
-                <span class="truncate">PTS / ASTS</span>
-              </span>
-              <span id="chevWrapPTS" role="button" tabindex="0" title="Buka / Tutup Submenu PTS" class="p-1 -mr-1 rounded-md hover:bg-black/15 shrink-0"><i id="chevPTS" data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform"></i></span>
-            </button>
-            <div id="subMenuPTS" class="hidden px-2 pb-2 pt-1 space-y-1 border-t border-white/10">
-              <button type="button" data-exam="PTS" data-subtab="input" class="nav-subtab w-full flex items-center gap-2 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all text-left">
-                <i data-lucide="edit-3" class="w-3.5 h-3.5 shrink-0"></i><span>Input Analisis</span>
-              </button>
-              <button type="button" data-exam="PTS" data-subtab="statistik" class="nav-subtab w-full flex items-center gap-2 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all text-left">
-                <i data-lucide="bar-chart-3" class="w-3.5 h-3.5 shrink-0"></i><span>Analisis Soal</span>
-              </button>
-              <button type="button" data-exam="PTS" data-subtab="remedial" class="nav-subtab w-full flex items-center gap-2 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all text-left">
-                <i data-lucide="heart-handshake" class="w-3.5 h-3.5 shrink-0"></i><span>Remedial &amp; Pengayaan</span>
-              </button>
-              <button type="button" data-exam="PTS" data-subtab="rekap" class="nav-subtab w-full flex items-center gap-2 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all text-left">
-                <i data-lucide="table" class="w-3.5 h-3.5 shrink-0"></i><span>Rekap Mapel</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- PAS / ASAS -->
-          <div class="rounded-xl bg-black/15 border border-white/15 overflow-hidden">
-            <button id="btnModePAS" type="button" class="w-full px-2.5 py-2 flex items-center justify-between gap-2 text-left text-xs font-bold transition-all">
-              <span class="flex items-center gap-2 min-w-0">
-                <span class="exam-icon w-6 h-6 rounded-md bg-white/15 text-white flex items-center justify-center shrink-0"><i data-lucide="book-open-check" class="w-3.5 h-3.5"></i></span>
-                <span class="truncate">PAS / ASAS</span>
-              </span>
-              <span id="chevWrapPAS" role="button" tabindex="0" title="Buka / Tutup Submenu PAS" class="p-1 -mr-1 rounded-md hover:bg-black/15 shrink-0"><i id="chevPAS" data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform"></i></span>
-            </button>
-            <div id="subMenuPAS" class="hidden px-2 pb-2 pt-1 space-y-1 border-t border-white/10">
-              <button type="button" data-exam="PAS" data-subtab="input" class="nav-subtab w-full flex items-center gap-2 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all text-left">
-                <i data-lucide="edit-3" class="w-3.5 h-3.5 shrink-0"></i><span>Input Analisis</span>
-              </button>
-              <button type="button" data-exam="PAS" data-subtab="statistik" class="nav-subtab w-full flex items-center gap-2 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all text-left">
-                <i data-lucide="bar-chart-3" class="w-3.5 h-3.5 shrink-0"></i><span>Analisis Soal</span>
-              </button>
-              <button type="button" data-exam="PAS" data-subtab="remedial" class="nav-subtab w-full flex items-center gap-2 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all text-left">
-                <i data-lucide="heart-handshake" class="w-3.5 h-3.5 shrink-0"></i><span>Remedial &amp; Pengayaan</span>
-              </button>
-              <button type="button" data-exam="PAS" data-subtab="rekap" class="nav-subtab w-full flex items-center gap-2 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all text-left">
-                <i data-lucide="table" class="w-3.5 h-3.5 shrink-0"></i><span>Rekap Mapel</span>
-              </button>
-            </div>
-          </div>
+          <button id="btnModePTS" type="button" class="w-full px-2.5 py-2 rounded-lg flex items-center gap-2 text-left text-xs font-bold transition-all">
+            <span class="exam-icon w-6 h-6 rounded-md bg-white/15 text-white flex items-center justify-center shrink-0"><i data-lucide="file-check-2" class="w-3.5 h-3.5"></i></span>
+            <span class="truncate">PTS / ASTS</span>
+          </button>
+          <button id="btnModePAS" type="button" class="w-full px-2.5 py-2 rounded-lg flex items-center gap-2 text-left text-xs font-bold transition-all">
+            <span class="exam-icon w-6 h-6 rounded-md bg-white/15 text-white flex items-center justify-center shrink-0"><i data-lucide="book-open-check" class="w-3.5 h-3.5"></i></span>
+            <span class="truncate">PAS / ASAS</span>
+          </button>
         </div>
+
+        <button data-tab="rapor" class="nav-tab w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-xs font-semibold transition-all text-left">
+          <span class="nav-icon w-6 h-6 rounded-md flex items-center justify-center shrink-0"><i data-lucide="award" class="w-4 h-4"></i></span>
+          <span>Nilai Raport</span>
+        </button>
 
         <button data-tab="ekspor" class="nav-tab w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-xs font-semibold transition-all text-left">
           <span class="nav-icon w-6 h-6 rounded-md flex items-center justify-center shrink-0"><i data-lucide="printer" class="w-4 h-4"></i></span>
@@ -274,8 +222,19 @@
             <button id="btnExpandSidebar" type="button" class="hidden p-1.5 rounded-lg bg-white/20 hover:bg-white/30 text-white shrink-0" title="Buka Bilah Menu Kiri">
               <i data-lucide="panel-left-open" class="w-4 h-4"></i>
             </button>
-            <div class="flex items-center gap-2 min-w-0">
-              <span id="topbarActiveContext" class="text-xs sm:text-sm font-extrabold tracking-tight text-white truncate">PAS / ASAS • Semester Genap</span>
+            <div class="flex flex-wrap items-center gap-1 sm:gap-1.5 min-w-0" role="tablist" aria-label="Menu Asesmen">
+              <button type="button" data-subtab="input" class="kop-subtab px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold inline-flex items-center gap-1.5 transition-all">
+                <i data-lucide="edit-3" class="w-3.5 h-3.5 shrink-0"></i><span>Input Analisis</span>
+              </button>
+              <button type="button" data-subtab="statistik" class="kop-subtab px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold inline-flex items-center gap-1.5 transition-all">
+                <i data-lucide="bar-chart-3" class="w-3.5 h-3.5 shrink-0"></i><span>Analisis Soal</span>
+              </button>
+              <button type="button" data-subtab="remedial" class="kop-subtab px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold inline-flex items-center gap-1.5 transition-all">
+                <i data-lucide="heart-handshake" class="w-3.5 h-3.5 shrink-0"></i><span>Remedial</span>
+              </button>
+              <button type="button" data-subtab="rekap" class="kop-subtab px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold inline-flex items-center gap-1.5 transition-all">
+                <i data-lucide="table" class="w-3.5 h-3.5 shrink-0"></i><span>Rekap Mapel</span>
+              </button>
             </div>
           </div>
           <div class="flex items-center gap-2 shrink-0 ml-auto">
@@ -1126,16 +1085,12 @@
       </div>
     </section>
 
-    <!-- TAB 3: REKAP SEMUA MAPEL & NILAI GABUNGAN RAPOR -->
+    <!-- TAB 3: REKAP MAPEL PER ASESMEN -->
     <section id="tab-rekap" class="hidden space-y-3">
-      <!-- Header & Sub-tab Switcher -->
       <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm flex flex-wrap items-center justify-between gap-3 no-print">
         <div class="flex flex-wrap items-center gap-2">
-          <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
-            <button id="btnRekapModeAsesmen" type="button" class="px-3 py-1.5 text-xs font-bold rounded-lg transition-all">Rekap Per Asesmen</button>
-            <button id="btnRekapModeRapor" type="button" class="px-3 py-1.5 text-xs font-bold rounded-lg transition-all">Rekap Gabungan (Rapor)</button>
-          </div>
-          <span id="rekapTitleBadge" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold">PAS • Genap</span>
+          <h2 class="text-sm font-extrabold text-slate-900">Rekap Nilai Semua Mapel</h2>
+          <span id="rekapTitleBadge" class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-bold">PAS • Genap</span>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <button id="btnBackupJsonRekap" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold">
@@ -1165,8 +1120,18 @@
         </div>
       </div>
 
-      <!-- PANEL B: Rekap Nilai Gabungan (UH/PH + PTS + PAS -> Rujukan Nilai Rapor) -->
-      <div id="rekapPanelRapor" class="hidden space-y-3">
+    </section>
+
+    <!-- TAB 3R: NILAI RAPORT (GABUNGAN UH/PH + PTS + PAS) -->
+    <section id="tab-rapor" class="hidden space-y-3">
+      <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm flex flex-wrap items-center justify-between gap-2 no-print">
+        <div>
+          <h2 class="text-sm sm:text-base font-extrabold text-slate-900">Nilai Raport (Rekap Gabungan UH/PH, PTS &amp; PAS)</h2>
+          <p class="text-[11px] text-slate-500">Pengolahan nilai akhir rapor otomatis berdasarkan bobot penilaian masing-masing komponen.</p>
+        </div>
+        <span id="raporSemBadge" class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-bold">Semester Genap</span>
+      </div>
+      <div id="rekapPanelRapor" class="space-y-3">
         <!-- Pengaturan Bobot & Tampilan Rapor -->
         <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm flex flex-wrap items-center justify-between gap-3 no-print">
           <div class="flex flex-wrap items-center gap-2.5">
@@ -2112,6 +2077,7 @@
       statistik: { title: 'Analisis Soal',        active: 'bg-white text-indigo-900 font-extrabold shadow-sm', iconActive: 'bg-indigo-100 text-indigo-800', idle: 'text-white/90 hover:bg-white/15 hover:text-white', iconIdle: 'bg-white/15 text-white' },
       remedial:  { title: 'Remedial & Pengayaan', active: 'bg-white text-indigo-900 font-extrabold shadow-sm', iconActive: 'bg-indigo-100 text-indigo-800', idle: 'text-white/90 hover:bg-white/15 hover:text-white', iconIdle: 'bg-white/15 text-white' },
       rekap:     { title: 'Rekap Semua Mapel',    active: 'bg-white text-indigo-900 font-extrabold shadow-sm', iconActive: 'bg-indigo-100 text-indigo-800', idle: 'text-white/90 hover:bg-white/15 hover:text-white', iconIdle: 'bg-white/15 text-white' },
+      rapor:     { title: 'Nilai Raport',         active: 'bg-white text-indigo-900 font-extrabold shadow-sm', iconActive: 'bg-indigo-100 text-indigo-800', idle: 'text-white/90 hover:bg-white/15 hover:text-white', iconIdle: 'bg-white/15 text-white' },
       ekspor:    { title: 'Ekspor Excel & Cetak', active: 'bg-white text-indigo-900 font-extrabold shadow-sm', iconActive: 'bg-indigo-100 text-indigo-800', idle: 'text-white/90 hover:bg-white/15 hover:text-white', iconIdle: 'bg-white/15 text-white' },
       sinkron:   { title: 'Sinkron HP & Laptop',  active: 'bg-white text-indigo-900 font-extrabold shadow-sm', iconActive: 'bg-indigo-100 text-indigo-800', idle: 'text-white/90 hover:bg-white/15 hover:text-white', iconIdle: 'bg-white/15 text-white' },
       siswa:     { title: 'Pengaturan',           active: 'bg-white text-indigo-900 font-extrabold shadow-sm', iconActive: 'bg-indigo-100 text-indigo-800', idle: 'text-white/90 hover:bg-white/15 hover:text-white', iconIdle: 'bg-white/15 text-white' }
@@ -2126,7 +2092,8 @@
       else if (state.activeTab === 'scan') renderScanTab();
       else if (state.activeTab === 'statistik') renderStatistikTab();
       else if (state.activeTab === 'remedial') renderRemedialTab();
-      else if (state.activeTab === 'rekap') renderRekapTab();
+      else if (state.activeTab === 'rekap') { rekapSubMode = 'asesmen'; renderRekapTab(); }
+      else if (state.activeTab === 'rapor') { rekapSubMode = 'rapor'; renderRaporTab(); }
       else if (state.activeTab === 'ekspor') renderEksporTab();
       else if (state.activeTab === 'sinkron') renderSinkronTab();
       else if (state.activeTab === 'siswa') renderSiswaTab();
@@ -2147,8 +2114,8 @@
         topbar.className = 'bg-indigo-700 border-indigo-800 text-white border-b sticky top-0 z-30 no-print shadow-md';
       }
 
-      const activeExamBtnCls = 'w-full px-2.5 py-2 flex items-center justify-between gap-2 text-left text-xs font-extrabold bg-white text-indigo-900 shadow-sm transition-all';
-      const idleExamBtnCls   = 'w-full px-2.5 py-2 flex items-center justify-between gap-2 text-left text-xs font-bold text-white/90 hover:bg-white/15 transition-all';
+      const activeExamBtnCls = 'w-full px-2.5 py-2 rounded-lg flex items-center justify-between gap-2 text-left text-xs font-extrabold bg-white text-indigo-900 shadow-sm transition-all';
+      const idleExamBtnCls   = 'w-full px-2.5 py-2 rounded-lg flex items-center justify-between gap-2 text-left text-xs font-bold text-white/90 hover:bg-white/15 transition-all';
       btnPH.className  = et === 'PH'  ? activeExamBtnCls : idleExamBtnCls;
       btnPTS.className = et === 'PTS' ? activeExamBtnCls : idleExamBtnCls;
       btnPAS.className = et === 'PAS' ? activeExamBtnCls : idleExamBtnCls;
@@ -2158,21 +2125,12 @@
         if (ic) ic.className = `exam-icon w-6 h-6 rounded-md flex items-center justify-center shrink-0 ${act ? 'bg-indigo-100 text-indigo-800' : 'bg-white/15 text-white'}`;
       });
 
-      document.getElementById('subMenuPH').classList.toggle('hidden', openExamAccordion !== 'PH');
-      document.getElementById('subMenuPTS').classList.toggle('hidden', openExamAccordion !== 'PTS');
-      document.getElementById('subMenuPAS').classList.toggle('hidden', openExamAccordion !== 'PAS');
-      document.getElementById('chevPH').classList.toggle('rotate-180', openExamAccordion === 'PH');
-      document.getElementById('chevPTS').classList.toggle('rotate-180', openExamAccordion === 'PTS');
-      document.getElementById('chevPAS').classList.toggle('rotate-180', openExamAccordion === 'PAS');
+      const phWrap = document.getElementById('phNumberWrap');
+      if (phWrap) phWrap.classList.toggle('hidden', et !== 'PH');
+      if (phSel) phSel.value = String(state.phNumber || 1);
 
-      if (phSel) {
-        phSel.value = String(state.phNumber || 1);
-      }
-      const ctxEl = document.getElementById('topbarActiveContext');
-      if (ctxEl) {
-        const exTitle = et === 'PH' ? `PH ${state.phNumber || 1} / Sumatif` : (et === 'PTS' ? 'PTS / ASTS' : 'PAS / ASAS');
-        ctxEl.textContent = `${exTitle} • Semester ${state.semester}`;
-      }
+      const raporBadge = document.getElementById('raporSemBadge');
+      if (raporBadge) raporBadge.textContent = `Semester ${state.semester}`;
 
       // Sync Left Sidebar color & desktop collapse state
       const sb = document.getElementById('appSidebar');
@@ -2217,20 +2175,20 @@
           iconSpan.className = `nav-icon w-6 h-6 rounded-md flex items-center justify-center shrink-0 ${isActive ? mc.iconActive : mc.iconIdle}`;
         }
       });
-      document.querySelectorAll('.nav-subtab').forEach(btn => {
-        const isSubActive = btn.dataset.exam === state.examType && btn.dataset.subtab === state.activeTab;
-        btn.className = isSubActive
-          ? 'nav-subtab w-full flex items-center gap-2 px-2 py-1.5 rounded-lg text-[11px] font-extrabold bg-white text-indigo-900 shadow-sm transition-all text-left'
-          : 'nav-subtab w-full flex items-center gap-2 px-2 py-1.5 rounded-lg text-[11px] font-semibold text-white/85 hover:bg-white/15 hover:text-white transition-all text-left';
+      document.querySelectorAll('.kop-subtab').forEach(btn => {
+        const isKopActive = btn.dataset.subtab === state.activeTab;
+        btn.className = isKopActive
+          ? 'kop-subtab px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-extrabold bg-white text-indigo-900 shadow-sm inline-flex items-center gap-1.5 transition-all'
+          : 'kop-subtab px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold bg-white/15 hover:bg-white/25 text-white inline-flex items-center gap-1.5 transition-all';
       });
       if (state.activeTab === 'sinkron') {
         state.activeTab = 'siswa';
         activeSettingsSubtab = 'sinkron';
       }
-      ['dashboard', 'input', 'scan', 'statistik', 'remedial', 'rekap', 'ekspor', 'siswa'].forEach(t => {
+      ['dashboard', 'input', 'scan', 'statistik', 'remedial', 'rekap', 'rapor', 'ekspor', 'siswa'].forEach(t => {
         document.getElementById('tab-' + t).classList.toggle('hidden', state.activeTab !== t);
       });
-      document.getElementById('mapelBar').classList.toggle('hidden', state.activeTab === 'dashboard' || state.activeTab === 'rekap' || state.activeTab === 'ekspor' || state.activeTab === 'siswa');
+      document.getElementById('mapelBar').classList.toggle('hidden', state.activeTab === 'dashboard' || state.activeTab === 'rekap' || state.activeTab === 'rapor' || state.activeTab === 'ekspor' || state.activeTab === 'siswa');
     }
 
     let dashDonutChartInst = null;
@@ -4610,21 +4568,7 @@
 
     function renderRekapTab() {
       document.getElementById('rekapTitleBadge').textContent = `${getExamShortLabel()} • ${state.semester}`;
-      const btnA = document.getElementById('btnRekapModeAsesmen');
-      const btnR = document.getElementById('btnRekapModeRapor');
-      if (rekapSubMode === 'asesmen') {
-        btnA.className = 'px-3 py-1.5 text-xs font-bold rounded-lg bg-emerald-600 text-white shadow-sm transition-all';
-        btnR.className = 'px-3 py-1.5 text-xs font-bold rounded-lg text-slate-600 hover:text-slate-900 transition-all';
-        document.getElementById('rekapPanelAsesmen').classList.remove('hidden');
-        document.getElementById('rekapPanelRapor').classList.add('hidden');
-      } else {
-        btnR.className = 'px-3 py-1.5 text-xs font-bold rounded-lg bg-indigo-600 text-white shadow-sm transition-all';
-        btnA.className = 'px-3 py-1.5 text-xs font-bold rounded-lg text-slate-600 hover:text-slate-900 transition-all';
-        document.getElementById('rekapPanelAsesmen').classList.add('hidden');
-        document.getElementById('rekapPanelRapor').classList.remove('hidden');
-        renderRaporTab();
-        return;
-      }
+      document.getElementById('rekapPanelAsesmen').classList.remove('hidden');
       const filterText = (document.getElementById('searchRekapStudent').value || '').toLowerCase();
       const thead = document.getElementById('rekapTableHead');
       const tbody = document.getElementById('rekapTableBody');
@@ -5451,38 +5395,19 @@
     document.getElementById('btnDashGoRem').addEventListener('click', () => { state.activeTab = 'remedial'; saveState(); renderAll(); });
     document.getElementById('btnDashGoRekap').addEventListener('click', () => { state.activeTab = 'rekap'; saveState(); renderAll(); });
 
-    let openExamAccordion = null;
-
-    function switchExamPage(type, toggleIfSame) {
-      if (toggleIfSame && state.examType === type) {
-        openExamAccordion = (openExamAccordion === type) ? null : type;
-        renderHeader();
-        return;
-      }
+    function switchExamPage(type) {
       state.examType = type;
-      openExamAccordion = type;
-      saveState();
-      renderAll();
-      showToast(`Berpindah ke Halaman Analisis ${type}`);
-    }
-    function toggleExamAccordionOnly(type, e) {
-      if (e) e.stopPropagation();
-      if (openExamAccordion === type) {
-        openExamAccordion = null;
-        renderHeader();
-      } else {
-        state.examType = type;
-        openExamAccordion = type;
-        saveState();
-        renderAll();
+      if (!['input', 'statistik', 'remedial', 'rekap'].includes(state.activeTab)) {
+        state.activeTab = 'input';
       }
+      saveState();
+      closeMobileSidebar();
+      renderAll();
+      showToast(`Berpindah ke Halaman ${type}`);
     }
-    document.getElementById('btnModePAS').addEventListener('click', () => switchExamPage('PAS', true));
-    document.getElementById('btnModePTS').addEventListener('click', () => switchExamPage('PTS', true));
-    document.getElementById('btnModePH').addEventListener('click', () => switchExamPage('PH', true));
-    document.getElementById('chevWrapPAS').addEventListener('click', e => toggleExamAccordionOnly('PAS', e));
-    document.getElementById('chevWrapPTS').addEventListener('click', e => toggleExamAccordionOnly('PTS', e));
-    document.getElementById('chevWrapPH').addEventListener('click', e => toggleExamAccordionOnly('PH', e));
+    document.getElementById('btnModePAS').addEventListener('click', () => switchExamPage('PAS'));
+    document.getElementById('btnModePTS').addEventListener('click', () => switchExamPage('PTS'));
+    document.getElementById('btnModePH').addEventListener('click', () => switchExamPage('PH'));
     document.getElementById('selectPhNumber').addEventListener('change', e => {
       state.phNumber = Number(e.target.value) || 1;
       saveState();
@@ -5544,15 +5469,12 @@
     document.getElementById('selectSemesterDataSiswa').addEventListener('change', e => handleSemesterChange(e.target.value));
 
     document.querySelectorAll('.nav-tab').forEach(btn => {
-      btn.addEventListener('click', () => { openExamAccordion = null; state.activeTab = btn.dataset.tab; saveState(); closeMobileSidebar(); renderAll(); });
+      btn.addEventListener('click', () => { state.activeTab = btn.dataset.tab; saveState(); closeMobileSidebar(); renderAll(); });
     });
-    document.querySelectorAll('.nav-subtab').forEach(btn => {
+    document.querySelectorAll('.kop-subtab').forEach(btn => {
       btn.addEventListener('click', () => {
-        state.examType = btn.dataset.exam;
-        openExamAccordion = btn.dataset.exam;
         state.activeTab = btn.dataset.subtab;
         saveState();
-        closeMobileSidebar();
         renderAll();
       });
     });
@@ -5628,8 +5550,7 @@
 
     document.getElementById('searchTableStudent').addEventListener('input', () => renderTableMode(getSubject(), getSubjectConfig(getSubject())));
     document.getElementById('searchRekapStudent').addEventListener('input', renderRekapTab);
-    document.getElementById('btnRekapModeAsesmen').addEventListener('click', () => { rekapSubMode = 'asesmen'; renderRekapTab(); });
-    document.getElementById('btnRekapModeRapor').addEventListener('click', () => { rekapSubMode = 'rapor'; renderRekapTab(); });
+
     document.getElementById('selectRaporViewScope').addEventListener('change', renderRaporTab);
     ['wUH', 'wPTS', 'wPAS'].forEach(id => {
       document.getElementById(id).addEventListener('change', () => {
