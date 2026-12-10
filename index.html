@@ -140,9 +140,9 @@
                 <span class="w-6 h-6 rounded-md bg-amber-400/25 text-amber-200 flex items-center justify-center shrink-0"><i data-lucide="file-edit" class="w-3.5 h-3.5"></i></span>
                 <span class="truncate">PH / Sumatif</span>
               </span>
-              <i id="chevPH" data-lucide="chevron-down" class="w-3.5 h-3.5 shrink-0 transition-transform"></i>
+              <span id="chevWrapPH" role="button" tabindex="0" title="Buka / Tutup Submenu PH" class="p-1 -mr-1 rounded-md hover:bg-black/15 shrink-0"><i id="chevPH" data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform"></i></span>
             </button>
-            <div id="subMenuPH" class="px-2 pb-2 pt-1 space-y-1 border-t border-white/10">
+            <div id="subMenuPH" class="hidden px-2 pb-2 pt-1 space-y-1 border-t border-white/10">
               <select id="selectPhNumber" class="w-full text-[11px] font-bold rounded-lg px-2 py-1 mb-1 focus:outline-none cursor-pointer">
                 <option value="1" class="text-slate-900 bg-white">PH 1 (Sumatif 1)</option>
                 <option value="2" class="text-slate-900 bg-white">PH 2 (Sumatif 2)</option>
@@ -169,7 +169,7 @@
                 <span class="w-6 h-6 rounded-md bg-teal-400/25 text-teal-200 flex items-center justify-center shrink-0"><i data-lucide="file-check-2" class="w-3.5 h-3.5"></i></span>
                 <span class="truncate">PTS / ASTS</span>
               </span>
-              <i id="chevPTS" data-lucide="chevron-down" class="w-3.5 h-3.5 shrink-0 transition-transform"></i>
+              <span id="chevWrapPTS" role="button" tabindex="0" title="Buka / Tutup Submenu PTS" class="p-1 -mr-1 rounded-md hover:bg-black/15 shrink-0"><i id="chevPTS" data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform"></i></span>
             </button>
             <div id="subMenuPTS" class="hidden px-2 pb-2 pt-1 space-y-1 border-t border-white/10">
               <button type="button" data-exam="PTS" data-subtab="input" class="nav-subtab w-full flex items-center gap-2 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all text-left">
@@ -191,7 +191,7 @@
                 <span class="w-6 h-6 rounded-md bg-indigo-400/25 text-indigo-200 flex items-center justify-center shrink-0"><i data-lucide="book-open-check" class="w-3.5 h-3.5"></i></span>
                 <span class="truncate">PAS / ASAS</span>
               </span>
-              <i id="chevPAS" data-lucide="chevron-down" class="w-3.5 h-3.5 shrink-0 transition-transform"></i>
+              <span id="chevWrapPAS" role="button" tabindex="0" title="Buka / Tutup Submenu PAS" class="p-1 -mr-1 rounded-md hover:bg-black/15 shrink-0"><i id="chevPAS" data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform"></i></span>
             </button>
             <div id="subMenuPAS" class="hidden px-2 pb-2 pt-1 space-y-1 border-t border-white/10">
               <button type="button" data-exam="PAS" data-subtab="input" class="nav-subtab w-full flex items-center gap-2 px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all text-left">
@@ -2157,12 +2157,12 @@
         ? 'w-full px-2.5 py-2 flex items-center justify-between gap-2 text-left text-xs font-extrabold bg-white text-indigo-800 shadow-sm transition-all'
         : 'w-full px-2.5 py-2 flex items-center justify-between gap-2 text-left text-xs font-bold text-white/90 hover:bg-white/10 transition-all';
 
-      document.getElementById('subMenuPH').classList.toggle('hidden', et !== 'PH');
-      document.getElementById('subMenuPTS').classList.toggle('hidden', et !== 'PTS');
-      document.getElementById('subMenuPAS').classList.toggle('hidden', et !== 'PAS');
-      document.getElementById('chevPH').classList.toggle('rotate-180', et === 'PH');
-      document.getElementById('chevPTS').classList.toggle('rotate-180', et === 'PTS');
-      document.getElementById('chevPAS').classList.toggle('rotate-180', et === 'PAS');
+      document.getElementById('subMenuPH').classList.toggle('hidden', openExamAccordion !== 'PH');
+      document.getElementById('subMenuPTS').classList.toggle('hidden', openExamAccordion !== 'PTS');
+      document.getElementById('subMenuPAS').classList.toggle('hidden', openExamAccordion !== 'PAS');
+      document.getElementById('chevPH').classList.toggle('rotate-180', openExamAccordion === 'PH');
+      document.getElementById('chevPTS').classList.toggle('rotate-180', openExamAccordion === 'PTS');
+      document.getElementById('chevPAS').classList.toggle('rotate-180', openExamAccordion === 'PAS');
 
       if (phSel) {
         phSel.value = String(state.phNumber || 1);
@@ -5454,15 +5454,38 @@
     document.getElementById('btnDashGoRem').addEventListener('click', () => { state.activeTab = 'remedial'; saveState(); renderAll(); });
     document.getElementById('btnDashGoRekap').addEventListener('click', () => { state.activeTab = 'rekap'; saveState(); renderAll(); });
 
-    function switchExamPage(type) {
+    let openExamAccordion = null;
+
+    function switchExamPage(type, toggleIfSame) {
+      if (toggleIfSame && state.examType === type) {
+        openExamAccordion = (openExamAccordion === type) ? null : type;
+        renderHeader();
+        return;
+      }
       state.examType = type;
+      openExamAccordion = type;
       saveState();
       renderAll();
       showToast(`Berpindah ke Halaman Analisis ${type}`);
     }
-    document.getElementById('btnModePAS').addEventListener('click', () => switchExamPage('PAS'));
-    document.getElementById('btnModePTS').addEventListener('click', () => switchExamPage('PTS'));
-    document.getElementById('btnModePH').addEventListener('click', () => switchExamPage('PH'));
+    function toggleExamAccordionOnly(type, e) {
+      if (e) e.stopPropagation();
+      if (openExamAccordion === type) {
+        openExamAccordion = null;
+        renderHeader();
+      } else {
+        state.examType = type;
+        openExamAccordion = type;
+        saveState();
+        renderAll();
+      }
+    }
+    document.getElementById('btnModePAS').addEventListener('click', () => switchExamPage('PAS', true));
+    document.getElementById('btnModePTS').addEventListener('click', () => switchExamPage('PTS', true));
+    document.getElementById('btnModePH').addEventListener('click', () => switchExamPage('PH', true));
+    document.getElementById('chevWrapPAS').addEventListener('click', e => toggleExamAccordionOnly('PAS', e));
+    document.getElementById('chevWrapPTS').addEventListener('click', e => toggleExamAccordionOnly('PTS', e));
+    document.getElementById('chevWrapPH').addEventListener('click', e => toggleExamAccordionOnly('PH', e));
     document.getElementById('selectPhNumber').addEventListener('change', e => {
       state.phNumber = Number(e.target.value) || 1;
       saveState();
@@ -5524,11 +5547,12 @@
     document.getElementById('selectSemesterDataSiswa').addEventListener('change', e => handleSemesterChange(e.target.value));
 
     document.querySelectorAll('.nav-tab').forEach(btn => {
-      btn.addEventListener('click', () => { state.activeTab = btn.dataset.tab; saveState(); closeMobileSidebar(); renderAll(); });
+      btn.addEventListener('click', () => { openExamAccordion = null; state.activeTab = btn.dataset.tab; saveState(); closeMobileSidebar(); renderAll(); });
     });
     document.querySelectorAll('.nav-subtab').forEach(btn => {
       btn.addEventListener('click', () => {
         state.examType = btn.dataset.exam;
+        openExamAccordion = btn.dataset.exam;
         state.activeTab = btn.dataset.subtab;
         saveState();
         closeMobileSidebar();
