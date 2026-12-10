@@ -261,7 +261,7 @@
   /* tombol gelap pekat → tombol sekunder netral */
   html body main button.bg-slate-900, html body main button.bg-slate-800, html body main button.bg-slate-700 { background: var(--ui-surface) !important; color: var(--ui-text-2) !important; border: 1px solid var(--ui-line-strong) !important; box-shadow: none !important; }
   html body main button.bg-slate-900:hover, html body main button.bg-slate-800:hover, html body main button.bg-slate-700:hover { background: var(--ui-surface-2) !important; }
-  html body main #cardScoreBadge { background: #0f172a !important; color: #ffffff !important; border: 1px solid #0f172a !important; }
+  html body main #cardNilaiBadge { background: #0f172a !important; color: #ffffff !important; border: 1px solid #0f172a !important; }
   /* chip kecil berwarna lembut → netral lembut */
   html body main button[class*="bg-rose-50"], html body main button[class*="bg-emerald-50"], html body main button[class*="bg-amber-50"], html body main button[class*="bg-sky-50"], html body main button[class*="bg-violet-50"], html body main button[class*="bg-indigo-50"] { box-shadow: none !important; font-weight: 500 !important; }
 
@@ -630,21 +630,24 @@
               <i data-lucide="chevron-right" class="w-4 h-4"></i>
             </button>
           </div>
-          <div class="flex items-center gap-1.5 shrink-0 ml-auto">
-            <button id="btnGoScanFromInput" type="button" class="px-2.5 py-1.5 rounded-lg bg-fuchsia-600 hover:bg-fuchsia-700 text-white text-[11px] font-bold flex items-center gap-1 shadow-sm transition-colors">
+          <div class="flex items-center gap-1.5 shrink-0 ml-auto flex-wrap">
+            <span id="cardNilaiBadge" class="inline-flex items-center justify-center px-3 h-8 rounded-lg text-xs font-bold bg-slate-950 text-white">
+              Nilai: -
+            </span>
+            <button id="btnGoScanFromInput" type="button" class="px-3 h-8 rounded-lg bg-fuchsia-600 hover:bg-fuchsia-700 text-white text-[11px] font-bold flex items-center gap-1 shadow-sm transition-colors">
               <i data-lucide="scan-line" class="w-3.5 h-3.5"></i>
               <span>Scan LJK</span>
             </button>
-            <div class="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200 shrink-0">
-              <button id="btnViewCard" type="button" class="px-2.5 py-1 text-[11px] font-bold rounded-md flex items-center gap-1 transition-all">
+            <div class="inline-flex items-center h-8 rounded-lg bg-slate-100 p-0.5 border border-slate-200 shrink-0">
+              <button id="btnViewCard" type="button" class="px-2.5 h-7 text-[11px] font-bold rounded-md flex items-center gap-1 transition-all">
                 <i data-lucide="smartphone" class="w-3 h-3"></i>
                 <span>Kartu</span>
               </button>
-              <button id="btnViewTable" type="button" class="px-2.5 py-1 text-[11px] font-bold rounded-md flex items-center gap-1 transition-all">
+              <button id="btnViewTable" type="button" class="px-2.5 h-7 text-[11px] font-bold rounded-md flex items-center gap-1 transition-all">
                 <i data-lucide="grid" class="w-3 h-3"></i>
                 <span>Tabel</span>
               </button>
-              <button id="btnViewDirectPH" type="button" class="hidden px-2.5 py-1 text-[11px] font-bold rounded-md flex items-center gap-1 transition-all" title="Input Nilai Harian Jadi (tanpa analisis soal)">
+              <button id="btnViewDirectPH" type="button" class="hidden px-2.5 h-7 text-[11px] font-bold rounded-md flex items-center gap-1 transition-all" title="Input Nilai Harian Jadi (tanpa analisis soal)">
                 <i data-lucide="check-square" class="w-3 h-3"></i>
                 <span>Nilai Jadi</span>
               </button>
@@ -652,21 +655,18 @@
           </div>
         </div>
 
-        <!-- Baris Kedua: Tombol Aksi Ringkas (di bawah nama) + Kolom Skor Hitam di Sampingnya -->
+        <!-- Baris Kedua: Tombol Aksi Ringkas (di bawah nama) -->
         <div id="cardQuickBar" class="pt-1.5 border-t border-slate-100 flex flex-wrap items-center justify-start gap-1.5">
-          <button id="btnFillRemainingZero" type="button" class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-50 text-amber-700 hover:bg-amber-100 border border-amber-200">
+          <button id="btnFillRemainingZero" type="button" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-amber-50 text-amber-700 hover:bg-amber-100 border border-amber-200">
             Kosong=0
           </button>
-          <button id="btnAllCorrectAll" type="button" class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200">
+          <button id="btnAllCorrectAll" type="button" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200">
             Benar Semua
           </button>
-          <button id="btnClearStudent" type="button" class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200">
+          <button id="btnClearStudent" type="button" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200">
             Reset
           </button>
-          <span id="cardScoreBadge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-slate-950 text-white">
-            Skor: 0 / 65
-          </span>
-          <span id="cardNilaiBadge" class="hidden">Nilai: -</span>
+          <span id="cardScoreBadge" class="hidden">Skor: 0 / 65</span>
           <span id="cardStatusBadge" class="hidden">Belum Diisi</span>
         </div>
 
@@ -686,42 +686,42 @@
       <!-- CARD MODE (Best for HP & fast tapping) -->
       <div id="cardModeContainer" class="space-y-2.5 no-print">
 
-        <!-- 3 Kotak Berdampingan Satu Baris Lurus: PG | Isian | Uraian -->
-        <div class="flex flex-col md:flex-row md:flex-nowrap items-stretch gap-2.5 overflow-x-auto pb-1">
-          <!-- PG Section (Ringkas) -->
-          <div id="cardPGSection" class="bg-white rounded-xl border border-slate-200 border-t-4 border-t-blue-600 p-2.5 shadow-sm shrink-0">
-            <div class="flex items-center justify-between gap-2 mb-2">
+        <!-- 3 Kotak Persegi Seimbang: PG | Isian | Uraian -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 items-stretch">
+          <!-- PG Section -->
+          <div id="cardPGSection" class="bg-white rounded-xl border border-slate-200 border-t-4 border-t-blue-600 p-3 shadow-sm flex flex-col h-full">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
               <div>
                 <h3 class="text-xs font-bold text-slate-900">I. Pilihan Ganda</h3>
                 <span class="text-[10px] text-slate-500"><span class="text-emerald-600 font-semibold">1×=1</span> • <span class="text-rose-600 font-semibold">2×=0</span></span>
               </div>
               <span id="cardPGSubtotal" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-blue-50 text-blue-700">0 / 30</span>
             </div>
-            <div id="pgButtonsGrid" class="flex flex-nowrap gap-1"></div>
+            <div id="pgButtonsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 flex-1 content-start"></div>
           </div>
 
-          <!-- Isian Section (Ringkas) -->
-          <div id="cardIsianSection" class="bg-white rounded-xl border border-slate-200 border-t-4 border-t-amber-500 p-2.5 shadow-sm shrink-0">
-            <div class="flex items-center justify-between gap-2 mb-2">
+          <!-- Isian Section -->
+          <div id="cardIsianSection" class="bg-white rounded-xl border border-slate-200 border-t-4 border-t-amber-500 p-3 shadow-sm flex flex-col h-full">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
               <div>
                 <h3 class="text-xs font-bold text-slate-900">II. Isian</h3>
                 <span class="text-[10px] text-slate-500">Skor 0–<span id="isianMaxLabel">2</span></span>
               </div>
               <span id="cardIsianSubtotal" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-50 text-amber-700">0 / 20</span>
             </div>
-            <div id="isianButtonsGrid" class="flex flex-nowrap gap-1.5"></div>
+            <div id="isianButtonsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 flex-1 content-start"></div>
           </div>
 
-          <!-- Uraian Section (Ringkas) -->
-          <div id="cardUraianSection" class="bg-white rounded-xl border border-slate-200 border-t-4 border-t-emerald-600 p-2.5 shadow-sm shrink-0">
-            <div class="flex items-center justify-between gap-2 mb-2">
+          <!-- Uraian Section -->
+          <div id="cardUraianSection" class="bg-white rounded-xl border border-slate-200 border-t-4 border-t-emerald-600 p-3 shadow-sm flex flex-col h-full">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
               <div>
                 <h3 class="text-xs font-bold text-slate-900">III. Uraian</h3>
                 <span class="text-[10px] text-slate-500">Skor 0–<span id="uraianMaxLabel">3</span></span>
               </div>
               <span id="cardUraianSubtotal" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700">0 / 15</span>
             </div>
-            <div id="uraianButtonsGrid" class="flex flex-col gap-1"></div>
+            <div id="uraianButtonsGrid" class="flex flex-col gap-1.5 flex-1 justify-start"></div>
           </div>
         </div>
 
@@ -2664,8 +2664,10 @@
       document.getElementById('cardModeContainer').classList.toggle('hidden', activeView !== 'card');
       const navWrap = document.getElementById('cardStudentNavWrap');
       const quickBar = document.getElementById('cardQuickBar');
+      const nilaiBadge = document.getElementById('cardNilaiBadge');
       if (navWrap) navWrap.classList.toggle('hidden', activeView !== 'card');
       if (quickBar) quickBar.classList.toggle('hidden', activeView !== 'card');
+      if (nilaiBadge) nilaiBadge.classList.toggle('hidden', activeView !== 'card');
       if (activeView !== 'card') {
         const dph = document.getElementById('cardDirectPhBox');
         if (dph) dph.classList.add('hidden');
@@ -2960,6 +2962,11 @@
       const pgGrid = document.getElementById('pgButtonsGrid');
       const chunkSize = 6;
       const numCols = Math.ceil(cfg.pg / chunkSize);
+      pgGrid.className = numCols >= 5
+        ? 'grid grid-cols-2 sm:grid-cols-5 gap-1.5 flex-1 content-start'
+        : (numCols === 3
+          ? 'grid grid-cols-3 gap-1.5 flex-1 content-start'
+          : 'grid grid-cols-2 sm:grid-cols-4 gap-1.5 flex-1 content-start');
       let pgHtml = '';
       for (let col = 0; col < numCols; col++) {
         const startIdx = col * chunkSize;
@@ -2977,14 +2984,14 @@
             label = '0';
           }
           colBtns += `
-            <button type="button" data-pg-idx="${i}" class="pg-btn w-[42px] h-5 px-1 rounded border font-bold flex items-center justify-between transition-all active:scale-95 ${cls}">
-              <span class="text-[9px] opacity-85">${i + 1}</span>
-              <span class="text-[10px]">${label}</span>
+            <button type="button" data-pg-idx="${i}" class="pg-btn w-full h-7 px-1.5 rounded-md border font-bold flex items-center justify-between transition-all active:scale-95 ${cls}">
+              <span class="text-[10px] opacity-85">${i + 1}</span>
+              <span class="text-[11px]">${label}</span>
             </button>
           `;
         }
         pgHtml += `
-          <div class="flex flex-col gap-0.5 bg-slate-50/70 border border-slate-200/80 rounded-lg p-1 w-fit">
+          <div class="flex flex-col gap-1 bg-slate-50/70 border border-slate-200/80 rounded-lg p-1.5 w-full">
             <div class="text-[9px] font-bold text-slate-400 uppercase text-center">${startIdx + 1}–${endIdx}</div>
             ${colBtns}
           </div>
@@ -3053,21 +3060,21 @@
           let pills = '';
           for (let s = 0; s <= cfg.isianW; s++) {
             const active = val === s;
-            pills += `<button type="button" data-type="isian" data-q="${i}" data-val="${s}" class="score-pill w-7 h-6 rounded text-[11px] font-bold border transition-all ${
+            pills += `<button type="button" data-type="isian" data-q="${i}" data-val="${s}" class="score-pill flex-1 min-w-[26px] h-7 rounded-md text-[11px] font-bold border transition-all ${
               active
                 ? (s === 0 ? 'bg-rose-500 border-rose-600 text-white' : (s === cfg.isianW ? 'bg-emerald-500 border-emerald-600 text-white' : 'bg-amber-500 border-amber-600 text-white'))
                 : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-100'
             }">${s}</button>`;
           }
           colCards += `
-            <div tabindex="0" data-kb-type="isian" data-kb-idx="${i}" class="card-kb-row bg-white border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 focus:outline-none rounded-md px-1.5 py-1 flex items-center gap-1.5 w-fit">
-              <div class="text-[10px] font-bold text-slate-600 w-7 text-center">${i + 1}</div>
-              <div class="flex gap-1">${pills}</div>
+            <div tabindex="0" data-kb-type="isian" data-kb-idx="${i}" class="card-kb-row bg-white border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 focus:outline-none rounded-md px-1.5 py-1 flex items-center justify-between gap-1 w-full">
+              <div class="text-[10px] font-bold text-slate-600 w-5 text-center">${i + 1}</div>
+              <div class="flex flex-1 gap-1">${pills}</div>
             </div>
           `;
         }
         isianHtml += `
-          <div class="flex flex-col gap-1 bg-slate-50/70 border border-slate-200/80 rounded-lg p-1.5 w-fit">
+          <div class="flex flex-col gap-1 bg-slate-50/70 border border-slate-200/80 rounded-lg p-1.5 w-full">
             <div class="text-[9px] font-bold text-slate-400 uppercase text-center">Isian ${startIdx + 1}–${endIdx}</div>
             ${colCards}
           </div>
@@ -3086,16 +3093,16 @@
         let pills = '';
         for (let s = 0; s <= cfg.uraianW; s++) {
           const active = val === s;
-          pills += `<button type="button" data-type="uraian" data-q="${i}" data-val="${s}" class="score-pill w-7 h-6 rounded text-[11px] font-bold border transition-all ${
+          pills += `<button type="button" data-type="uraian" data-q="${i}" data-val="${s}" class="score-pill flex-1 min-w-[26px] h-7 rounded-md text-[11px] font-bold border transition-all ${
             active
               ? (s === 0 ? 'bg-rose-500 border-rose-600 text-white' : (s === cfg.uraianW ? 'bg-emerald-500 border-emerald-600 text-white' : 'bg-amber-500 border-amber-600 text-white'))
               : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-100'
           }">${s}</button>`;
         }
         uraianHtml += `
-          <div tabindex="0" data-kb-type="uraian" data-kb-idx="${i}" class="card-kb-row bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 focus:outline-none rounded-md px-1.5 py-1 flex items-center gap-1.5 w-fit">
+          <div tabindex="0" data-kb-type="uraian" data-kb-idx="${i}" class="card-kb-row bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 focus:outline-none rounded-md px-2.5 py-1.5 flex items-center justify-between gap-2 w-full">
             <div class="text-[10px] font-bold text-slate-600 w-6 text-center">${i + 1}</div>
-            <div class="flex gap-1">${pills}</div>
+            <div class="flex flex-1 gap-1">${pills}</div>
           </div>
         `;
       }
