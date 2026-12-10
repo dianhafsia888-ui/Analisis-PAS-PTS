@@ -788,12 +788,12 @@
         </div>
       </div>
 
-      <!-- DIRECT PH MODE (Input Nilai Harian Jadi Tanpa Analisis) -->
+      <!-- DIRECT PH MODE (Input Nilai Harian Jadi PH 1 - PH 5 Tanpa Analisis) -->
       <div id="directPhModeContainer" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden no-print">
         <div class="p-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <p class="text-xs font-bold text-slate-800">Input Nilai Harian Jadi (Tanpa Analisis Soal)</p>
-            <p id="directPhSummary" class="text-[11px] text-slate-500">Masukkan nilai akhir 0–100. Otomatis masuk ke Nilai Raport (UH), Rekap Mapel, dan Remedial.</p>
+            <p class="text-xs font-bold text-slate-800">Input Nilai Harian Jadi (PH 1 – PH 5)</p>
+            <p id="directPhSummary" class="text-[11px] text-slate-500">Isi 0–100 pada PH yang dilaksanakan. Rata-rata otomatis membagi sesuai jumlah PH yang terisi &amp; masuk ke Nilai Raport (UH).</p>
           </div>
           <div class="flex items-center gap-2 flex-wrap">
             <div class="relative">
@@ -805,19 +805,28 @@
             </button>
           </div>
         </div>
+        <div class="px-3 py-1.5 bg-indigo-50/70 border-b border-indigo-100 text-[11px] text-indigo-900 flex flex-wrap items-center justify-between gap-2">
+          <span><strong>Tips Cepat:</strong> Gunakan <kbd class="px-1 py-0.5 bg-white border border-indigo-200 rounded text-[10px]">Enter</kbd> / <kbd class="px-1 py-0.5 bg-white border border-indigo-200 rounded text-[10px]">↓</kbd> untuk turun ke siswa berikutnya, atau <kbd class="px-1 py-0.5 bg-white border border-indigo-200 rounded text-[10px]">Tab</kbd> / <kbd class="px-1 py-0.5 bg-white border border-indigo-200 rounded text-[10px]">→</kbd> untuk geser ke PH berikutnya.</span>
+          <span class="font-semibold">Rumus Rata PH = Jumlah Nilai PH Terisi ÷ Banyak PH Terisi</span>
+        </div>
         <div class="overflow-x-auto max-h-[65vh]">
           <table class="w-full text-xs border-collapse">
             <thead class="bg-slate-100 sticky top-0 z-10">
               <tr>
-                <th class="px-3 py-2.5 text-center w-12">No</th>
-                <th class="px-3 py-2.5 text-left min-w-[200px]">Nama Siswa</th>
-                <th class="px-3 py-2.5 text-center w-36">Nilai Jadi (0–100)</th>
-                <th class="px-3 py-2.5 text-center w-36">Status KKTP</th>
-                <th class="px-3 py-2.5 text-center w-36">Sumber Nilai</th>
-                <th class="px-3 py-2.5 text-center w-20">Aksi</th>
+                <th class="px-2.5 py-2.5 text-center w-10">No</th>
+                <th class="px-3 py-2.5 text-left min-w-[180px] sticky-col-name">Nama Siswa</th>
+                <th class="px-1.5 py-2.5 text-center w-20">PH 1</th>
+                <th class="px-1.5 py-2.5 text-center w-20">PH 2</th>
+                <th class="px-1.5 py-2.5 text-center w-20">PH 3</th>
+                <th class="px-1.5 py-2.5 text-center w-20">PH 4</th>
+                <th class="px-1.5 py-2.5 text-center w-20">PH 5</th>
+                <th class="px-2.5 py-2.5 text-center w-28">Rata PH</th>
+                <th class="px-2.5 py-2.5 text-center w-28">Status KKTP</th>
+                <th class="px-2 py-2.5 text-center w-16">Aksi</th>
               </tr>
             </thead>
             <tbody id="directPhTableBody" class="divide-y divide-slate-100"></tbody>
+            <tfoot id="directPhTableFoot" class="bg-slate-50 font-bold border-t-2 border-slate-200"></tfoot>
           </table>
         </div>
       </div>
@@ -2680,98 +2689,219 @@
       }
     }
 
+    function getScoreRecordForExamKey(examKey, subId, studentId) {
+      if (!state.scores[examKey]) state.scores[examKey] = {};
+      if (!state.scores[examKey][subId]) state.scores[examKey][subId] = {};
+      if (!state.scores[examKey][subId][studentId]) {
+        state.scores[examKey][subId][studentId] = { pg: [], isian: [], uraian: [] };
+      }
+      return state.scores[examKey][subId][studentId];
+    }
+
+    function computeStudentPhSummary(sub, studentId) {
+      const sem = state.semester;
+      const vals = [];
+      for (let n = 1; n <= 5; n++) {
+        const r = computeSubjectResultForExamKey(sub, studentId, `PH${n}_${sem}`);
+        if (r.filled) vals.push(r.nilai);
+      }
+      return {
+        count: vals.length,
+        avg: vals.length ? (vals.reduce((a, b) => a + b, 0) / vals.length) : null
+      };
+    }
+
+    function updateDirectPhSummaryAndFooter(sub) {
+      const sem = state.semester;
+      const tfoot = document.getElementById('directPhTableFoot');
+      const sumEl = document.getElementById('directPhSummary');
+
+      let stWithPh = 0, tuntasCount = 0, sumRata = 0;
+      const phSums = [0, 0, 0, 0, 0];
+      const phCnts = [0, 0, 0, 0, 0];
+
+      state.students.forEach(st => {
+        for (let n = 1; n <= 5; n++) {
+          const r = computeSubjectResultForExamKey(sub, st.id, `PH${n}_${sem}`);
+          if (r.filled) {
+            phSums[n - 1] += r.nilai;
+            phCnts[n - 1]++;
+          }
+        }
+        const phSum = computeStudentPhSummary(sub, st.id);
+        if (phSum.avg !== null) {
+          stWithPh++;
+          sumRata += phSum.avg;
+          if (phSum.avg >= sub.kktp) tuntasCount++;
+        }
+      });
+
+      const activePhCols = phCnts.filter(c => c > 0).length;
+      const overallAvg = stWithPh ? formatNilai(sumRata / stWithPh) : '-';
+      if (sumEl) {
+        sumEl.textContent = `PH Aktif: ${activePhCols}/5 • Siswa Terisi: ${stWithPh}/${state.students.length} • Rata-rata Kelas: ${overallAvg} • Tuntas (≥ ${sub.kktp}): ${tuntasCount}`;
+      }
+      if (tfoot) {
+        const phFootCells = [0, 1, 2, 3, 4].map(i => {
+          const avg = phCnts[i] ? formatNilai(phSums[i] / phCnts[i]) : '-';
+          return `<td class="px-1.5 py-2.5 text-center text-xs"><div class="text-slate-800">${avg}</div><div class="text-[10px] font-normal text-slate-400">${phCnts[i]} siswa</div></td>`;
+        }).join('');
+        tfoot.innerHTML = `<tr>
+          <td class="px-2.5 py-2.5 text-center"></td>
+          <td class="px-3 py-2.5 text-left text-xs text-slate-700 sticky-col-name">Rata-rata Kelas</td>
+          ${phFootCells}
+          <td class="px-2.5 py-2.5 text-center text-indigo-700">${overallAvg}</td>
+          <td class="px-2.5 py-2.5 text-center text-[11px] text-emerald-700">${tuntasCount} Tuntas</td>
+          <td class="px-2 py-2.5"></td>
+        </tr>`;
+      }
+    }
+
+    function updateDirectPhRowCells(sub, stId) {
+      const tr = document.querySelector(`tr[data-direct-row="${stId}"]`);
+      if (!tr) return;
+      const phSum = computeStudentPhSummary(sub, stId);
+      const rataCell = tr.querySelector('[data-cell="rata"]');
+      const statusCell = tr.querySelector('[data-cell="status"]');
+      const clearBtn = tr.querySelector('[data-clear-direct-row]');
+      const sem = state.semester;
+
+      if (rataCell) {
+        rataCell.innerHTML = phSum.avg === null
+          ? '<span class="text-slate-400">-</span>'
+          : `<span class="font-bold text-indigo-800">${formatNilai(phSum.avg)}</span> <span class="text-[10px] text-slate-400">(${phSum.count} PH)</span>`;
+      }
+      if (statusCell) {
+        statusCell.innerHTML = phSum.avg === null
+          ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-500">Belum Diisi</span>'
+          : (phSum.avg >= sub.kktp
+              ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700">Tuntas</span>`
+              : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700">Remedial</span>`);
+      }
+      if (clearBtn) {
+        let hasAnyDirect = false;
+        for (let n = 1; n <= 5; n++) {
+          const r = state.scores?.[`PH${n}_${sem}`]?.[sub.id]?.[stId];
+          if (isDirectScoreValid(r)) { hasAnyDirect = true; break; }
+        }
+        clearBtn.className = `px-2 py-1 rounded-md text-[11px] font-semibold text-rose-600 hover:bg-rose-50 ${hasAnyDirect ? '' : 'opacity-40 pointer-events-none'}`;
+      }
+    }
+
     function renderDirectPhMode(sub, cfg) {
       const tbody = document.getElementById('directPhTableBody');
       if (!tbody) return;
+      const sem = state.semester;
       const query = (document.getElementById('searchDirectPhStudent')?.value || '').trim().toLowerCase();
       const rows = state.students.map((st, idx) => ({ st, idx })).filter(x => !query || x.st.name.toLowerCase().includes(query));
 
-      let filledCount = 0, tuntasCount = 0, sumNilai = 0;
-      state.students.forEach(st => {
-        const res = computeStudentResult(sub, st.id);
-        if (res.filled) {
-          filledCount++;
-          sumNilai += res.nilai;
-          if (res.nilai >= sub.kktp) tuntasCount++;
-        }
-      });
-      const avgText = filledCount ? formatNilai(sumNilai / filledCount) : '-';
-      const sumEl = document.getElementById('directPhSummary');
-      if (sumEl) {
-        sumEl.textContent = `Terisi: ${filledCount}/${state.students.length} siswa • Rata-rata: ${avgText} • Tuntas (≥ ${sub.kktp}): ${tuntasCount} • Otomatis masuk Nilai Raport & Remedial.`;
-      }
+      updateDirectPhSummaryAndFooter(sub);
 
       if (rows.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6" class="px-4 py-8 text-center text-slate-400">Tidak ada data siswa yang cocok.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="10" class="px-4 py-8 text-center text-slate-400">Tidak ada data siswa yang cocok.</td></tr>';
         return;
       }
 
-      tbody.innerHTML = rows.map(({ st, idx }) => {
-        const rec = getStudentScoreRecord(sub.id, st.id);
-        const res = computeStudentResult(sub, st.id);
-        const hasDirect = isDirectScoreValid(rec);
-        const inputVal = hasDirect ? rec.directNilai : '';
-        const statusBadge = !res.filled
-          ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-500">Belum Diisi</span>'
-          : (res.nilai >= sub.kktp
-              ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700">Tuntas (${formatNilai(res.nilai)})</span>`
-              : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700">Remedial (${formatNilai(res.nilai)})</span>`);
-        const sourceBadge = hasDirect
-          ? '<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-indigo-100 text-indigo-800">Nilai Jadi</span>'
-          : (res.filled
-              ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-amber-100 text-amber-800">Analisis (${formatNilai(res.nilai)})</span>`
-              : '<span class="text-[11px] text-slate-400">-</span>');
+      tbody.innerHTML = rows.map(({ st, idx }, visIdx) => {
+        let hasAnyDirect = false;
+        const phCells = [1, 2, 3, 4, 5].map(n => {
+          const ek = `PH${n}_${sem}`;
+          const rec = state.scores?.[ek]?.[sub.id]?.[st.id];
+          const hasDirect = isDirectScoreValid(rec);
+          if (hasDirect) hasAnyDirect = true;
+          const resN = computeSubjectResultForExamKey(sub, st.id, ek);
+          const val = hasDirect ? rec.directNilai : '';
+          const phHint = !hasDirect && resN.filled ? formatNilai(resN.nilai) : '-';
+          const isCurPh = Number(state.phNumber || 1) === n;
+          return `<td class="px-1.5 py-1.5 text-center ${isCurPh ? 'bg-indigo-50/40' : ''}">
+            <input type="number" min="0" max="100" step="0.5"
+              data-direct-st="${st.id}" data-ph-num="${n}" data-row-idx="${visIdx}"
+              value="${val}" placeholder="${phHint}"
+              title="PH ${n} — ${escapeHtml(st.name)}${!hasDirect && resN.filled ? ' (dari Analisis: ' + phHint + ')' : ''}"
+              class="direct-ph-input w-16 px-1.5 py-1.5 text-center font-bold border border-slate-300 rounded-lg bg-white text-xs" />
+          </td>`;
+        }).join('');
 
-        return `<tr class="hover:bg-slate-50">
-          <td class="px-3 py-2 text-center font-semibold text-slate-500">${idx + 1}</td>
-          <td class="px-3 py-2 font-semibold text-slate-800">${escapeHtml(st.name)}</td>
-          <td class="px-3 py-2 text-center">
-            <input type="number" min="0" max="100" step="0.5" data-direct-st="${st.id}" value="${inputVal}" placeholder="${!hasDirect && res.filled ? formatNilai(res.nilai) : '0 - 100'}" class="direct-ph-input w-24 px-2 py-1.5 text-center font-bold border border-slate-300 rounded-lg bg-white" />
-          </td>
-          <td class="px-3 py-2 text-center">${statusBadge}</td>
-          <td class="px-3 py-2 text-center">${sourceBadge}</td>
-          <td class="px-3 py-2 text-center">
-            <button type="button" data-clear-direct="${st.id}" class="px-2 py-1 rounded-md text-[11px] font-semibold text-rose-600 hover:bg-rose-50 ${hasDirect ? '' : 'opacity-40 pointer-events-none'}">Hapus</button>
+        const phSum = computeStudentPhSummary(sub, st.id);
+        const rataHtml = phSum.avg === null
+          ? '<span class="text-slate-400">-</span>'
+          : `<span class="font-bold text-indigo-800">${formatNilai(phSum.avg)}</span> <span class="text-[10px] text-slate-400">(${phSum.count} PH)</span>`;
+        const statusHtml = phSum.avg === null
+          ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-500">Belum Diisi</span>'
+          : (phSum.avg >= sub.kktp
+              ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700">Tuntas</span>'
+              : '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700">Remedial</span>');
+
+        return `<tr data-direct-row="${st.id}" class="hover:bg-slate-50">
+          <td class="px-2.5 py-2 text-center font-semibold text-slate-500">${idx + 1}</td>
+          <td class="px-3 py-2 font-semibold text-slate-800 sticky-col-name">${escapeHtml(st.name)}</td>
+          ${phCells}
+          <td data-cell="rata" class="px-2.5 py-2 text-center">${rataHtml}</td>
+          <td data-cell="status" class="px-2.5 py-2 text-center">${statusHtml}</td>
+          <td class="px-2 py-2 text-center">
+            <button type="button" data-clear-direct-row="${st.id}" class="px-2 py-1 rounded-md text-[11px] font-semibold text-rose-600 hover:bg-rose-50 ${hasAnyDirect ? '' : 'opacity-40 pointer-events-none'}">Hapus</button>
           </td>
         </tr>`;
       }).join('');
 
-      const inputs = Array.from(tbody.querySelectorAll('.direct-ph-input'));
-      inputs.forEach((inp, rowIdx) => {
-        inp.addEventListener('change', () => {
-          const stId = inp.dataset.directSt;
-          const rec = getStudentScoreRecord(sub.id, stId);
-          const raw = inp.value.trim();
-          if (raw === '') {
-            delete rec.directNilai;
-          } else {
-            const val = Math.max(0, Math.min(100, Number(raw)));
-            rec.directNilai = isNaN(val) ? null : val;
-            if (rec.directNilai === null) delete rec.directNilai;
-          }
-          saveState();
-          renderDirectPhMode(sub, cfg);
-          renderMapelBar();
-        });
+      const commitInput = (inp) => {
+        const stId = inp.dataset.directSt;
+        const phNum = Number(inp.dataset.phNum);
+        const ek = `PH${phNum}_${state.semester}`;
+        const rec = getScoreRecordForExamKey(ek, sub.id, stId);
+        const raw = inp.value.trim();
+        if (raw === '') {
+          delete rec.directNilai;
+        } else {
+          const val = Math.max(0, Math.min(100, Number(raw)));
+          if (isNaN(val)) delete rec.directNilai;
+          else rec.directNilai = val;
+        }
+        saveState();
+        updateDirectPhRowCells(sub, stId);
+        updateDirectPhSummaryAndFooter(sub);
+        renderMapelBar();
+      };
+
+      const focusCell = (rIdx, phNum) => {
+        const target = tbody.querySelector(`.direct-ph-input[data-row-idx="${rIdx}"][data-ph-num="${phNum}"]`);
+        if (target) { target.focus(); target.select(); }
+      };
+
+      tbody.querySelectorAll('.direct-ph-input').forEach(inp => {
+        inp.addEventListener('focus', () => inp.select());
+        inp.addEventListener('input', () => commitInput(inp));
+        inp.addEventListener('change', () => commitInput(inp));
         inp.addEventListener('keydown', e => {
+          const rIdx = Number(inp.dataset.rowIdx);
+          const phNum = Number(inp.dataset.phNum);
           if (e.key === 'Enter' || e.key === 'ArrowDown') {
             e.preventDefault();
-            inp.dispatchEvent(new Event('change'));
-            const nextInp = document.querySelectorAll('.direct-ph-input')[rowIdx + 1];
-            if (nextInp) { nextInp.focus(); nextInp.select(); }
+            focusCell(rIdx + 1, phNum);
           } else if (e.key === 'ArrowUp') {
             e.preventDefault();
-            inp.dispatchEvent(new Event('change'));
-            const prevInp = document.querySelectorAll('.direct-ph-input')[rowIdx - 1];
-            if (prevInp) { prevInp.focus(); prevInp.select(); }
+            focusCell(rIdx - 1, phNum);
+          } else if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            if (phNum < 5) focusCell(rIdx, phNum + 1);
+            else focusCell(rIdx + 1, 1);
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            if (phNum > 1) focusCell(rIdx, phNum - 1);
+            else focusCell(rIdx - 1, 5);
           }
         });
       });
 
-      tbody.querySelectorAll('[data-clear-direct]').forEach(btn => {
+      tbody.querySelectorAll('[data-clear-direct-row]').forEach(btn => {
         btn.addEventListener('click', () => {
-          const rec = getStudentScoreRecord(sub.id, btn.dataset.clearDirect);
-          delete rec.directNilai;
+          const stId = btn.dataset.clearDirectRow;
+          for (let n = 1; n <= 5; n++) {
+            const ek = `PH${n}_${state.semester}`;
+            if (state.scores?.[ek]?.[sub.id]?.[stId]) {
+              delete state.scores[ek][sub.id][stId].directNilai;
+            }
+          }
           saveState();
           renderDirectPhMode(sub, cfg);
           renderMapelBar();
@@ -5925,17 +6055,19 @@
     document.getElementById('searchDirectPhStudent')?.addEventListener('input', () => renderDirectPhMode(getSubject(), getSubjectConfig(getSubject())));
     document.getElementById('btnClearAllDirectPH')?.addEventListener('click', () => {
       const sub = getSubject();
-      openConfirm('Reset Nilai Jadi', `Hapus semua Nilai Harian Jadi untuk ${sub.name} (${getExamShortLabel()})?`, () => {
-        const ek = getExamKey();
-        if (state.scores[ek] && state.scores[ek][sub.id]) {
-          Object.keys(state.scores[ek][sub.id]).forEach(stId => {
-            delete state.scores[ek][sub.id][stId].directNilai;
-          });
+      openConfirm('Reset Nilai Jadi', `Hapus semua Nilai Harian Jadi (PH 1–5) untuk ${sub.name} Semester ${state.semester}?`, () => {
+        for (let n = 1; n <= 5; n++) {
+          const ek = `PH${n}_${state.semester}`;
+          if (state.scores[ek] && state.scores[ek][sub.id]) {
+            Object.keys(state.scores[ek][sub.id]).forEach(stId => {
+              delete state.scores[ek][sub.id][stId].directNilai;
+            });
+          }
         }
         saveState();
         renderInputTab();
         renderMapelBar();
-        showToast('Nilai Harian Jadi mapel ini direset');
+        showToast('Semua Nilai Harian Jadi (PH 1–5) mapel ini direset');
       });
     });
     document.getElementById('inputCardDirectPh')?.addEventListener('change', e => {
