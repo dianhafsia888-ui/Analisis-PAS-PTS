@@ -4,7 +4,8 @@ const CORE_ASSETS = [
   './index.html',
   './manifest.json',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './petunjuk-penggunaan.html'
 ];
 
 self.addEventListener('install', event => {
