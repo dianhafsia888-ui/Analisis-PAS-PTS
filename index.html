@@ -8,6 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Pengelolaan Nilai Kelas" />
   <title>PENGELOLAAN NILAI KELAS</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%0A%20%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%23312e81%22/%3E%0A%20%20%3Cg%20transform%3D%22translate%288%208%29%20scale%282%29%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M3%205.5A2.5%202.5%200%200%201%205.5%203H11v16H5.5A2.5%202.5%200%200%200%203%2021V5.5z%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.18%22%20stroke-width%3D%222%22/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M21%205.5A2.5%202.5%200%200%200%2018.5%203H13v16h5.5a2.5%202.5%200%200%201%202.5%202V5.5z%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.08%22%20stroke-width%3D%222%22/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M12%203v16%22%20stroke-width%3D%222%22/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M14.5%2014.5l6.2-6.2a1.4%201.4%200%200%201%202%202l-6.2%206.2-2.6.6.6-2.6z%22%20fill%3D%22%23fbbf24%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%221.8%22/%3E%0A%20%20%3C/g%3E%0A%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -298,8 +299,13 @@
   <div id="loginOverlay" class="fixed inset-0 z-50 bg-slate-900 flex items-center justify-center p-4 no-print">
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 sm:p-8 shadow-2xl space-y-5">
       <div class="text-center space-y-2">
-        <div class="w-14 h-14 rounded-2xl bg-indigo-600 text-white flex items-center justify-center mx-auto shadow-md">
-          <i data-lucide="shield-check" class="w-7 h-7"></i>
+        <div class="w-14 h-14 rounded-2xl bg-indigo-700 text-white flex items-center justify-center mx-auto shadow-md">
+          <svg viewBox="0 0 24 24" class="w-8 h-8" fill="none" aria-hidden="true">
+            <path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H11v16H5.5A2.5 2.5 0 0 0 3 21V5.5z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M21 5.5A2.5 2.5 0 0 0 18.5 3H13v16h5.5a2.5 2.5 0 0 1 2.5 2V5.5z" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M12 3v16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M14.5 14.5l6.2-6.2a1.4 1.4 0 0 1 2 2l-6.2 6.2-2.6.6.6-2.6z" fill="#fff" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+          </svg>
         </div>
         <h1 class="text-xl font-extrabold text-slate-900">Pengelolaan Nilai Kelas</h1>
         <p class="text-xs text-slate-500">Masuk untuk mengelola analisis jawaban siswa</p>
@@ -342,9 +348,11 @@
       <div class="h-14 px-3 bg-black/20 border-b border-white/15 flex items-center justify-between gap-1.5">
         <div class="flex items-center gap-2.5 min-w-0">
           <div class="w-9 h-9 rounded-xl bg-white text-indigo-800 flex items-center justify-center shadow-md ring-2 ring-white/40 shrink-0">
-            <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 2L4 5.5v6.2c0 5.1 3.4 9.7 8 10.8 4.6-1.1 8-5.7 8-10.8V5.5L12 2z" fill="currentColor" fill-opacity="0.14"/>
-              <path d="M9 12.2l2.1 2.1 4.4-4.6"/>
+            <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" aria-hidden="true">
+              <path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H11v16H5.5A2.5 2.5 0 0 0 3 21V5.5z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M21 5.5A2.5 2.5 0 0 0 18.5 3H13v16h5.5a2.5 2.5 0 0 1 2.5 2V5.5z" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M12 3v16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M14.5 14.5l6.2-6.2a1.4 1.4 0 0 1 2 2l-6.2 6.2-2.6.6.6-2.6z" fill="#fff" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
             </svg>
           </div>
           <div class="min-w-0">
@@ -695,42 +703,42 @@
       <!-- CARD MODE (Best for HP & fast tapping) -->
       <div id="cardModeContainer" class="space-y-2.5 no-print">
 
-        <!-- 3 Kotak Seimbang & Presisi (12-Kolom: 5 | 4 | 3) -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch">
+        <!-- Kartu PG, Isian, dan Uraian Tertata Rapi Satu Kolom Lurus -->
+        <div class="flex flex-col gap-3">
           <!-- PG Section -->
-          <div id="cardPGSection" class="bg-white rounded-xl border border-slate-200 border-t-4 border-t-blue-600 p-3 shadow-sm flex flex-col lg:col-span-5 h-full min-w-0">
+          <div id="cardPGSection" class="bg-white rounded-xl border border-slate-200 border-l-4 border-l-blue-600 p-3.5 shadow-sm">
             <div class="flex items-center justify-between gap-2 mb-2.5">
-              <div>
-                <h3 class="text-xs font-bold text-slate-900">I. Pilihan Ganda</h3>
-                <span class="text-[10px] text-slate-500"><span class="text-emerald-600 font-semibold">1×=1</span> • <span class="text-rose-600 font-semibold">2×=0</span></span>
+              <div class="flex items-baseline gap-2">
+                <h3 class="text-xs sm:text-sm font-bold text-slate-900">I. Pilihan Ganda</h3>
+                <span class="text-[11px] text-slate-500"><span class="text-emerald-600 font-semibold">1×=1</span> • <span class="text-rose-600 font-semibold">2×=0</span></span>
               </div>
-              <span id="cardPGSubtotal" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-blue-50 text-blue-700">0 / 30</span>
+              <span id="cardPGSubtotal" class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-blue-50 text-blue-700">0 / 30</span>
             </div>
-            <div id="pgButtonsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 flex-1 content-start"></div>
+            <div id="pgButtonsGrid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-2"></div>
           </div>
 
           <!-- Isian Section -->
-          <div id="cardIsianSection" class="bg-white rounded-xl border border-slate-200 border-t-4 border-t-amber-500 p-3 shadow-sm flex flex-col lg:col-span-4 h-full min-w-0">
+          <div id="cardIsianSection" class="bg-white rounded-xl border border-slate-200 border-l-4 border-l-amber-500 p-3.5 shadow-sm">
             <div class="flex items-center justify-between gap-2 mb-2.5">
-              <div>
-                <h3 class="text-xs font-bold text-slate-900">II. Isian</h3>
-                <span class="text-[10px] text-slate-500">Skor 0–<span id="isianMaxLabel">2</span></span>
+              <div class="flex items-baseline gap-2">
+                <h3 class="text-xs sm:text-sm font-bold text-slate-900">II. Isian</h3>
+                <span class="text-[11px] text-slate-500">Skor 0–<span id="isianMaxLabel">2</span></span>
               </div>
-              <span id="cardIsianSubtotal" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-50 text-amber-700">0 / 20</span>
+              <span id="cardIsianSubtotal" class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-amber-50 text-amber-700">0 / 20</span>
             </div>
-            <div id="isianButtonsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 flex-1 content-start"></div>
+            <div id="isianButtonsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
           </div>
 
           <!-- Uraian Section -->
-          <div id="cardUraianSection" class="bg-white rounded-xl border border-slate-200 border-t-4 border-t-emerald-600 p-3 shadow-sm flex flex-col lg:col-span-3 h-full min-w-0">
+          <div id="cardUraianSection" class="bg-white rounded-xl border border-slate-200 border-l-4 border-l-emerald-600 p-3.5 shadow-sm">
             <div class="flex items-center justify-between gap-2 mb-2.5">
-              <div>
-                <h3 class="text-xs font-bold text-slate-900">III. Uraian</h3>
-                <span class="text-[10px] text-slate-500">Skor 0–<span id="uraianMaxLabel">3</span></span>
+              <div class="flex items-baseline gap-2">
+                <h3 class="text-xs sm:text-sm font-bold text-slate-900">III. Uraian</h3>
+                <span class="text-[11px] text-slate-500">Skor 0–<span id="uraianMaxLabel">3</span></span>
               </div>
-              <span id="cardUraianSubtotal" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700">0 / 15</span>
+              <span id="cardUraianSubtotal" class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700">0 / 15</span>
             </div>
-            <div id="uraianButtonsGrid" class="flex flex-col gap-1.5 flex-1 justify-start"></div>
+            <div id="uraianButtonsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-2"></div>
           </div>
         </div>
 
@@ -3019,11 +3027,13 @@
       const pgGrid = document.getElementById('pgButtonsGrid');
       const chunkSize = 5;
       const numCols = Math.ceil(cfg.pg / chunkSize);
-      pgGrid.className = numCols >= 5
-        ? 'grid grid-cols-2 sm:grid-cols-5 gap-1.5 flex-1 content-start'
-        : (numCols === 3
-          ? 'grid grid-cols-3 gap-1.5 flex-1 content-start'
-          : 'grid grid-cols-2 sm:grid-cols-4 gap-1.5 flex-1 content-start');
+      pgGrid.className = numCols >= 6
+        ? 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2'
+        : (numCols === 5
+          ? 'grid grid-cols-2 sm:grid-cols-5 gap-2'
+          : (numCols === 3
+            ? 'grid grid-cols-3 gap-2'
+            : 'grid grid-cols-2 sm:grid-cols-4 gap-2'));
       let pgHtml = '';
       for (let col = 0; col < numCols; col++) {
         const startIdx = col * chunkSize;
@@ -3157,8 +3167,8 @@
           }">${s}</button>`;
         }
         uraianHtml += `
-          <div tabindex="0" data-kb-type="uraian" data-kb-idx="${i}" class="card-kb-row bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 focus:outline-none rounded-md px-2.5 py-1.5 flex items-center justify-between gap-2 w-full">
-            <div class="text-[10px] font-bold text-slate-600 w-6 text-center">${i + 1}</div>
+          <div tabindex="0" data-kb-type="uraian" data-kb-idx="${i}" class="card-kb-row bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 focus:outline-none rounded-lg px-2.5 py-2 flex flex-col gap-1.5 w-full">
+            <div class="text-[11px] font-bold text-slate-700 text-center">No. ${i + 1}</div>
             <div class="flex flex-1 gap-1">${pills}</div>
           </div>
         `;
