@@ -1959,6 +1959,43 @@
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <!-- Identitas Sekolah, Atur Mapel, Backup & Demo -->
         <div class="space-y-4">
+          <!-- Ubah Username & Password Login -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+            <div class="flex items-center gap-2">
+              <div class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0">
+                <i data-lucide="key-round" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h2 class="text-sm sm:text-base font-bold text-slate-900">Akun Login Aplikasi</h2>
+                <p class="text-[11px] text-slate-500">Ubah username dan password untuk masuk ke aplikasi.</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Username Login</label>
+                <input id="setAuthUser" type="text" class="w-full text-xs border border-slate-200 rounded-xl px-3 py-2 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Username baru" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Password Lama (Wajib diisi)</label>
+                <input id="setAuthOldPass" type="password" class="w-full text-xs border border-slate-200 rounded-xl px-3 py-2 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Masukkan password saat ini" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Password Baru</label>
+                <input id="setAuthNewPass" type="password" class="w-full text-xs border border-slate-200 rounded-xl px-3 py-2 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Minimal 4 karakter" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Ulangi Password Baru</label>
+                <input id="setAuthConfirmPass" type="password" class="w-full text-xs border border-slate-200 rounded-xl px-3 py-2 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Ketik ulang password baru" />
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <span id="setAuthMsg" class="text-[11px] font-semibold text-slate-500"></span>
+              <button id="btnSaveAuthCreds" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm">
+                Simpan Username &amp; Password
+              </button>
+            </div>
+          </div>
+
           <!-- Identitas -->
           <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
             <h2 class="text-base font-bold text-slate-900">Identitas Sekolah &amp; Penandatangan (Untuk Cetak/Excel)</h2>
@@ -2172,8 +2209,20 @@
     // =========================================================================
     const STORAGE_KEY = 'analisis_pas_pts_v1';
     const AUTH_KEY = 'analisis_pas_pts_auth_v1';
-    const AUTH_USER = 'hendri';
-    const AUTH_PASS = '4321';
+    const AUTH_CREDS_KEY = 'analisis_pas_pts_creds_v1';
+    function getAuthCreds() {
+      try {
+        const raw = localStorage.getItem(AUTH_CREDS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.user && parsed.pass) return { user: String(parsed.user), pass: String(parsed.pass) };
+        }
+      } catch (e) {}
+      return { user: 'hendri', pass: '4321' };
+    }
+    function saveAuthCreds(user, pass) {
+      try { localStorage.setItem(AUTH_CREDS_KEY, JSON.stringify({ user: String(user).trim(), pass: String(pass) })); } catch (e) {}
+    }
 
     const SUBJECT_COLORS = {
       bind:      { solid: 'bg-blue-600 border-blue-700',       active: 'bg-blue-600 border-blue-600 text-white shadow-sm',    badgeActive: 'bg-blue-500 text-white',    idle: 'bg-blue-50/70 border-blue-200 text-blue-800 hover:bg-blue-100',       dot: 'bg-blue-600',    borderL: 'border-l-blue-600',    th: 'bg-blue-50 text-blue-900' },
@@ -2281,6 +2330,7 @@
               else if (cn.includes('I') || cn.includes('1')) parsed.school.classLevel = 1;
               else parsed.school.classLevel = 5;
             }
+            parsed.activeTab = 'dashboard';
             return parsed;
           }
         }
@@ -3559,9 +3609,9 @@
         return sum / area;
       }
 
-      // Search each quadrant for an isolated dark square (5..11 px) surrounded by bright white paper ring
-      function findFiducialInQuadrant(qx0, qx1, qy0, qy1, defX, defY) {
-        let bestX = defX, bestY = defY, bestScore = 25; // require clear contrast > 25
+      // Search each quadrant for an isolated dark square surrounded by bright white paper ring
+      function findFiducialInQuadrant(qx0, qx1, qy0, qy1) {
+        let best = null, bestScore = 45; // strict contrast > 45 so text/lines aren't mistaken
         const minX = Math.max(8, Math.round(qx0)), maxX = Math.min(w - 9, Math.round(qx1));
         const minY = Math.max(8, Math.round(qy0)), maxY = Math.min(h - 9, Math.round(qy1));
         for (const r of [4, 5, 6]) {
@@ -3569,29 +3619,43 @@
           for (let y = minY; y <= maxY; y += 2) {
             for (let x = minX; x <= maxX; x += 2) {
               const innerMean = boxMean(x - r, y - r, x + r, y + r);
-              if (innerMean > 135) continue;
+              if (innerMean > 105) continue;
               const outerTotal = boxMean(x - outR, y - outR, x + outR, y + outR);
               const innerArea = (2 * r) * (2 * r);
               const outerArea = (2 * outR) * (2 * outR);
               const ringMean = (outerTotal * outerArea - innerMean * innerArea) / Math.max(1, outerArea - innerArea);
-              if (ringMean < 145) continue; // must be surrounded by white paper
+              if (ringMean < 160) continue;
               const contrast = ringMean - innerMean;
               if (contrast > bestScore) {
                 bestScore = contrast;
-                bestX = x;
-                bestY = y;
+                best = { x: (x / w) * img.width, y: (y / h) * img.height, score: contrast };
               }
             }
           }
         }
-        return { x: (bestX / w) * img.width, y: (bestY / h) * img.height };
+        return best;
       }
 
-      const tl = findFiducialInQuadrant(w * 0.01, w * 0.35, h * 0.05, h * 0.55, w * 0.06, h * 0.25);
-      const tr = findFiducialInQuadrant(w * 0.65, w * 0.99, h * 0.05, h * 0.55, w * 0.94, h * 0.25);
-      const br = findFiducialInQuadrant(w * 0.65, w * 0.99, h * 0.35, h * 0.95, w * 0.94, h * 0.60);
-      const bl = findFiducialInQuadrant(w * 0.01, w * 0.35, h * 0.35, h * 0.95, w * 0.06, h * 0.60);
-      return [tl, tr, br, bl];
+      const tl = findFiducialInQuadrant(w * 0.01, w * 0.32, h * 0.05, h * 0.52);
+      const tr = findFiducialInQuadrant(w * 0.68, w * 0.99, h * 0.05, h * 0.52);
+      const br = findFiducialInQuadrant(w * 0.68, w * 0.99, h * 0.35, h * 0.95);
+      const bl = findFiducialInQuadrant(w * 0.01, w * 0.32, h * 0.35, h * 0.95);
+
+      // Verify all 4 found AND form a valid upright rectangle (not crossed/squished)
+      if (tl && tr && br && bl) {
+        const minW = img.width * 0.35, minH = img.height * 0.12;
+        if (tr.x - tl.x > minW && br.x - bl.x > minW && bl.y - tl.y > minH && br.y - tr.y > minH &&
+            Math.abs(tl.y - tr.y) < img.height * 0.15 && Math.abs(bl.y - br.y) < img.height * 0.15) {
+          return [{ x: tl.x, y: tl.y }, { x: tr.x, y: tr.y }, { x: br.x, y: br.y }, { x: bl.x, y: bl.y }];
+        }
+      }
+      // Clean upright fallback box (user simply drags 4 corners onto the PG table)
+      return [
+        { x: img.width * 0.06, y: img.height * 0.25 },
+        { x: img.width * 0.94, y: img.height * 0.25 },
+        { x: img.width * 0.94, y: img.height * 0.58 },
+        { x: img.width * 0.06, y: img.height * 0.58 }
+      ];
     }
 
     function drawScanSource() {
@@ -3614,7 +3678,31 @@
       ctx.closePath();
       ctx.stroke();
 
-      const labels = ['TL', 'TR', 'BR', 'BL'];
+      // Draw live PG grid wireframe inside the 4 corners so user sees column/row alignment immediately
+      const sub = getSubject();
+      const cfg = getSubjectConfig(sub);
+      const cal = state.omrCalib || { cols: 0 };
+      const { numCols, numRows } = getOmrGridDimensions(cfg.pg, cal);
+      ctx.save();
+      ctx.strokeStyle = 'rgba(16, 185, 129, 0.45)';
+      ctx.lineWidth = 1;
+      for (let c = 1; c < numCols; c++) {
+        const t = c / numCols;
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x + (pts[1].x - pts[0].x) * t, pts[0].y + (pts[1].y - pts[0].y) * t);
+        ctx.lineTo(pts[3].x + (pts[2].x - pts[3].x) * t, pts[3].y + (pts[2].y - pts[3].y) * t);
+        ctx.stroke();
+      }
+      for (let r = 1; r < numRows; r++) {
+        const t = r / numRows;
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x + (pts[3].x - pts[0].x) * t, pts[0].y + (pts[3].y - pts[0].y) * t);
+        ctx.lineTo(pts[1].x + (pts[2].x - pts[1].x) * t, pts[1].y + (pts[2].y - pts[1].y) * t);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      const labels = ['1', '2', '3', '4'];
       pts.forEach((p, idx) => {
         ctx.fillStyle = dragCornerIdx === idx ? '#10b981' : '#ec4899';
         ctx.beginPath();
@@ -3848,12 +3936,21 @@
         }
         scanDetectedChoices[q] = picked;
 
+        // Draw subtle cell border
+        wCtx.strokeStyle = 'rgba(99, 102, 241, 0.22)';
+        wCtx.lineWidth = 1;
+        wCtx.strokeRect(cxBase, cyBase, colW, rowH);
+
         boxes.forEach((b, o) => {
           const isPicked = opts[o] === picked;
           const isCorrect = keyArr[q] && isPicked && keyArr[q] === picked;
-          wCtx.strokeStyle = isPicked ? (keyArr[q] ? (isCorrect ? '#10b981' : '#f43f5e') : '#3b82f6') : 'rgba(148, 163, 184, 0.45)';
+          wCtx.strokeStyle = isPicked ? (keyArr[q] ? (isCorrect ? '#10b981' : '#f43f5e') : '#2563eb') : 'rgba(148, 163, 184, 0.5)';
           wCtx.lineWidth = isPicked ? 2.5 : 1;
           wCtx.strokeRect(b.bx, b.by, b.bw, b.bh);
+          if (isPicked) {
+            wCtx.fillStyle = keyArr[q] ? (isCorrect ? 'rgba(16, 185, 129, 0.22)' : 'rgba(244, 63, 94, 0.22)') : 'rgba(37, 99, 235, 0.20)';
+            wCtx.fillRect(b.bx, b.by, b.bw, b.bh);
+          }
         });
       }
 
@@ -3922,10 +4019,10 @@
     .pg-area { position: absolute; top: 254px; left: 32px; right: 32px; height: 288px; border: 1.5px solid #334155; display: flex; }
     .pg-col { flex: 1; display: flex; flex-direction: column; border-right: 1px solid #cbd5e1; }
     .pg-col:last-child { border-right: none; }
-    .pg-row { flex: 1; display: flex; align-items: center; padding: 0 3px; border-bottom: 1px solid #f1f5f9; gap: 3px; }
+    .pg-row { flex: 1; display: flex; align-items: center; padding: 0 2px; border-bottom: 1px solid #f1f5f9; gap: 2px; }
     .pg-row:last-child { border-bottom: none; }
-    .q-num { width: 22%; font-size: 11px; font-weight: bold; text-align: right; padding-right: 3px; }
-    .opt { flex: 1; height: 68%; border: 1.5px solid #475569; border-radius: 3px; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: bold; color: #475569; }
+    .q-num { width: 20%; font-size: 10.5px; font-weight: bold; text-align: right; padding-right: 3px; color: #334155; }
+    .opt { flex: 1; height: 70%; border: 1px solid #cbd5e1; border-radius: 3px; display: flex; align-items: center; justify-content: center; font-size: 9.5px; font-weight: bold; color: #94a3b8; }
     .written-area { position: absolute; top: 554px; left: 32px; right: 32px; bottom: 38px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     .w-box { border: 1.5px solid #334155; border-radius: 6px; padding: 8px 10px; display: flex; flex-direction: column; }
     .w-box h3 { margin: 0 0 6px; font-size: 11.5px; border-bottom: 1px solid #cbd5e1; padding-bottom: 3px; }
@@ -3987,12 +4084,13 @@
       let pgCorrect = 0;
       const grid = document.getElementById('scanDetectedGrid');
       let html = '';
-      const numRows = 6;
-      const numCols = Math.ceil(cfg.pg / numRows);
+      const cal = state.omrCalib || { cols: 0, dir: 'col' };
+      const { numCols, numRows, dir } = getOmrGridDimensions(cfg.pg, cal);
+      grid.className = `grid gap-1 pt-1 grid-cols-${Math.min(5, Math.max(2, numCols))}`;
       for (let col = 0; col < numCols; col++) {
         let colHtml = '';
         for (let r = 0; r < numRows; r++) {
-          const q = col * numRows + r;
+          const q = dir === 'row' ? (r * numCols + col) : (col * numRows + r);
           if (q >= cfg.pg) break;
           const ch = scanDetectedChoices[q] || '?';
           const k = keyArr[q] || '';
@@ -7583,6 +7681,11 @@
       const student = state.students[state.activeStudentIdx];
       const rec = getStudentScoreRecord(sub.id, student.id);
 
+      const filledKeys = keyArr.slice(0, cfg.pg).filter(k => ['A', 'B', 'C', 'D'].includes(k)).length;
+      if (filledKeys === 0) {
+        showToast('Isi Kunci Jawaban PG terlebih dahulu sebelum menyimpan!');
+        return;
+      }
       for (let i = 0; i < cfg.pg; i++) {
         const ch = scanDetectedChoices[i];
         rec.pg[i] = (keyArr[i] && ch === keyArr[i]) ? cfg.pgW : 0;
@@ -7787,17 +7890,67 @@
       inp.type = inp.type === 'password' ? 'text' : 'password';
     });
 
+    function syncAuthSettingsInputs() {
+      const creds = getAuthCreds();
+      const uEl = document.getElementById('setAuthUser');
+      if (uEl) uEl.value = creds.user;
+    }
+
+    document.getElementById('btnSaveAuthCreds')?.addEventListener('click', () => {
+      const creds = getAuthCreds();
+      const newU = (document.getElementById('setAuthUser').value || '').trim().toLowerCase();
+      const oldP = (document.getElementById('setAuthOldPass').value || '').trim();
+      const newP = (document.getElementById('setAuthNewPass').value || '').trim();
+      const confP = (document.getElementById('setAuthConfirmPass').value || '').trim();
+      const msg = document.getElementById('setAuthMsg');
+
+      if (!newU || newU.length < 3) {
+        msg.textContent = 'Username minimal 3 karakter.';
+        msg.className = 'text-[11px] font-bold text-rose-600';
+        return;
+      }
+      if (oldP !== creds.pass) {
+        msg.textContent = 'Password lama salah.';
+        msg.className = 'text-[11px] font-bold text-rose-600';
+        return;
+      }
+      if (newP) {
+        if (newP.length < 4) {
+          msg.textContent = 'Password baru minimal 4 karakter.';
+          msg.className = 'text-[11px] font-bold text-rose-600';
+          return;
+        }
+        if (newP !== confP) {
+          msg.textContent = 'Konfirmasi password baru tidak cocok.';
+          msg.className = 'text-[11px] font-bold text-rose-600';
+          return;
+        }
+      }
+      saveAuthCreds(newU, newP || creds.pass);
+      document.getElementById('setAuthOldPass').value = '';
+      document.getElementById('setAuthNewPass').value = '';
+      document.getElementById('setAuthConfirmPass').value = '';
+      msg.textContent = 'Username & password berhasil disimpan!';
+      msg.className = 'text-[11px] font-bold text-emerald-600';
+      showToast('Akun login berhasil diperbarui');
+    });
+
     document.getElementById('formLogin').addEventListener('submit', e => {
       e.preventDefault();
+      const creds = getAuthCreds();
       const u = document.getElementById('loginUsername').value.trim().toLowerCase();
       const p = document.getElementById('loginPassword').value.trim();
       const err = document.getElementById('loginError');
-      if (u === AUTH_USER && p === AUTH_PASS) {
+      if (u === creds.user.toLowerCase() && p === creds.pass) {
         err.classList.add('hidden');
         try { localStorage.setItem(AUTH_KEY, '1'); } catch (ex) {}
         document.getElementById('loginOverlay').classList.add('hidden');
         document.getElementById('loginPassword').value = '';
-        showToast('Selamat datang, Pak Hendri!');
+        state.activeTab = 'dashboard';
+        saveState();
+        renderAll();
+        syncAuthSettingsInputs();
+        showToast('Selamat datang, ' + (state.school?.teacher || creds.user) + '!');
       } else {
         err.classList.remove('hidden');
       }
@@ -7833,6 +7986,7 @@
       try { savedTheme = localStorage.getItem(THEME_KEY) || 'light'; } catch (e) {}
       applyTheme(savedTheme);
       checkAuth();
+      syncAuthSettingsInputs();
       renderAll();
       const savedPair = getSavedSyncPair();
       if (savedPair && savedPair.pin) {
