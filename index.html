@@ -688,10 +688,10 @@
       <!-- CARD MODE (Best for HP & fast tapping) -->
       <div id="cardModeContainer" class="space-y-2.5 no-print">
 
-        <!-- 3 Kotak Berimbang Proporsional: PG | Isian | Uraian -->
-        <div class="flex flex-col lg:flex-row items-stretch gap-3">
+        <!-- 3 Kotak Seimbang & Presisi (12-Kolom: 5 | 4 | 3) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch">
           <!-- PG Section -->
-          <div id="cardPGSection" class="bg-white rounded-xl border border-slate-200 border-t-4 border-t-blue-600 p-3 shadow-sm flex flex-col lg:flex-[1.45] min-w-0">
+          <div id="cardPGSection" class="bg-white rounded-xl border border-slate-200 border-t-4 border-t-blue-600 p-3 shadow-sm flex flex-col lg:col-span-5 h-full min-w-0">
             <div class="flex items-center justify-between gap-2 mb-2.5">
               <div>
                 <h3 class="text-xs font-bold text-slate-900">I. Pilihan Ganda</h3>
@@ -703,7 +703,7 @@
           </div>
 
           <!-- Isian Section -->
-          <div id="cardIsianSection" class="bg-white rounded-xl border border-slate-200 border-t-4 border-t-amber-500 p-3 shadow-sm flex flex-col lg:flex-[1.2] min-w-0">
+          <div id="cardIsianSection" class="bg-white rounded-xl border border-slate-200 border-t-4 border-t-amber-500 p-3 shadow-sm flex flex-col lg:col-span-4 h-full min-w-0">
             <div class="flex items-center justify-between gap-2 mb-2.5">
               <div>
                 <h3 class="text-xs font-bold text-slate-900">II. Isian</h3>
@@ -715,7 +715,7 @@
           </div>
 
           <!-- Uraian Section -->
-          <div id="cardUraianSection" class="bg-white rounded-xl border border-slate-200 border-t-4 border-t-emerald-600 p-3 shadow-sm flex flex-col lg:flex-[0.9] min-w-0">
+          <div id="cardUraianSection" class="bg-white rounded-xl border border-slate-200 border-t-4 border-t-emerald-600 p-3 shadow-sm flex flex-col lg:col-span-3 h-full min-w-0">
             <div class="flex items-center justify-between gap-2 mb-2.5">
               <div>
                 <h3 class="text-xs font-bold text-slate-900">III. Uraian</h3>
@@ -1423,6 +1423,54 @@
     <!-- TAB 3R: NILAI RAPORT (GABUNGAN UH/PH + PTS + PAS) -->
     <section id="tab-rapor" class="hidden space-y-3">
       <div id="rekapPanelRapor" class="space-y-3">
+        <!-- Sub-Menu Nilai Raport: Nilai Asli vs Nilai Dongkrak -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-2.5 shadow-sm flex flex-wrap items-center justify-between gap-2 no-print">
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+            <button id="btnRaporModeAsli" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-sm transition-all">
+              Nilai Rapor Asli
+            </button>
+            <button id="btnRaporModeDongkrak" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all">
+              Nilai Rapor Dongkrak
+            </button>
+          </div>
+          <span id="raporModeHint" class="text-[11px] text-slate-500">Menampilkan nilai murni hasil pembobotan UH/PH, PTS, dan PAS.</span>
+        </div>
+
+        <!-- Panel Pengaturan Dongkrak (muncul saat mode Nilai Rapor Dongkrak aktif) -->
+        <div id="raporDongkrakBar" class="hidden bg-white rounded-2xl border border-indigo-200 p-3.5 shadow-sm space-y-2.5 no-print">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-xs font-bold text-indigo-900">Pengaturan Nilai Rapor Dongkrak</h3>
+              <p class="text-[11px] text-slate-500">Otomatis menyesuaikan nilai rapor agar tuntas sesuai KKTP atau rentang target, serta bisa diedit manual di rincian mapel.</p>
+            </div>
+            <button id="btnResetDongkrakOverrides" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200">
+              Reset Edit Manual
+            </button>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div class="flex items-center gap-1.5">
+              <label for="selectDongkrakMethod" class="text-[11px] font-semibold text-slate-600">Metode:</label>
+              <select id="selectDongkrakMethod" class="text-xs font-bold border border-slate-200 rounded-lg px-2.5 py-1.5 bg-slate-50">
+                <option value="kktp">Dongkrak Minimal KKTP</option>
+                <option value="linear">Konversi Rentang (Min – Max)</option>
+                <option value="bonus">Tambah Poin (+Bonus)</option>
+              </select>
+            </div>
+            <div id="dongkrakMinWrap" class="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1">
+              <label for="inputDongkrakMin" class="text-[11px] font-semibold text-slate-600">Min Target:</label>
+              <input id="inputDongkrakMin" type="number" min="0" max="100" value="72" class="w-14 text-center text-xs font-bold border border-slate-200 rounded py-0.5 bg-white" />
+            </div>
+            <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1">
+              <label for="inputDongkrakMax" class="text-[11px] font-semibold text-slate-600">Max Target:</label>
+              <input id="inputDongkrakMax" type="number" min="0" max="100" value="96" class="w-14 text-center text-xs font-bold border border-slate-200 rounded py-0.5 bg-white" />
+            </div>
+            <div id="dongkrakBonusWrap" class="hidden flex items-center gap-1.5 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1">
+              <label for="inputDongkrakBonus" class="text-[11px] font-semibold text-amber-900">Bonus (+):</label>
+              <input id="inputDongkrakBonus" type="number" min="0" max="50" value="5" class="w-14 text-center text-xs font-bold border border-amber-200 rounded py-0.5 bg-white" />
+            </div>
+          </div>
+        </div>
+
         <!-- Pengaturan Bobot & Tampilan Rapor -->
         <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm flex flex-wrap items-center justify-between gap-3 no-print">
           <div class="flex flex-wrap items-center gap-2.5">
@@ -2962,7 +3010,7 @@
       document.getElementById('cardPGSection').classList.toggle('hidden', cfg.pg <= 0);
       document.getElementById('cardPGSubtotal').textContent = `${res.pgSum} / ${cfg.pg * cfg.pgW}`;
       const pgGrid = document.getElementById('pgButtonsGrid');
-      const chunkSize = 6;
+      const chunkSize = 5;
       const numCols = Math.ceil(cfg.pg / chunkSize);
       pgGrid.className = numCols >= 5
         ? 'grid grid-cols-2 sm:grid-cols-5 gap-1.5 flex-1 content-start'
@@ -3023,10 +3071,10 @@
           else if (e.key === 'ArrowUp') { e.preventDefault(); focusCardItem(`.pg-btn[data-pg-idx="${Math.max(0, idx - 1)}"]`); }
           else if (e.key === 'ArrowRight') {
             e.preventDefault();
-            if (idx + 6 < cfg.pg) focusCardItem(`.pg-btn[data-pg-idx="${idx + 6}"]`);
+            if (idx + 5 < cfg.pg) focusCardItem(`.pg-btn[data-pg-idx="${idx + 5}"]`);
             else if (cfg.isian > 0) focusCardItem(`.card-kb-row[data-kb-type="isian"][data-kb-idx="0"]`);
           }
-          else if (e.key === 'ArrowLeft') { e.preventDefault(); focusCardItem(`.pg-btn[data-pg-idx="${Math.max(0, idx - 6)}"]`); }
+          else if (e.key === 'ArrowLeft') { e.preventDefault(); focusCardItem(`.pg-btn[data-pg-idx="${Math.max(0, idx - 5)}"]`); }
           else if (e.key === 'Enter') {
             e.preventDefault();
             const cur = rec.pg[idx];
@@ -5007,7 +5055,86 @@
       return 'D (Perlu Bimbingan)';
     }
 
+    let raporViewMode = 'asli'; // 'asli' | 'dongkrak'
+
+    function getDongkrakConfig() {
+      if (!state.raporDongkrak) {
+        state.raporDongkrak = { method: 'kktp', minTarget: 72, maxTarget: 96, bonus: 5, overrides: {} };
+      }
+      if (!state.raporDongkrak.overrides) state.raporDongkrak.overrides = {};
+      return state.raporDongkrak;
+    }
+
+    function computeSubjectAsliRange(sub) {
+      let minV = Infinity, maxV = -Infinity;
+      state.students.forEach(st => {
+        const c = computeCombinedRapor(sub, st.id);
+        if (c.rapor !== null) {
+          const v = Math.round(c.rapor);
+          if (v < minV) minV = v;
+          if (v > maxV) maxV = v;
+        }
+      });
+      return { minV: minV === Infinity ? 0 : minV, maxV: maxV === -Infinity ? 100 : maxV };
+    }
+
+    function computeDongkrakNilai(sub, studentId, nrAsli, range) {
+      if (nrAsli === null) return null;
+      const cfgD = getDongkrakConfig();
+      const sem = state.semester;
+      const ov = cfgD.overrides?.[sem]?.[sub.id]?.[studentId];
+      if (ov !== undefined && ov !== null && ov !== '' && !isNaN(Number(ov))) {
+        return Math.max(0, Math.min(100, Math.round(Number(ov))));
+      }
+      const maxCap = Math.max(1, Math.min(100, Number(cfgD.maxTarget ?? 96)));
+      const minTarget = Math.max(0, Math.min(maxCap, Number(cfgD.minTarget ?? 72)));
+      let val = nrAsli;
+      if (cfgD.method === 'linear') {
+        const span = (range.maxV - range.minV);
+        if (span > 0) {
+          val = minTarget + ((nrAsli - range.minV) / span) * (maxCap - minTarget);
+        } else {
+          val = Math.max(nrAsli, minTarget);
+        }
+      } else if (cfgD.method === 'bonus') {
+        const bonus = Number(cfgD.bonus ?? 5);
+        val = Math.min(maxCap, Math.max(minTarget, nrAsli + bonus));
+      } else {
+        // 'kktp': angkat nilai yang di bawah KKTP ke minimal KKTP (atau minTarget jika lebih tinggi)
+        const floorVal = Math.max(Number(sub.kktp || 65), minTarget);
+        val = nrAsli < floorVal ? floorVal : nrAsli;
+        val = Math.min(maxCap, val);
+      }
+      return Math.max(0, Math.min(100, Math.round(val)));
+    }
+
     function renderRaporTab() {
+      const cfgD = getDongkrakConfig();
+      const btnAsli = document.getElementById('btnRaporModeAsli');
+      const btnDongkrak = document.getElementById('btnRaporModeDongkrak');
+      const dongkrakBar = document.getElementById('raporDongkrakBar');
+      const modeHint = document.getElementById('raporModeHint');
+      const activeModeCls = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-sm transition-all';
+      const idleModeCls = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all';
+      if (btnAsli) btnAsli.className = raporViewMode === 'asli' ? activeModeCls : idleModeCls;
+      if (btnDongkrak) btnDongkrak.className = raporViewMode === 'dongkrak' ? activeModeCls : idleModeCls;
+      if (dongkrakBar) dongkrakBar.classList.toggle('hidden', raporViewMode !== 'dongkrak');
+      if (modeHint) {
+        modeHint.textContent = raporViewMode === 'dongkrak'
+          ? 'Mode Nilai Rapor Dongkrak aktif — nilai otomatis disesuaikan & dapat diedit per siswa.'
+          : 'Menampilkan nilai murni hasil pembobotan UH/PH, PTS, dan PAS.';
+      }
+      const selMethod = document.getElementById('selectDongkrakMethod');
+      const inpMin = document.getElementById('inputDongkrakMin');
+      const inpMax = document.getElementById('inputDongkrakMax');
+      const inpBonus = document.getElementById('inputDongkrakBonus');
+      const bonusWrap = document.getElementById('dongkrakBonusWrap');
+      if (selMethod) selMethod.value = cfgD.method || 'kktp';
+      if (inpMin) inpMin.value = cfgD.minTarget ?? 72;
+      if (inpMax) inpMax.value = cfgD.maxTarget ?? 96;
+      if (inpBonus) inpBonus.value = cfgD.bonus ?? 5;
+      if (bonusWrap) bonusWrap.classList.toggle('hidden', cfgD.method !== 'bonus');
+
       const w = state.raporWeights || { uh: 50, pts: 25, pas: 25 };
       document.getElementById('wUH').value = w.uh;
       document.getElementById('wPTS').value = w.pts;
@@ -5049,13 +5176,18 @@
         h2 += `</tr>`;
         thead.innerHTML = h1 + h2;
 
+        const subRanges = {};
+        activeSubs.forEach(sub => { subRanges[sub.id] = computeSubjectAsliRange(sub); });
+        const isDongkrak = raporViewMode === 'dongkrak';
         const studentStats = state.students.map(st => {
           let jml = 0, cnt = 0;
           const mapelVals = {};
           activeSubs.forEach(sub => {
             const c = computeCombinedRapor(sub, st.id);
-            mapelVals[sub.id] = c;
-            if (c.rapor !== null) { jml += Math.round(c.rapor); cnt++; }
+            const nrAsli = c.rapor !== null ? Math.round(c.rapor) : null;
+            const nrDongkrak = isDongkrak ? computeDongkrakNilai(sub, st.id, nrAsli, subRanges[sub.id]) : nrAsli;
+            mapelVals[sub.id] = { ...c, nrAsli, nrFinal: nrDongkrak };
+            if (nrDongkrak !== null) { jml += nrDongkrak; cnt++; }
           });
           return { st, jml, rata: cnt > 0 ? jml / cnt : 0, cnt, mapelVals };
         });
@@ -5071,12 +5203,13 @@
             <td class="sticky-col-name bg-white border border-slate-200 px-3 py-1.5 font-semibold text-slate-800 whitespace-nowrap">${escapeHtml(item.st.name)}</td>`;
           activeSubs.forEach(sub => {
             const c = item.mapelVals[sub.id];
-            const nr = c.rapor !== null ? Math.round(c.rapor) : null;
-            const nrCls = nr === null ? 'text-slate-300' : (nr < sub.kktp ? 'text-rose-600 font-extrabold bg-rose-50/50' : 'text-emerald-700 font-extrabold bg-emerald-50/50');
+            const nr = c.nrFinal;
+            const nrCls = nr === null ? 'text-slate-300' : (nr < sub.kktp ? 'text-rose-600 font-extrabold bg-rose-50/50' : (isDongkrak ? 'text-indigo-800 font-extrabold bg-indigo-50/70' : 'text-emerald-700 font-extrabold bg-emerald-50/50'));
+            const nrDisplay = nr !== null ? (isDongkrak && c.nrAsli !== nr ? `${nr} <span class="text-[9px] text-slate-400 font-normal">(${c.nrAsli})</span>` : nr) : '-';
             row += `<td class="border border-slate-200 px-1.5 py-1.5 text-center text-slate-600">${c.uhAvg !== null ? Math.round(c.uhAvg) : '-'}</td>
                     <td class="border border-slate-200 px-1.5 py-1.5 text-center text-slate-600">${c.ptsVal !== null ? Math.round(c.ptsVal) : '-'}</td>
                     <td class="border border-slate-200 px-1.5 py-1.5 text-center text-slate-600">${c.pasVal !== null ? Math.round(c.pasVal) : '-'}</td>
-                    <td class="border border-slate-200 px-1.5 py-1.5 text-center ${nrCls}">${nr !== null ? nr : '-'}</td>`;
+                    <td class="border border-slate-200 px-1.5 py-1.5 text-center ${nrCls}">${nrDisplay}</td>`;
           });
           row += `<td class="border border-slate-200 px-2 py-1.5 text-center font-bold text-indigo-700">${item.cnt > 0 ? item.jml : '-'}</td>
                   <td class="border border-slate-200 px-2 py-1.5 text-center font-extrabold text-indigo-800">${item.cnt > 0 ? formatNilai(item.rata) : '-'}</td>
@@ -5099,15 +5232,18 @@
         f += `<td colspan="3" class="border border-slate-200 px-2 py-2 bg-slate-100"></td></tr>`;
         tfoot.innerHTML = f;
       } else {
-        // Detail view for 1 selected subject: Rata UH | PTS | PAS -> Nilai Rapor | Predikat | Ketuntasan
+        // Detail view for 1 selected subject: Rata UH | PTS | PAS -> Nilai Rapor (Asli / Dongkrak) | Predikat | Ketuntasan
         const sub = getSubject(scopeSel.value);
+        const isDongkrak = raporViewMode === 'dongkrak';
+        const range = computeSubjectAsliRange(sub);
         thead.innerHTML = `<tr>
           <th class="sticky-col-no bg-slate-100 border border-slate-200 px-2 py-2 text-center w-[42px]">NO</th>
           <th class="sticky-col-name bg-slate-100 border border-slate-200 px-3 py-2 text-left min-w-[180px]">NAMA SISWA</th>
           <th class="border border-slate-200 px-3 py-2 text-center bg-amber-50 text-amber-900">RATA UH/PH (${w.uh}%)</th>
           <th class="border border-slate-200 px-3 py-2 text-center bg-teal-50 text-teal-900">PTS (${w.pts}%)</th>
           <th class="border border-slate-200 px-3 py-2 text-center bg-indigo-50 text-indigo-900">PAS (${w.pas}%)</th>
-          <th class="border border-slate-200 px-3 py-2 text-center bg-emerald-100 text-emerald-900">NILAI RAPOR</th>
+          <th class="border border-slate-200 px-3 py-2 text-center bg-emerald-100 text-emerald-900">${isDongkrak ? 'NR ASLI' : 'NILAI RAPOR'}</th>
+          ${isDongkrak ? '<th class="border border-slate-200 px-3 py-2 text-center bg-indigo-100 text-indigo-900">NR DONGKRAK</th>' : ''}
           <th class="border border-slate-200 px-3 py-2 text-center">PREDIKAT</th>
           <th class="border border-slate-200 px-3 py-2 text-center">KETUNTASAN (KKTP ${sub.kktp})</th>
         </tr>`;
@@ -5115,19 +5251,44 @@
         tbody.innerHTML = filtered.map(st => {
           const origIdx = state.students.findIndex(x => x.id === st.id);
           const c = computeCombinedRapor(sub, st.id);
-          const rVal = c.rapor !== null ? Math.round(c.rapor) : null;
-          const tuntas = rVal !== null && rVal >= sub.kktp;
+          const rAsli = c.rapor !== null ? Math.round(c.rapor) : null;
+          const rFinal = isDongkrak ? computeDongkrakNilai(sub, st.id, rAsli, range) : rAsli;
+          const tuntas = rFinal !== null && rFinal >= sub.kktp;
+          const dongkrakCell = isDongkrak
+            ? `<td class="border border-slate-200 px-2 py-1 text-center bg-indigo-50/40">
+                ${rAsli !== null
+                  ? `<input type="number" min="0" max="100" data-dongkrak-st="${st.id}" value="${rFinal}" class="dongkrak-ov-input w-16 px-1.5 py-1 text-center text-xs font-extrabold text-indigo-900 border border-indigo-200 rounded-md bg-white" />`
+                  : '<span class="text-slate-400">-</span>'}
+              </td>`
+            : '';
           return `<tr class="hover:bg-slate-50">
             <td class="sticky-col-no bg-white border border-slate-200 px-2 py-1.5 text-center font-semibold text-slate-500">${origIdx + 1}</td>
             <td class="sticky-col-name bg-white border border-slate-200 px-3 py-1.5 font-semibold text-slate-800 whitespace-nowrap">${escapeHtml(st.name)}</td>
             <td class="border border-slate-200 px-3 py-1.5 text-center">${c.uhAvg !== null ? formatNilai(c.uhAvg) : '-'}</td>
             <td class="border border-slate-200 px-3 py-1.5 text-center">${c.ptsVal !== null ? formatNilai(c.ptsVal) : '-'}</td>
             <td class="border border-slate-200 px-3 py-1.5 text-center">${c.pasVal !== null ? formatNilai(c.pasVal) : '-'}</td>
-            <td class="border border-slate-200 px-3 py-1.5 text-center font-extrabold ${rVal === null ? 'text-slate-400' : (tuntas ? 'text-emerald-700 bg-emerald-50/60' : 'text-rose-600 bg-rose-50/50')}">${rVal !== null ? rVal : '-'}</td>
-            <td class="border border-slate-200 px-3 py-1.5 text-center text-[11px] font-semibold">${getPredikat(rVal)}</td>
-            <td class="border border-slate-200 px-3 py-1.5 text-center">${rVal === null ? '-' : (tuntas ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700">Tuntas</span>' : '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700">Perlu Bimbingan</span>')}</td>
+            <td class="border border-slate-200 px-3 py-1.5 text-center font-extrabold ${rAsli === null ? 'text-slate-400' : (isDongkrak ? 'text-slate-600' : (tuntas ? 'text-emerald-700 bg-emerald-50/60' : 'text-rose-600 bg-rose-50/50'))}">${rAsli !== null ? rAsli : '-'}</td>
+            ${dongkrakCell}
+            <td class="border border-slate-200 px-3 py-1.5 text-center text-[11px] font-semibold">${getPredikat(rFinal)}</td>
+            <td class="border border-slate-200 px-3 py-1.5 text-center">${rFinal === null ? '-' : (tuntas ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700">Tuntas</span>' : '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700">Perlu Bimbingan</span>')}</td>
           </tr>`;
-        }).join('') || `<tr><td colspan="8" class="p-6 text-center text-slate-400">Belum ada data siswa.</td></tr>`;
+        }).join('') || `<tr><td colspan="9" class="p-6 text-center text-slate-400">Belum ada data siswa.</td></tr>`;
+        if (isDongkrak) {
+          tbody.querySelectorAll('.dongkrak-ov-input').forEach(inp => {
+            inp.addEventListener('change', () => {
+              const stId = inp.dataset.dongkrakSt;
+              const sem = state.semester;
+              const dCfg = getDongkrakConfig();
+              if (!dCfg.overrides[sem]) dCfg.overrides[sem] = {};
+              if (!dCfg.overrides[sem][sub.id]) dCfg.overrides[sem][sub.id] = {};
+              const raw = inp.value.trim();
+              if (raw === '') delete dCfg.overrides[sem][sub.id][stId];
+              else dCfg.overrides[sem][sub.id][stId] = Math.max(0, Math.min(100, Math.round(Number(raw))));
+              saveState();
+              renderRaporTab();
+            });
+          });
+        }
         tfoot.innerHTML = '';
       }
     }
@@ -6157,6 +6318,30 @@
     document.getElementById('searchRekapStudent').addEventListener('input', renderRekapTab);
 
     document.getElementById('selectRaporViewScope').addEventListener('change', renderRaporTab);
+    document.getElementById('btnRaporModeAsli')?.addEventListener('click', () => { raporViewMode = 'asli'; renderRaporTab(); });
+    document.getElementById('btnRaporModeDongkrak')?.addEventListener('click', () => { raporViewMode = 'dongkrak'; renderRaporTab(); });
+    document.getElementById('selectDongkrakMethod')?.addEventListener('change', e => {
+      getDongkrakConfig().method = e.target.value;
+      saveState(); renderRaporTab();
+    });
+    document.getElementById('inputDongkrakMin')?.addEventListener('change', e => {
+      getDongkrakConfig().minTarget = Math.max(0, Math.min(100, Number(e.target.value) || 0));
+      saveState(); renderRaporTab();
+    });
+    document.getElementById('inputDongkrakMax')?.addEventListener('change', e => {
+      getDongkrakConfig().maxTarget = Math.max(0, Math.min(100, Number(e.target.value) || 100));
+      saveState(); renderRaporTab();
+    });
+    document.getElementById('inputDongkrakBonus')?.addEventListener('change', e => {
+      getDongkrakConfig().bonus = Math.max(0, Math.min(50, Number(e.target.value) || 0));
+      saveState(); renderRaporTab();
+    });
+    document.getElementById('btnResetDongkrakOverrides')?.addEventListener('click', () => {
+      const dCfg = getDongkrakConfig();
+      if (dCfg.overrides) delete dCfg.overrides[state.semester];
+      saveState(); renderRaporTab();
+      showToast('Edit manual Nilai Dongkrak semester ini direset');
+    });
     ['wUH', 'wPTS', 'wPAS'].forEach(id => {
       document.getElementById(id).addEventListener('change', () => {
         if (!state.raporWeights) state.raporWeights = { uh: 50, pts: 25, pas: 25 };
@@ -6207,12 +6392,17 @@
         h1,
         h2
       ];
+      const isDongkrakEx = raporViewMode === 'dongkrak';
+      const exSubRanges = {};
+      if (isDongkrakEx) activeSubs.forEach(sub => { exSubRanges[sub.id] = computeSubjectAsliRange(sub); });
       const stStats = state.students.map(st => {
         let jml = 0, cnt = 0;
         const vals = [];
         activeSubs.forEach(sub => {
           const c = computeCombinedRapor(sub, st.id);
-          const nr = c.rapor !== null ? Math.round(c.rapor) : '';
+          const nrAsli = c.rapor !== null ? Math.round(c.rapor) : null;
+          const nrVal = isDongkrakEx ? computeDongkrakNilai(sub, st.id, nrAsli, exSubRanges[sub.id]) : nrAsli;
+          const nr = nrVal !== null ? nrVal : '';
           if (nr !== '') { jml += nr; cnt++; }
           vals.push(
             c.uhAvg !== null ? Math.round(c.uhAvg) : '',
