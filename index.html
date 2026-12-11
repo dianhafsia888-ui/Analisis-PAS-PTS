@@ -850,7 +850,7 @@
           <div class="flex items-center justify-between gap-2">
             <div>
               <h3 id="scanMapelTitle" class="text-sm font-extrabold text-slate-900">Scan LJK — Bahasa Indonesia</h3>
-              <p class="text-[11px] text-slate-500">Foto LJK siswa otomatis dibaca &amp; masuk ke Input Analisis.</p>
+              <p class="text-[11px] text-slate-500">Scan otomatis khusus <strong>Pilihan Ganda (PG)</strong>; Isian &amp; Uraian diisi manual.</p>
             </div>
             <span id="scanKeyStatusBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-700">Kunci: 0/30</span>
           </div>
@@ -908,8 +908,8 @@
         <div class="bg-white rounded-2xl border border-slate-200 p-3 shadow-sm space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h4 class="text-xs font-bold text-slate-900">1. Penyelarasan 4 Sudut LJK</h4>
-              <p class="text-[10px] text-slate-500">Geser 4 titik merah ke kotak biru sudut LJK jika belum pas, lalu klik <strong>Proses Scan</strong>.</p>
+              <h4 class="text-xs font-bold text-slate-900">1. Tandai 4 Sudut Tabel PG</h4>
+              <p class="text-[10px] text-slate-500">Geser 4 titik ke <strong>4 sudut kotak tabel Pilihan Ganda</strong> saja (kiri-atas, kanan-atas, kanan-bawah, kiri-bawah).</p>
             </div>
             <div class="flex items-center gap-1.5">
               <button id="btnAutoDetectCorners" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold">Auto Sudut</button>
@@ -925,8 +925,8 @@
         <div class="bg-white rounded-2xl border border-slate-200 p-3 shadow-sm space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h4 class="text-xs font-bold text-slate-900">2. Verifikasi Area JAWABAN &amp; Kalibrasi</h4>
-              <p class="text-[10px] text-slate-500">Pastikan kotak hijau tepat di atas silang A/B/C/D.</p>
+              <h4 class="text-xs font-bold text-slate-900">2. Hasil Potongan Tabel PG &amp; Deteksi</h4>
+              <p class="text-[10px] text-slate-500">Pastikan kotak deteksi pas di atas pilihan A/B/C/D. Klik kotak di bawah untuk koreksi cepat.</p>
             </div>
             <div class="flex items-center gap-1.5">
               <button id="btnCalibrateToggle" type="button" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] font-bold">Kalibrasi Posisi</button>
@@ -934,36 +934,17 @@
             </div>
           </div>
 
-          <!-- Fine-tune Grid Calibration Sliders -->
+          <!-- Fine-tune PG Grid Calibration -->
           <div id="scanCalibBox" class="hidden space-y-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-[10px]">
             <div class="flex flex-wrap items-center justify-between gap-1.5 pb-1.5 border-b border-slate-200">
-              <span class="font-bold text-slate-700">Preset &amp; Tata Letak Grid PG</span>
+              <span class="font-bold text-slate-700">Pengaturan Grid Pilihan Ganda (PG)</span>
               <div class="flex flex-wrap gap-1">
-                <button id="btnPresetLjkApp" type="button" class="px-2 py-1 rounded-md bg-indigo-600 hover:bg-indigo-700 text-white font-bold">Preset LJK Bawaan</button>
-                <button id="btnPresetLjkKlasik" type="button" class="px-2 py-1 rounded-md bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold">Preset Standar</button>
+                <button id="btnPresetLjkApp" type="button" class="px-2 py-1 rounded-md bg-indigo-600 hover:bg-indigo-700 text-white font-bold">Reset Grid PG</button>
               </div>
             </div>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
               <div>
-                <label class="font-bold text-slate-600">Atas (<span id="valTop">25.2</span>%)</label>
-                <input id="calTop" type="range" min="5" max="85" step="0.5" value="25.2" class="w-full" />
-              </div>
-              <div>
-                <label class="font-bold text-slate-600">Bawah (<span id="valBot">56.8</span>%)</label>
-                <input id="calBot" type="range" min="15" max="95" step="0.5" value="56.8" class="w-full" />
-              </div>
-              <div>
-                <label class="font-bold text-slate-600">Kiri (<span id="valLeft">1.2</span>%)</label>
-                <input id="calLeft" type="range" min="1" max="40" step="0.5" value="1.2" class="w-full" />
-              </div>
-              <div>
-                <label class="font-bold text-slate-600">Kanan (<span id="valRight">98.8</span>%)</label>
-                <input id="calRight" type="range" min="60" max="99" step="0.5" value="98.8" class="w-full" />
-              </div>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
-              <div>
-                <label class="font-bold text-slate-600 block mb-0.5">Jumlah Kolom PG</label>
+                <label class="font-bold text-slate-600 block mb-0.5">Jumlah Kolom</label>
                 <select id="calCols" class="w-full border border-slate-300 rounded-md px-2 py-1 bg-white text-slate-800 font-semibold">
                   <option value="0">Otomatis</option>
                   <option value="2">2 Kolom</option>
@@ -980,8 +961,34 @@
                 </select>
               </div>
               <div>
-                <label class="font-bold text-slate-600">Lebar No. Soal (<span id="valLabelW">22</span>%)</label>
-                <input id="calLabelW" type="range" min="10" max="38" step="1" value="22" class="w-full" />
+                <label class="font-bold text-slate-600">Lebar No. (<span id="valLabelW">21</span>%)</label>
+                <input id="calLabelW" type="range" min="10" max="38" step="1" value="21" class="w-full" />
+              </div>
+              <div>
+                <label class="font-bold text-slate-600 block mb-0.5">Sensitivitas Tinta</label>
+                <select id="calSens" class="w-full border border-slate-300 rounded-md px-2 py-1 bg-white text-slate-800 font-semibold">
+                  <option value="thin">Pensil Tipis</option>
+                  <option value="normal" selected>Normal (Pulpen/2B)</option>
+                  <option value="bold">Tebal / Spidol</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 border-t border-slate-200/70">
+              <div>
+                <label class="font-bold text-slate-500">Geser Atas (<span id="valTop">0</span>%)</label>
+                <input id="calTop" type="range" min="-5" max="15" step="0.5" value="0" class="w-full" />
+              </div>
+              <div>
+                <label class="font-bold text-slate-500">Geser Bawah (<span id="valBot">100</span>%)</label>
+                <input id="calBot" type="range" min="85" max="105" step="0.5" value="100" class="w-full" />
+              </div>
+              <div>
+                <label class="font-bold text-slate-500">Geser Kiri (<span id="valLeft">0</span>%)</label>
+                <input id="calLeft" type="range" min="-5" max="15" step="0.5" value="0" class="w-full" />
+              </div>
+              <div>
+                <label class="font-bold text-slate-500">Geser Kanan (<span id="valRight">100</span>%)</label>
+                <input id="calRight" type="range" min="85" max="105" step="0.5" value="100" class="w-full" />
               </div>
             </div>
           </div>
@@ -994,14 +1001,10 @@
           <!-- Detected Answers Grid (1-click manual override if needed) -->
           <div id="scanDetectedGrid" class="grid grid-cols-5 gap-1 pt-1"></div>
 
-          <!-- Cropped Isian & Uraian Preview + Quick Score Inputs -->
+          <!-- Manual Isian & Uraian Quick Score Inputs -->
           <div class="pt-2 border-t border-slate-200 space-y-2">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-slate-800">3. Skor Isian &amp; Uraian (Lihat Foto di Bawah)</span>
-              <button id="btnToggleIsianCrop" type="button" class="text-[11px] font-bold text-indigo-600 hover:underline">Lihat / Sembunyikan Foto Isian</button>
-            </div>
-            <div id="scanIsianCropWrap" class="hidden bg-slate-900 rounded-xl overflow-hidden">
-              <canvas id="scanIsianCanvas" class="w-full"></canvas>
+              <span class="text-xs font-bold text-slate-800">3. Skor Isian &amp; Uraian (Koreksi Manual — Klik untuk Ubah Skor)</span>
             </div>
             <div id="scanIsianUraianInputs" class="flex flex-wrap gap-1.5"></div>
           </div>
@@ -2243,7 +2246,7 @@
         docsMeta: {},
         // answerKeys[examKey][subjectId] = ['A', 'B', ...]
         answerKeys: {},
-        omrCalib: { top: 25.2, bot: 56.8, left: 1.2, right: 98.8, cols: 0, dir: 'col', labelW: 22 },
+        omrCalib: { top: 0, bot: 100, left: 0, right: 100, cols: 0, dir: 'col', labelW: 21, sens: 'normal', v2: true },
         raporWeights: { uh: 50, pts: 25, pas: 25 }
       };
     }
@@ -3507,15 +3510,19 @@
         });
       });
 
-      // Calibration sliders
-      const cal = Object.assign({ top: 25.2, bot: 56.8, left: 1.2, right: 98.8, cols: 0, dir: 'col', labelW: 22 }, state.omrCalib || {});
+      // Calibration sliders (PG-direct v2)
+      if (!state.omrCalib || !state.omrCalib.v2) {
+        state.omrCalib = { top: 0, bot: 100, left: 0, right: 100, cols: 0, dir: 'col', labelW: 21, sens: 'normal', v2: true };
+      }
+      const cal = state.omrCalib;
       document.getElementById('calTop').value = cal.top; document.getElementById('valTop').textContent = cal.top;
       document.getElementById('calBot').value = cal.bot; document.getElementById('valBot').textContent = cal.bot;
       document.getElementById('calLeft').value = cal.left; document.getElementById('valLeft').textContent = cal.left;
       document.getElementById('calRight').value = cal.right; document.getElementById('valRight').textContent = cal.right;
       const calColsEl = document.getElementById('calCols'); if (calColsEl) calColsEl.value = String(cal.cols || 0);
       const calDirEl = document.getElementById('calDir'); if (calDirEl) calDirEl.value = cal.dir || 'col';
-      const calLabelWEl = document.getElementById('calLabelW'); if (calLabelWEl) { calLabelWEl.value = cal.labelW || 22; document.getElementById('valLabelW').textContent = cal.labelW || 22; }
+      const calLabelWEl = document.getElementById('calLabelW'); if (calLabelWEl) { calLabelWEl.value = cal.labelW || 21; document.getElementById('valLabelW').textContent = cal.labelW || 21; }
+      const calSensEl = document.getElementById('calSens'); if (calSensEl) calSensEl.value = cal.sens || 'normal';
     }
 
     function autoDetectLjkCorners(img) {
@@ -3580,10 +3587,10 @@
         return { x: (bestX / w) * img.width, y: (bestY / h) * img.height };
       }
 
-      const tl = findFiducialInQuadrant(w * 0.02, w * 0.35, h * 0.02, h * 0.32, w * 0.06, h * 0.06);
-      const tr = findFiducialInQuadrant(w * 0.65, w * 0.98, h * 0.02, h * 0.32, w * 0.94, h * 0.06);
-      const br = findFiducialInQuadrant(w * 0.65, w * 0.98, h * 0.68, h * 0.98, w * 0.94, h * 0.94);
-      const bl = findFiducialInQuadrant(w * 0.02, w * 0.35, h * 0.68, h * 0.98, w * 0.06, h * 0.94);
+      const tl = findFiducialInQuadrant(w * 0.01, w * 0.35, h * 0.05, h * 0.55, w * 0.06, h * 0.25);
+      const tr = findFiducialInQuadrant(w * 0.65, w * 0.99, h * 0.05, h * 0.55, w * 0.94, h * 0.25);
+      const br = findFiducialInQuadrant(w * 0.65, w * 0.99, h * 0.35, h * 0.95, w * 0.94, h * 0.60);
+      const bl = findFiducialInQuadrant(w * 0.01, w * 0.35, h * 0.35, h * 0.95, w * 0.06, h * 0.60);
       return [tl, tr, br, bl];
     }
 
@@ -3668,8 +3675,8 @@
       return [...B, 1];
     }
 
-    function warpLjkToNormalized() {
-      const W = 960, H = 1280;
+    function warpLjkToNormalized(targetW, targetH) {
+      const W = targetW || 900, H = targetH || 360;
       const srcC = document.createElement('canvas');
       srcC.width = scanImg.width; srcC.height = scanImg.height;
       const sCtx = srcC.getContext('2d');
@@ -3729,36 +3736,47 @@
       const sub = getSubject();
       const cfg = getSubjectConfig(sub);
       const keyArr = getAnswerKey(sub.id);
-      const cal = Object.assign({ top: 25.2, bot: 56.8, left: 1.2, right: 98.8, cols: 0, dir: 'col', labelW: 22 }, state.omrCalib || {});
+      if (!state.omrCalib || !state.omrCalib.v2) {
+        state.omrCalib = { top: 0, bot: 100, left: 0, right: 100, cols: 0, dir: 'col', labelW: 21, sens: 'normal', v2: true };
+      }
+      const cal = state.omrCalib;
 
-      const fullWarp = warpLjkToNormalized();
-      const W = fullWarp.width, H = fullWarp.height;
+      // Warp the 4 selected corners directly to the PG Table canvas using natural quad aspect ratio
+      const topW = Math.hypot(scanCorners[1].x - scanCorners[0].x, scanCorners[1].y - scanCorners[0].y);
+      const botW = Math.hypot(scanCorners[2].x - scanCorners[3].x, scanCorners[2].y - scanCorners[3].y);
+      const leftH = Math.hypot(scanCorners[3].x - scanCorners[0].x, scanCorners[3].y - scanCorners[0].y);
+      const rightH = Math.hypot(scanCorners[2].x - scanCorners[1].x, scanCorners[2].y - scanCorners[1].y);
+      const avgW = Math.max(100, (topW + botW) / 2);
+      const avgH = Math.max(40, (leftH + rightH) / 2);
+      const W = 900;
+      const H = Math.max(200, Math.min(900, Math.round(W * (avgH / avgW))));
+
+      const fullWarp = warpLjkToNormalized(W, H);
 
       const y0 = Math.round((cal.top / 100) * H);
       const y1 = Math.round((cal.bot / 100) * H);
       const x0 = Math.round((cal.left / 100) * W);
       const x1 = Math.round((cal.right / 100) * W);
-      const pgW = Math.max(100, x1 - x0), pgH = Math.max(40, y1 - y0);
+      const pgW = Math.max(120, x1 - x0), pgH = Math.max(60, y1 - y0);
 
       const wCanvas = document.getElementById('scanWarpedCanvas');
       wCanvas.width = pgW; wCanvas.height = pgH;
       const wCtx = wCanvas.getContext('2d');
+      wCtx.fillStyle = '#ffffff';
+      wCtx.fillRect(0, 0, pgW, pgH);
       wCtx.drawImage(fullWarp, x0, y0, pgW, pgH, 0, 0, pgW, pgH);
       const imgData = wCtx.getImageData(0, 0, pgW, pgH).data;
-
-      // Also crop Isian & Uraian region below PG
-      const isCanvas = document.getElementById('scanIsianCanvas');
-      const iy0 = Math.min(H - 40, Math.round((Math.max(cal.bot, 56) / 100) * H));
-      const iy1 = Math.round(H * 0.96);
-      isCanvas.width = W; isCanvas.height = Math.max(40, iy1 - iy0);
-      isCanvas.getContext('2d').drawImage(fullWarp, 0, iy0, W, Math.max(40, iy1 - iy0), 0, 0, W, Math.max(40, iy1 - iy0));
 
       const { numCols, numRows, dir, labelW } = getOmrGridDimensions(cfg.pg, cal);
       const colW = pgW / numCols;
       const rowH = pgH / numRows;
-      const optSpan = (100 - labelW - 2) / 100; // fraction of colW reserved for A,B,C,D
+      const optSpan = (100 - labelW - 2) / 100;
       const optStart = labelW / 100;
       const optStep = optSpan / 4;
+
+      const sens = cal.sens || 'normal';
+      const contrastCut = sens === 'thin' ? 16 : (sens === 'bold' ? 32 : 22);
+      const minDelta = sens === 'thin' ? 1.1 : (sens === 'bold' ? 3.2 : 1.8);
 
       scanDetectedChoices = new Array(cfg.pg).fill('?');
       const opts = ['A', 'B', 'C', 'D'];
@@ -3769,7 +3787,7 @@
         const cxBase = col * colW;
         const cyBase = row * rowH;
 
-        // First compute local paper brightness for THIS question (immune to uneven lighting/shadows)
+        // Per-question local paper brightness (immune to shadows)
         const rowLums = [];
         const rY0 = Math.max(0, Math.round(cyBase + rowH * 0.12));
         const rY1 = Math.min(pgH - 1, Math.round(cyBase + rowH * 0.88));
@@ -3787,17 +3805,16 @@
         const inkScores = [];
         const boxes = [];
         for (let o = 0; o < 4; o++) {
-          const bx = Math.round(cxBase + colW * (optStart + o * optStep + optStep * 0.12));
-          const by = Math.round(cyBase + rowH * 0.16);
-          const bw = Math.max(8, Math.round(colW * optStep * 0.76));
-          const bh = Math.max(8, Math.round(rowH * 0.68));
+          const bx = Math.round(cxBase + colW * (optStart + o * optStep + optStep * 0.10));
+          const by = Math.round(cyBase + rowH * 0.15);
+          const bw = Math.max(8, Math.round(colW * optStep * 0.80));
+          const bh = Math.max(8, Math.round(rowH * 0.70));
           boxes.push({ bx, by, bw, bh });
 
-          // Sample inner 64% core to avoid printed box borders, with 1.5x center weight
-          const ix0 = bx + Math.max(1, Math.round(bw * 0.18));
-          const ix1 = bx + bw - Math.max(1, Math.round(bw * 0.18));
-          const iy0b = by + Math.max(1, Math.round(bh * 0.18));
-          const iy1b = by + bh - Math.max(1, Math.round(bh * 0.18));
+          const ix0 = bx + Math.max(1, Math.round(bw * 0.16));
+          const ix1 = bx + bw - Math.max(1, Math.round(bw * 0.16));
+          const iy0b = by + Math.max(1, Math.round(bh * 0.16));
+          const iy1b = by + bh - Math.max(1, Math.round(bh * 0.16));
           const cx = (ix0 + ix1) / 2, cy = (iy0b + iy1b) / 2;
           const rx = Math.max(1, (ix1 - ix0) / 2), ry = Math.max(1, (iy1b - iy0b) / 2);
 
@@ -3813,25 +3830,20 @@
               const centerW = distNorm < 0.65 ? 1.5 : 1.0;
               weightedExcess += diff * centerW;
               weightSum += centerW;
-              if (lum < localPaperLum - 26) darkPx++;
+              if (lum < localPaperLum - contrastCut) darkPx++;
               totalPx++;
             }
           }
           const avgExcess = weightSum > 0 ? weightedExcess / weightSum : 0;
           const darkRatio = totalPx > 0 ? (darkPx / totalPx) * 100 : 0;
-          inkScores.push(avgExcess * 0.55 + darkRatio * 0.45);
+          inkScores.push(darkRatio * 0.65 + avgExcess * 0.35);
         }
 
         const sorted = [...inkScores].map((sc, idx) => ({ sc, idx })).sort((a, b) => b.sc - a.sc);
         const best = sorted[0], second = sorted[1];
         const emptyAvg = (sorted[1].sc + sorted[2].sc + sorted[3].sc) / 3;
         let picked = '?';
-        // Clear winner above the 3 empty boxes, and not a double-mark tie
-        const marginOverEmpty = best.sc - emptyAvg;
-        const isTie = (second.sc - sorted[3].sc) > 10 && best.sc < second.sc * 1.12;
-        if (!isTie && marginOverEmpty > 4.0 && best.sc > second.sc * 1.15) {
-          picked = opts[best.idx];
-        } else if (!isTie && marginOverEmpty > 2.8 && (best.sc - second.sc) > 2.0) {
+        if ((best.sc - emptyAvg) >= minDelta && best.sc > second.sc * 1.05) {
           picked = opts[best.idx];
         }
         scanDetectedChoices[q] = picked;
@@ -3892,11 +3904,11 @@
     .toolbar { max-width: 720px; margin: 12px auto; padding: 10px 14px; background: #1e1b4b; color: #fff; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; }
     .toolbar button { background: #10b981; color: #fff; border: none; padding: 8px 16px; border-radius: 8px; font-weight: bold; cursor: pointer; }
     .sheet { position: relative; width: 720px; height: 960px; margin: 10px auto 24px; background: #fff; box-shadow: 0 4px 20px rgba(0,0,0,0.12); overflow: hidden; }
-    .fiducial { position: absolute; width: 20px; height: 20px; background: #000; z-index: 10; }
-    .fid-tl { top: 14px; left: 14px; }
-    .fid-tr { top: 14px; right: 14px; }
-    .fid-br { bottom: 14px; right: 14px; }
-    .fid-bl { bottom: 14px; left: 14px; }
+    .fiducial { position: absolute; width: 18px; height: 18px; background: #000; z-index: 10; }
+    .fid-tl { top: 245px; left: 23px; }
+    .fid-tr { top: 245px; right: 23px; }
+    .fid-br { top: 533px; right: 23px; }
+    .fid-bl { top: 533px; left: 23px; }
     .header { position: absolute; top: 36px; left: 42px; right: 42px; height: 190px; border: 2px solid #0f172a; border-radius: 8px; padding: 10px 14px; }
     .header-title { text-align: center; border-bottom: 2px solid #0f172a; padding-bottom: 6px; margin-bottom: 8px; }
     .header-title h1 { margin: 0; font-size: 16px; text-transform: uppercase; letter-spacing: 0.5px; }
@@ -7525,44 +7537,34 @@
     document.getElementById('btnCalibrateToggle').addEventListener('click', () => {
       document.getElementById('scanCalibBox').classList.toggle('hidden');
     });
-    document.getElementById('btnToggleIsianCrop').addEventListener('click', () => {
-      document.getElementById('scanIsianCropWrap').classList.toggle('hidden');
-    });
-
     document.getElementById('btnPrintLjkTemplate').addEventListener('click', () => {
-      state.omrCalib = { top: 25.2, bot: 56.8, left: 1.2, right: 98.8, cols: 0, dir: 'col', labelW: 22 };
+      state.omrCalib = { top: 0, bot: 100, left: 0, right: 100, cols: 0, dir: 'col', labelW: 21, sens: 'normal', v2: true };
       saveState();
       renderScanTab();
       openPrintableLjkTemplate();
     });
 
-    function applyCalibPreset(preset) {
-      state.omrCalib = Object.assign({}, preset);
+    document.getElementById('btnPresetLjkApp').addEventListener('click', () => {
+      state.omrCalib = { top: 0, bot: 100, left: 0, right: 100, cols: 0, dir: 'col', labelW: 21, sens: 'normal', v2: true };
       saveState();
       renderScanTab();
       if (scanImg) runOmrDetection();
-    }
-    document.getElementById('btnPresetLjkApp').addEventListener('click', () => {
-      applyCalibPreset({ top: 25.2, bot: 56.8, left: 1.2, right: 98.8, cols: 0, dir: 'col', labelW: 22 });
-      showToast('Posisi LJK Bawaan diterapkan');
-    });
-    document.getElementById('btnPresetLjkKlasik').addEventListener('click', () => {
-      applyCalibPreset({ top: 48.5, bot: 61.5, left: 5.0, right: 95.5, cols: 5, dir: 'col', labelW: 21 });
-      showToast('Posisi LJK Standar diterapkan');
+      showToast('Grid Pilihan Ganda di-reset');
     });
 
-    ['calTop', 'calBot', 'calLeft', 'calRight', 'calCols', 'calDir', 'calLabelW'].forEach(id => {
+    ['calTop', 'calBot', 'calLeft', 'calRight', 'calCols', 'calDir', 'calLabelW', 'calSens'].forEach(id => {
       const el = document.getElementById(id);
       if (!el) return;
       el.addEventListener('input', () => {
-        if (!state.omrCalib) state.omrCalib = { top: 25.2, bot: 56.8, left: 1.2, right: 98.8, cols: 0, dir: 'col', labelW: 22 };
+        if (!state.omrCalib || !state.omrCalib.v2) state.omrCalib = { top: 0, bot: 100, left: 0, right: 100, cols: 0, dir: 'col', labelW: 21, sens: 'normal', v2: true };
         state.omrCalib.top = Number(document.getElementById('calTop').value);
         state.omrCalib.bot = Number(document.getElementById('calBot').value);
         state.omrCalib.left = Number(document.getElementById('calLeft').value);
         state.omrCalib.right = Number(document.getElementById('calRight').value);
         state.omrCalib.cols = Number(document.getElementById('calCols').value || 0);
         state.omrCalib.dir = document.getElementById('calDir').value || 'col';
-        state.omrCalib.labelW = Number(document.getElementById('calLabelW').value || 22);
+        state.omrCalib.labelW = Number(document.getElementById('calLabelW').value || 21);
+        state.omrCalib.sens = document.getElementById('calSens').value || 'normal';
         document.getElementById('valTop').textContent = state.omrCalib.top;
         document.getElementById('valBot').textContent = state.omrCalib.bot;
         document.getElementById('valLeft').textContent = state.omrCalib.left;
