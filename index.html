@@ -866,18 +866,22 @@
             </button>
           </div>
 
-          <!-- Camera / Upload Buttons -->
+          <!-- Camera / Upload / Print LJK Buttons -->
           <div class="flex flex-wrap gap-2">
-            <label class="flex-1 min-w-[140px] inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-fuchsia-600 hover:bg-fuchsia-700 text-white text-xs font-bold cursor-pointer shadow-sm transition-colors">
+            <label class="flex-1 min-w-[125px] inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-fuchsia-600 hover:bg-fuchsia-700 text-white text-xs font-bold cursor-pointer shadow-sm transition-colors">
               <i data-lucide="camera" class="w-4 h-4"></i>
               <span>Ambil Foto Kamera</span>
               <input id="inputScanCamera" type="file" accept="image/*" capture="environment" class="hidden" />
             </label>
-            <label class="flex-1 min-w-[140px] inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer shadow-sm transition-colors">
+            <label class="flex-1 min-w-[125px] inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer shadow-sm transition-colors">
               <i data-lucide="image" class="w-4 h-4"></i>
               <span>Pilih Foto LJK</span>
               <input id="inputScanFile" type="file" accept="image/*" class="hidden" />
             </label>
+            <button id="btnPrintLjkTemplate" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold shadow-sm transition-colors" title="Cetak lembar LJK presisi yang cocok 100% dengan scanner">
+              <i data-lucide="printer" class="w-4 h-4"></i>
+              <span>Cetak LJK</span>
+            </button>
           </div>
         </div>
 
@@ -931,22 +935,54 @@
           </div>
 
           <!-- Fine-tune Grid Calibration Sliders -->
-          <div id="scanCalibBox" class="hidden grid grid-cols-2 sm:grid-cols-4 gap-2 p-2 rounded-xl bg-slate-50 border border-slate-200 text-[10px]">
-            <div>
-              <label class="font-bold text-slate-600">Atas (<span id="valTop">48.5</span>%)</label>
-              <input id="calTop" type="range" min="35" max="60" step="0.5" value="48.5" class="w-full" />
+          <div id="scanCalibBox" class="hidden space-y-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-[10px]">
+            <div class="flex flex-wrap items-center justify-between gap-1.5 pb-1.5 border-b border-slate-200">
+              <span class="font-bold text-slate-700">Preset &amp; Tata Letak Grid PG</span>
+              <div class="flex flex-wrap gap-1">
+                <button id="btnPresetLjkApp" type="button" class="px-2 py-1 rounded-md bg-indigo-600 hover:bg-indigo-700 text-white font-bold">Preset LJK Bawaan</button>
+                <button id="btnPresetLjkKlasik" type="button" class="px-2 py-1 rounded-md bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold">Preset Standar</button>
+              </div>
             </div>
-            <div>
-              <label class="font-bold text-slate-600">Bawah (<span id="valBot">61.5</span>%)</label>
-              <input id="calBot" type="range" min="50" max="75" step="0.5" value="61.5" class="w-full" />
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <div>
+                <label class="font-bold text-slate-600">Atas (<span id="valTop">25.2</span>%)</label>
+                <input id="calTop" type="range" min="5" max="85" step="0.5" value="25.2" class="w-full" />
+              </div>
+              <div>
+                <label class="font-bold text-slate-600">Bawah (<span id="valBot">56.8</span>%)</label>
+                <input id="calBot" type="range" min="15" max="95" step="0.5" value="56.8" class="w-full" />
+              </div>
+              <div>
+                <label class="font-bold text-slate-600">Kiri (<span id="valLeft">1.2</span>%)</label>
+                <input id="calLeft" type="range" min="1" max="40" step="0.5" value="1.2" class="w-full" />
+              </div>
+              <div>
+                <label class="font-bold text-slate-600">Kanan (<span id="valRight">98.8</span>%)</label>
+                <input id="calRight" type="range" min="60" max="99" step="0.5" value="98.8" class="w-full" />
+              </div>
             </div>
-            <div>
-              <label class="font-bold text-slate-600">Kiri (<span id="valLeft">5</span>%)</label>
-              <input id="calLeft" type="range" min="1" max="15" step="0.5" value="5" class="w-full" />
-            </div>
-            <div>
-              <label class="font-bold text-slate-600">Kanan (<span id="valRight">95.5</span>%)</label>
-              <input id="calRight" type="range" min="85" max="99" step="0.5" value="95.5" class="w-full" />
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+              <div>
+                <label class="font-bold text-slate-600 block mb-0.5">Jumlah Kolom PG</label>
+                <select id="calCols" class="w-full border border-slate-300 rounded-md px-2 py-1 bg-white text-slate-800 font-semibold">
+                  <option value="0">Otomatis</option>
+                  <option value="2">2 Kolom</option>
+                  <option value="3">3 Kolom</option>
+                  <option value="4">4 Kolom</option>
+                  <option value="5">5 Kolom</option>
+                </select>
+              </div>
+              <div>
+                <label class="font-bold text-slate-600 block mb-0.5">Urutan Nomor</label>
+                <select id="calDir" class="w-full border border-slate-300 rounded-md px-2 py-1 bg-white text-slate-800 font-semibold">
+                  <option value="col">Ke Bawah (1-6, 7-12...)</option>
+                  <option value="row">Ke Samping (1, 2, 3...)</option>
+                </select>
+              </div>
+              <div>
+                <label class="font-bold text-slate-600">Lebar No. Soal (<span id="valLabelW">22</span>%)</label>
+                <input id="calLabelW" type="range" min="10" max="38" step="1" value="22" class="w-full" />
+              </div>
             </div>
           </div>
 
@@ -2207,7 +2243,7 @@
         docsMeta: {},
         // answerKeys[examKey][subjectId] = ['A', 'B', ...]
         answerKeys: {},
-        omrCalib: { top: 48.5, bot: 61.5, left: 5.0, right: 95.5 },
+        omrCalib: { top: 25.2, bot: 56.8, left: 1.2, right: 98.8, cols: 0, dir: 'col', labelW: 22 },
         raporWeights: { uh: 50, pts: 25, pas: 25 }
       };
     }
@@ -3472,71 +3508,82 @@
       });
 
       // Calibration sliders
-      const cal = state.omrCalib || { top: 48.5, bot: 61.5, left: 5.0, right: 95.5 };
+      const cal = Object.assign({ top: 25.2, bot: 56.8, left: 1.2, right: 98.8, cols: 0, dir: 'col', labelW: 22 }, state.omrCalib || {});
       document.getElementById('calTop').value = cal.top; document.getElementById('valTop').textContent = cal.top;
       document.getElementById('calBot').value = cal.bot; document.getElementById('valBot').textContent = cal.bot;
       document.getElementById('calLeft').value = cal.left; document.getElementById('valLeft').textContent = cal.left;
       document.getElementById('calRight').value = cal.right; document.getElementById('valRight').textContent = cal.right;
+      const calColsEl = document.getElementById('calCols'); if (calColsEl) calColsEl.value = String(cal.cols || 0);
+      const calDirEl = document.getElementById('calDir'); if (calDirEl) calDirEl.value = cal.dir || 'col';
+      const calLabelWEl = document.getElementById('calLabelW'); if (calLabelWEl) { calLabelWEl.value = cal.labelW || 22; document.getElementById('valLabelW').textContent = cal.labelW || 22; }
     }
 
     function autoDetectLjkCorners(img) {
-      // 1. Downscale & locate bright white paper bounding box first (ignores dark table/cloth around paper)
-      const w = 360, h = Math.round(360 * (img.height / img.width));
+      // Downscale preserving aspect ratio & build Integral Image for fast fiducial square detection
+      const w = 420, h = Math.max(120, Math.round(420 * (img.height / img.width)));
       const c = document.createElement('canvas');
       c.width = w; c.height = h;
       const ctx = c.getContext('2d');
       ctx.drawImage(img, 0, 0, w, h);
       const data = ctx.getImageData(0, 0, w, h).data;
 
-      let pMinX = w, pMaxX = 0, pMinY = h, pMaxY = 0;
-      for (let y = 4; y < h - 4; y += 3) {
-        for (let x = 4; x < w - 4; x += 3) {
+      // Grayscale + blue-boosted darkness map + Integral image
+      const lumArr = new Float32Array(w * h);
+      const sat = new Float64Array((w + 1) * (h + 1));
+      const stride = w + 1;
+      for (let y = 0; y < h; y++) {
+        let rowSum = 0;
+        for (let x = 0; x < w; x++) {
           const i = (y * w + x) * 4;
           const r = data[i], g = data[i + 1], b = data[i + 2];
-          const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-          const isWhitePaper = lum > 150 && Math.abs(r - g) < 35 && Math.abs(g - b) < 35;
-          if (isWhitePaper) {
-            if (x < pMinX) pMinX = x;
-            if (x > pMaxX) pMaxX = x;
-            if (y < pMinY) pMinY = y;
-            if (y > pMaxY) pMaxY = y;
-          }
+          let lum = 0.299 * r + 0.587 * g + 0.114 * b;
+          if (b > r + 18 && lum < 180) lum = Math.max(0, lum - 35); // support blue fiducial marks too
+          lumArr[y * w + x] = lum;
+          rowSum += lum;
+          sat[(y + 1) * stride + (x + 1)] = sat[y * stride + (x + 1)] + rowSum;
         }
       }
-      if (pMaxX - pMinX < w * 0.4 || pMaxY - pMinY < h * 0.4) {
-        pMinX = Math.round(w * 0.05); pMaxX = Math.round(w * 0.95);
-        pMinY = Math.round(h * 0.05); pMaxY = Math.round(h * 0.95);
-      }
-      const pw = pMaxX - pMinX, ph = pMaxY - pMinY;
 
-      // 2. Search inside each corner of the detected paper for the blue/dark fiducial square
-      function findBlueAnchor(x0, x1, y0, y1, defX, defY) {
-        let bestX = defX, bestY = defY, bestScore = 0;
-        const cx0 = Math.max(2, Math.round(x0)), cx1 = Math.min(w - 8, Math.round(x1));
-        const cy0 = Math.max(2, Math.round(y0)), cy1 = Math.min(h - 8, Math.round(y1));
-        for (let y = cy0; y < cy1; y += 2) {
-          for (let x = cx0; x < cx1; x += 2) {
-            let score = 0;
-            for (let dy = 0; dy < 6; dy += 2) {
-              for (let dx = 0; dx < 6; dx += 2) {
-                const idx = ((y + dy) * w + (x + dx)) * 4;
-                const r = data[idx], g = data[idx + 1], b = data[idx + 2];
-                const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-                // Blue anchor mark: blue stronger than red, and darker than paper
-                if (b > r + 14 && lum < 175) score += (b - r) * 0.12 + (180 - lum) * 0.05;
-                else if (lum < 110 && r < 110) score += 1.5;
+      function boxMean(x0, y0, x1, y1) {
+        const ax0 = Math.max(0, Math.min(w, x0)), ay0 = Math.max(0, Math.min(h, y0));
+        const ax1 = Math.max(0, Math.min(w, x1)), ay1 = Math.max(0, Math.min(h, y1));
+        const area = Math.max(1, (ax1 - ax0) * (ay1 - ay0));
+        const sum = sat[ay1 * stride + ax1] - sat[ay0 * stride + ax1] - sat[ay1 * stride + ax0] + sat[ay0 * stride + ax0];
+        return sum / area;
+      }
+
+      // Search each quadrant for an isolated dark square (5..11 px) surrounded by bright white paper ring
+      function findFiducialInQuadrant(qx0, qx1, qy0, qy1, defX, defY) {
+        let bestX = defX, bestY = defY, bestScore = 25; // require clear contrast > 25
+        const minX = Math.max(8, Math.round(qx0)), maxX = Math.min(w - 9, Math.round(qx1));
+        const minY = Math.max(8, Math.round(qy0)), maxY = Math.min(h - 9, Math.round(qy1));
+        for (const r of [4, 5, 6]) {
+          const outR = r + 5;
+          for (let y = minY; y <= maxY; y += 2) {
+            for (let x = minX; x <= maxX; x += 2) {
+              const innerMean = boxMean(x - r, y - r, x + r, y + r);
+              if (innerMean > 135) continue;
+              const outerTotal = boxMean(x - outR, y - outR, x + outR, y + outR);
+              const innerArea = (2 * r) * (2 * r);
+              const outerArea = (2 * outR) * (2 * outR);
+              const ringMean = (outerTotal * outerArea - innerMean * innerArea) / Math.max(1, outerArea - innerArea);
+              if (ringMean < 145) continue; // must be surrounded by white paper
+              const contrast = ringMean - innerMean;
+              if (contrast > bestScore) {
+                bestScore = contrast;
+                bestX = x;
+                bestY = y;
               }
             }
-            if (score > bestScore) { bestScore = score; bestX = x + 3; bestY = y + 3; }
           }
         }
         return { x: (bestX / w) * img.width, y: (bestY / h) * img.height };
       }
 
-      const tl = findBlueAnchor(pMinX + pw * 0.01, pMinX + pw * 0.18, pMinY + ph * 0.02, pMinY + ph * 0.18, pMinX + pw * 0.06, pMinY + ph * 0.08);
-      const tr = findBlueAnchor(pMaxX - pw * 0.18, pMaxX - pw * 0.01, pMinY + ph * 0.02, pMinY + ph * 0.18, pMaxX - pw * 0.06, pMinY + ph * 0.08);
-      const br = findBlueAnchor(pMaxX - pw * 0.18, pMaxX - pw * 0.01, pMaxY - ph * 0.16, pMaxY - ph * 0.01, pMaxX - pw * 0.06, pMaxY - ph * 0.06);
-      const bl = findBlueAnchor(pMinX + pw * 0.01, pMinX + pw * 0.18, pMaxY - ph * 0.16, pMaxY - ph * 0.01, pMinX + pw * 0.06, pMaxY - ph * 0.06);
+      const tl = findFiducialInQuadrant(w * 0.02, w * 0.35, h * 0.02, h * 0.32, w * 0.06, h * 0.06);
+      const tr = findFiducialInQuadrant(w * 0.65, w * 0.98, h * 0.02, h * 0.32, w * 0.94, h * 0.06);
+      const br = findFiducialInQuadrant(w * 0.65, w * 0.98, h * 0.68, h * 0.98, w * 0.94, h * 0.94);
+      const bl = findFiducialInQuadrant(w * 0.02, w * 0.35, h * 0.68, h * 0.98, w * 0.06, h * 0.94);
       return [tl, tr, br, bl];
     }
 
@@ -3666,12 +3713,23 @@
       return dstC;
     }
 
+    function getOmrGridDimensions(pgCount, cal) {
+      let numCols = Number(cal.cols || 0);
+      if (!numCols || numCols < 1) {
+        if (pgCount <= 12) numCols = 3;
+        else if (pgCount <= 20) numCols = 4;
+        else numCols = 5;
+      }
+      const numRows = Math.max(1, Math.ceil(pgCount / numCols));
+      return { numCols, numRows, dir: cal.dir || 'col', labelW: Number(cal.labelW || 22) };
+    }
+
     function runOmrDetection() {
       if (!scanImg || !scanCorners) return;
       const sub = getSubject();
       const cfg = getSubjectConfig(sub);
       const keyArr = getAnswerKey(sub.id);
-      const cal = state.omrCalib || { top: 48.5, bot: 61.5, left: 5.0, right: 95.5 };
+      const cal = Object.assign({ top: 25.2, bot: 56.8, left: 1.2, right: 98.8, cols: 0, dir: 'col', labelW: 22 }, state.omrCalib || {});
 
       const fullWarp = warpLjkToNormalized();
       const W = fullWarp.width, H = fullWarp.height;
@@ -3688,75 +3746,92 @@
       wCtx.drawImage(fullWarp, x0, y0, pgW, pgH, 0, 0, pgW, pgH);
       const imgData = wCtx.getImageData(0, 0, pgW, pgH).data;
 
-      // Also crop Isian & Uraian region
+      // Also crop Isian & Uraian region below PG
       const isCanvas = document.getElementById('scanIsianCanvas');
-      const iy0 = Math.round(H * 0.62), iy1 = Math.round(H * 0.94);
-      isCanvas.width = W; isCanvas.height = iy1 - iy0;
-      isCanvas.getContext('2d').drawImage(fullWarp, 0, iy0, W, iy1 - iy0, 0, 0, W, iy1 - iy0);
+      const iy0 = Math.min(H - 40, Math.round((Math.max(cal.bot, 56) / 100) * H));
+      const iy1 = Math.round(H * 0.96);
+      isCanvas.width = W; isCanvas.height = Math.max(40, iy1 - iy0);
+      isCanvas.getContext('2d').drawImage(fullWarp, 0, iy0, W, Math.max(40, iy1 - iy0), 0, 0, W, Math.max(40, iy1 - iy0));
 
-      // Estimate clean paper brightness (80th percentile of PG region luminance)
-      const lums = [];
-      for (let i = 0; i < imgData.length; i += 16) {
-        lums.push(0.299 * imgData[i] + 0.587 * imgData[i + 1] + 0.114 * imgData[i + 2]);
-      }
-      lums.sort((a, b) => a - b);
-      const paperLum = lums[Math.floor(lums.length * 0.80)] || 210;
-
-      const numCols = 5, numRows = 6;
+      const { numCols, numRows, dir, labelW } = getOmrGridDimensions(cfg.pg, cal);
       const colW = pgW / numCols;
       const rowH = pgH / numRows;
+      const optSpan = (100 - labelW - 2) / 100; // fraction of colW reserved for A,B,C,D
+      const optStart = labelW / 100;
+      const optStep = optSpan / 4;
+
       scanDetectedChoices = new Array(cfg.pg).fill('?');
       const opts = ['A', 'B', 'C', 'D'];
 
-      for (let q = 0; q < Math.min(cfg.pg, 30); q++) {
-        const col = Math.floor(q / numRows);
-        const row = q % numRows;
+      for (let q = 0; q < cfg.pg; q++) {
+        const col = dir === 'row' ? (q % numCols) : Math.floor(q / numRows);
+        const row = dir === 'row' ? Math.floor(q / numCols) : (q % numRows);
         const cxBase = col * colW;
         const cyBase = row * rowH;
+
+        // First compute local paper brightness for THIS question (immune to uneven lighting/shadows)
+        const rowLums = [];
+        const rY0 = Math.max(0, Math.round(cyBase + rowH * 0.12));
+        const rY1 = Math.min(pgH - 1, Math.round(cyBase + rowH * 0.88));
+        const rX0 = Math.max(0, Math.round(cxBase + colW * optStart));
+        const rX1 = Math.min(pgW - 1, Math.round(cxBase + colW * 0.98));
+        for (let py = rY0; py <= rY1; py += 2) {
+          for (let px = rX0; px <= rX1; px += 2) {
+            const idx = (py * pgW + px) * 4;
+            rowLums.push(0.299 * imgData[idx] + 0.587 * imgData[idx + 1] + 0.114 * imgData[idx + 2]);
+          }
+        }
+        rowLums.sort((a, b) => a - b);
+        const localPaperLum = rowLums[Math.floor(rowLums.length * 0.85)] || 210;
 
         const inkScores = [];
         const boxes = [];
         for (let o = 0; o < 4; o++) {
-          // Box A, B, C, D positions inside each column
-          const bx = Math.round(cxBase + colW * (0.21 + o * 0.192));
-          const by = Math.round(cyBase + rowH * 0.18);
-          const bw = Math.max(8, Math.round(colW * 0.135));
-          const bh = Math.max(8, Math.round(rowH * 0.64));
+          const bx = Math.round(cxBase + colW * (optStart + o * optStep + optStep * 0.12));
+          const by = Math.round(cyBase + rowH * 0.16);
+          const bw = Math.max(8, Math.round(colW * optStep * 0.76));
+          const bh = Math.max(8, Math.round(rowH * 0.68));
           boxes.push({ bx, by, bw, bh });
 
-          // Sample inner 75% core (avoiding outer printed box border)
-          const ix0 = bx + Math.max(1, Math.round(bw * 0.14));
-          const ix1 = bx + bw - Math.max(1, Math.round(bw * 0.14));
-          const iy0b = by + Math.max(1, Math.round(bh * 0.14));
-          const iy1b = by + bh - Math.max(1, Math.round(bh * 0.14));
+          // Sample inner 64% core to avoid printed box borders, with 1.5x center weight
+          const ix0 = bx + Math.max(1, Math.round(bw * 0.18));
+          const ix1 = bx + bw - Math.max(1, Math.round(bw * 0.18));
+          const iy0b = by + Math.max(1, Math.round(bh * 0.18));
+          const iy1b = by + bh - Math.max(1, Math.round(bh * 0.18));
+          const cx = (ix0 + ix1) / 2, cy = (iy0b + iy1b) / 2;
+          const rx = Math.max(1, (ix1 - ix0) / 2), ry = Math.max(1, (iy1b - iy0b) / 2);
 
-          let excessSum = 0, darkPx = 0, totalPx = 0;
+          let weightedExcess = 0, weightSum = 0, darkPx = 0, totalPx = 0;
           for (let py = iy0b; py < iy1b; py++) {
             for (let px = ix0; px < ix1; px++) {
               if (px < 0 || px >= pgW || py < 0 || py >= pgH) continue;
               const idx = (py * pgW + px) * 4;
               const r = imgData[idx], g = imgData[idx + 1], b = imgData[idx + 2];
               const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-              const diff = Math.max(0, paperLum - lum);
-              // Give slightly higher weight to neutral/dark pen/pencil strokes vs faint cyan print
-              const neutralBoost = (Math.abs(b - r) < 25 && lum < paperLum - 25) ? 1.25 : 1.0;
-              excessSum += diff * neutralBoost;
-              if (lum < paperLum - 32) darkPx++;
+              const diff = Math.max(0, localPaperLum - lum);
+              const distNorm = Math.hypot((px - cx) / rx, (py - cy) / ry);
+              const centerW = distNorm < 0.65 ? 1.5 : 1.0;
+              weightedExcess += diff * centerW;
+              weightSum += centerW;
+              if (lum < localPaperLum - 26) darkPx++;
               totalPx++;
             }
           }
-          const avgExcess = totalPx > 0 ? excessSum / totalPx : 0;
+          const avgExcess = weightSum > 0 ? weightedExcess / weightSum : 0;
           const darkRatio = totalPx > 0 ? (darkPx / totalPx) * 100 : 0;
-          inkScores.push(avgExcess * 0.6 + darkRatio * 0.4);
+          inkScores.push(avgExcess * 0.55 + darkRatio * 0.45);
         }
 
         const sorted = [...inkScores].map((sc, idx) => ({ sc, idx })).sort((a, b) => b.sc - a.sc);
-        const best = sorted[0], second = sorted[1], lowest = sorted[3];
+        const best = sorted[0], second = sorted[1];
+        const emptyAvg = (sorted[1].sc + sorted[2].sc + sorted[3].sc) / 3;
         let picked = '?';
-        // Require clear ink excess above the empty boxes in the same row
-        if (best.sc > lowest.sc + 4.5 && best.sc > second.sc * 1.12) {
+        // Clear winner above the 3 empty boxes, and not a double-mark tie
+        const marginOverEmpty = best.sc - emptyAvg;
+        const isTie = (second.sc - sorted[3].sc) > 10 && best.sc < second.sc * 1.12;
+        if (!isTie && marginOverEmpty > 4.0 && best.sc > second.sc * 1.15) {
           picked = opts[best.idx];
-        } else if (best.sc > lowest.sc + 3.0 && best.sc > second.sc + 1.8) {
+        } else if (!isTie && marginOverEmpty > 2.8 && (best.sc - second.sc) > 2.0) {
           picked = opts[best.idx];
         }
         scanDetectedChoices[q] = picked;
@@ -3764,7 +3839,7 @@
         boxes.forEach((b, o) => {
           const isPicked = opts[o] === picked;
           const isCorrect = keyArr[q] && isPicked && keyArr[q] === picked;
-          wCtx.strokeStyle = isPicked ? (keyArr[q] ? (isCorrect ? '#10b981' : '#f43f5e') : '#3b82f6') : 'rgba(148, 163, 184, 0.4)';
+          wCtx.strokeStyle = isPicked ? (keyArr[q] ? (isCorrect ? '#10b981' : '#f43f5e') : '#3b82f6') : 'rgba(148, 163, 184, 0.45)';
           wCtx.lineWidth = isPicked ? 2.5 : 1;
           wCtx.strokeRect(b.bx, b.by, b.bw, b.bh);
         });
@@ -3776,6 +3851,119 @@
       scanUraianScores = Array.from({ length: cfg.uraian }, (_, i) => Number(existingRec.uraian[i] || 0));
 
       renderScanResults();
+    }
+
+    function openPrintableLjkTemplate() {
+      const sub = getSubject();
+      const cfg = getSubjectConfig(sub);
+      const cal = { top: 25.2, bot: 56.8, left: 1.2, right: 98.8, cols: 0, dir: 'col', labelW: 22 };
+      const { numCols, numRows } = getOmrGridDimensions(cfg.pg, cal);
+
+      let pgGridHtml = '';
+      for (let c = 0; c < numCols; c++) {
+        let rowsHtml = '';
+        for (let r = 0; r < numRows; r++) {
+          const q = c * numRows + r;
+          if (q < cfg.pg) {
+            rowsHtml += `<div class="pg-row"><span class="q-num">${q + 1}.</span><span class="opt">A</span><span class="opt">B</span><span class="opt">C</span><span class="opt">D</span></div>`;
+          } else {
+            rowsHtml += `<div class="pg-row pg-empty"></div>`;
+          }
+        }
+        pgGridHtml += `<div class="pg-col">${rowsHtml}</div>`;
+      }
+
+      const isianHtml = Array.from({ length: cfg.isian }, (_, i) =>
+        `<div class="line-item"><span>${i + 1}.</span><div class="line"></div></div>`
+      ).join('');
+      const uraianHtml = Array.from({ length: cfg.uraian }, (_, i) =>
+        `<div class="uraian-item"><span>${i + 1}.</span><div class="uraian-box"></div></div>`
+      ).join('');
+
+      const ljkDoc = `<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Template LJK Presisi — ${escapeHtml(sub.name)}</title>
+  <style>
+    @page { size: A4 portrait; margin: 8mm; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #e2e8f0; color: #0f172a; }
+    .toolbar { max-width: 720px; margin: 12px auto; padding: 10px 14px; background: #1e1b4b; color: #fff; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; }
+    .toolbar button { background: #10b981; color: #fff; border: none; padding: 8px 16px; border-radius: 8px; font-weight: bold; cursor: pointer; }
+    .sheet { position: relative; width: 720px; height: 960px; margin: 10px auto 24px; background: #fff; box-shadow: 0 4px 20px rgba(0,0,0,0.12); overflow: hidden; }
+    .fiducial { position: absolute; width: 20px; height: 20px; background: #000; z-index: 10; }
+    .fid-tl { top: 14px; left: 14px; }
+    .fid-tr { top: 14px; right: 14px; }
+    .fid-br { bottom: 14px; right: 14px; }
+    .fid-bl { bottom: 14px; left: 14px; }
+    .header { position: absolute; top: 36px; left: 42px; right: 42px; height: 190px; border: 2px solid #0f172a; border-radius: 8px; padding: 10px 14px; }
+    .header-title { text-align: center; border-bottom: 2px solid #0f172a; padding-bottom: 6px; margin-bottom: 8px; }
+    .header-title h1 { margin: 0; font-size: 16px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .header-title p { margin: 2px 0 0; font-size: 12px; font-weight: bold; color: #334155; }
+    .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; font-size: 12px; }
+    .meta-row { display: flex; align-items: flex-end; gap: 6px; }
+    .meta-row label { font-weight: bold; white-space: nowrap; }
+    .meta-row .fill { flex: 1; border-bottom: 1px dotted #475569; height: 16px; font-weight: bold; }
+    .instr { margin-top: 10px; font-size: 10.5px; background: #f8fafc; border: 1px solid #cbd5e1; padding: 5px 8px; border-radius: 5px; }
+    .pg-title { position: absolute; top: 234px; left: 32px; font-size: 12px; font-weight: bold; }
+    .pg-area { position: absolute; top: 254px; left: 32px; right: 32px; height: 288px; border: 1.5px solid #334155; display: flex; }
+    .pg-col { flex: 1; display: flex; flex-direction: column; border-right: 1px solid #cbd5e1; }
+    .pg-col:last-child { border-right: none; }
+    .pg-row { flex: 1; display: flex; align-items: center; padding: 0 3px; border-bottom: 1px solid #f1f5f9; gap: 3px; }
+    .pg-row:last-child { border-bottom: none; }
+    .q-num { width: 22%; font-size: 11px; font-weight: bold; text-align: right; padding-right: 3px; }
+    .opt { flex: 1; height: 68%; border: 1.5px solid #475569; border-radius: 3px; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: bold; color: #475569; }
+    .written-area { position: absolute; top: 554px; left: 32px; right: 32px; bottom: 38px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .w-box { border: 1.5px solid #334155; border-radius: 6px; padding: 8px 10px; display: flex; flex-direction: column; }
+    .w-box h3 { margin: 0 0 6px; font-size: 11.5px; border-bottom: 1px solid #cbd5e1; padding-bottom: 3px; }
+    .line-item { display: flex; align-items: flex-end; gap: 6px; flex: 1; font-size: 11px; font-weight: bold; }
+    .line-item .line { flex: 1; border-bottom: 1px solid #94a3b8; height: 14px; }
+    .uraian-item { display: flex; gap: 6px; flex: 1; font-size: 11px; font-weight: bold; margin-bottom: 4px; }
+    .uraian-box { flex: 1; border: 1px solid #cbd5e1; border-radius: 4px; }
+    @media print {
+      body { background: #fff; }
+      .toolbar { display: none; }
+      .sheet { margin: 0 auto; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span><strong>Template LJK Presisi (A4)</strong> — 4 kotak hitam di sudut berfungsi untuk menyelaraskan foto saat Scan LJK.</span>
+    <button onclick="window.print()">Cetak / Simpan PDF</button>
+  </div>
+  <div class="sheet">
+    <div class="fiducial fid-tl"></div>
+    <div class="fiducial fid-tr"></div>
+    <div class="fiducial fid-br"></div>
+    <div class="fiducial fid-bl"></div>
+    <div class="header">
+      <div class="header-title">
+        <h1>Lembar Jawaban Komputer (LJK) — ${escapeHtml(state.examType)}</h1>
+        <p>${escapeHtml(state.school.name)} • ${escapeHtml(state.school.year)} (Semester ${escapeHtml(state.school.semester)})</p>
+      </div>
+      <div class="meta-grid">
+        <div class="meta-row"><label>Nama:</label><div class="fill"></div></div>
+        <div class="meta-row"><label>Mapel:</label><div class="fill">${escapeHtml(sub.name)}</div></div>
+        <div class="meta-row"><label>Kelas:</label><div class="fill">${escapeHtml(state.school.className)}</div></div>
+        <div class="meta-row"><label>Tanggal:</label><div class="fill"></div></div>
+      </div>
+      <div class="instr"><strong>Petunjuk:</strong> Beri tanda silang (<strong>X</strong>) atau hitamkan penuh pada kotak huruf A, B, C, atau D dengan pulpen/pensil 2B yang jelas. Pastikan 4 kotak hitam di sudut kertas ikut terfoto saat scan.</div>
+    </div>
+    <div class="pg-title">I. PILIHAN GANDA (${cfg.pg} Soal)</div>
+    <div class="pg-area">${pgGridHtml}</div>
+    <div class="written-area">
+      <div class="w-box"><h3>II. ISIAN SINGKAT (${cfg.isian} Soal)</h3>${isianHtml || '<p style="font-size:11px;color:#64748b">Tidak ada soal isian</p>'}</div>
+      <div class="w-box"><h3>III. URAIAN (${cfg.uraian} Soal)</h3>${uraianHtml || '<p style="font-size:11px;color:#64748b">Tidak ada soal uraian</p>'}</div>
+    </div>
+  </div>
+</body>
+</html>`;
+
+      const blob = new Blob([ljkDoc], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      window.open(url, '_blank');
     }
 
     function renderScanResults() {
@@ -7341,17 +7529,45 @@
       document.getElementById('scanIsianCropWrap').classList.toggle('hidden');
     });
 
-    ['calTop', 'calBot', 'calLeft', 'calRight'].forEach(id => {
-      document.getElementById(id).addEventListener('input', () => {
-        if (!state.omrCalib) state.omrCalib = { top: 48.5, bot: 61.5, left: 5.0, right: 95.5 };
+    document.getElementById('btnPrintLjkTemplate').addEventListener('click', () => {
+      state.omrCalib = { top: 25.2, bot: 56.8, left: 1.2, right: 98.8, cols: 0, dir: 'col', labelW: 22 };
+      saveState();
+      renderScanTab();
+      openPrintableLjkTemplate();
+    });
+
+    function applyCalibPreset(preset) {
+      state.omrCalib = Object.assign({}, preset);
+      saveState();
+      renderScanTab();
+      if (scanImg) runOmrDetection();
+    }
+    document.getElementById('btnPresetLjkApp').addEventListener('click', () => {
+      applyCalibPreset({ top: 25.2, bot: 56.8, left: 1.2, right: 98.8, cols: 0, dir: 'col', labelW: 22 });
+      showToast('Posisi LJK Bawaan diterapkan');
+    });
+    document.getElementById('btnPresetLjkKlasik').addEventListener('click', () => {
+      applyCalibPreset({ top: 48.5, bot: 61.5, left: 5.0, right: 95.5, cols: 5, dir: 'col', labelW: 21 });
+      showToast('Posisi LJK Standar diterapkan');
+    });
+
+    ['calTop', 'calBot', 'calLeft', 'calRight', 'calCols', 'calDir', 'calLabelW'].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('input', () => {
+        if (!state.omrCalib) state.omrCalib = { top: 25.2, bot: 56.8, left: 1.2, right: 98.8, cols: 0, dir: 'col', labelW: 22 };
         state.omrCalib.top = Number(document.getElementById('calTop').value);
         state.omrCalib.bot = Number(document.getElementById('calBot').value);
         state.omrCalib.left = Number(document.getElementById('calLeft').value);
         state.omrCalib.right = Number(document.getElementById('calRight').value);
+        state.omrCalib.cols = Number(document.getElementById('calCols').value || 0);
+        state.omrCalib.dir = document.getElementById('calDir').value || 'col';
+        state.omrCalib.labelW = Number(document.getElementById('calLabelW').value || 22);
         document.getElementById('valTop').textContent = state.omrCalib.top;
         document.getElementById('valBot').textContent = state.omrCalib.bot;
         document.getElementById('valLeft').textContent = state.omrCalib.left;
         document.getElementById('valRight').textContent = state.omrCalib.right;
+        document.getElementById('valLabelW').textContent = state.omrCalib.labelW;
         saveState();
         if (scanImg) runOmrDetection();
       });
