@@ -27,3 +27,7 @@ Aplikasi web progresif (PWA) untuk input analisis jawaban siswa (PAS/ASAS & PTS/
 - Sub-menu, bar mapel, dan pengaturan kini berupa kartu terpisah; jarak antarbagian diperlonggar.
 - Judul/tombol ganda dihapus (cadangan JSON cukup di Dasbor dan Pengaturan).
 - Scan LJK V3: kotak jawaban A–D dikenali otomatis dari foto (tahan miring/rotasi), tanda silang/hitam dibaca di dalam kotak, jawaban ragu/ganda/kosong ditandai. Mode manual (geser 4 sudut) tetap tersedia sebagai cadangan.
+
+## Pembaruan v4
+- Dasbor lebih ringkas: strip ringkasan, kartu asesmen berwarna (PH biru, PTS hijau-tosca, PAS ungu) dengan daftar mapel yang dilipat.
+- Ekspor Excel Nilai Rapor memakai rumus: NR (bobot di sel kuning), JML, RATA, RANK, Predikat, Ketuntasan. Mode "dongkrak" tetap berupa nilai.

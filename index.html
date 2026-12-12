@@ -448,6 +448,60 @@
   .acard-foot .btn { flex: 1; }
   .acard-foot .acard-rekap { flex: 0 0 auto; }
 }
+
+/* ===== Dasbor v3.1: ringkas, berwarna ===== */
+@media screen {
+  .kpi-strip { display: grid; grid-template-columns: repeat(2, 1fr); background: var(--ui-surface); border: 1px solid var(--ui-line); border-radius: var(--ui-radius); box-shadow: var(--ui-shadow); overflow: hidden; }
+  @media (min-width: 720px) { .kpi-strip { grid-template-columns: repeat(4, 1fr); } }
+  .kpi-strip > div { padding: 14px 18px; border-right: 1px solid var(--ui-line); border-bottom: 1px solid var(--ui-line); }
+  .kpi-strip > div:nth-child(2n) { border-right: 0; }
+  @media (min-width: 720px) { .kpi-strip > div { border-bottom: 0; border-right: 1px solid var(--ui-line) !important; } .kpi-strip > div:last-child { border-right: 0 !important; } }
+  .kpi-strip span { display: block; font-size: 12.5px; color: var(--ui-muted); }
+  .kpi-strip b { display: block; font-size: 22px; font-weight: 700; color: var(--ui-text); margin-top: 2px; }
+  .assess-grid { gap: 16px; }
+  @media (min-width: 700px) { .assess-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1100px) { .assess-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 1500px) { .assess-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .acard { --tone: #4f46e5; --tone-soft: #eef2ff; --tone-ink: #3730a3; gap: 14px; padding: 18px; border-top: 4px solid var(--tone); }
+  .acard.tone-ph { --tone: #2563eb; --tone-soft: #dbeafe; --tone-ink: #1e40af; }
+  .acard.tone-pts { --tone: #0d9488; --tone-soft: #ccfbf1; --tone-ink: #115e59; }
+  .acard.tone-pas { --tone: #7c3aed; --tone-soft: #ede9fe; --tone-ink: #5b21b6; }
+  html.dark .acard { --tone-soft: color-mix(in srgb, var(--tone) 22%, transparent); --tone-ink: #e0e7ff; }
+  .acard.is-current { border-color: var(--tone); box-shadow: 0 0 0 1px var(--tone) inset; border-top-width: 4px; }
+  .acard-head { align-items: center; gap: 12px; }
+  .acard-ic { width: 42px; height: 42px; flex: none; display: inline-flex; align-items: center; justify-content: center; border-radius: 12px; background: var(--tone-soft); color: var(--tone-ink); font-weight: 800; font-size: 15px; }
+  .acard-main { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; }
+  .acard-main div { padding: 2px 4px; }
+  .acard-main b { display: block; font-size: 22px; font-weight: 700; color: var(--ui-text); line-height: 1.2; }
+  .acard-main span { display: block; font-size: 12px; color: var(--ui-muted); margin-top: 1px; }
+  .acard .meter > div { background: var(--tone); }
+  .acard-fold summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--tone-ink); list-style: none; padding: 4px 0; display: flex; align-items: center; gap: 6px; }
+  .acard-fold summary::-webkit-details-marker { display: none; }
+  .acard-fold summary::before { content: "▸"; font-size: 11px; transition: transform .15s; }
+  .acard-fold[open] summary::before { transform: rotate(90deg); }
+  .acard-fold .acard-rows { margin-top: 6px; }
+  .btn-solid { background: var(--tone); color: #fff; }
+  .btn-solid:hover { filter: brightness(.92); }
+  .btn-soft { background: var(--tone-soft); color: var(--tone-ink); }
+  .btn-soft:hover { filter: brightness(.96); }
+  .acard-foot { margin-top: 0; }
+  .dash-fold summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 15px; font-weight: 700; color: var(--ui-text); }
+  .dash-fold summary::-webkit-details-marker { display: none; }
+  .dash-fold[open] summary { margin-bottom: 4px; }
+  .dash-bar { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .dash-bar .meter { max-width: 280px; }
+}
+
+/* ikon menu samping berwarna */
+@media screen {
+  html body #appSidebar .nav-icon { background: var(--ic-bg, rgba(255,255,255,.1)) !important; color: var(--ic-fg, #c7d2fe) !important; }
+  html body #appSidebar [data-tab="dashboard"] .nav-icon { --ic-bg: rgba(129,140,248,.25); --ic-fg: #c7d2fe; }
+  html body #appSidebar [data-tab="scan"] .nav-icon { --ic-bg: rgba(45,212,191,.22); --ic-fg: #5eead4; }
+  html body #appSidebar [data-tab="rapor"] .nav-icon { --ic-bg: rgba(251,191,36,.22); --ic-fg: #fcd34d; }
+  html body #appSidebar [data-tab="ekspor"] .nav-icon { --ic-bg: rgba(52,211,153,.22); --ic-fg: #6ee7b7; }
+  html body #appSidebar [data-tab="siswa"] .nav-icon { --ic-bg: rgba(244,114,182,.22); --ic-fg: #f9a8d4; }
+  html body #appSidebar .nav-tab.bg-white .nav-icon { background: var(--ui-primary-soft) !important; color: var(--ui-primary) !important; }
+}
 @media print { #bottomNav, #assessBar { display: none !important; } }
 @media screen {
   #settingsSubBar { width: 100%; overflow-x: auto; scrollbar-width: none; }
@@ -734,11 +788,11 @@
             </ol>
           </div>
 
-          <div id="dashKpis" class="kpi-grid">
-            <div class="kpi"><span class="kpi-ic"><i data-lucide="users" class="w-5 h-5"></i></span><div><p class="kpi-l">Jumlah Siswa</p><p id="dashKpiStudents" class="kpi-v">0</p></div></div>
-            <div class="kpi"><span class="kpi-ic"><i data-lucide="book-open" class="w-5 h-5"></i></span><div><p class="kpi-l">Mata Pelajaran</p><p id="dashKpiMapel" class="kpi-v">0</p></div></div>
-            <div class="kpi"><span class="kpi-ic"><i data-lucide="clipboard-check" class="w-5 h-5"></i></span><div><p class="kpi-l">Asesmen Terisi</p><p id="dashKpiAsesmen" class="kpi-v">0 / 7</p></div></div>
-            <div class="kpi"><span class="kpi-ic"><i data-lucide="trending-up" class="w-5 h-5"></i></span><div><p class="kpi-l">Rata-rata Nilai</p><p id="dashKpiAvg" class="kpi-v">-</p></div></div>
+          <div id="dashKpis" class="kpi-strip">
+            <div><span>Siswa</span><b id="dashKpiStudents">0</b></div>
+            <div><span>Mapel</span><b id="dashKpiMapel">0</b></div>
+            <div><span>Asesmen terisi</span><b id="dashKpiAsesmen">0 / 7</b></div>
+            <div><span>Rata-rata</span><b id="dashKpiAvg">-</b></div>
           </div>
 
           <div>
@@ -746,24 +800,20 @@
             <div id="dashAssessGrid" class="assess-grid"></div>
           </div>
 
-          <!-- Perlu perhatian + Keamanan data -->
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
-            <div id="dashAttention" class="dash-card">
-              <h3 class="dash-card-title">Perlu Perhatian</h3>
-              <p class="dash-card-sub">Siswa dengan mapel di bawah KKTP terbanyak pada asesmen yang sedang dibuka.</p>
-              <div id="dashAttentionList" class="mt-2"></div>
-            </div>
-            <div id="dashBackupCard" class="dash-card">
-              <div class="flex items-start justify-between gap-3 flex-wrap">
-                <div class="min-w-0">
-                  <h3 class="dash-card-title">Keamanan Data</h3>
-                  <p id="dashBackupText" class="dash-card-sub">Cadangan terakhir: belum pernah</p>
-                </div>
-                <button id="btnDashBackup" type="button" class="btn btn-primary inline-flex"><i data-lucide="download" class="w-4 h-4"></i><span>Unduh Cadangan</span></button>
-              </div>
-              <div id="dashStorageMeter" class="meter mt-3"><div id="dashStorageBar" style="width:0%"></div></div>
+          <!-- Perlu perhatian (dilipat) + keamanan data (ringkas) -->
+          <details id="dashAttention" class="dash-card dash-fold">
+            <summary><span>Perlu Perhatian</span><span id="dashAttnCount" class="chip st-none">0</span></summary>
+            <p class="dash-card-sub">Siswa dengan mapel di bawah KKTP terbanyak pada asesmen yang sedang dibuka.</p>
+            <div id="dashAttentionList" class="mt-2"></div>
+          </details>
+          <div id="dashBackupCard" class="dash-card dash-bar">
+            <div class="min-w-0 flex-1">
+              <h3 class="dash-card-title">Keamanan Data</h3>
+              <p id="dashBackupText" class="dash-card-sub">Cadangan terakhir: belum pernah</p>
+              <div id="dashStorageMeter" class="meter mt-2"><div id="dashStorageBar" style="width:0%"></div></div>
               <p id="dashStorageText" class="dash-card-sub">Penyimpanan perangkat: -</p>
             </div>
+            <button id="btnDashBackup" type="button" class="btn btn-ghost inline-flex"><i data-lucide="download" class="w-4 h-4"></i><span>Unduh Cadangan</span></button>
           </div>
         </section>
 
@@ -2929,21 +2979,19 @@
             <span class="arow-avg${r.avg === null ? ' is-empty' : (low ? ' is-low' : ' is-ok')}">${r.avg === null ? '–' : formatNilai(r.avg)}</span>
           </button>`;
         }).join('');
-        return `<article class="acard${cur ? ' is-current' : ''}">
+        const tone = a.type === 'PH' ? 'tone-ph' : (a.type === 'PTS' ? 'tone-pts' : 'tone-pas');
+        return `<article class="acard ${tone}${cur ? ' is-current' : ''}">
           <header class="acard-head">
-            <div class="min-w-0"><h4 class="acard-title">${a.title}</h4><p class="acard-sub">${a.sub}</p></div>
+            <span class="acard-ic">${a.type === 'PH' ? a.ph : a.type}</span>
+            <div class="min-w-0 flex-1"><h4 class="acard-title">${a.title}</h4><p class="acard-sub">${a.sub}</p></div>
             <span class="chip ${status[1]}">${status[0]}</span>
           </header>
-          <div class="acard-stats">
-            <div><span>Terisi</span><b>${pct}%</b></div>
-            <div><span>Rata-rata</span><b>${avg}</b></div>
-            <div><span>Tuntas</span><b>${tp}</b></div>
-          </div>
+          <div class="acard-main"><div><b>${avg}</b><span>Rata-rata</span></div><div><b>${tp}</b><span>Tuntas</span></div><div><b>${pct}%</b><span>Terisi</span></div></div>
           <div class="meter"><div style="width:${pct}%"></div></div>
-          <div class="acard-rows">${rowsHtml}</div>
+          <details class="acard-fold"><summary>Lihat per mapel</summary><div class="acard-rows">${rowsHtml}</div></details>
           <footer class="acard-foot">
-            <button type="button" class="btn btn-primary inline-flex acard-input" data-ex="${a.type}" data-ph="${a.ph}">Input Nilai</button>
-            <button type="button" class="btn btn-ghost inline-flex acard-rekap" data-ex="${a.type}" data-ph="${a.ph}">Rekap</button>
+            <button type="button" class="btn btn-solid inline-flex acard-input" data-ex="${a.type}" data-ph="${a.ph}">Input Nilai</button>
+            <button type="button" class="btn btn-soft inline-flex acard-rekap" data-ex="${a.type}" data-ph="${a.ph}">Rekap</button>
           </footer>
         </article>`;
       }).join('');
@@ -2990,6 +3038,7 @@
           if (low.length) rows.push({ st, idx, low });
         });
         rows.sort((a, b) => b.low.length - a.low.length || a.idx - b.idx);
+        const ac = document.getElementById('dashAttnCount'); if (ac) { ac.textContent = rows.length; ac.className = 'chip ' + (rows.length ? 'st-part' : 'st-none'); }
         list.innerHTML = rows.length
           ? rows.slice(0, 5).map(r => `<div class="attn-row"><span class="attn-count">${r.low.length}</span><div class="min-w-0"><div class="attn-name">${r.idx + 1}. ${escapeHtml(r.st.name)}</div><div class="attn-sub">${escapeHtml(r.low.join(', '))}</div></div></div>`).join('')
           : `<p class="dash-card-sub" style="padding:10px 0">${hasStudents ? 'Belum ada siswa di bawah KKTP, atau nilai belum diinput.' : 'Tambahkan siswa dan input nilai terlebih dahulu.'}</p>`;
@@ -7418,8 +7467,8 @@
       const rRows = [
         ['REKAP NILAI GABUNGAN UH, PTS & PAS (RUJUKAN NILAI RAPOR)'],
         [`${state.school.name} • Kelas ${state.school.className} • Semester ${state.semester} (${state.school.year})`],
-        [`Bobot Penilaian: UH/PH ${w.uh}% | PTS ${w.pts}% | PAS ${w.pas}%`],
-        [],
+        [`Nilai Rapor (NR) dihitung dengan rumus Excel dari kolom UH, PTS, PAS dan bobot di baris 4 — ubah bobot atau nilai, NR ikut berubah.`],
+        ['', 'Bobot % (UH · PTS · PAS)', w.uh, w.pts, w.pas],
         h1,
         h2
       ];
@@ -7445,9 +7494,9 @@
             const nr = nrVal !== null ? nrVal : '';
             if (nr !== '') { jml += nr; cnt++; }
             vals.push(
-              c.uhAvg !== null ? Math.round(c.uhAvg) : '',
-              c.ptsVal !== null ? Math.round(c.ptsVal) : '',
-              c.pasVal !== null ? Math.round(c.pasVal) : '',
+              c.uhAvg !== null ? Number(c.uhAvg.toFixed(2)) : '',
+              c.ptsVal !== null ? Number(c.ptsVal.toFixed(2)) : '',
+              c.pasVal !== null ? Number(c.pasVal.toFixed(2)) : '',
               nr
             );
           }
@@ -7460,6 +7509,37 @@
       stStats.forEach((x, idx) => rRows.push([idx + 1, x.st.name, ...x.vals, x.jml, x.rata, rMap[x.st.id] || '']));
 
       const wsR = XLSX.utils.aoa_to_sheet(rRows);
+      // ---- Rumus Excel: NR, JML NR, RATA NR, RANK ----
+      (function addRaporFormulas() {
+        const L = c => XLSX.utils.encode_col(c);
+        const grp = []; let cc = 2;
+        allRaporSubs.forEach(sub => {
+          if (sub.isManualRapor) { grp.push({ manual: true, nr: cc, vi: 0 }); cc += 1; }
+          else { grp.push({ manual: false, uh: cc, pts: cc + 1, pas: cc + 2, nr: cc + 3 }); cc += 4; }
+        });
+        const cJ = cc, cR = cc + 1, cK = cc + 2, last = 6 + stStats.length;
+        const put = (ref, f, v) => { wsR[ref] = { t: typeof v === 'number' ? 'n' : 's', f, v: v === undefined ? '' : v }; };
+        stStats.forEach((x, i) => {
+          const R = 7 + i;
+          let vi = 0; const nrCache = [];
+          grp.forEach(g => { if (g.manual) { nrCache.push(x.vals[vi]); vi += 1; } else { nrCache.push(x.vals[vi + 3]); vi += 4; } });
+          grp.forEach((g, gi) => {
+            if (g.manual) return;
+            [g.uh, g.pts, g.pas].forEach(c => { const cell = wsR[L(c) + R]; if (cell && typeof cell.v === 'number') cell.z = '0.0'; });
+            if (isDongkrakEx) return; // mode dongkrak: NR hasil penyesuaian rentang, tetap berupa nilai
+            const U = L(g.uh) + R, Pp = L(g.pts) + R, S = L(g.pas) + R;
+            const f = `IFERROR(ROUND((IF(ISNUMBER(${U}),${U}*$C$4,0)+IF(ISNUMBER(${Pp}),${Pp}*$D$4,0)+IF(ISNUMBER(${S}),${S}*$E$4,0))/(IF(ISNUMBER(${U}),$C$4,0)+IF(ISNUMBER(${Pp}),$D$4,0)+IF(ISNUMBER(${S}),$E$4,0)),0),"")`;
+            put(L(g.nr) + R, f, nrCache[gi]);
+          });
+          const refs = grp.map(g => L(g.nr) + R).join(',');
+          put(L(cJ) + R, `IF(COUNT(${refs})=0,"",SUM(${refs}))`, x.jml);
+          put(L(cR) + R, `IF(COUNT(${refs})=0,"",ROUND(SUM(${refs})/COUNT(${refs}),1))`, x.rata);
+          put(L(cK) + R, `IF(${L(cJ)}${R}="","",RANK(${L(cJ)}${R},$${L(cJ)}$7:$${L(cJ)}$${last},0))`, rMap[x.st.id] || '');
+        });
+        // sel bobot (input) diberi warna kuning agar mudah dikenali
+        ['C4', 'D4', 'E4'].forEach(ref => { if (wsR[ref]) wsR[ref].s = { fill: { fgColor: { rgb: 'FEF9C3' } }, font: { bold: true, sz: 10, color: { rgb: '92400E' } }, alignment: { horizontal: 'center' }, border: thinB }; });
+        if (wsR['B4']) wsR['B4'].s = { font: { bold: true, sz: 9.5, color: { rgb: '334155' } }, alignment: { horizontal: 'right' } };
+      })();
       const cols = [{ wch: 4 }, { wch: 26 }];
       let totDataCols = 0;
       allRaporSubs.forEach(sub => {
@@ -7521,16 +7601,28 @@
       activeSubs.forEach(sub => {
         const dRows = [
           [`RINCIAN NILAI RAPOR — ${sub.name.toUpperCase()} (KKTP ${sub.kktp})`],
-          [`Bobot: UH/PH ${w.uh}% | PTS ${w.pts}% | PAS ${w.pas}%`],
-          [],
+          ['Nilai Rapor, Predikat & Ketuntasan dihitung otomatis dengan rumus Excel dari kolom C–E dan bobot di baris 3.'],
+          ['', 'Bobot % (UH · PTS · PAS)', w.uh, w.pts, w.pas],
           ['NO', 'NAMA SISWA', 'RATA UH/PH', 'PTS', 'PAS', 'NILAI RAPOR', 'PREDIKAT', 'KETUNTASAN']
         ];
         state.students.forEach((st, idx) => {
           const c = computeCombinedRapor(sub, st.id);
           const rv = c.rapor !== null ? Math.round(c.rapor) : '';
-          dRows.push([idx + 1, st.name, c.uhAvg !== null ? Number(c.uhAvg.toFixed(1)) : '', c.ptsVal !== null ? Number(c.ptsVal.toFixed(1)) : '', c.pasVal !== null ? Number(c.pasVal.toFixed(1)) : '', rv, getPredikat(rv === '' ? null : rv), rv === '' ? '' : (rv >= sub.kktp ? 'Tuntas' : 'Perlu Bimbingan')]);
+          dRows.push([idx + 1, st.name, c.uhAvg !== null ? Number(c.uhAvg.toFixed(2)) : '', c.ptsVal !== null ? Number(c.ptsVal.toFixed(2)) : '', c.pasVal !== null ? Number(c.pasVal.toFixed(2)) : '', rv, getPredikat(rv === '' ? null : rv), rv === '' ? '' : (rv >= sub.kktp ? 'Tuntas' : 'Perlu Bimbingan')]);
         });
         const wsD = XLSX.utils.aoa_to_sheet(dRows);
+        // ---- Rumus Excel: Nilai Rapor, Predikat, Ketuntasan ----
+        state.students.forEach((st, i) => {
+          const R = 5 + i, U = 'C' + R, Pp = 'D' + R, S = 'E' + R;
+          const c = computeCombinedRapor(sub, st.id);
+          const rv = c.rapor !== null ? Math.round(c.rapor) : '';
+          const fNr = `IFERROR(ROUND((IF(ISNUMBER(${U}),${U}*$C$3,0)+IF(ISNUMBER(${Pp}),${Pp}*$D$3,0)+IF(ISNUMBER(${S}),${S}*$E$3,0))/(IF(ISNUMBER(${U}),$C$3,0)+IF(ISNUMBER(${Pp}),$D$3,0)+IF(ISNUMBER(${S}),$E$3,0)),0),"")`;
+          wsD['F' + R] = { t: typeof rv === 'number' ? 'n' : 's', f: fNr, v: rv };
+          const pv = getPredikat(rv === '' ? null : rv);
+          wsD['G' + R] = { t: 's', f: `IF(F${R}="","-",IF(F${R}>=90,"A (Sangat Baik)",IF(F${R}>=80,"B (Baik)",IF(F${R}>=65,"C (Cukup)","D (Perlu Bimbingan)"))))`, v: pv };
+          wsD['H' + R] = { t: 's', f: `IF(F${R}="","",IF(F${R}>=${sub.kktp},"Tuntas","Perlu Bimbingan"))`, v: rv === '' ? '' : (rv >= sub.kktp ? 'Tuntas' : 'Perlu Bimbingan') };
+          ['C', 'D', 'E'].forEach(col => { const cell = wsD[col + R]; if (cell && typeof cell.v === 'number') cell.z = '0.0'; });
+        });
         wsD['!cols'] = [{ wch: 4 }, { wch: 26 }, { wch: 11 }, { wch: 9 }, { wch: 9 }, { wch: 12 }, { wch: 18 }, { wch: 16 }];
         for (let c = 0; c < 8; c++) {
           const ref = XLSX.utils.encode_cell({ r: 3, c });
@@ -7543,11 +7635,13 @@
             wsD[ref].s = { fill: { fgColor: { rgb: r % 2 === 0 ? 'FFFFFF' : 'ECFDF5' } }, font: { bold: c === 5, sz: 9.5 }, alignment: { horizontal: c === 1 ? 'left' : 'center', vertical: 'center' }, border: thinB };
           }
         }
+        ['C3', 'D3', 'E3'].forEach(ref => { if (wsD[ref]) wsD[ref].s = { fill: { fgColor: { rgb: 'FEF9C3' } }, font: { bold: true, sz: 10, color: { rgb: '92400E' } }, alignment: { horizontal: 'center' } }; });
+        if (wsD['B3']) wsD['B3'].s = { font: { bold: true, sz: 9.5, color: { rgb: '334155' } }, alignment: { horizontal: 'right' } };
         XLSX.utils.book_append_sheet(wb, wsD, sub.short.substring(0, 31));
       });
 
       XLSX.writeFile(wb, `REKAP_NILAI_RAPOR_${state.semester}_${state.school.className.replace(/[^a-zA-Z0-9]/g, '')}.xlsx`);
-      showToast('File Excel Rekap Nilai Rapor berhasil diunduh!');
+      showToast(raporViewMode === 'dongkrak' ? 'Excel diunduh (mode dongkrak: kolom NR berupa nilai, bukan rumus)' : 'Excel Nilai Rapor diunduh — NR memakai rumus Excel');
     });
 
     // Add student
