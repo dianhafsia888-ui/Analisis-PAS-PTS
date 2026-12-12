@@ -21,3 +21,9 @@ Aplikasi web progresif (PWA) untuk input analisis jawaban siswa (PAS/ASAS & PTS/
 - Perbaikan: manifest & service worker kini benar-benar terpasang (bisa diinstal/offline), peringatan saat penyimpanan penuh,
   pemulihan JSON kini meminta konfirmasi & menormalkan data, "Isi Contoh Nilai" meminta konfirmasi,
   sinkron kini ikut menggabungkan Nilai Jadi PH serta data remedial per siswa, tampilan tidak lagi membuat data kosong saat dibaca.
+
+## Pembaruan v3
+- Dasbor: kartu per asesmen (PH 1–5, PTS, PAS), masing-masing memuat semua mapel (terisi, rata-rata, ketuntasan).
+- Sub-menu, bar mapel, dan pengaturan kini berupa kartu terpisah; jarak antarbagian diperlonggar.
+- Judul/tombol ganda dihapus (cadangan JSON cukup di Dasbor dan Pengaturan).
+- Scan LJK V3: kotak jawaban A–D dikenali otomatis dari foto (tahan miring/rotasi), tanda silang/hitam dibaca di dalam kotak, jawaban ragu/ganda/kosong ditandai. Mode manual (geser 4 sudut) tetap tersedia sebagai cadangan.

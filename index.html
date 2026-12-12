@@ -378,6 +378,76 @@
   #cardQuickBar { border-top: 1px solid var(--ui-line) !important; padding-top: 10px !important; }
   #cardQuickBar button { min-height: 34px; padding: 0 12px; font-size: 12.5px; }
 }
+
+/* ===== Dasbor kartu per asesmen, sub-menu terpisah, jarak lega ===== */
+@media screen {
+  /* ritme jarak: antar-kartu lebih lega */
+  html body main { padding-top: 20px !important; }
+  html body main section[id^="tab-"] > * + * { margin-top: 20px !important; }
+  html body main .bg-white.rounded-2xl.p-3\.5, html body main .bg-white.rounded-2xl.p-4 { padding: 20px !important; }
+  html body main .bg-white.rounded-xl.px-3 { padding: 14px 16px !important; }
+  html body main .text-xs { font-size: 13px !important; line-height: 1.55 !important; }
+  html body main .space-y-3 > * + * { margin-top: 16px !important; }
+  html body main .space-y-2\.5 > * + * { margin-top: 14px !important; }
+  html body main .gap-2\.5 { gap: 12px !important; }
+
+  /* sub-menu = kartu tersendiri */
+  #assessBar { background: transparent; border: 0; padding: 16px 12px 0; }
+  @media (min-width: 640px) { #assessBar { padding: 20px 24px 0; } }
+  #assessBar .assess-inner { background: var(--ui-surface); border: 1px solid var(--ui-line); border-radius: 16px; box-shadow: 0 1px 3px rgba(16,24,40,.06); padding: 10px 12px; }
+  #settingsSubBar { background: var(--ui-surface); border: 1px solid var(--ui-line); border-radius: 16px; box-shadow: 0 1px 3px rgba(16,24,40,.06); padding: 6px; }
+  /* bar mapel = kartu tersendiri, tanpa label ganda */
+  html body #mapelBar { background: var(--ui-surface) !important; border: 1px solid var(--ui-line) !important; border-radius: 16px; box-shadow: 0 1px 3px rgba(16,24,40,.06); margin: 0 0 20px !important; padding: 10px 12px !important; top: calc(var(--hdr-h) + 8px) !important; }
+  html body #mapelBar > div:first-child { display: none; }
+  html body #mapelBar { margin-top: 4px !important; }
+
+  /* kepala dasbor */
+  .dash-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .dash-h { font-size: 22px; font-weight: 700; letter-spacing: -.01em; color: var(--ui-text); line-height: 1.2; }
+  .dash-sub { font-size: 13.5px; color: var(--ui-muted); margin-top: 2px; }
+  .sec-title { font-size: 15px; font-weight: 700; color: var(--ui-text); margin-bottom: 12px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  @media (min-width: 1024px) { .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; } }
+  .kpi { display: flex; align-items: center; gap: 12px; background: var(--ui-surface); border: 1px solid var(--ui-line); border-radius: var(--ui-radius); padding: 16px; box-shadow: var(--ui-shadow); }
+  .kpi-ic { width: 42px; height: 42px; flex: none; display: inline-flex; align-items: center; justify-content: center; border-radius: 12px; background: var(--ui-primary-soft); color: var(--ui-primary); }
+  html.dark .kpi-ic { color: var(--ui-primary-ink); }
+  .kpi-l { font-size: 12.5px; color: var(--ui-muted); font-weight: 500; }
+  .kpi-v { font-size: 24px; font-weight: 700; color: var(--ui-text); line-height: 1.15; margin-top: 2px; }
+
+  .assess-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  @media (min-width: 700px) { .assess-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1180px) { .assess-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 1500px) { .assess-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .acard { display: flex; flex-direction: column; gap: 14px; background: var(--ui-surface); border: 1px solid var(--ui-line); border-radius: var(--ui-radius); padding: 18px; box-shadow: var(--ui-shadow); transition: border-color .15s, box-shadow .15s; }
+  .acard:hover { border-color: var(--ui-line-strong); box-shadow: 0 4px 14px rgba(16,24,40,.07); }
+  .acard.is-current { border-color: var(--ui-primary); box-shadow: 0 0 0 1px var(--ui-primary) inset; }
+  .acard-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .acard-title { font-size: 17px; font-weight: 700; color: var(--ui-text); line-height: 1.2; }
+  .acard-sub { font-size: 12.5px; color: var(--ui-muted); margin-top: 2px; }
+  .chip { flex: none; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+  .chip.st-none { background: var(--ui-surface-2); color: var(--ui-muted); border: 1px solid var(--ui-line); }
+  .chip.st-part { background: #fef3c7; color: #92400e; }
+  .chip.st-done { background: #d1fae5; color: #047857; }
+  html.dark .chip.st-part { background: rgba(245,158,11,.18); color: #fcd34d; }
+  html.dark .chip.st-done { background: rgba(16,185,129,.18); color: #6ee7b7; }
+  .acard-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .acard-stats div { background: var(--ui-surface-2); border-radius: 10px; padding: 8px 10px; }
+  .acard-stats span { display: block; font-size: 12px; color: var(--ui-muted); }
+  .acard-stats b { display: block; font-size: 17px; font-weight: 700; color: var(--ui-text); margin-top: 1px; }
+  .acard-rows { display: flex; flex-direction: column; border-top: 1px solid var(--ui-line); }
+  .arow { display: flex; align-items: center; gap: 10px; padding: 9px 4px; border-bottom: 1px solid var(--ui-line); text-align: left; border-radius: 0; min-height: 40px; }
+  .arow:last-child { border-bottom: 0; }
+  .arow:hover { background: var(--ui-surface-2); }
+  .arow .dot { width: 8px; height: 8px; border-radius: 999px; flex: none; }
+  .arow-name { flex: 1; min-width: 0; font-size: 13.5px; font-weight: 500; color: var(--ui-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .arow-n { font-size: 12.5px; color: var(--ui-muted); font-variant-numeric: tabular-nums; }
+  .arow-avg { min-width: 40px; text-align: right; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .arow-avg.is-ok { color: #059669; } .arow-avg.is-low { color: #dc2626; } .arow-avg.is-empty { color: var(--ui-faint); font-weight: 500; }
+  html.dark .arow-avg.is-ok { color: #34d399; } html.dark .arow-avg.is-low { color: #fb7185; }
+  .acard-foot { display: flex; gap: 8px; margin-top: auto; padding-top: 2px; }
+  .acard-foot .btn { flex: 1; }
+  .acard-foot .acard-rekap { flex: 0 0 auto; }
+}
 @media print { #bottomNav, #assessBar { display: none !important; } }
 @media screen {
   #settingsSubBar { width: 100%; overflow-x: auto; scrollbar-width: none; }
@@ -642,23 +712,12 @@
 
         <!-- TAB 0: DASHBOARD UTAMA (Sederhana, Berimbang & Profesional) -->
         <section id="tab-dashboard" class="space-y-3 no-print">
-          <!-- Compact Banner -->
-          <div id="dashBanner" class="rounded-2xl p-3.5 text-white shadow-sm bg-indigo-600 flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <div class="flex items-center gap-2">
-                <span id="dashBannerTag" class="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase bg-white/20">Halaman PAS</span>
-                <h3 id="dashBannerTitle" class="text-sm sm:text-base font-extrabold">Analisis PAS / ASAS</h3>
-              </div>
-              <p id="dashBannerDesc" class="text-[11px] text-white/85 mt-0.5">Kelas V • Semester Genap</p>
+          <div class="dash-head">
+            <div class="min-w-0">
+              <h2 id="dashGreeting" class="dash-h">Halo!</h2>
+              <p id="dashBannerDesc" class="dash-sub">Kelas V • Semester Genap</p>
             </div>
-            <div class="flex items-center gap-1.5">
-              <button id="btnDashStartInput" type="button" class="px-3 py-1.5 rounded-xl bg-white text-slate-900 hover:bg-slate-100 text-xs font-bold shadow-sm">
-                Input Nilai &rarr;
-              </button>
-              <button id="btnSwitchOtherExam" type="button" class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold">
-                Pindah PTS
-              </button>
-            </div>
+            <button id="btnDashStartInput" type="button" class="btn btn-primary inline-flex"><i data-lucide="edit-3" class="w-4 h-4"></i><span>Input Nilai</span></button>
           </div>
 
           <!-- Panduan awal (hanya tampil bila belum ada siswa) -->
@@ -675,60 +734,23 @@
             </ol>
           </div>
 
-          <!-- KPI + Matrik Donat Berimbang -->
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
-            <div class="lg:col-span-2 grid grid-cols-3 gap-2.5">
-              <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm flex flex-col justify-between">
-                <p class="text-[11px] font-semibold text-slate-500">Jumlah Siswa</p>
-                <p id="dashKpiStudents" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
-                <p class="text-[10px] text-slate-400 mt-0.5">Terdaftar di kelas</p>
-              </div>
-              <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm flex flex-col justify-between">
-                <p class="text-[11px] font-semibold text-slate-500">Mapel Terisi</p>
-                <p id="dashKpiMapel" class="text-2xl font-extrabold text-indigo-600 mt-1">0 / 9</p>
-                <p class="text-[10px] text-slate-400 mt-0.5">Progres input nilai</p>
-              </div>
-              <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm flex flex-col justify-between">
-                <p class="text-[11px] font-semibold text-slate-500">Rata-rata Kelas</p>
-                <p id="dashKpiAvg" class="text-2xl font-extrabold text-emerald-600 mt-1">-</p>
-                <p class="text-[10px] text-slate-400 mt-0.5">Semua mapel terisi</p>
-              </div>
-            </div>
+          <div id="dashKpis" class="kpi-grid">
+            <div class="kpi"><span class="kpi-ic"><i data-lucide="users" class="w-5 h-5"></i></span><div><p class="kpi-l">Jumlah Siswa</p><p id="dashKpiStudents" class="kpi-v">0</p></div></div>
+            <div class="kpi"><span class="kpi-ic"><i data-lucide="book-open" class="w-5 h-5"></i></span><div><p class="kpi-l">Mata Pelajaran</p><p id="dashKpiMapel" class="kpi-v">0</p></div></div>
+            <div class="kpi"><span class="kpi-ic"><i data-lucide="clipboard-check" class="w-5 h-5"></i></span><div><p class="kpi-l">Asesmen Terisi</p><p id="dashKpiAsesmen" class="kpi-v">0 / 7</p></div></div>
+            <div class="kpi"><span class="kpi-ic"><i data-lucide="trending-up" class="w-5 h-5"></i></span><div><p class="kpi-l">Rata-rata Nilai</p><p id="dashKpiAvg" class="kpi-v">-</p></div></div>
+          </div>
 
-            <!-- Matrik Donat Ketuntasan -->
-            <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm flex items-center gap-3.5">
-              <div class="relative w-24 h-24 shrink-0">
-                <canvas id="dashDonutChart"></canvas>
-                <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                  <span id="dashDonutCenterPct" class="text-sm font-extrabold text-slate-900">0%</span>
-                  <span class="text-[9px] font-semibold text-slate-400">Tuntas</span>
-                </div>
-              </div>
-              <div class="flex-1 min-w-0 space-y-1.5">
-                <div class="text-xs font-extrabold text-slate-800">Matrik Ketuntasan</div>
-                <div class="space-y-1 text-[11px]">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="flex items-center gap-1.5 text-slate-600"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Tuntas (&ge; KKTP)</span>
-                    <strong id="dashDonutTuntas" class="text-emerald-700">0</strong>
-                  </div>
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="flex items-center gap-1.5 text-slate-600"><span class="w-2 h-2 rounded-full bg-rose-500"></span>Remedial</span>
-                    <strong id="dashDonutRem" class="text-rose-600">0</strong>
-                  </div>
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="flex items-center gap-1.5 text-slate-600"><span class="w-2 h-2 rounded-full bg-slate-300"></span>Belum Dinilai</span>
-                    <strong id="dashDonutEmpty" class="text-slate-500">0</strong>
-                  </div>
-                </div>
-              </div>
-            </div>
+          <div>
+            <h3 class="sec-title">Asesmen Semester <span id="dashSemLabel">Genap</span></h3>
+            <div id="dashAssessGrid" class="assess-grid"></div>
           </div>
 
           <!-- Perlu perhatian + Keamanan data -->
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
             <div id="dashAttention" class="dash-card">
               <h3 class="dash-card-title">Perlu Perhatian</h3>
-              <p class="dash-card-sub">Siswa dengan mapel di bawah KKTP terbanyak pada halaman ini.</p>
+              <p class="dash-card-sub">Siswa dengan mapel di bawah KKTP terbanyak pada asesmen yang sedang dibuka.</p>
               <div id="dashAttentionList" class="mt-2"></div>
             </div>
             <div id="dashBackupCard" class="dash-card">
@@ -742,18 +764,6 @@
               <div id="dashStorageMeter" class="meter mt-3"><div id="dashStorageBar" style="width:0%"></div></div>
               <p id="dashStorageText" class="dash-card-sub">Penyimpanan perangkat: -</p>
             </div>
-          </div>
-
-          <!-- Grid Mapel (Kotak Kecil Berimbang & Berwarna Soft) -->
-          <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Mata Pelajaran</h3>
-              <div class="flex items-center gap-1.5">
-                <button id="btnDashGoRem" type="button" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-bold">Remedial</button>
-                <button id="btnDashGoRekap" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[11px] font-bold">Rekap</button>
-              </div>
-            </div>
-            <div id="dashMapelGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5"></div>
           </div>
         </section>
 
@@ -1059,8 +1069,8 @@
         <div class="bg-white rounded-2xl border border-slate-200 p-3 shadow-sm space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h4 class="text-xs font-bold text-slate-900">1. Tandai 4 Sudut Tabel PG</h4>
-              <p class="text-[10px] text-slate-500">Geser 4 titik ke <strong>4 sudut kotak tabel Pilihan Ganda</strong> saja (kiri-atas, kanan-atas, kanan-bawah, kiri-bawah).</p>
+              <h4 class="text-xs font-bold text-slate-900">1. Foto LJK</h4>
+              <p class="text-[10px] text-slate-500">Kotak jawaban dikenali <strong>otomatis</strong>. Jika hasil kurang tepat, geser 4 titik ke sudut tabel Pilihan Ganda (mode manual).</p>
             </div>
             <div class="flex items-center gap-1.5">
               <button id="btnAutoDetectCorners" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold">Auto Sudut</button>
@@ -1076,8 +1086,8 @@
         <div class="bg-white rounded-2xl border border-slate-200 p-3 shadow-sm space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h4 class="text-xs font-bold text-slate-900">2. Hasil Potongan Tabel PG &amp; Deteksi</h4>
-              <p class="text-[10px] text-slate-500">Pastikan kotak deteksi pas di atas pilihan A/B/C/D. Klik kotak di bawah untuk koreksi cepat.</p>
+              <h4 class="text-xs font-bold text-slate-900">2. Hasil Deteksi</h4>
+              <p class="text-[10px] text-slate-500">Kotak kuning/merah perlu dicek. Klik nomor di bawah untuk mengoreksi jawaban.</p>
             </div>
             <div class="flex items-center gap-1.5">
               <button id="btnToggleInkView" type="button" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] font-bold" title="Lihat tampilan hitam-putih pembacaan komputer">Mode Tinta</button>
@@ -1593,7 +1603,7 @@
     <section id="tab-rekap" class="hidden space-y-3">
       <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm flex flex-wrap items-center justify-between gap-3 no-print">
         <div class="flex flex-wrap items-center gap-2">
-          <h2 class="text-sm font-extrabold text-slate-900">Rekap Nilai Semua Mapel</h2>
+          <h2 class="text-sm font-extrabold text-slate-900">Nilai per Mata Pelajaran</h2>
           <span id="rekapTitleBadge" class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-bold">PAS • Genap</span>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -2862,112 +2872,89 @@
       document.getElementById('mapelBar').classList.toggle('hidden', state.activeTab === 'dashboard' || state.activeTab === 'rekap' || state.activeTab === 'rapor' || state.activeTab === 'ekspor' || state.activeTab === 'siswa');
     }
 
-    let dashDonutChartInst = null;
+    function dashAssessments() {
+      const sem = state.semester, list = [];
+      for (let n = 1; n <= 5; n++) list.push({ type: 'PH', ph: n, key: `PH${n}_${sem}`, title: `PH ${n}`, sub: `Sumatif ${n}` });
+      list.push({ type: 'PTS', ph: 1, key: `PTS_${sem}`, title: 'PTS', sub: 'Asesmen Tengah Semester' });
+      list.push({ type: 'PAS', ph: 1, key: `PAS_${sem}`, title: 'PAS', sub: 'Asesmen Akhir Semester' });
+      return list;
+    }
+    function goAssess(type, ph, subId, tab) {
+      state.examType = type;
+      if (type === 'PH') state.phNumber = ph || 1;
+      if (subId) state.activeSubjectId = subId;
+      state.activeTab = tab || 'input';
+      saveState();
+      renderAll();
+      window.scrollTo(0, 0);
+    }
 
     function renderDashboardTab() {
-      const et = state.examType;
-      const dashBanner = document.getElementById('dashBanner');
-      const solidCls = 'bg-indigo-700';
-      dashBanner.className = `rounded-2xl p-3.5 text-white shadow-sm flex flex-wrap items-center justify-between gap-2 ${solidCls}`;
-      document.getElementById('dashBannerTag').textContent = et === 'PH' ? `Halaman PH ${state.phNumber || 1}` : `Halaman ${et}`;
-      document.getElementById('dashBannerTitle').textContent = et === 'PAS' ? 'Dashboard Analisis PAS / ASAS' : (et === 'PTS' ? 'Dashboard Analisis PTS / ASTS' : `Dashboard Penilaian Harian / Sumatif ${state.phNumber || 1}`);
-      document.getElementById('dashBannerDesc').textContent = `Kelas ${state.school.className} • Semester ${state.semester}`;
-      document.getElementById('btnSwitchOtherExam').textContent = et === 'PAS' ? 'Pindah PTS' : (et === 'PTS' ? 'Pindah PH' : 'Pindah PAS');
+      const subs = getActiveSubjects();
+      const total = state.students.length;
+      document.getElementById('dashBannerDesc').textContent = `Kelas ${state.school.className} • Semester ${state.semester} • ${total} siswa`;
+      document.getElementById('dashSemLabel').textContent = state.semester;
+      document.getElementById('dashGreeting').textContent = 'Halo, ' + (state.school.teacher || 'Bapak/Ibu Guru');
+      document.getElementById('dashKpiStudents').textContent = total;
+      document.getElementById('dashKpiMapel').textContent = subs.length;
 
-      document.getElementById('dashKpiStudents').textContent = state.students.length;
-      const activeSubs = getActiveSubjects();
-      const filledSubjects = activeSubs.filter(sub => countFilledStudents(sub) > 0).length;
-      document.getElementById('dashKpiMapel').textContent = `${filledSubjects} / ${activeSubs.length}`;
-
-      let allNilais = [];
-      let totalTuntas = 0;
-      let totalRem = 0;
-      let totalEmpty = 0;
-      activeSubs.forEach(sub => {
-        state.students.forEach(st => {
-          const r = computeStudentResult(sub, st.id);
-          if (r.filled) {
-            allNilais.push(r.nilai);
-            if (r.nilai >= sub.kktp) totalTuntas++;
-            else totalRem++;
-          } else {
-            totalEmpty++;
-          }
+      const allVals = [];
+      let doneCount = 0;
+      const grid = document.getElementById('dashAssessGrid');
+      grid.innerHTML = dashAssessments().map(a => {
+        let cells = 0, filledCells = 0, tuntas = 0, evaluated = 0;
+        const vals = [];
+        const rows = subs.map(sub => {
+          let f = 0, sum = 0;
+          state.students.forEach(st => {
+            const r = computeSubjectResultForExamKey(sub, st.id, a.key);
+            if (r.filled) { f++; sum += r.nilai; vals.push(r.nilai); evaluated++; if (r.nilai >= sub.kktp) tuntas++; }
+          });
+          cells += total; filledCells += f;
+          return { sub, f, avg: f ? sum / f : null };
         });
-      });
-      document.getElementById('dashKpiAvg').textContent = allNilais.length ? formatNilai(allNilais.reduce((a, b) => a + b, 0) / allNilais.length) : '-';
-
-      // Render Matrik Donat Ketuntasan
-      const totalEvaluated = totalTuntas + totalRem;
-      const tuntasPct = totalEvaluated > 0 ? Math.round((totalTuntas / totalEvaluated) * 100) : 0;
-      document.getElementById('dashDonutCenterPct').textContent = `${tuntasPct}%`;
-      document.getElementById('dashDonutTuntas').textContent = totalTuntas;
-      document.getElementById('dashDonutRem').textContent = totalRem;
-      document.getElementById('dashDonutEmpty').textContent = totalEmpty;
-
-      const donutCanvas = document.getElementById('dashDonutChart');
-      if (donutCanvas && typeof Chart !== 'undefined') {
-        if (dashDonutChartInst) dashDonutChartInst.destroy();
-        const hasAny = totalTuntas + totalRem + totalEmpty > 0;
-        dashDonutChartInst = new Chart(donutCanvas, {
-          type: 'doughnut',
-          data: {
-            labels: ['Tuntas', 'Remedial', 'Belum Dinilai'],
-            datasets: [{
-              data: hasAny ? [totalTuntas, totalRem, totalEmpty] : [0, 0, 1],
-              backgroundColor: ['#10b981', '#f43f5e', '#cbd5e1'],
-              borderWidth: 0,
-              hoverOffset: 2
-            }]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: true,
-            cutout: '72%',
-            plugins: { legend: { display: false }, tooltip: { enabled: hasAny } }
-          }
-        });
-      }
-
-      // Kotak Kecil Berimbang & Berwarna Soft untuk Mapel
-      const grid = document.getElementById('dashMapelGrid');
-      grid.innerHTML = activeSubs.map(sub => {
-        const theme = getSubjectTheme(sub.id);
-        const filled = countFilledStudents(sub);
-        const total = state.students.length;
-        const pct = total > 0 ? Math.round((filled / total) * 100) : 0;
-        const graded = state.students.map(st => computeStudentResult(sub, st.id)).filter(r => r.filled);
-        const avg = graded.length ? formatNilai(graded.reduce((a, b) => a + b.nilai, 0) / graded.length) : '-';
-        return `
-          <button type="button" data-dash-sub="${sub.id}" class="btn-dash-open text-left rounded-xl border p-2.5 min-h-[82px] flex flex-col justify-between transition-all hover:-translate-y-0.5 hover:shadow-sm ${theme.idle}">
-            <div class="flex items-center justify-between gap-1.5">
-              <span class="flex items-center gap-1.5 min-w-0">
-                <span class="w-2 h-2 rounded-full shrink-0 ${theme.dot}"></span>
-                <span class="text-xs font-extrabold truncate">${escapeHtml(sub.short)}</span>
-              </span>
-              <span class="px-1.5 py-0.5 rounded-md bg-white/75 text-[10px] font-bold shrink-0">${filled}/${total}</span>
-            </div>
-            <div class="w-full h-1.5 bg-white/75 rounded-full overflow-hidden my-1">
-              <div class="h-full ${theme.dot}" style="width:${pct}%"></div>
-            </div>
-            <div class="flex items-center justify-between text-[11px] opacity-90">
-              <span>Rata: <strong>${avg}</strong></span>
-              <span class="font-bold">Buka &rarr;</span>
-            </div>
-          </button>
-        `;
+        if (filledCells > 0) doneCount++;
+        vals.forEach(v => allVals.push(v));
+        const pct = cells ? Math.round(filledCells / cells * 100) : 0;
+        const avg = vals.length ? formatNilai(vals.reduce((x, y) => x + y, 0) / vals.length) : '-';
+        const tp = evaluated ? Math.round(tuntas / evaluated * 100) + '%' : '-';
+        const status = !filledCells ? ['Belum diisi', 'st-none'] : (filledCells >= cells ? ['Lengkap', 'st-done'] : ['Berjalan', 'st-part']);
+        const cur = state.examType === a.type && (a.type !== 'PH' || Number(state.phNumber) === a.ph);
+        const rowsHtml = rows.map(r => {
+          const theme = getSubjectTheme(r.sub.id);
+          const low = r.avg !== null && r.avg < r.sub.kktp;
+          return `<button type="button" class="arow" data-ex="${a.type}" data-ph="${a.ph}" data-sub="${r.sub.id}" title="Buka ${escapeHtml(r.sub.name)}">
+            <span class="dot ${theme.dot}"></span><span class="arow-name">${escapeHtml(r.sub.short)}</span>
+            <span class="arow-n">${r.f}/${total}</span>
+            <span class="arow-avg${r.avg === null ? ' is-empty' : (low ? ' is-low' : ' is-ok')}">${r.avg === null ? '–' : formatNilai(r.avg)}</span>
+          </button>`;
+        }).join('');
+        return `<article class="acard${cur ? ' is-current' : ''}">
+          <header class="acard-head">
+            <div class="min-w-0"><h4 class="acard-title">${a.title}</h4><p class="acard-sub">${a.sub}</p></div>
+            <span class="chip ${status[1]}">${status[0]}</span>
+          </header>
+          <div class="acard-stats">
+            <div><span>Terisi</span><b>${pct}%</b></div>
+            <div><span>Rata-rata</span><b>${avg}</b></div>
+            <div><span>Tuntas</span><b>${tp}</b></div>
+          </div>
+          <div class="meter"><div style="width:${pct}%"></div></div>
+          <div class="acard-rows">${rowsHtml}</div>
+          <footer class="acard-foot">
+            <button type="button" class="btn btn-primary inline-flex acard-input" data-ex="${a.type}" data-ph="${a.ph}">Input Nilai</button>
+            <button type="button" class="btn btn-ghost inline-flex acard-rekap" data-ex="${a.type}" data-ph="${a.ph}">Rekap</button>
+          </footer>
+        </article>`;
       }).join('');
 
-      grid.querySelectorAll('.btn-dash-open').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.activeSubjectId = btn.dataset.dashSub;
-          state.activeTab = 'input';
-          saveState();
-          renderAll();
-          window.scrollTo(0, 0);
-        });
-      });
-      renderDashExtras(activeSubs);
+      document.getElementById('dashKpiAsesmen').textContent = `${doneCount} / 7`;
+      document.getElementById('dashKpiAvg').textContent = allVals.length ? formatNilai(allVals.reduce((x, y) => x + y, 0) / allVals.length) : '-';
+
+      grid.querySelectorAll('.arow').forEach(b => b.addEventListener('click', () => goAssess(b.dataset.ex, Number(b.dataset.ph), b.dataset.sub, 'input')));
+      grid.querySelectorAll('.acard-input').forEach(b => b.addEventListener('click', () => goAssess(b.dataset.ex, Number(b.dataset.ph), null, 'input')));
+      grid.querySelectorAll('.acard-rekap').forEach(b => b.addEventListener('click', () => goAssess(b.dataset.ex, Number(b.dataset.ph), null, 'rekap')));
+      renderDashExtras(subs);
     }
 
     function formatAgo(ts) {
@@ -3784,7 +3771,7 @@
       const sub = getSubject();
       const cfg = getSubjectConfig(sub);
       const keyArr = getAnswerKey(sub.id);
-      document.getElementById('scanMapelTitle').textContent = `Scan LJK — ${sub.name} (${state.examType})`;
+      document.getElementById('scanMapelTitle').textContent = `${sub.name} • ${getExamShortLabel()}`;
       document.getElementById('scanKeyCountLabel').textContent = cfg.pg;
       const filledKeys = keyArr.slice(0, cfg.pg).filter(k => ['A','B','C','D'].includes(k)).length;
       const badge = document.getElementById('scanKeyStatusBadge');
@@ -4081,6 +4068,228 @@
       return dstC;
     }
 
+    // =========================================================================
+    // OMR V3 — Deteksi kotak jawaban langsung dari foto (tanpa pilih sudut manual)
+    // Teknik: ambang adaptif (integral image) → komponen terhubung → kisi kotak
+    // A–D otomatis → skor "tanda silang/hitam" pada 4 sudut kotak (huruf cetak
+    // berada di tengah sehingga tidak ikut terhitung).
+    // =========================================================================
+    function omrV3Detect(img, expectedPg, opts) {
+      opts = opts || {};
+      const maxSide = 1700;
+      const sc = Math.min(1, maxSide / Math.max(img.width, img.height));
+      const W = Math.round(img.width * sc), H = Math.round(img.height * sc);
+      const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+      const cx = cv.getContext('2d', { willReadFrequently: true });
+      cx.drawImage(img, 0, 0, W, H);
+      const px = cx.getImageData(0, 0, W, H).data;
+      const N = W * H;
+      const lum = new Float32Array(N);
+      for (let i = 0, j = 0; i < N; i++, j += 4) lum[i] = 0.299 * px[j] + 0.587 * px[j + 1] + 0.114 * px[j + 2];
+      // integral image
+      const st = W + 1, sat = new Float64Array(st * (H + 1));
+      for (let y = 0; y < H; y++) { let r = 0; for (let x = 0; x < W; x++) { r += lum[y * W + x]; sat[(y + 1) * st + x + 1] = sat[y * st + x + 1] + r; } }
+      const half = Math.max(10, Math.round(W / 75));
+      const C = opts.c || 14;
+      const ink = new Uint8Array(N);
+      for (let y = 0; y < H; y++) {
+        const y0 = Math.max(0, y - half), y1 = Math.min(H, y + half + 1);
+        for (let x = 0; x < W; x++) {
+          const x0 = Math.max(0, x - half), x1 = Math.min(W, x + half + 1);
+          const m = (sat[y1 * st + x1] - sat[y0 * st + x1] - sat[y1 * st + x0] + sat[y0 * st + x0]) / ((x1 - x0) * (y1 - y0));
+          if (lum[y * W + x] < m - C) ink[y * W + x] = 1;
+        }
+      }
+      // komponen terhubung (8 arah), iteratif
+      const lab = new Int32Array(N); const comps = [];
+      const stack = new Int32Array(N);
+      for (let i = 0; i < N; i++) {
+        if (!ink[i] || lab[i]) continue;
+        const id = comps.length + 1; let sp = 0; stack[sp++] = i; lab[i] = id;
+        let minx = W, maxx = 0, miny = H, maxy = 0, area = 0;
+        while (sp) {
+          const p = stack[--sp]; const y = (p / W) | 0, x = p - y * W; area++;
+          if (x < minx) minx = x; if (x > maxx) maxx = x; if (y < miny) miny = y; if (y > maxy) maxy = y;
+          for (let dy = -1; dy <= 1; dy++) { const yy = y + dy; if (yy < 0 || yy >= H) continue;
+            for (let dx = -1; dx <= 1; dx++) { const xx = x + dx; if (xx < 0 || xx >= W) continue; const q = yy * W + xx; if (ink[q] && !lab[q]) { lab[q] = id; stack[sp++] = q; } } }
+        }
+        comps.push({ id, minx, maxx, miny, maxy, w: maxx - minx + 1, h: maxy - miny + 1, area });
+      }
+      // kandidat kotak
+      let cand = comps.filter(c => c.w >= 10 && c.h >= 10 && c.w <= W / 14 && c.h <= W / 14 &&
+        c.w / c.h > 0.72 && c.w / c.h < 1.38 && c.area / (c.w * c.h) > 0.10 && c.area / (c.w * c.h) < 0.9)
+        .filter(c => {
+          // kotak tertutup: tepi bbox (±2 px) harus sebagian besar berisi tinta komponen yang sama
+          let hit = 0, tot = 0;
+          for (let t = 0; t < 4; t++) {
+            const horiz = t < 2, fixed = t % 2 ? (horiz ? c.maxy : c.maxx) : (horiz ? c.miny : c.minx);
+            const len = horiz ? c.w : c.h, start = horiz ? c.minx : c.miny;
+            for (let k = 0; k < len; k++) { let ok = 0;
+              for (let o = 0; o < 3; o++) { const f = t % 2 ? fixed - o : fixed + o; const X = horiz ? start + k : f, Y = horiz ? f : start + k; if (X >= 0 && Y >= 0 && X < W && Y < H && lab[Y * W + X] === c.id) { ok = 1; break; } }
+              hit += ok; tot++; }
+          }
+          return hit / tot > 0.72;
+        })
+        .map(c => ({ x: (c.minx + c.maxx) / 2, y: (c.miny + c.maxy) / 2, s: (c.w + c.h) / 2 }));
+      if (cand.length < 12) return opts.debug ? {stage:1, nCand:(typeof cand!=='undefined'&&cand?cand.length:-1), S:(typeof S!=='undefined'?S:0), P:(typeof P!=='undefined'?P:0), quads:(typeof quads!=='undefined'?quads.length:-1), comps:comps.length} : null;
+      // ukuran kotak: coba beberapa puncak histogram, pilih yang membentuk kuartet A-D terbanyak
+      const hist = {}; cand.forEach(c => { const k = Math.round(c.s / 2); hist[k] = (hist[k] || 0) + 1; });
+      const peaks = Object.keys(hist).map(k => ({ k: +k, v: (hist[k] || 0) + (hist[+k - 1] || 0) + (hist[+k + 1] || 0) })).sort((a, b) => b.v - a.v);
+      const sizes = []; peaks.forEach(p => { if (!sizes.some(z => Math.abs(z - p.k * 2) < 5)) sizes.push(p.k * 2); });
+      function build(S0) {
+        const cd = cand.filter(c => Math.abs(c.s - S0) <= S0 * 0.24);
+        if (cd.length < 12) return null;
+        const dxh = {};
+        cd.forEach(a => cd.forEach(b => { const dx = b.x - a.x, dy = Math.abs(b.y - a.y); if (dx > S0 * 1.1 && dx < S0 * 3 && dy < S0 * 0.35) { const k = Math.round(dx / 2); dxh[k] = (dxh[k] || 0) + 1; } }));
+        let pk = 0, pv = 0; Object.keys(dxh).forEach(k => { const v = (dxh[k] || 0) + (dxh[+k - 1] || 0) + (dxh[+k + 1] || 0); if (v > pv) { pv = v; pk = +k; } });
+        const P0 = pk * 2; if (!P0) return null;
+        cd.sort((a, b) => a.x - b.x);
+        const right = cd.map(a => { let best = -1, bd = 1e9; cd.forEach((b, j) => { const dx = b.x - a.x, dy = b.y - a.y; if (dx > P0 * 0.8 && dx < P0 * 1.25 && Math.abs(dy) < S0 * 0.35) { const d = Math.abs(dx - P0) + Math.abs(dy); if (d < bd) { bd = d; best = j; } } }); return best; });
+        const hasLeft = new Set(right.filter(j => j >= 0));
+        const qs = [];
+        cd.forEach((a, i) => {
+          if (hasLeft.has(i)) return;
+          const ch = [i]; let cur = i; while (right[cur] >= 0 && ch.length < 4) { cur = right[cur]; ch.push(cur); }
+          if (ch.length === 4) qs.push(ch.map(k => cd[k]));
+        });
+        return { S: S0, P: P0, quads: qs };
+      }
+      let bestB = null; sizes.slice(0, 5).forEach(sz => { const r = build(sz); if (r && (!bestB || r.quads.length > bestB.quads.length)) bestB = r; });
+      if (!bestB || bestB.quads.length < 4) return opts.debug ? { stage: 4, sizes } : null;
+      const S = bestB.S, P = bestB.P, quads = bestB.quads;
+      // kemiringan foto: median kemiringan tiap kuartet A→D
+      const slopes = quads.map(q => (q[3].y - q[0].y) / (q[3].x - q[0].x)).sort((a, b) => a - b);
+      const tilt = slopes[(slopes.length / 2) | 0];
+      quads.forEach(q => { q.yc = q[0].y - tilt * q[0].x; });
+      quads.sort((a, b) => a[0].x - b[0].x);
+      const cols = [];
+      quads.forEach(q => { const c = cols.find(col => Math.abs(col.x - q[0].x) < S * 1.0); if (c) { c.items.push(q); c.x = c.items.reduce((s, z) => s + z[0].x, 0) / c.items.length; } else cols.push({ x: q[0].x, items: [q] }); });
+      const good = cols.filter(c => c.items.length >= 2).sort((a, b) => a.x - b.x);
+      if (!good.length) return opts.debug ? { stage: 5 } : null;
+      good.forEach(c => c.items.sort((a, b) => a.yc - b.yc));
+      const dys = []; good.forEach(c => { for (let i = 1; i < c.items.length; i++) dys.push(c.items[i].yc - c.items[i - 1].yc); });
+      dys.sort((a, b) => a - b);
+      const smalls = dys.filter(d => d < dys[0] * 1.35); const R = smalls[(smalls.length / 2) | 0];
+      const gTop = Math.min(...good.map(c => c.items[0].yc));
+      const rowsPerCol = Math.max(...good.map(c => Math.round((c.items[c.items.length - 1].yc - gTop) / R) + 1));
+      const grid = [];
+      good.forEach(c => {
+        const arr = new Array(rowsPerCol).fill(null);
+        c.items.forEach(q => { const r = Math.round((q.yc - gTop) / R); if (r >= 0 && r < rowsPerCol && !arr[r]) arr[r] = q; });
+        for (let r = 0; r < rowsPerCol; r++) if (!arr[r]) {
+          let nb = -1; for (let d = 1; d < rowsPerCol && nb < 0; d++) { if (arr[r - d]) nb = r - d; else if (arr[r + d]) nb = r + d; }
+          if (nb >= 0) { const dy = (r - nb) * R; arr[r] = arr[nb].map(b => ({ x: b.x - tilt * 0 + (r - nb) * R * (-tilt), y: b.y + dy, s: b.s, guessed: true })); }
+        }
+        grid.push(arr);
+      });
+      const found = quads.length, expected = good.length * rowsPerCol;
+      // ---- skoring tanda ----
+      const marks = [];
+      function cornerInk(b) {
+        const r = b.s / 2; let ringSum = 0, ringCnt = 0, diag = 0, diagCnt = 0;
+        const rIn = r * 0.46, rOut = r * 0.80;
+        for (let yy = -Math.ceil(rOut); yy <= Math.ceil(rOut); yy++) for (let xx = -Math.ceil(rOut); xx <= Math.ceil(rOut); xx++) {
+          const cheb = Math.max(Math.abs(xx), Math.abs(yy)); if (cheb < rIn || cheb > rOut) continue;
+          const X = Math.round(b.x + xx), Y = Math.round(b.y + yy); if (X < 0 || Y < 0 || X >= W || Y >= H) continue;
+          ringSum += ink[Y * W + X]; ringCnt++;
+        }
+        return { corner: ringCnt ? ringSum / ringCnt : 0 };
+      }
+      const slots = []; // urutan kolom→baris
+      grid.forEach((col, ci) => col.forEach((q, ri) => slots.push({ ci, ri, quad: q, sc: q.map(cornerInk) })));
+      const allCorner = []; slots.forEach(s => s.sc.forEach(v => allCorner.push(v.corner)));
+      // ambang otomatis (Otsu sederhana pada skor sudut)
+      const sorted = allCorner.slice().sort((a, b) => a - b);
+      let thr = 0.16, bestVar = -1;
+      for (let t = 0.04; t <= 0.5; t += 0.01) { const lo = sorted.filter(v => v < t), hi = sorted.filter(v => v >= t); if (lo.length < 3 || hi.length < 3) continue; const m1 = lo.reduce((a, b) => a + b, 0) / lo.length, m2 = hi.reduce((a, b) => a + b, 0) / hi.length; const v = lo.length * hi.length * (m1 - m2) * (m1 - m2); if (v > bestVar) { bestVar = v; thr = t; } }
+      thr = Math.max(0.10, Math.min(0.30, thr)) * (opts.sens === 'thin' ? 0.8 : (opts.sens === 'bold' ? 1.25 : 1));
+      slots.forEach(s => {
+        const sc = s.sc.map(v => v.corner); const mx = Math.max(...sc); const idx = sc.indexOf(mx);
+        const marked = sc.map(v => v >= thr);
+        const nMarked = marked.filter(Boolean).length;
+        let ans = '?', flag = '';
+        if (nMarked === 0) { ans = '-'; flag = 'kosong'; }
+        else if (nMarked === 1) ans = 'ABCD'[idx];
+        else { const sec = sc.slice().sort((a, b) => b - a)[1]; if (sec < mx * 0.62) { ans = 'ABCD'[idx]; flag = 'ragu'; } else { ans = '?'; flag = 'ganda'; } }
+        s.ans = ans; s.flag = flag; s.margin = mx;
+      });
+      return { W, H, sc, S, P, R, cols: good.length, rows: rowsPerCol, found, expected, thr, slots, tilt, ink };
+    }
+
+    let scanMode = 'auto';   // 'auto' = deteksi kotak otomatis (V3), 'manual' = pilih sudut + kalibrasi
+    let scanOmrInfo = '';
+    function runOmrV3() {
+      const sub = getSubject();
+      const cfg = getSubjectConfig(sub);
+      const keyArr = getAnswerKey(sub.id);
+      const cal = state.omrCalib || {};
+      let r = null;
+      try { r = omrV3Detect(scanImg, cfg.pg, { sens: cal.sens || 'normal' }); } catch (e) { r = null; }
+      if (!r || r.stage || r.cols * r.rows < cfg.pg || r.found / r.expected < 0.6) return false;
+      const rowMajor = cal.dir === 'row';
+      scanDetectedChoices = new Array(cfg.pg).fill('?');
+      const flags = new Array(cfg.pg).fill('');
+      const boxesByQ = new Array(cfg.pg).fill(null);
+      r.slots.forEach(sl => {
+        const q = rowMajor ? sl.ri * r.cols + sl.ci : sl.ci * r.rows + sl.ri;
+        if (q >= cfg.pg) return;
+        scanDetectedChoices[q] = (sl.ans === 'A' || sl.ans === 'B' || sl.ans === 'C' || sl.ans === 'D') ? sl.ans : '?';
+        flags[q] = sl.flag; boxesByQ[q] = sl.quad;
+      });
+      scanFlags = flags;
+      // gambar hasil di atas foto asli (dipotong ke area jawaban)
+      let minx = 1e9, miny = 1e9, maxx = 0, maxy = 0;
+      r.slots.forEach(sl => sl.quad.forEach(b => { minx = Math.min(minx, b.x); miny = Math.min(miny, b.y); maxx = Math.max(maxx, b.x); maxy = Math.max(maxy, b.y); }));
+      const pad = r.S * 2.6;
+      const cx0 = Math.max(0, Math.floor(minx - pad)), cy0 = Math.max(0, Math.floor(miny - pad));
+      const cx1 = Math.min(r.W, Math.ceil(maxx + pad)), cy1 = Math.min(r.H, Math.ceil(maxy + pad));
+      const wCanvas = document.getElementById('scanWarpedCanvas');
+      wCanvas.width = cx1 - cx0; wCanvas.height = cy1 - cy0;
+      const wc = wCanvas.getContext('2d');
+      if (scanInkViewMode) {
+        const im = wc.createImageData(wCanvas.width, wCanvas.height);
+        for (let y = 0; y < wCanvas.height; y++) for (let x = 0; x < wCanvas.width; x++) { const v = r.ink[(y + cy0) * r.W + x + cx0] ? 15 : 250; const i = (y * wCanvas.width + x) * 4; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
+        wc.putImageData(im, 0, 0);
+      } else {
+        wc.drawImage(scanImg, cx0 / r.sc, cy0 / r.sc, (cx1 - cx0) / r.sc, (cy1 - cy0) / r.sc, 0, 0, wCanvas.width, wCanvas.height);
+      }
+      const opts = ['A', 'B', 'C', 'D'];
+      for (let q = 0; q < cfg.pg; q++) {
+        const quad = boxesByQ[q]; if (!quad) continue;
+        const ch = scanDetectedChoices[q], k = keyArr[q], fl = flags[q];
+        quad.forEach((b, o) => {
+          const picked = opts[o] === ch;
+          const x = b.x - cx0 - b.s / 2, y = b.y - cy0 - b.s / 2;
+          if (picked) {
+            const col = fl === 'ragu' ? '#f59e0b' : (k ? (k === ch ? '#10b981' : '#f43f5e') : '#2563eb');
+            wc.strokeStyle = col; wc.lineWidth = 3; wc.strokeRect(x - 2, y - 2, b.s + 4, b.s + 4);
+            wc.fillStyle = col + '38'; wc.fillRect(x - 2, y - 2, b.s + 4, b.s + 4);
+          } else if (fl === 'ganda' || fl === 'kosong') {
+            wc.strokeStyle = '#f43f5e'; wc.lineWidth = 1.5; wc.strokeRect(x, y, b.s, b.s);
+          } else {
+            wc.strokeStyle = 'rgba(148,163,184,.55)'; wc.lineWidth = 1; wc.strokeRect(x, y, b.s, b.s);
+          }
+        });
+      }
+      const student = state.students[state.activeStudentIdx];
+      const existingRec = student ? peekScoreRecord(sub.id, student.id) : { isian: [], uraian: [] };
+      scanIsianScores = Array.from({ length: cfg.isian }, (_, i) => Number(existingRec.isian[i] || 0));
+      scanUraianScores = Array.from({ length: cfg.uraian }, (_, i) => Number(existingRec.uraian[i] || 0));
+      const nq = flags.filter(f => f === 'kosong' || f === 'ganda').length, nr = flags.filter(f => f === 'ragu').length;
+      scanOmrInfo = `Otomatis: ${r.cols}×${r.rows} kotak terbaca` + (nq ? ` • ${nq} perlu dicek` : '') + (nr ? ` • ${nr} ragu` : '');
+      renderScanResults();
+      return true;
+    }
+    let scanFlags = [];
+
+    function runOmrDetection() {
+      if (!scanImg) return;
+      if (scanMode === 'auto' && runOmrV3()) return;
+      scanOmrInfo = scanMode === 'auto' ? 'Kotak jawaban tidak terdeteksi otomatis — gunakan mode manual (geser 4 sudut tabel PG).' : 'Mode manual';
+      scanFlags = [];
+      runOmrLegacy();
+    }
+
     function getOmrGridDimensions(pgCount, cal) {
       let numCols = Number(cal.cols || 0);
       if (!numCols || numCols < 1) {
@@ -4092,7 +4301,7 @@
       return { numCols, numRows, dir: cal.dir || 'col', labelW: Number(cal.labelW || 22) };
     }
 
-    function runOmrDetection() {
+    function runOmrLegacy() {
       if (!scanImg || !scanCorners) return;
       const sub = getSubject();
       const cfg = getSubjectConfig(sub);
@@ -4329,7 +4538,7 @@
     .pg-row { flex: 1; display: flex; align-items: center; padding: 0 2px; border-bottom: 1px solid #f1f5f9; gap: 2px; }
     .pg-row:last-child { border-bottom: none; }
     .q-num { width: 20%; font-size: 10.5px; font-weight: bold; text-align: right; padding-right: 3px; color: #334155; }
-    .opt { flex: 1; height: 70%; border: 1px solid #cbd5e1; border-radius: 3px; display: flex; align-items: center; justify-content: center; font-size: 9.5px; font-weight: bold; color: #94a3b8; }
+    .opt { flex: 1; height: 70%; border: 1.6px solid #334155; border-radius: 3px; display: flex; align-items: center; justify-content: center; font-size: 9.5px; font-weight: bold; color: #94a3b8; }
     .written-area { position: absolute; top: 554px; left: 32px; right: 32px; bottom: 38px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     .w-box { border: 1.5px solid #334155; border-radius: 6px; padding: 8px 10px; display: flex; flex-direction: column; }
     .w-box h3 { margin: 0 0 6px; font-size: 11.5px; border-bottom: 1px solid #cbd5e1; padding-bottom: 3px; }
@@ -4403,7 +4612,8 @@
           const k = keyArr[q] || '';
           const isOk = k && ch === k;
           if (isOk) pgCorrect++;
-          const cls = !k ? 'bg-blue-50 border-blue-200 text-blue-800' : (isOk ? 'bg-emerald-50 border-emerald-300 text-emerald-800' : 'bg-rose-50 border-rose-300 text-rose-700');
+          const fl = scanFlags[q] || '';
+          const cls = (ch === '?' || fl === 'ragu') ? 'bg-amber-50 border-amber-300 text-amber-800' : (!k ? 'bg-blue-50 border-blue-200 text-blue-800' : (isOk ? 'bg-emerald-50 border-emerald-300 text-emerald-800' : 'bg-rose-50 border-rose-300 text-rose-700'));
           colHtml += `<button type="button" data-sq="${q}" class="scan-q-override w-full px-1.5 py-1 rounded border text-[10px] font-bold flex items-center justify-between ${cls}" title="Klik untuk ganti A/B/C/D">
             <span>${q + 1}</span>
             <span>${ch}${k ? (isOk ? '✓' : '✕') : ''}</span>
@@ -4418,11 +4628,12 @@
           const cur = scanDetectedChoices[q];
           const nextIdx = (opts.indexOf(cur) + 1) % opts.length;
           scanDetectedChoices[q] = opts[nextIdx];
+          if (scanFlags[q]) scanFlags[q] = '';
           renderScanResults();
         });
       });
 
-      document.getElementById('scanOmrSummary').textContent = `PG Benar: ${pgCorrect} / ${cfg.pg}`;
+      document.getElementById('scanOmrSummary').textContent = `PG Benar: ${pgCorrect} / ${cfg.pg}` + (scanOmrInfo ? ` • ${scanOmrInfo}` : '');
 
       // Render Isian & Uraian quick score pills
       const iuWrap = document.getElementById('scanIsianUraianInputs');
@@ -4662,7 +4873,7 @@
       const qList = buildQuestionList(cfg);
       const remRule = docs.remRule || 'kktp';
 
-      document.getElementById('remMapelTitle').textContent = `Remedial & Pengayaan — ${sub.name} (${state.examType} ${state.semester})`;
+      document.getElementById('remMapelTitle').textContent = `${sub.name} • ${getExamShortLabel()} ${state.semester}`;
       document.getElementById('remMapelMeta').textContent = `Otomatis terhubung dari hasil analisis jawaban siswa • KKTP: ${sub.kktp}`;
       document.getElementById('inputRemDate').value = docs.remDate || '';
       document.getElementById('selectRemRule').value = remRule;
@@ -6930,8 +7141,6 @@
     document.getElementById('sidebarBackdrop').addEventListener('click', closeMobileSidebar);
 
     document.getElementById('btnDashStartInput').addEventListener('click', () => { state.activeTab = 'input'; saveState(); renderAll(); });
-    document.getElementById('btnDashGoRem').addEventListener('click', () => { state.activeTab = 'remedial'; saveState(); renderAll(); });
-    document.getElementById('btnDashGoRekap').addEventListener('click', () => { state.activeTab = 'rekap'; saveState(); renderAll(); });
 
     function switchExamPage(type) {
       state.examType = type;
@@ -6951,10 +7160,6 @@
       saveState();
       renderAll();
       showToast(`Berpindah ke PH ${state.phNumber} (Sumatif ${state.phNumber})`);
-    });
-    document.getElementById('btnSwitchOtherExam').addEventListener('click', () => {
-      const next = state.examType === 'PAS' ? 'PTS' : (state.examType === 'PTS' ? 'PH' : 'PAS');
-      switchExamPage(next);
     });
 
     document.getElementById('chkSelectAllStudents').addEventListener('change', e => {
@@ -8138,6 +8343,7 @@
       const img = new Image();
       img.onload = () => {
         scanImg = img;
+        scanMode = 'auto';
         scanCorners = autoDetectLjkCorners(img);
         document.getElementById('scanWorkspace').classList.remove('hidden');
         drawScanSource();
@@ -8154,6 +8360,7 @@
         const img = new Image();
         img.onload = () => {
           scanImg = img;
+          scanMode = 'auto';
           scanCorners = autoDetectLjkCorners(img);
           document.getElementById('scanWorkspace').classList.remove('hidden');
           drawScanSource();
@@ -8204,6 +8411,7 @@
     function endCornerDrag() {
       if (dragCornerIdx !== -1) {
         dragCornerIdx = -1;
+        scanMode = 'manual';
         runOmrDetection();
       }
     }
@@ -8217,9 +8425,10 @@
     document.getElementById('btnAutoDetectCorners').addEventListener('click', () => {
       if (!scanImg) return;
       scanCorners = autoDetectLjkCorners(scanImg);
+      scanMode = 'auto';
       drawScanSource();
       runOmrDetection();
-      showToast('4 sudut LJK dideteksi ulang');
+      showToast('LJK dideteksi ulang secara otomatis');
     });
     document.getElementById('btnRunOmrScan').addEventListener('click', () => {
       runOmrDetection();
@@ -8256,6 +8465,7 @@
         state.omrCalib.dir = document.getElementById('calDir').value || 'col';
         state.omrCalib.labelW = Number(document.getElementById('calLabelW').value || 21);
         state.omrCalib.sens = document.getElementById('calSens').value || 'normal';
+        if (!['calSens', 'calDir'].includes(el.id)) scanMode = 'manual';
         document.getElementById('valTop').textContent = state.omrCalib.top;
         document.getElementById('valBot').textContent = state.omrCalib.bot;
         document.getElementById('valLeft').textContent = state.omrCalib.left;
@@ -8469,6 +8679,15 @@
     });
     document.getElementById('btnClosePwaModal').addEventListener('click', () => document.getElementById('modalInstallPwa').classList.add('hidden'));
     document.getElementById('btnOkPwaModal').addEventListener('click', () => document.getElementById('modalInstallPwa').classList.add('hidden'));
+
+    // Hapus duplikasi tombol cadangan: cukup di Dasbor dan Pengaturan > Sekolah & Cadangan
+    (function hideDuplicateBackupUi() {
+      const bk = document.getElementById('btnBackupJsonEkspor');
+      const card = bk && bk.closest('.rounded-2xl');
+      if (card) card.classList.add('hidden');
+      const bkr = document.getElementById('btnBackupJsonRekap');
+      if (bkr) { bkr.classList.add('hidden'); const lb = document.getElementById('inputRestoreJsonRekap'); if (lb && lb.parentElement) lb.parentElement.classList.add('hidden'); }
+    })();
 
     // Init
     // Auth / Login
