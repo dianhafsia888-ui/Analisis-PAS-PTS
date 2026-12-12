@@ -5437,9 +5437,41 @@
     let raporViewMode = 'asli'; // 'asli' | 'dongkrak'
 
     const MANUAL_RAPOR_SUBJECTS = [
-      { id: 'pai_manual', name: 'Pendidikan Agama Islam', short: 'PAI', kktp: 70, isManualRapor: true },
+      { id: 'pai_manual', name: 'Pendidikan Agama Islam & Budi Pekerti', short: 'PAI & BD', kktp: 70, isManualRapor: true },
       { id: 'pjok_manual', name: 'Pendidikan Jasmani, Olahraga & Kesehatan', short: 'PJOK', kktp: 70, isManualRapor: true }
     ];
+    const RAPOR_SUBJECT_ORDER = [
+      'pai_manual', 'pancasila', 'bind', 'mtk', 'ipas',
+      'pjok_manual', 'tari', 'rupa', 'bing', 'lampung', 'pak'
+    ];
+    const RAPOR_LABEL_MAP = {
+      pai_manual: 'PAI & BD',
+      pancasila: 'P. PANCASILA',
+      bind: 'B. INDONESIA',
+      mtk: 'MTK',
+      ipas: 'IPAS',
+      pjok_manual: 'PJOK',
+      tari: 'SENI TARI',
+      rupa: 'SENI RUPA',
+      bing: 'B. INGGRIS',
+      lampung: 'MULOK B. LAMPUNG',
+      pak: 'MULOK PAK'
+    };
+    function getRaporDisplayLabel(sub) {
+      return RAPOR_LABEL_MAP[sub.id] || sub.short;
+    }
+    function getOrderedRaporSubjects() {
+      const activeSubs = getActiveSubjects();
+      const combined = [...activeSubs, ...MANUAL_RAPOR_SUBJECTS];
+      const byId = {};
+      combined.forEach(s => { byId[s.id] = s; });
+      const ordered = [];
+      RAPOR_SUBJECT_ORDER.forEach(id => {
+        if (byId[id]) { ordered.push(byId[id]); delete byId[id]; }
+      });
+      combined.forEach(s => { if (byId[s.id]) ordered.push(s); });
+      return ordered;
+    }
     function getManualRaporScore(subId, studentId) {
       const sem = state.semester;
       const val = state.raporManual?.[sem]?.[subId]?.[studentId];
@@ -5559,11 +5591,11 @@
 
       const scopeSel = document.getElementById('selectRaporViewScope');
       const curScope = scopeSel.value || 'all';
-      const activeSubs = getActiveSubjects();
-      const allRaporSubs = [...activeSubs, ...MANUAL_RAPOR_SUBJECTS];
-      scopeSel.innerHTML = `<option value="all">Semua Mapel (+ PAI &amp; PJOK Manual)</option>`
-        + activeSubs.map(sub => `<option value="${sub.id}">Rincian: ${escapeHtml(sub.name)}</option>`).join('')
-        + MANUAL_RAPOR_SUBJECTS.map(sub => `<option value="${sub.id}">Input Manual (Bid. Studi): ${escapeHtml(sub.short)}</option>`).join('');
+      const allRaporSubs = getOrderedRaporSubjects();
+      scopeSel.innerHTML = `<option value="all">Semua Mapel (+ PAI &amp; BD, PJOK Manual)</option>`
+        + allRaporSubs.map(sub => sub.isManualRapor
+            ? `<option value="${sub.id}">Input Manual (Bid. Studi): ${escapeHtml(getRaporDisplayLabel(sub))}</option>`
+            : `<option value="${sub.id}">Rincian: ${escapeHtml(getRaporDisplayLabel(sub))}</option>`).join('');
       scopeSel.value = (curScope === 'all' || allRaporSubs.some(s => s.id === curScope)) ? curScope : 'all';
 
       const filterText = (document.getElementById('searchRekapStudent').value || '').toLowerCase();
@@ -5576,21 +5608,22 @@
           <th rowspan="2" class="sticky-col-no bg-slate-100 border border-slate-200 px-2 py-2 text-center w-[42px]">NO</th>
           <th rowspan="2" class="sticky-col-name bg-slate-100 border border-slate-200 px-3 py-2 text-left min-w-[165px]">NAMA SISWA</th>`;
         let h2 = `<tr>`;
-        activeSubs.forEach(sub => {
-          const theme = getSubjectTheme(sub.id);
-          h1 += `<th colspan="4" class="border border-slate-200 px-2 py-1.5 text-center ${theme.th}">
-            ${escapeHtml(sub.short)} <span class="text-[10px] font-normal opacity-80">(KKTP ${sub.kktp})</span>
-          </th>`;
-          h2 += `<th class="border border-slate-200 px-1.5 py-1 text-center text-[10px] bg-amber-50/70 text-amber-900 min-w-[38px]">UH</th>
-                 <th class="border border-slate-200 px-1.5 py-1 text-center text-[10px] bg-teal-50/70 text-teal-900 min-w-[38px]">PTS</th>
-                 <th class="border border-slate-200 px-1.5 py-1 text-center text-[10px] bg-indigo-50/70 text-indigo-900 min-w-[38px]">PAS</th>
-                 <th class="border border-slate-200 px-1.5 py-1 text-center text-[10px] bg-emerald-100 text-emerald-900 font-extrabold min-w-[40px]">NR</th>`;
-        });
-        MANUAL_RAPOR_SUBJECTS.forEach(sub => {
-          h1 += `<th rowspan="1" class="border border-slate-200 px-2 py-1.5 text-center bg-violet-100 text-violet-950 min-w-[74px]">
-            ${escapeHtml(sub.short)} <span class="block text-[9px] font-normal opacity-80">Manual</span>
-          </th>`;
-          h2 += `<th class="border border-slate-200 px-1.5 py-1 text-center text-[10px] bg-violet-50 text-violet-900 font-extrabold">NR</th>`;
+        allRaporSubs.forEach(sub => {
+          if (sub.isManualRapor) {
+            h1 += `<th rowspan="1" class="border border-slate-200 px-2 py-1.5 text-center bg-violet-100 text-violet-950 min-w-[78px]">
+              ${escapeHtml(getRaporDisplayLabel(sub))} <span class="block text-[9px] font-normal opacity-80">Manual</span>
+            </th>`;
+            h2 += `<th class="border border-slate-200 px-1.5 py-1 text-center text-[10px] bg-violet-50 text-violet-900 font-extrabold">NR</th>`;
+          } else {
+            const theme = getSubjectTheme(sub.id);
+            h1 += `<th colspan="4" class="border border-slate-200 px-2 py-1.5 text-center ${theme.th}">
+              ${escapeHtml(getRaporDisplayLabel(sub))} <span class="text-[10px] font-normal opacity-80">(KKTP ${sub.kktp})</span>
+            </th>`;
+            h2 += `<th class="border border-slate-200 px-1.5 py-1 text-center text-[10px] bg-amber-50/70 text-amber-900 min-w-[38px]">UH</th>
+                   <th class="border border-slate-200 px-1.5 py-1 text-center text-[10px] bg-teal-50/70 text-teal-900 min-w-[38px]">PTS</th>
+                   <th class="border border-slate-200 px-1.5 py-1 text-center text-[10px] bg-indigo-50/70 text-indigo-900 min-w-[38px]">PAS</th>
+                   <th class="border border-slate-200 px-1.5 py-1 text-center text-[10px] bg-emerald-100 text-emerald-900 font-extrabold min-w-[40px]">NR</th>`;
+          }
         });
         h1 += `<th rowspan="2" class="border border-slate-200 px-2 py-2 text-center bg-indigo-50 text-indigo-800">JML NR</th>
                <th rowspan="2" class="border border-slate-200 px-2 py-2 text-center bg-indigo-50 text-indigo-800">RATA NR</th>
@@ -5630,26 +5663,27 @@
           let row = `<tr class="hover:bg-slate-50">
             <td class="sticky-col-no bg-white border border-slate-200 px-2 py-1.5 text-center font-semibold text-slate-500">${origIdx + 1}</td>
             <td class="sticky-col-name bg-white border border-slate-200 px-3 py-1.5 font-semibold text-slate-800 whitespace-nowrap">${escapeHtml(item.st.name)}</td>`;
-          activeSubs.forEach(sub => {
+          let manualColIdx = 0;
+          allRaporSubs.forEach(sub => {
             const c = item.mapelVals[sub.id];
-            const nr = c.nrFinal;
-            const nrCls = nr === null ? 'text-slate-300' : (nr < sub.kktp ? 'text-rose-600 font-extrabold bg-rose-50/50' : (isDongkrak ? 'text-indigo-800 font-extrabold bg-indigo-50/70' : 'text-emerald-700 font-extrabold bg-emerald-50/50'));
-            const nrDisplay = nr !== null ? (isDongkrak && c.nrAsli !== nr ? `${nr} <span class="text-[9px] text-slate-400 font-normal">(${c.nrAsli})</span>` : nr) : '-';
-            row += `<td class="border border-slate-200 px-1.5 py-1.5 text-center text-slate-600">${c.uhAvg !== null ? Math.round(c.uhAvg) : '-'}</td>
-                    <td class="border border-slate-200 px-1.5 py-1.5 text-center text-slate-600">${c.ptsVal !== null ? Math.round(c.ptsVal) : '-'}</td>
-                    <td class="border border-slate-200 px-1.5 py-1.5 text-center text-slate-600">${c.pasVal !== null ? Math.round(c.pasVal) : '-'}</td>
-                    <td class="border border-slate-200 px-1.5 py-1.5 text-center ${nrCls}">${nrDisplay}</td>`;
-          });
-          MANUAL_RAPOR_SUBJECTS.forEach((sub, mIdx) => {
-            const c = item.mapelVals[sub.id];
-            const val = c.nrAsli;
-            const finalV = c.nrFinal;
-            row += `<td class="border border-slate-200 px-1 py-1 text-center bg-violet-50/30">
-              <div class="flex items-center justify-center gap-1">
-                <input type="number" min="0" max="100" placeholder="-" data-mrapor-sub="${sub.id}" data-mrapor-st="${item.st.id}" data-mrapor-r="${rowVisIdx}" data-mrapor-c="${mIdx}" value="${val !== null ? val : ''}" class="manual-rapor-input w-12 px-1 py-0.5 text-center text-xs font-extrabold rounded border border-violet-200 bg-white text-violet-950 focus:outline-none focus:ring-2 focus:ring-violet-500" />
-                ${isDongkrak && finalV !== null && finalV !== val ? `<span class="text-[10px] font-extrabold text-indigo-700">→${finalV}</span>` : ''}
-              </div>
-            </td>`;
+            if (sub.isManualRapor) {
+              const val = c.nrAsli;
+              const finalV = c.nrFinal;
+              row += `<td class="border border-slate-200 px-1 py-1 text-center bg-violet-50/30">
+                <div class="flex items-center justify-center gap-1">
+                  <input type="number" min="0" max="100" placeholder="-" data-mrapor-sub="${sub.id}" data-mrapor-st="${item.st.id}" data-mrapor-r="${rowVisIdx}" data-mrapor-c="${manualColIdx++}" value="${val !== null ? val : ''}" class="manual-rapor-input w-12 px-1 py-0.5 text-center text-xs font-extrabold rounded border border-violet-200 bg-white text-violet-950 focus:outline-none focus:ring-2 focus:ring-violet-500" />
+                  ${isDongkrak && finalV !== null && finalV !== val ? `<span class="text-[10px] font-extrabold text-indigo-700">→${finalV}</span>` : ''}
+                </div>
+              </td>`;
+            } else {
+              const nr = c.nrFinal;
+              const nrCls = nr === null ? 'text-slate-300' : (nr < sub.kktp ? 'text-rose-600 font-extrabold bg-rose-50/50' : (isDongkrak ? 'text-indigo-800 font-extrabold bg-indigo-50/70' : 'text-emerald-700 font-extrabold bg-emerald-50/50'));
+              const nrDisplay = nr !== null ? (isDongkrak && c.nrAsli !== nr ? `${nr} <span class="text-[9px] text-slate-400 font-normal">(${c.nrAsli})</span>` : nr) : '-';
+              row += `<td class="border border-slate-200 px-1.5 py-1.5 text-center text-slate-600">${c.uhAvg !== null ? Math.round(c.uhAvg) : '-'}</td>
+                      <td class="border border-slate-200 px-1.5 py-1.5 text-center text-slate-600">${c.ptsVal !== null ? Math.round(c.ptsVal) : '-'}</td>
+                      <td class="border border-slate-200 px-1.5 py-1.5 text-center text-slate-600">${c.pasVal !== null ? Math.round(c.pasVal) : '-'}</td>
+                      <td class="border border-slate-200 px-1.5 py-1.5 text-center ${nrCls}">${nrDisplay}</td>`;
+            }
           });
           row += `<td class="border border-slate-200 px-2 py-1.5 text-center font-bold text-indigo-700">${item.cnt > 0 ? item.jml : '-'}</td>
                   <td class="border border-slate-200 px-2 py-1.5 text-center font-extrabold text-indigo-800">${item.cnt > 0 ? formatNilai(item.rata) : '-'}</td>
@@ -5679,21 +5713,22 @@
         });
 
         let f = `<tr><td colspan="2" class="border border-slate-200 px-3 py-2 text-right">RATA-RATA MAPEL</td>`;
-        activeSubs.forEach(sub => {
-          const uhs = studentStats.map(x => x.mapelVals[sub.id].uhAvg).filter(v => v !== null);
-          const ptss = studentStats.map(x => x.mapelVals[sub.id].ptsVal).filter(v => v !== null);
-          const pass = studentStats.map(x => x.mapelVals[sub.id].pasVal).filter(v => v !== null);
-          const nrs = studentStats.map(x => x.mapelVals[sub.id].nrFinal).filter(v => v !== null);
-          const avg = arr => arr.length ? formatNilai(arr.reduce((a, b) => a + b, 0) / arr.length) : '-';
-          f += `<td class="border border-slate-200 px-1 py-2 text-center text-slate-600">${avg(uhs)}</td>
-                <td class="border border-slate-200 px-1 py-2 text-center text-slate-600">${avg(ptss)}</td>
-                <td class="border border-slate-200 px-1 py-2 text-center text-slate-600">${avg(pass)}</td>
-                <td class="border border-slate-200 px-1 py-2 text-center text-emerald-800 bg-emerald-50 font-extrabold">${avg(nrs)}</td>`;
-        });
-        MANUAL_RAPOR_SUBJECTS.forEach(sub => {
-          const nrs = studentStats.map(x => x.mapelVals[sub.id].nrFinal).filter(v => v !== null);
-          const avg = nrs.length ? formatNilai(nrs.reduce((a, b) => a + b, 0) / nrs.length) : '-';
-          f += `<td class="border border-slate-200 px-1 py-2 text-center text-violet-900 bg-violet-50 font-extrabold">${avg}</td>`;
+        allRaporSubs.forEach(sub => {
+          if (sub.isManualRapor) {
+            const nrs = studentStats.map(x => x.mapelVals[sub.id].nrFinal).filter(v => v !== null);
+            const avg = nrs.length ? formatNilai(nrs.reduce((a, b) => a + b, 0) / nrs.length) : '-';
+            f += `<td class="border border-slate-200 px-1 py-2 text-center text-violet-900 bg-violet-50 font-extrabold">${avg}</td>`;
+          } else {
+            const uhs = studentStats.map(x => x.mapelVals[sub.id].uhAvg).filter(v => v !== null);
+            const ptss = studentStats.map(x => x.mapelVals[sub.id].ptsVal).filter(v => v !== null);
+            const pass = studentStats.map(x => x.mapelVals[sub.id].pasVal).filter(v => v !== null);
+            const nrs = studentStats.map(x => x.mapelVals[sub.id].nrFinal).filter(v => v !== null);
+            const avg = arr => arr.length ? formatNilai(arr.reduce((a, b) => a + b, 0) / arr.length) : '-';
+            f += `<td class="border border-slate-200 px-1 py-2 text-center text-slate-600">${avg(uhs)}</td>
+                  <td class="border border-slate-200 px-1 py-2 text-center text-slate-600">${avg(ptss)}</td>
+                  <td class="border border-slate-200 px-1 py-2 text-center text-slate-600">${avg(pass)}</td>
+                  <td class="border border-slate-200 px-1 py-2 text-center text-emerald-800 bg-emerald-50 font-extrabold">${avg(nrs)}</td>`;
+          }
         });
         f += `<td colspan="3" class="border border-slate-200 px-2 py-2 bg-slate-100"></td></tr>`;
         tfoot.innerHTML = f;
@@ -6897,19 +6932,21 @@
       if (typeof XLSX === 'undefined') { showToast('Library Excel belum termuat'); return; }
       const wb = XLSX.utils.book_new();
       const activeSubs = getActiveSubjects();
+      const allRaporSubs = getOrderedRaporSubjects();
       const w = state.raporWeights || { uh: 50, pts: 25, pas: 25 };
       const thinB = { top: { style: 'thin', color: { rgb: 'CBD5E1' } }, bottom: { style: 'thin', color: { rgb: 'CBD5E1' } }, left: { style: 'thin', color: { rgb: 'CBD5E1' } }, right: { style: 'thin', color: { rgb: 'CBD5E1' } } };
 
-      // Sheet 1: Ringkasan Nilai Rapor Semua Mapel (UH | PTS | PAS | NR)
+      // Sheet 1: Ringkasan Nilai Rapor Semua Mapel sesuai urutan resmi
       const h1 = ['NO', 'NAMA SISWA'];
       const h2 = ['', ''];
-      activeSubs.forEach(sub => {
-        h1.push(`${sub.short} (KKTP ${sub.kktp})`, '', '', '');
-        h2.push('UH', 'PTS', 'PAS', 'NR');
-      });
-      MANUAL_RAPOR_SUBJECTS.forEach(sub => {
-        h1.push(`${sub.short} (Manual)`);
-        h2.push('NR');
+      allRaporSubs.forEach(sub => {
+        if (sub.isManualRapor) {
+          h1.push(`${getRaporDisplayLabel(sub)} (Manual)`);
+          h2.push('NR');
+        } else {
+          h1.push(`${getRaporDisplayLabel(sub)} (KKTP ${sub.kktp})`, '', '', '');
+          h2.push('UH', 'PTS', 'PAS', 'NR');
+        }
       });
       h1.push('JML NR', 'RATA NR', 'RANK');
       h2.push('', '', '');
@@ -6925,31 +6962,31 @@
       const isDongkrakEx = raporViewMode === 'dongkrak';
       const exSubRanges = {};
       if (isDongkrakEx) {
-        activeSubs.forEach(sub => { exSubRanges[sub.id] = computeSubjectAsliRange(sub); });
-        MANUAL_RAPOR_SUBJECTS.forEach(sub => { exSubRanges[sub.id] = getRaporSubjectRange(sub); });
+        allRaporSubs.forEach(sub => { exSubRanges[sub.id] = getRaporSubjectRange(sub); });
       }
       const stStats = state.students.map(st => {
         let jml = 0, cnt = 0;
         const vals = [];
-        activeSubs.forEach(sub => {
-          const c = computeCombinedRapor(sub, st.id);
-          const nrAsli = c.rapor !== null ? Math.round(c.rapor) : null;
-          const nrVal = isDongkrakEx ? computeDongkrakNilai(sub, st.id, nrAsli, exSubRanges[sub.id]) : nrAsli;
-          const nr = nrVal !== null ? nrVal : '';
-          if (nr !== '') { jml += nr; cnt++; }
-          vals.push(
-            c.uhAvg !== null ? Math.round(c.uhAvg) : '',
-            c.ptsVal !== null ? Math.round(c.ptsVal) : '',
-            c.pasVal !== null ? Math.round(c.pasVal) : '',
-            nr
-          );
-        });
-        MANUAL_RAPOR_SUBJECTS.forEach(sub => {
-          const mVal = getManualRaporScore(sub.id, st.id);
-          const nrVal = isDongkrakEx ? computeDongkrakNilai(sub, st.id, mVal, exSubRanges[sub.id]) : mVal;
-          const nr = nrVal !== null ? nrVal : '';
-          if (nr !== '') { jml += nr; cnt++; }
-          vals.push(nr);
+        allRaporSubs.forEach(sub => {
+          if (sub.isManualRapor) {
+            const mVal = getManualRaporScore(sub.id, st.id);
+            const nrVal = isDongkrakEx ? computeDongkrakNilai(sub, st.id, mVal, exSubRanges[sub.id]) : mVal;
+            const nr = nrVal !== null ? nrVal : '';
+            if (nr !== '') { jml += nr; cnt++; }
+            vals.push(nr);
+          } else {
+            const c = computeCombinedRapor(sub, st.id);
+            const nrAsli = c.rapor !== null ? Math.round(c.rapor) : null;
+            const nrVal = isDongkrakEx ? computeDongkrakNilai(sub, st.id, nrAsli, exSubRanges[sub.id]) : nrAsli;
+            const nr = nrVal !== null ? nrVal : '';
+            if (nr !== '') { jml += nr; cnt++; }
+            vals.push(
+              c.uhAvg !== null ? Math.round(c.uhAvg) : '',
+              c.ptsVal !== null ? Math.round(c.ptsVal) : '',
+              c.pasVal !== null ? Math.round(c.pasVal) : '',
+              nr
+            );
+          }
         });
         return { st, vals, jml: cnt ? jml : '', rata: cnt ? Number((jml / cnt).toFixed(1)) : '', cnt };
       });
@@ -6960,11 +6997,14 @@
 
       const wsR = XLSX.utils.aoa_to_sheet(rRows);
       const cols = [{ wch: 4 }, { wch: 26 }];
-      activeSubs.forEach(() => cols.push({ wch: 5 }, { wch: 5 }, { wch: 5 }, { wch: 5.5 }));
-      MANUAL_RAPOR_SUBJECTS.forEach(() => cols.push({ wch: 8 }));
+      let totDataCols = 0;
+      allRaporSubs.forEach(sub => {
+        if (sub.isManualRapor) { cols.push({ wch: 10 }); totDataCols += 1; }
+        else { cols.push({ wch: 5 }, { wch: 5 }, { wch: 5 }, { wch: 5.5 }); totDataCols += 4; }
+      });
       cols.push({ wch: 7 }, { wch: 8 }, { wch: 6 });
       wsR['!cols'] = cols;
-      const totC = 2 + activeSubs.length * 4 + MANUAL_RAPOR_SUBJECTS.length + 3;
+      const totC = 2 + totDataCols + 3;
       const merges = [
         { s: { r: 0, c: 0 }, e: { r: 0, c: totC - 1 } },
         { s: { r: 1, c: 0 }, e: { r: 1, c: totC - 1 } },
@@ -6975,9 +7015,10 @@
         { s: { r: 4, c: totC - 2 }, e: { r: 5, c: totC - 2 } },
         { s: { r: 4, c: totC - 1 }, e: { r: 5, c: totC - 1 } }
       ];
-      activeSubs.forEach((_, idx) => {
-        const sc = 2 + idx * 4;
-        merges.push({ s: { r: 4, c: sc }, e: { r: 4, c: sc + 3 } });
+      let curCol = 2;
+      allRaporSubs.forEach(sub => {
+        if (sub.isManualRapor) { curCol += 1; }
+        else { merges.push({ s: { r: 4, c: curCol }, e: { r: 4, c: curCol + 3 } }); curCol += 4; }
       });
       wsR['!merges'] = merges;
       if (wsR['A1']) wsR['A1'].s = { font: { bold: true, sz: 13, color: { rgb: '1E3A8A' } } };
