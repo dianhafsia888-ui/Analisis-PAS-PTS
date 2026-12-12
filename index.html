@@ -5436,6 +5436,40 @@
 
     let raporViewMode = 'asli'; // 'asli' | 'dongkrak'
 
+    const MANUAL_RAPOR_SUBJECTS = [
+      { id: 'pai_manual', name: 'Pendidikan Agama Islam', short: 'PAI', kktp: 70, isManualRapor: true },
+      { id: 'pjok_manual', name: 'Pendidikan Jasmani, Olahraga & Kesehatan', short: 'PJOK', kktp: 70, isManualRapor: true }
+    ];
+    function getManualRaporScore(subId, studentId) {
+      const sem = state.semester;
+      const val = state.raporManual?.[sem]?.[subId]?.[studentId];
+      return (val !== undefined && val !== null && val !== '' && !isNaN(Number(val))) ? Number(val) : null;
+    }
+    function setManualRaporScore(subId, studentId, val) {
+      if (!state.raporManual) state.raporManual = {};
+      const sem = state.semester;
+      if (!state.raporManual[sem]) state.raporManual[sem] = {};
+      if (!state.raporManual[sem][subId]) state.raporManual[sem][subId] = {};
+      if (val === '' || val === null || val === undefined || isNaN(Number(val))) {
+        delete state.raporManual[sem][subId][studentId];
+      } else {
+        state.raporManual[sem][subId][studentId] = Math.max(0, Math.min(100, Math.round(Number(val))));
+      }
+      saveState();
+    }
+    function getRaporSubjectRange(sub) {
+      if (!sub.isManualRapor) return computeSubjectAsliRange(sub);
+      let min = Infinity, max = -Infinity;
+      state.students.forEach(st => {
+        const v = getManualRaporScore(sub.id, st.id);
+        if (v !== null) {
+          if (v < min) min = v;
+          if (v > max) max = v;
+        }
+      });
+      return { min: min === Infinity ? 0 : min, max: max === -Infinity ? 100 : max };
+    }
+
     function getDongkrakConfig() {
       if (!state.raporDongkrak) {
         state.raporDongkrak = { method: 'kktp', minTarget: 72, maxTarget: 96, bonus: 5, overrides: {} };
@@ -5526,8 +5560,11 @@
       const scopeSel = document.getElementById('selectRaporViewScope');
       const curScope = scopeSel.value || 'all';
       const activeSubs = getActiveSubjects();
-      scopeSel.innerHTML = `<option value="all">Semua Mapel (Ringkasan Rapor)</option>` + activeSubs.map(sub => `<option value="${sub.id}">Rincian: ${escapeHtml(sub.name)}</option>`).join('');
-      scopeSel.value = (curScope === 'all' || activeSubs.some(s => s.id === curScope)) ? curScope : 'all';
+      const allRaporSubs = [...activeSubs, ...MANUAL_RAPOR_SUBJECTS];
+      scopeSel.innerHTML = `<option value="all">Semua Mapel (+ PAI &amp; PJOK Manual)</option>`
+        + activeSubs.map(sub => `<option value="${sub.id}">Rincian: ${escapeHtml(sub.name)}</option>`).join('')
+        + MANUAL_RAPOR_SUBJECTS.map(sub => `<option value="${sub.id}">Input Manual (Bid. Studi): ${escapeHtml(sub.short)}</option>`).join('');
+      scopeSel.value = (curScope === 'all' || allRaporSubs.some(s => s.id === curScope)) ? curScope : 'all';
 
       const filterText = (document.getElementById('searchRekapStudent').value || '').toLowerCase();
       const thead = document.getElementById('raporTableHead');
@@ -5549,6 +5586,12 @@
                  <th class="border border-slate-200 px-1.5 py-1 text-center text-[10px] bg-indigo-50/70 text-indigo-900 min-w-[38px]">PAS</th>
                  <th class="border border-slate-200 px-1.5 py-1 text-center text-[10px] bg-emerald-100 text-emerald-900 font-extrabold min-w-[40px]">NR</th>`;
         });
+        MANUAL_RAPOR_SUBJECTS.forEach(sub => {
+          h1 += `<th rowspan="1" class="border border-slate-200 px-2 py-1.5 text-center bg-violet-100 text-violet-950 min-w-[74px]">
+            ${escapeHtml(sub.short)} <span class="block text-[9px] font-normal opacity-80">Manual</span>
+          </th>`;
+          h2 += `<th class="border border-slate-200 px-1.5 py-1 text-center text-[10px] bg-violet-50 text-violet-900 font-extrabold">NR</th>`;
+        });
         h1 += `<th rowspan="2" class="border border-slate-200 px-2 py-2 text-center bg-indigo-50 text-indigo-800">JML NR</th>
                <th rowspan="2" class="border border-slate-200 px-2 py-2 text-center bg-indigo-50 text-indigo-800">RATA NR</th>
                <th rowspan="2" class="sticky-col-right bg-indigo-100 border border-slate-200 px-2 py-2 text-center text-indigo-900">RANK</th></tr>`;
@@ -5556,17 +5599,24 @@
         thead.innerHTML = h1 + h2;
 
         const subRanges = {};
-        activeSubs.forEach(sub => { subRanges[sub.id] = computeSubjectAsliRange(sub); });
+        allRaporSubs.forEach(sub => { subRanges[sub.id] = getRaporSubjectRange(sub); });
         const isDongkrak = raporViewMode === 'dongkrak';
         const studentStats = state.students.map(st => {
           let jml = 0, cnt = 0;
           const mapelVals = {};
-          activeSubs.forEach(sub => {
-            const c = computeCombinedRapor(sub, st.id);
-            const nrAsli = c.rapor !== null ? Math.round(c.rapor) : null;
-            const nrDongkrak = isDongkrak ? computeDongkrakNilai(sub, st.id, nrAsli, subRanges[sub.id]) : nrAsli;
-            mapelVals[sub.id] = { ...c, nrAsli, nrFinal: nrDongkrak };
-            if (nrDongkrak !== null) { jml += nrDongkrak; cnt++; }
+          allRaporSubs.forEach(sub => {
+            if (sub.isManualRapor) {
+              const mVal = getManualRaporScore(sub.id, st.id);
+              const nrDongkrak = isDongkrak ? computeDongkrakNilai(sub, st.id, mVal, subRanges[sub.id]) : mVal;
+              mapelVals[sub.id] = { uhAvg: null, ptsVal: null, pasVal: null, rapor: mVal, nrAsli: mVal, nrFinal: nrDongkrak };
+              if (nrDongkrak !== null) { jml += nrDongkrak; cnt++; }
+            } else {
+              const c = computeCombinedRapor(sub, st.id);
+              const nrAsli = c.rapor !== null ? Math.round(c.rapor) : null;
+              const nrDongkrak = isDongkrak ? computeDongkrakNilai(sub, st.id, nrAsli, subRanges[sub.id]) : nrAsli;
+              mapelVals[sub.id] = { ...c, nrAsli, nrFinal: nrDongkrak };
+              if (nrDongkrak !== null) { jml += nrDongkrak; cnt++; }
+            }
           });
           return { st, jml, rata: cnt > 0 ? jml / cnt : 0, cnt, mapelVals };
         });
@@ -5575,7 +5625,7 @@
         ranked.forEach((x, idx) => { rankMap[x.st.id] = idx + 1; });
 
         const filtered = studentStats.filter(x => x.st.name.toLowerCase().includes(filterText));
-        tbody.innerHTML = filtered.map(item => {
+        tbody.innerHTML = filtered.map((item, rowVisIdx) => {
           const origIdx = state.students.findIndex(x => x.id === item.st.id);
           let row = `<tr class="hover:bg-slate-50">
             <td class="sticky-col-no bg-white border border-slate-200 px-2 py-1.5 text-center font-semibold text-slate-500">${origIdx + 1}</td>
@@ -5590,28 +5640,117 @@
                     <td class="border border-slate-200 px-1.5 py-1.5 text-center text-slate-600">${c.pasVal !== null ? Math.round(c.pasVal) : '-'}</td>
                     <td class="border border-slate-200 px-1.5 py-1.5 text-center ${nrCls}">${nrDisplay}</td>`;
           });
+          MANUAL_RAPOR_SUBJECTS.forEach((sub, mIdx) => {
+            const c = item.mapelVals[sub.id];
+            const val = c.nrAsli;
+            const finalV = c.nrFinal;
+            row += `<td class="border border-slate-200 px-1 py-1 text-center bg-violet-50/30">
+              <div class="flex items-center justify-center gap-1">
+                <input type="number" min="0" max="100" placeholder="-" data-mrapor-sub="${sub.id}" data-mrapor-st="${item.st.id}" data-mrapor-r="${rowVisIdx}" data-mrapor-c="${mIdx}" value="${val !== null ? val : ''}" class="manual-rapor-input w-12 px-1 py-0.5 text-center text-xs font-extrabold rounded border border-violet-200 bg-white text-violet-950 focus:outline-none focus:ring-2 focus:ring-violet-500" />
+                ${isDongkrak && finalV !== null && finalV !== val ? `<span class="text-[10px] font-extrabold text-indigo-700">→${finalV}</span>` : ''}
+              </div>
+            </td>`;
+          });
           row += `<td class="border border-slate-200 px-2 py-1.5 text-center font-bold text-indigo-700">${item.cnt > 0 ? item.jml : '-'}</td>
                   <td class="border border-slate-200 px-2 py-1.5 text-center font-extrabold text-indigo-800">${item.cnt > 0 ? formatNilai(item.rata) : '-'}</td>
                   <td class="sticky-col-right bg-indigo-50 border border-slate-200 px-2 py-1.5 text-center font-extrabold text-indigo-900">${rankMap[item.st.id] || '-'}</td></tr>`;
           return row;
-        }).join('') || `<tr><td colspan="50" class="p-6 text-center text-slate-400">Belum ada data siswa.</td></tr>`;
+        }).join('') || `<tr><td colspan="60" class="p-6 text-center text-slate-400">Belum ada data siswa.</td></tr>`;
+
+        // Bind manual PAI & PJOK input events + Excel-like keyboard navigation
+        tbody.querySelectorAll('.manual-rapor-input').forEach(inp => {
+          inp.addEventListener('change', () => {
+            setManualRaporScore(inp.dataset.mraporSub, inp.dataset.mraporSt, inp.value.trim());
+            renderRaporTab();
+          });
+          inp.addEventListener('keydown', e => {
+            const r = Number(inp.dataset.mraporR), c = Number(inp.dataset.mraporC);
+            let nr = r, nc = c;
+            if (e.key === 'Enter' || e.key === 'ArrowDown') { e.preventDefault(); nr = r + 1; }
+            else if (e.key === 'ArrowUp') { e.preventDefault(); nr = r - 1; }
+            else if (e.key === 'ArrowRight') { e.preventDefault(); nc = c + 1; }
+            else if (e.key === 'ArrowLeft') { e.preventDefault(); nc = c - 1; }
+            else return;
+            setManualRaporScore(inp.dataset.mraporSub, inp.dataset.mraporSt, inp.value.trim());
+            renderRaporTab();
+            const target = document.querySelector(`.manual-rapor-input[data-mrapor-r="${nr}"][data-mrapor-c="${nc}"]`);
+            if (target) { target.focus(); target.select(); }
+          });
+        });
 
         let f = `<tr><td colspan="2" class="border border-slate-200 px-3 py-2 text-right">RATA-RATA MAPEL</td>`;
         activeSubs.forEach(sub => {
           const uhs = studentStats.map(x => x.mapelVals[sub.id].uhAvg).filter(v => v !== null);
           const ptss = studentStats.map(x => x.mapelVals[sub.id].ptsVal).filter(v => v !== null);
           const pass = studentStats.map(x => x.mapelVals[sub.id].pasVal).filter(v => v !== null);
-          const nrs = studentStats.map(x => x.mapelVals[sub.id].rapor).filter(v => v !== null);
+          const nrs = studentStats.map(x => x.mapelVals[sub.id].nrFinal).filter(v => v !== null);
           const avg = arr => arr.length ? formatNilai(arr.reduce((a, b) => a + b, 0) / arr.length) : '-';
           f += `<td class="border border-slate-200 px-1 py-2 text-center text-slate-600">${avg(uhs)}</td>
                 <td class="border border-slate-200 px-1 py-2 text-center text-slate-600">${avg(ptss)}</td>
                 <td class="border border-slate-200 px-1 py-2 text-center text-slate-600">${avg(pass)}</td>
                 <td class="border border-slate-200 px-1 py-2 text-center text-emerald-800 bg-emerald-50 font-extrabold">${avg(nrs)}</td>`;
         });
+        MANUAL_RAPOR_SUBJECTS.forEach(sub => {
+          const nrs = studentStats.map(x => x.mapelVals[sub.id].nrFinal).filter(v => v !== null);
+          const avg = nrs.length ? formatNilai(nrs.reduce((a, b) => a + b, 0) / nrs.length) : '-';
+          f += `<td class="border border-slate-200 px-1 py-2 text-center text-violet-900 bg-violet-50 font-extrabold">${avg}</td>`;
+        });
         f += `<td colspan="3" class="border border-slate-200 px-2 py-2 bg-slate-100"></td></tr>`;
         tfoot.innerHTML = f;
       } else {
         // Detail view for 1 selected subject: Rata UH | PTS | PAS -> Nilai Rapor (Asli / Dongkrak) | Predikat | Ketuntasan
+        const manualSub = MANUAL_RAPOR_SUBJECTS.find(s => s.id === scopeSel.value);
+        if (manualSub) {
+          const isDongkrak = raporViewMode === 'dongkrak';
+          const range = getRaporSubjectRange(manualSub);
+          thead.innerHTML = `<tr>
+            <th class="sticky-col-no bg-slate-100 border border-slate-200 px-2 py-2 text-center w-[42px]">NO</th>
+            <th class="sticky-col-name bg-slate-100 border border-slate-200 px-3 py-2 text-left min-w-[180px]">NAMA SISWA</th>
+            <th class="border border-slate-200 px-3 py-2 text-center bg-violet-100 text-violet-950">NILAI ${escapeHtml(manualSub.short)} (INPUT MANUAL)</th>
+            ${isDongkrak ? '<th class="border border-slate-200 px-3 py-2 text-center bg-indigo-100 text-indigo-900">NR DONGKRAK</th>' : ''}
+            <th class="border border-slate-200 px-3 py-2 text-center">PREDIKAT</th>
+            <th class="border border-slate-200 px-3 py-2 text-center">KETUNTASAN (KKTP ${manualSub.kktp})</th>
+          </tr>`;
+          const filtered = state.students.filter(st => st.name.toLowerCase().includes(filterText));
+          tbody.innerHTML = filtered.map((st, rIdx) => {
+            const origIdx = state.students.findIndex(x => x.id === st.id);
+            const rAsli = getManualRaporScore(manualSub.id, st.id);
+            const rFinal = isDongkrak ? computeDongkrakNilai(manualSub, st.id, rAsli, range) : rAsli;
+            const tuntas = rFinal !== null && rFinal >= manualSub.kktp;
+            const dongkrakCell = isDongkrak
+              ? `<td class="border border-slate-200 px-2 py-1 text-center bg-indigo-50/40 font-extrabold text-indigo-900">${rFinal !== null ? rFinal : '-'}</td>`
+              : '';
+            return `<tr class="hover:bg-slate-50">
+              <td class="sticky-col-no bg-white border border-slate-200 px-2 py-1.5 text-center font-semibold text-slate-500">${origIdx + 1}</td>
+              <td class="sticky-col-name bg-white border border-slate-200 px-3 py-1.5 font-semibold text-slate-800 whitespace-nowrap">${escapeHtml(st.name)}</td>
+              <td class="border border-slate-200 px-3 py-1 text-center bg-violet-50/30">
+                <input type="number" min="0" max="100" placeholder="0–100" data-mrapor-sub="${manualSub.id}" data-mrapor-st="${st.id}" data-mrapor-r="${rIdx}" value="${rAsli !== null ? rAsli : ''}" class="manual-rapor-detail-input w-20 px-2 py-1 text-center text-xs font-extrabold rounded-lg border border-violet-300 bg-white text-violet-950 focus:outline-none focus:ring-2 focus:ring-violet-500" />
+              </td>
+              ${dongkrakCell}
+              <td class="border border-slate-200 px-3 py-1.5 text-center text-[11px] font-semibold">${getPredikat(rFinal)}</td>
+              <td class="border border-slate-200 px-3 py-1.5 text-center">${rFinal === null ? '-' : (tuntas ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700">Tuntas</span>' : '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700">Perlu Bimbingan</span>')}</td>
+            </tr>`;
+          }).join('') || `<tr><td colspan="6" class="p-6 text-center text-slate-400">Belum ada data siswa.</td></tr>`;
+          tbody.querySelectorAll('.manual-rapor-detail-input').forEach(inp => {
+            inp.addEventListener('change', () => {
+              setManualRaporScore(inp.dataset.mraporSub, inp.dataset.mraporSt, inp.value.trim());
+              renderRaporTab();
+            });
+            inp.addEventListener('keydown', e => {
+              const r = Number(inp.dataset.mraporR);
+              let nr = r;
+              if (e.key === 'Enter' || e.key === 'ArrowDown') { e.preventDefault(); nr = r + 1; }
+              else if (e.key === 'ArrowUp') { e.preventDefault(); nr = r - 1; }
+              else return;
+              setManualRaporScore(inp.dataset.mraporSub, inp.dataset.mraporSt, inp.value.trim());
+              renderRaporTab();
+              const target = document.querySelector(`.manual-rapor-detail-input[data-mrapor-r="${nr}"]`);
+              if (target) { target.focus(); target.select(); }
+            });
+          });
+          tfoot.innerHTML = '';
+          return;
+        }
         const sub = getSubject(scopeSel.value);
         const isDongkrak = raporViewMode === 'dongkrak';
         const range = computeSubjectAsliRange(sub);
@@ -6739,7 +6878,14 @@
         <div class="font-bold text-xs">${escapeHtml(state.school.name)} • SEMESTER ${state.semester.toUpperCase()} (${escapeHtml(state.school.year)})</div>
         <div class="text-xs mt-1">Kelas: ${escapeHtml(state.school.className)}</div>
       `;
-      document.getElementById('printTableMount').innerHTML = document.getElementById('raporTable').outerHTML;
+      const cloneTbl = document.getElementById('raporTable').cloneNode(true);
+      cloneTbl.querySelectorAll('input').forEach(inp => {
+        const span = document.createElement('span');
+        span.textContent = inp.value !== '' ? inp.value : '-';
+        span.className = 'font-bold';
+        inp.replaceWith(span);
+      });
+      document.getElementById('printTableMount').innerHTML = cloneTbl.outerHTML;
       document.getElementById('printFooter').innerHTML = `
         <div class="text-center"><div>Mengetahui,</div><div>Kepala Sekolah</div><div class="mt-12 font-bold underline">${escapeHtml(state.school.principal)}</div><div>${escapeHtml(state.school.principalNip)}</div></div>
         <div class="text-center"><div>${escapeHtml(state.school.placeDate)}</div><div>Guru Kelas</div><div class="mt-12 font-bold underline">${escapeHtml(state.school.teacher)}</div><div>${escapeHtml(state.school.teacherNip)}</div></div>
@@ -6761,6 +6907,10 @@
         h1.push(`${sub.short} (KKTP ${sub.kktp})`, '', '', '');
         h2.push('UH', 'PTS', 'PAS', 'NR');
       });
+      MANUAL_RAPOR_SUBJECTS.forEach(sub => {
+        h1.push(`${sub.short} (Manual)`);
+        h2.push('NR');
+      });
       h1.push('JML NR', 'RATA NR', 'RANK');
       h2.push('', '', '');
 
@@ -6774,7 +6924,10 @@
       ];
       const isDongkrakEx = raporViewMode === 'dongkrak';
       const exSubRanges = {};
-      if (isDongkrakEx) activeSubs.forEach(sub => { exSubRanges[sub.id] = computeSubjectAsliRange(sub); });
+      if (isDongkrakEx) {
+        activeSubs.forEach(sub => { exSubRanges[sub.id] = computeSubjectAsliRange(sub); });
+        MANUAL_RAPOR_SUBJECTS.forEach(sub => { exSubRanges[sub.id] = getRaporSubjectRange(sub); });
+      }
       const stStats = state.students.map(st => {
         let jml = 0, cnt = 0;
         const vals = [];
@@ -6791,6 +6944,13 @@
             nr
           );
         });
+        MANUAL_RAPOR_SUBJECTS.forEach(sub => {
+          const mVal = getManualRaporScore(sub.id, st.id);
+          const nrVal = isDongkrakEx ? computeDongkrakNilai(sub, st.id, mVal, exSubRanges[sub.id]) : mVal;
+          const nr = nrVal !== null ? nrVal : '';
+          if (nr !== '') { jml += nr; cnt++; }
+          vals.push(nr);
+        });
         return { st, vals, jml: cnt ? jml : '', rata: cnt ? Number((jml / cnt).toFixed(1)) : '', cnt };
       });
       const ranked = [...stStats].filter(x => x.cnt > 0).sort((a, b) => b.jml - a.jml);
@@ -6801,9 +6961,10 @@
       const wsR = XLSX.utils.aoa_to_sheet(rRows);
       const cols = [{ wch: 4 }, { wch: 26 }];
       activeSubs.forEach(() => cols.push({ wch: 5 }, { wch: 5 }, { wch: 5 }, { wch: 5.5 }));
+      MANUAL_RAPOR_SUBJECTS.forEach(() => cols.push({ wch: 8 }));
       cols.push({ wch: 7 }, { wch: 8 }, { wch: 6 });
       wsR['!cols'] = cols;
-      const totC = 2 + activeSubs.length * 4 + 3;
+      const totC = 2 + activeSubs.length * 4 + MANUAL_RAPOR_SUBJECTS.length + 3;
       const merges = [
         { s: { r: 0, c: 0 }, e: { r: 0, c: totC - 1 } },
         { s: { r: 1, c: 0 }, e: { r: 1, c: totC - 1 } },
