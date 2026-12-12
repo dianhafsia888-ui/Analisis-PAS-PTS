@@ -2,12 +2,15 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#4f46e5" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#312e81" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Pengelolaan Nilai Kelas" />
   <title>PENGELOLAAN NILAI KELAS</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%0A%20%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%23312e81%22/%3E%0A%20%20%3Cg%20transform%3D%22translate%288%208%29%20scale%282%29%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M3%205.5A2.5%202.5%200%200%201%205.5%203H11v16H5.5A2.5%202.5%200%200%200%203%2021V5.5z%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.18%22%20stroke-width%3D%222%22/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M21%205.5A2.5%202.5%200%200%200%2018.5%203H13v16h5.5a2.5%202.5%200%200%201%202.5%202V5.5z%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.08%22%20stroke-width%3D%222%22/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M12%203v16%22%20stroke-width%3D%222%22/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M14.5%2014.5l6.2-6.2a1.4%201.4%200%200%201%202%202l-6.2%206.2-2.6.6.6-2.6z%22%20fill%3D%22%23fbbf24%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%221.8%22/%3E%0A%20%20%3C/g%3E%0A%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -162,30 +165,10 @@
   html body #appSidebar > div:last-child button [class*="bg-white"] { background: rgba(255,255,255,0.20) !important; color: #ffffff !important; }
   html body #appSidebar #btnToggleDesktopSidebar, html body #appSidebar #btnCloseSidebar { background: transparent !important; border: 0 !important; color: rgba(255,255,255,0.72) !important; }
   html body #appSidebar #btnToggleDesktopSidebar:hover, html body #appSidebar #btnCloseSidebar:hover { background: rgba(255,255,255,0.14) !important; color: #ffffff !important; }
-  html body #btnExpandSidebar { background: rgba(255,255,255,0.16) !important; color: #ffffff !important; border: 1px solid rgba(255,255,255,0.20); }
 
   /* ---------- Topbar (Solid Royal Indigo Tegas & Elegan) ---------- */
-  html body #appTopbar { background: var(--ui-topbar-bg) !important; color: #ffffff !important; border-color: rgba(255,255,255,0.12) !important; box-shadow: 0 1px 3px rgba(15,23,42,0.12) !important; }
-  html body #appTopbar > div { min-height: 56px; }
-  html body #appTopbar #btnOpenSidebar { background: rgba(255,255,255,0.14) !important; border: 1px solid rgba(255,255,255,0.20); color: #ffffff !important; }
-  html body #appTopbar .kop-subtab { background: rgba(255,255,255,0.12) !important; color: rgba(255,255,255,0.92) !important; box-shadow: none !important; font-size: 13px !important; font-weight: 600 !important; padding: 7px 12px !important; border-radius: 10px !important; }
-  html body #appTopbar .kop-subtab:hover { background: rgba(255,255,255,0.22) !important; color: #ffffff !important; }
-  html body #appTopbar .kop-subtab.bg-white { background: #ffffff !important; color: #1e1b4b !important; font-weight: 700 !important; box-shadow: 0 1px 4px rgba(0,0,0,0.16) !important; }
-  html body #appTopbar .kop-subtab.bg-white * { color: inherit !important; }
-  html body #appTopbar #kopPageBadge { background: rgba(255,255,255,0.18) !important; color: #ffffff !important; }
-  html body #appTopbar #topbarTeacherName, html body #appTopbar #topbarSyncText { color: #ffffff !important; }
-  html body #appTopbar [class*="bg-white/"][class*="border"] { background: rgba(255,255,255,0.14) !important; border-color: rgba(255,255,255,0.22) !important; color: #ffffff !important; font-weight: 600 !important; }
-  html body #appTopbar #btnLogout { background: #dc2626 !important; border: 1px solid #b91c1c !important; color: #ffffff !important; font-weight: 700 !important; }
-  html body #appTopbar #btnLogout * { color: #ffffff !important; }
-  html body #appTopbar #btnLogout:hover { background: #b91c1c !important; }
-  html body #appTopbar select { background: rgba(255,255,255,0.14) !important; color: #ffffff !important; border: 1px solid rgba(255,255,255,0.22) !important; border-radius: 10px !important; }
-  html body #appTopbar select#selectPhNumber { background: rgba(255,255,255,0.14) !important; border-color: rgba(255,255,255,0.22) !important; color: #ffffff !important; }
 
   /* judul halaman aktif */
-  html body #subMenuBar { background: transparent !important; border: 0 !important; padding-top: 22px !important; padding-bottom: 0 !important; }
-  html body #subMenuBar h2 { font-size: 22px !important; line-height: 1.2 !important; font-weight: 700 !important; letter-spacing: -0.01em; color: var(--ui-text) !important; }
-  html body #subMenuDot { display: none !important; }
-  html body #topbarExamBadge { background: var(--ui-primary-soft) !important; color: var(--ui-primary-ink) !important; font-size: 12px !important; font-weight: 600 !important; padding: 4px 10px !important; }
 
   /* ---------- Area konten ---------- */
   html body main { padding-top: 12px !important; max-width: 100% !important; }
@@ -235,17 +218,8 @@
   html body #btnDashGoRem:hover, html body #btnDashGoRekap:hover { background: var(--ui-surface-2) !important; }
 
   /* ---------- Bar mapel (pill) ---------- */
-  html body #mapelBar { background: color-mix(in srgb, var(--ui-bg) 94%, transparent) !important; border: 0 !important; padding-top: 10px !important; padding-bottom: 10px !important; }
-  html body #mapelBar > div:first-child span { color: var(--ui-muted) !important; font-size: 12px !important; font-weight: 500 !important; }
   html body #btnAturMapelQuick { color: var(--ui-primary) !important; font-size: 12px !important; font-weight: 600 !important; }
   html body #btnAturMapelQuick:hover { color: var(--ui-primary-hover) !important; }
-  html body #mapelPills { gap: 6px !important; }
-  html body #mapelPills .mapel-pill { height: 46px !important; background: var(--ui-surface) !important; border: 1px solid var(--ui-line) !important; color: var(--ui-text-2) !important; border-radius: 10px !important; opacity: 1 !important; transform: none !important; box-shadow: none !important; }
-  html body #mapelPills .mapel-pill:hover { border-color: var(--ui-line-strong) !important; background: var(--ui-surface-2) !important; }
-  html body #mapelPills .mapel-pill > span:first-child { font-size: 12px !important; font-weight: 600 !important; color: inherit !important; line-height: 1.2 !important; }
-  html body #mapelPills .mapel-pill > span:last-child { font-size: 11px !important; font-weight: 500 !important; color: var(--ui-faint) !important; margin-top: 2px !important; }
-  html body #mapelPills .mapel-pill.ring-2 { background: var(--ui-primary-soft) !important; border-color: var(--ui-primary) !important; color: var(--ui-primary-ink) !important; --tw-ring-shadow: 0 0 #0000 !important; --tw-ring-offset-shadow: 0 0 #0000 !important; }
-  html body #mapelPills .mapel-pill.ring-2 > span:last-child { color: var(--ui-primary) !important; }
 
   /* ---------- Tombol ---------- */
   html body main button.bg-fuchsia-600, html body main label.bg-fuchsia-600, html body main label.bg-indigo-600, html body main label.bg-blue-600, html body main label.bg-teal-600,
@@ -292,6 +266,133 @@
   html body .fixed.inset-0 > .bg-white { border: 1px solid var(--ui-line); box-shadow: 0 12px 40px rgba(16, 24, 40, .16) !important; border-radius: 16px !important; }
 }
   </style>
+  <style id="ui-v2">
+/* =====================================================================
+   UI V2 — sistem tampilan terpadu (responsif HP, tablet, laptop)
+   Dimuat setelah "ui-refresh". Menangani: topbar, bar asesmen,
+   chip mapel, navigasi bawah (HP), kartu dasbor baru, anti-luber.
+   ===================================================================== */
+:root { --hdr-h: 56px; --bnav-h: 62px; --sab: env(safe-area-inset-bottom, 0px); }
+@media screen {
+  html body { overflow-x: clip; }
+  html body main .grid > *, html body main .flex > * { min-width: 0; }
+  html body main select, html body main input:not([type="checkbox"]):not([type="radio"]) { max-width: 100%; }
+  html body #selectScanStudent, html body #selectStudent { min-width: 0; width: 100%; }
+  html body #dashDonutChart { width: 100% !important; height: 100% !important; }
+
+  /* ---------- Topbar (satu baris, selalu ringkas) ---------- */
+  html body #appTopbar { position: sticky; top: 0; z-index: 30; background: var(--ui-topbar-bg); color: #fff; border-bottom: 1px solid rgba(255,255,255,.12); box-shadow: 0 1px 3px rgba(15,23,42,.14); }
+  .topbar-inner { height: var(--hdr-h); display: flex; align-items: center; gap: 10px; padding: 0 12px; }
+  @media (min-width: 640px) { .topbar-inner { padding: 0 24px; } }
+  .icon-btn { width: 40px; height: 40px; align-items: center; justify-content: center; border-radius: 12px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22); color: #fff; flex: none; transition: background .15s; }
+  .icon-btn:hover { background: rgba(255,255,255,.26); }
+  .topbar-title { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1 1 auto; }
+  #kopPageTitle { font-size: 16px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .topbar-badge { font-size: 12px; font-weight: 600; background: rgba(255,255,255,.18); color: #fff; padding: 3px 9px; border-radius: 8px; white-space: nowrap; flex: none; }
+  .topbar-actions { display: flex; align-items: center; gap: 8px; flex: none; margin-left: auto; }
+  .topbar-chip { height: 36px; align-items: center; gap: 6px; padding: 0 10px; border-radius: 12px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22); color: #fff; font-size: 12.5px; font-weight: 600; max-width: 220px; }
+  .topbar-chip span { color: #fff !important; }
+  .topbar-logout { height: 36px; align-items: center; justify-content: center; gap: 6px; padding: 0 10px; border-radius: 12px; border: 1px solid rgba(255,255,255,.4); color: #fff; font-size: 13px; font-weight: 600; background: transparent; transition: background .15s; }
+  .topbar-logout:hover { background: rgba(255,255,255,.16); }
+  html body #appTopbar svg, html body #appTopbar i { color: inherit; }
+
+  /* ---------- Bar asesmen: PH/PTS/PAS + submenu ---------- */
+  #assessBar { background: var(--ui-surface); border-bottom: 1px solid var(--ui-line); }
+  .assess-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 10px 12px; }
+  @media (min-width: 640px) { .assess-inner { padding: 10px 24px; } }
+  .assess-left { display: flex; align-items: center; gap: 8px; flex: none; }
+  .seg { align-items: center; background: var(--ui-surface-2); border: 1px solid var(--ui-line); border-radius: 12px; padding: 3px; gap: 2px; }
+  .seg button { padding: 0 14px; min-height: 34px; border-radius: 9px; font-size: 13px; font-weight: 600; color: var(--ui-text-2); transition: background .15s, color .15s; }
+  .seg button:hover { background: var(--ui-primary-soft); }
+  .seg button.is-active { background: var(--ui-primary); color: #fff; }
+  .ph-select { height: 40px; border: 1px solid var(--ui-line-strong); border-radius: 10px; padding: 0 10px; font-size: 13px; font-weight: 600; background: var(--ui-surface); color: var(--ui-text); }
+  .subtabs { gap: 4px; overflow-x: auto; flex: 1 1 100%; min-width: 0; scrollbar-width: none; }
+  .subtabs::-webkit-scrollbar { display: none; }
+  @media (min-width: 900px) { .subtabs { flex: 1 1 auto; justify-content: flex-end; } }
+  .kop-subtab { align-items: center; gap: 6px; padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 600; color: var(--ui-muted); white-space: nowrap; flex: none; transition: background .15s, color .15s; }
+  .kop-subtab:hover { background: var(--ui-surface-2); color: var(--ui-text); }
+  .kop-subtab.is-active { background: var(--ui-primary-soft); color: var(--ui-primary-ink); }
+
+  /* ---------- Chip mapel (geser horizontal, tidak menumpuk) ---------- */
+  html body #mapelBar { background: color-mix(in srgb, var(--ui-bg) 94%, transparent); border: 0; padding-top: 10px; padding-bottom: 10px; }
+  html body #mapelBar > div:first-child span { color: var(--ui-muted); font-size: 12px; font-weight: 500; }
+  #mapelPills { gap: 8px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; padding: 2px 1px 4px; }
+  #mapelPills::-webkit-scrollbar { display: none; }
+  #mapelPills .mapel-pill { flex: 1 0 auto; min-width: 88px; height: 48px; scroll-snap-align: center; background: var(--ui-surface); border: 1px solid var(--ui-line); color: var(--ui-text-2); border-radius: 12px; padding: 0 10px; transition: border-color .15s, background .15s; }
+  #mapelPills .mapel-pill:hover { border-color: var(--ui-line-strong); background: var(--ui-surface-2); }
+  #mapelPills .mapel-pill > span:first-child { font-size: 13px; font-weight: 600; line-height: 1.2; color: inherit; }
+  #mapelPills .mapel-pill > span:last-child { font-size: 11px; font-weight: 500; color: var(--ui-faint); margin-top: 2px; line-height: 1; }
+  #mapelPills .mapel-pill.is-active { background: var(--ui-primary-soft); border-color: var(--ui-primary); color: var(--ui-primary-ink); box-shadow: 0 0 0 1px var(--ui-primary) inset; }
+  #mapelPills .mapel-pill.is-active > span:last-child { color: var(--ui-primary); font-weight: 600; }
+  html.dark #mapelPills .mapel-pill.is-active > span:last-child { color: var(--ui-primary-ink); }
+
+  /* ---------- Navigasi bawah (HP) ---------- */
+  #bottomNav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 35; background: var(--ui-surface); border-top: 1px solid var(--ui-line); padding-bottom: var(--sab); box-shadow: 0 -2px 10px rgba(16,24,40,.06); grid-template-columns: repeat(5, 1fr); }
+  .bnav-item { height: var(--bnav-h); gap: 3px; font-size: 11px; font-weight: 600; color: var(--ui-muted); position: relative; transition: color .15s; }
+  .bnav-item.is-active { color: var(--ui-primary); }
+  .bnav-item.is-active::before { content: ""; position: absolute; top: 0; left: 28%; right: 28%; height: 3px; border-radius: 0 0 3px 3px; background: var(--ui-primary); }
+  html.dark .bnav-item.is-active { color: var(--ui-primary-ink); }
+  html.dark .bnav-item.is-active::before { background: var(--ui-primary-ink); }
+  @media (max-width: 1023px) {
+    html body main { padding-bottom: calc(var(--bnav-h) + 28px + var(--sab)) !important; }
+    #toast { left: 50% !important; right: auto !important; transform: translateX(-50%); bottom: calc(var(--bnav-h) + var(--sab) + 12px) !important; max-width: calc(100vw - 24px); }
+    .score-pill { height: 34px !important; min-width: 34px !important; font-size: 12.5px !important; }
+    .pg-btn { min-height: 38px !important; }
+    .tbl-pg-btn { height: 38px !important; }
+  }
+  #toast { border-radius: 12px; max-width: min(92vw, 460px); }
+
+  /* ---------- Kartu & komponen baru ---------- */
+  .dash-card { background: var(--ui-surface); border: 1px solid var(--ui-line); border-radius: var(--ui-radius); padding: 16px; box-shadow: var(--ui-shadow); }
+  .dash-card-title { font-size: 15px; font-weight: 700; color: var(--ui-text); }
+  .dash-card-sub { font-size: 12.5px; color: var(--ui-muted); margin-top: 2px; line-height: 1.45; }
+  .btn { align-items: center; justify-content: center; gap: 6px; padding: 0 14px; min-height: 38px; border-radius: 10px; font-size: 13px; font-weight: 600; white-space: nowrap; transition: background .15s, border-color .15s; }
+  .btn-primary { background: var(--ui-primary); color: #fff; }
+  .btn-primary:hover { background: var(--ui-primary-hover); }
+  .btn-ghost { background: var(--ui-surface); color: var(--ui-text-2); border: 1px solid var(--ui-line-strong); }
+  .btn-ghost:hover { background: var(--ui-surface-2); }
+  .onboard-steps { margin-top: 12px; display: grid; gap: 8px; }
+  .onboard-steps li { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--ui-line); border-radius: 12px; background: var(--ui-surface-2); flex-wrap: wrap; }
+  .onboard-steps li > div { flex: 1 1 180px; min-width: 0; }
+  .onboard-steps b { display: block; font-size: 13.5px; color: var(--ui-text); }
+  .onboard-steps small { display: block; font-size: 12px; color: var(--ui-muted); margin-top: 1px; }
+  .step-no { width: 28px; height: 28px; border-radius: 999px; background: var(--ui-primary); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; flex: none; }
+  .meter { height: 6px; border-radius: 999px; background: var(--ui-line); overflow: hidden; }
+  .meter > div { height: 100%; border-radius: 999px; background: var(--ui-primary); transition: width .3s; }
+  .meter.warn > div { background: #d97706; }
+  .meter.danger > div { background: #dc2626; }
+  .attn-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--ui-line); }
+  .attn-row:first-child { border-top: 0; }
+  .attn-count { flex: none; min-width: 32px; height: 28px; padding: 0 8px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; background: #fee2e2; color: #b91c1c; font-size: 12.5px; font-weight: 700; }
+  html.dark .attn-count { background: rgba(244,63,94,.2); color: #fda4af; }
+  .attn-name { font-size: 13.5px; font-weight: 600; color: var(--ui-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .attn-sub { font-size: 12px; color: var(--ui-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* ---------- Kartu input: baris navigasi, pilihan tampilan, aksi cepat ---------- */
+  #inputMapelCard { padding: 12px !important; }
+  .input-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  #tab-input .view-seg { align-items: center; background: var(--ui-surface-2); border: 1px solid var(--ui-line); border-radius: 12px; padding: 3px; gap: 2px; height: auto !important; }
+  #tab-input .view-seg button { min-height: 34px; padding: 0 12px; border-radius: 9px; font-size: 13px; font-weight: 600; color: var(--ui-text-2); display: inline-flex; align-items: center; gap: 6px; }
+  #tab-input .view-seg button.bg-white { background: var(--ui-primary) !important; color: #fff !important; box-shadow: none !important; }
+  #tab-input .view-seg button.bg-white * { color: #fff !important; }
+  #cardQuickBar { border-top: 1px solid var(--ui-line) !important; padding-top: 10px !important; }
+  #cardQuickBar button { min-height: 34px; padding: 0 12px; font-size: 12.5px; }
+}
+@media print { #bottomNav, #assessBar { display: none !important; } }
+@media screen {
+  #settingsSubBar { width: 100%; overflow-x: auto; scrollbar-width: none; }
+  #settingsSubBar::-webkit-scrollbar { display: none; }
+  #settingsSubBar .set-subtab { flex: 1 0 auto; min-height: 38px; padding: 0 14px; border-radius: 9px; font-size: 13px; font-weight: 600; color: var(--ui-text-2); white-space: nowrap; }
+  #settingsSubBar .set-subtab:hover { background: var(--ui-primary-soft); }
+  #settingsSubBar .set-subtab.is-active { background: var(--ui-primary); color: #fff; }
+  @media (min-width: 768px) { #settingsSubBar { width: auto; display: inline-flex; } }
+  #cardNilaiBadge { white-space: nowrap; flex: none; }
+  #settingsSubBar .set-subtab { padding: 0 10px !important; }
+  .input-tools { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex: 1 1 100%; }
+  @media (min-width: 900px) { .input-tools { flex: 0 1 auto; margin-left: auto; } }
+}
+
+</style>
 </head>
 <body class="bg-slate-100/80 text-slate-800 min-h-screen flex flex-col antialiased">
 
@@ -471,50 +572,59 @@
     <!-- RIGHT WORKSPACE (Topbar + Main Content) -->
     <div class="flex-1 flex flex-col min-w-0">
       <!-- KOP APLIKASI: KARTU ASESMEN (PH, PTS, PAS) + KELAS & SEMESTER + TEMA -->
-      <header id="appTopbar" class="bg-indigo-700 text-white border-b border-indigo-800 sticky top-0 z-30 no-print shadow-md">
-        <div class="px-3 sm:px-6 py-2 flex flex-wrap lg:flex-nowrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2 flex-1 min-w-[260px]">
-            <button id="btnOpenSidebar" type="button" class="lg:hidden p-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white shrink-0" title="Buka Menu">
-              <i data-lucide="menu" class="w-5 h-5"></i>
-            </button>
-            <button id="btnExpandSidebar" type="button" class="hidden p-1.5 rounded-lg bg-white/20 hover:bg-white/30 text-white shrink-0" title="Buka Bilah Menu Kiri">
-              <i data-lucide="panel-left-open" class="w-4 h-4"></i>
-            </button>
-            <div id="kopAssessmentNav" class="flex flex-wrap items-center gap-1 sm:gap-1.5 min-w-0" role="tablist" aria-label="Menu Asesmen">
-              <button type="button" data-subtab="input" class="kop-subtab px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold inline-flex items-center gap-1.5 transition-all">
-                <i data-lucide="edit-3" class="w-3.5 h-3.5 shrink-0"></i><span>Input Analisis</span>
-              </button>
-              <button type="button" data-subtab="statistik" class="kop-subtab px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold inline-flex items-center gap-1.5 transition-all">
-                <i data-lucide="bar-chart-3" class="w-3.5 h-3.5 shrink-0"></i><span>Analisis Soal</span>
-              </button>
-              <button type="button" data-subtab="remedial" class="kop-subtab px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold inline-flex items-center gap-1.5 transition-all">
-                <i data-lucide="heart-handshake" class="w-3.5 h-3.5 shrink-0"></i><span>Remedial</span>
-              </button>
-              <button type="button" data-subtab="rekap" class="kop-subtab px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold inline-flex items-center gap-1.5 transition-all">
-                <i data-lucide="table" class="w-3.5 h-3.5 shrink-0"></i><span>Rekap Mapel</span>
-              </button>
-            </div>
-            <div id="kopPageContext" class="hidden items-center gap-2 min-w-0">
-              <span id="kopPageTitle" class="text-xs sm:text-sm font-bold text-white truncate">Dashboard</span>
-              <span id="kopPageBadge" class="px-2 py-0.5 rounded-md bg-white/15 text-[11px] font-semibold text-white shrink-0">PH 1 • Genap</span>
-            </div>
+      <header id="appTopbar" class="no-print">
+        <div class="topbar-inner">
+          <button id="btnOpenSidebar" type="button" class="icon-btn inline-flex lg:hidden" title="Buka Menu" aria-label="Buka menu">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <button id="btnExpandSidebar" type="button" class="icon-btn hidden" title="Buka Bilah Menu Kiri" aria-label="Buka bilah menu kiri">
+            <i data-lucide="panel-left-open" class="w-4 h-4"></i>
+          </button>
+          <div id="kopPageContext" class="topbar-title">
+            <span id="kopPageTitle">Dashboard</span>
+            <span id="kopPageBadge" class="topbar-badge">PH 1 • Genap</span>
           </div>
-          <div class="flex items-center gap-2 shrink-0 ml-auto">
-            <span id="topbarSyncBadge" class="hidden px-2.5 py-1 rounded-xl text-[10px] font-bold bg-white/15 border border-white/20 text-white items-center gap-1.5">
+          <div class="topbar-actions">
+            <span id="topbarOfflineBadge" class="hidden topbar-chip" title="Tidak ada koneksi internet — data tetap tersimpan di perangkat">
+              <i data-lucide="wifi-off" class="w-3.5 h-3.5 shrink-0"></i><span>Offline</span>
+            </span>
+            <span id="topbarSyncBadge" class="hidden topbar-chip">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse"></span>
               <span id="topbarSyncText">Tersinkron</span>
             </span>
-            <div class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white/15 border border-white/20 text-white text-xs font-bold max-w-[200px]" title="Guru Terdaftar di Pengaturan">
+            <div class="hidden sm:inline-flex topbar-chip" title="Guru Terdaftar di Pengaturan">
               <i data-lucide="user-check" class="w-3.5 h-3.5 shrink-0"></i>
               <span id="topbarTeacherName" class="truncate">SUHENDRI, S.Pd.</span>
             </div>
-            <button id="btnLogout" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-rose-500/90 hover:bg-rose-600 border border-rose-300/40 text-white text-xs font-bold shadow-sm transition-colors shrink-0" title="Keluar dari akun">
-              <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+            <button id="btnLogout" type="button" class="topbar-logout inline-flex" title="Keluar dari aplikasi" aria-label="Keluar">
+              <i data-lucide="log-out" class="w-4 h-4"></i>
               <span class="hidden sm:inline">Keluar</span>
             </button>
           </div>
         </div>
       </header>
+
+      <!-- BAR ASESMEN: jenis penilaian (PH/PTS/PAS) + submenu. Hanya tampil di menu penilaian -->
+      <div id="assessBar" class="hidden no-print">
+        <div class="assess-inner">
+          <div class="assess-left">
+            <div id="examSeg" class="seg inline-flex" role="tablist" aria-label="Jenis penilaian">
+              <button type="button" data-exam="PH" role="tab">PH</button>
+              <button type="button" data-exam="PTS" role="tab">PTS</button>
+              <button type="button" data-exam="PAS" role="tab">PAS</button>
+            </div>
+            <select id="selectPhNumberBar" class="ph-select hidden" aria-label="Nomor PH">
+              <option value="1">PH 1</option><option value="2">PH 2</option><option value="3">PH 3</option><option value="4">PH 4</option><option value="5">PH 5</option>
+            </select>
+          </div>
+          <div id="kopAssessmentNav" class="subtabs flex" role="tablist" aria-label="Menu Asesmen">
+            <button type="button" data-subtab="input" class="kop-subtab inline-flex"><i data-lucide="edit-3" class="w-4 h-4 shrink-0"></i><span>Input Analisis</span></button>
+            <button type="button" data-subtab="statistik" class="kop-subtab inline-flex"><i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0"></i><span>Analisis Soal</span></button>
+            <button type="button" data-subtab="remedial" class="kop-subtab inline-flex"><i data-lucide="heart-handshake" class="w-4 h-4 shrink-0"></i><span>Remedial</span></button>
+            <button type="button" data-subtab="rekap" class="kop-subtab inline-flex"><i data-lucide="table" class="w-4 h-4 shrink-0"></i><span>Rekap Mapel</span></button>
+          </div>
+        </div>
+      </div>
 
       <!-- NAMA MENU AKTIF DI BAWAH KARTU PH, PTS, PAS -->
       <div id="subMenuBar" class="hidden bg-white dark:bg-slate-900 border-b border-slate-200 px-3 sm:px-6 py-2 no-print">
@@ -549,6 +659,20 @@
                 Pindah PTS
               </button>
             </div>
+          </div>
+
+          <!-- Panduan awal (hanya tampil bila belum ada siswa) -->
+          <div id="dashOnboard" class="hidden dash-card">
+            <h3 class="dash-card-title">Mulai dalam 3 langkah</h3>
+            <p class="dash-card-sub">Daftar siswa masih kosong. Ikuti langkah berikut agar aplikasi siap dipakai.</p>
+            <ol class="onboard-steps">
+              <li><span class="step-no">1</span><div><b>Tambah daftar siswa</b><small>Ketik satu per satu, tempel dari Excel, atau impor file.</small></div>
+                <button id="btnOnbSiswa" type="button" class="btn btn-primary inline-flex">Buka Pengaturan</button></li>
+              <li><span class="step-no">2</span><div><b>Atur jumlah soal &amp; KKTP</b><small>Sesuaikan jumlah PG, Isian, Uraian, bobot, dan batas tuntas tiap mapel.</small></div>
+                <button id="btnOnbKktp" type="button" class="btn btn-ghost inline-flex">Atur Soal &amp; KKTP</button></li>
+              <li><span class="step-no">3</span><div><b>Input nilai siswa</b><small>Isi lewat kartu, tabel, nilai jadi (PH), atau Scan LJK.</small></div>
+                <button id="btnOnbInput" type="button" class="btn btn-ghost inline-flex">Mulai Input</button></li>
+            </ol>
           </div>
 
           <!-- KPI + Matrik Donat Berimbang -->
@@ -600,6 +724,26 @@
             </div>
           </div>
 
+          <!-- Perlu perhatian + Keamanan data -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+            <div id="dashAttention" class="dash-card">
+              <h3 class="dash-card-title">Perlu Perhatian</h3>
+              <p class="dash-card-sub">Siswa dengan mapel di bawah KKTP terbanyak pada halaman ini.</p>
+              <div id="dashAttentionList" class="mt-2"></div>
+            </div>
+            <div id="dashBackupCard" class="dash-card">
+              <div class="flex items-start justify-between gap-3 flex-wrap">
+                <div class="min-w-0">
+                  <h3 class="dash-card-title">Keamanan Data</h3>
+                  <p id="dashBackupText" class="dash-card-sub">Cadangan terakhir: belum pernah</p>
+                </div>
+                <button id="btnDashBackup" type="button" class="btn btn-primary inline-flex"><i data-lucide="download" class="w-4 h-4"></i><span>Unduh Cadangan</span></button>
+              </div>
+              <div id="dashStorageMeter" class="meter mt-3"><div id="dashStorageBar" style="width:0%"></div></div>
+              <p id="dashStorageText" class="dash-card-sub">Penyimpanan perangkat: -</p>
+            </div>
+          </div>
+
           <!-- Grid Mapel (Kotak Kecil Berimbang & Berwarna Soft) -->
           <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm space-y-2.5">
             <div class="flex items-center justify-between gap-2">
@@ -618,7 +762,7 @@
       <div class="flex items-center justify-between mb-1">
         <span class="text-[9px] font-bold uppercase tracking-wider text-slate-500">Mapel (<span id="activeExamBadge">PAS • Genap</span>)</span>
       </div>
-      <div id="mapelPills" class="grid grid-cols-5 sm:grid-cols-10 gap-1"></div>
+      <div id="mapelPills" class="flex"></div>
     </section>
 
     <!-- TAB 1: INPUT ANALISIS -->
@@ -629,62 +773,51 @@
           <h2 id="inputMapelTitle">Bahasa Indonesia</h2>
           <p id="inputMapelMeta">PG 30 • Isian 10 • Uraian 5 • Maks 65 • KKTP 65</p>
         </div>
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div id="cardStudentNavWrap" class="flex items-center gap-1.5 w-full sm:w-auto max-w-sm min-w-0">
-            <button id="btnPrevStudent" type="button" class="p-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 shrink-0" title="Siswa Sebelumnya">
+        <div class="input-row">
+          <div id="cardStudentNavWrap" class="flex items-center gap-1.5 flex-1 min-w-[240px]">
+            <button id="btnPrevStudent" type="button" class="p-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 shrink-0" title="Siswa Sebelumnya" aria-label="Siswa sebelumnya">
               <i data-lucide="chevron-left" class="w-4 h-4"></i>
             </button>
-            <div class="flex-1 sm:w-64 md:w-72 min-w-0">
-              <select id="selectStudent" aria-label="Pilih Siswa" class="w-full text-xs sm:text-sm font-bold text-slate-900 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+            <div class="flex-1 min-w-0">
+              <select id="selectStudent" aria-label="Pilih Siswa" class="w-full text-sm font-bold text-slate-900 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
             </div>
-            <button id="btnNextStudent" type="button" class="p-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 shrink-0" title="Siswa Berikutnya">
+            <button id="btnNextStudent" type="button" class="p-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 shrink-0" title="Siswa Berikutnya" aria-label="Siswa berikutnya">
               <i data-lucide="chevron-right" class="w-4 h-4"></i>
             </button>
           </div>
-          <div class="flex items-center gap-1.5 shrink-0 ml-auto flex-wrap">
-            <span id="cardNilaiBadge" class="inline-flex items-center justify-center px-3 h-8 rounded-lg text-xs font-bold bg-slate-950 text-white">
-              Nilai: -
-            </span>
-            <button id="btnGoScanFromInput" type="button" class="px-3 h-8 rounded-lg bg-fuchsia-600 hover:bg-fuchsia-700 text-white text-[11px] font-bold flex items-center gap-1 shadow-sm transition-colors">
-              <i data-lucide="scan-line" class="w-3.5 h-3.5"></i>
-              <span>Scan LJK</span>
-            </button>
-            <div class="inline-flex items-center h-8 rounded-lg bg-slate-100 p-0.5 border border-slate-200 shrink-0">
+          <div class="input-tools">
+            <span id="cardNilaiBadge" class="inline-flex items-center justify-center px-3 h-9 rounded-lg text-sm font-bold bg-slate-950 text-white">Nilai: -</span>
+            <div class="view-seg inline-flex">
               <button id="btnViewCard" type="button" class="px-2.5 h-7 text-[11px] font-bold rounded-md flex items-center gap-1 transition-all">
-                <i data-lucide="smartphone" class="w-3 h-3"></i>
-                <span>Kartu</span>
+                <i data-lucide="smartphone" class="w-3.5 h-3.5"></i><span>Kartu</span>
               </button>
               <button id="btnViewTable" type="button" class="px-2.5 h-7 text-[11px] font-bold rounded-md flex items-center gap-1 transition-all">
-                <i data-lucide="grid" class="w-3 h-3"></i>
-                <span>Tabel</span>
+                <i data-lucide="grid" class="w-3.5 h-3.5"></i><span>Tabel</span>
               </button>
               <button id="btnViewDirectPH" type="button" class="hidden px-2.5 h-7 text-[11px] font-bold rounded-md flex items-center gap-1 transition-all" title="Input Nilai Harian Jadi (tanpa analisis soal)">
-                <i data-lucide="check-square" class="w-3 h-3"></i>
-                <span>Nilai Jadi</span>
+                <i data-lucide="check-square" class="w-3.5 h-3.5"></i><span>Nilai Jadi</span>
               </button>
             </div>
           </div>
         </div>
 
-        <!-- Baris Kedua: Tombol Aksi Ringkas (kiri) + Atur Soal & KKTP (kanan, di bawah Scan LJK) -->
-        <div id="cardQuickBar" class="pt-1.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+        <!-- Aksi cepat -->
+        <div id="cardQuickBar" class="flex flex-wrap items-center justify-between gap-2">
           <div id="cardQuickLeftBtns" class="flex items-center gap-1.5 flex-wrap">
-            <button id="btnFillRemainingZero" type="button" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-amber-50 text-amber-700 hover:bg-amber-100 border border-amber-200">
-              Kosong=0
-            </button>
-            <button id="btnAllCorrectAll" type="button" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200">
-              Benar Semua
-            </button>
-            <button id="btnClearStudent" type="button" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200">
-              Reset
-            </button>
+            <button id="btnFillRemainingZero" type="button" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-amber-50 text-amber-700 hover:bg-amber-100 border border-amber-200" title="Isi semua butir yang masih kosong dengan 0">Kosong = 0</button>
+            <button id="btnAllCorrectAll" type="button" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200" title="Tandai semua butir benar">Benar Semua</button>
+            <button id="btnClearStudent" type="button" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200" title="Kosongkan nilai siswa ini">Reset</button>
             <span id="cardScoreBadge" class="hidden">Skor: 0 / 65</span>
             <span id="cardStatusBadge" class="hidden">Belum Diisi</span>
           </div>
-          <button id="btnAturMapelQuick" type="button" class="ml-auto px-2.5 py-1 rounded-md text-[11px] font-bold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 inline-flex items-center gap-1.5 transition-colors">
-            <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
-            <span>Atur Soal &amp; KKTP</span>
-          </button>
+          <div class="flex items-center gap-1.5 ml-auto flex-wrap">
+            <button id="btnGoScanFromInput" type="button" class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 inline-flex items-center gap-1.5 transition-colors">
+              <i data-lucide="scan-line" class="w-3.5 h-3.5"></i><span>Scan LJK</span>
+            </button>
+            <button id="btnAturMapelQuick" type="button" class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 inline-flex items-center gap-1.5 transition-colors">
+              <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i><span>Atur Soal &amp; KKTP</span>
+            </button>
+          </div>
         </div>
 
         <!-- Quick Direct PH Score Box inside Card Mode -->
@@ -1713,16 +1846,16 @@
     <!-- TAB 4: PENGATURAN (Minimalis & Fungsional: Data Siswa | Sinkron HP-Laptop | Sekolah & Cadangan) -->
     <section id="tab-siswa" class="hidden space-y-3 no-print">
       <!-- Minimalist Sub-Tab Bar -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-1.5 shadow-sm inline-flex flex-wrap gap-1">
-        <button type="button" data-settab="data" class="set-subtab px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all">
+      <div id="settingsSubBar" class="seg flex">
+        <button type="button" data-settab="data" class="set-subtab inline-flex items-center justify-center gap-1.5">
           <i data-lucide="users" class="w-3.5 h-3.5"></i>
           <span>Data Siswa</span>
         </button>
-        <button type="button" data-settab="sinkron" class="set-subtab px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all">
+        <button type="button" data-settab="sinkron" class="set-subtab inline-flex items-center justify-center gap-1.5">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
           <span>Sinkron HP &harr; Laptop</span>
         </button>
-        <button type="button" data-settab="sekolah" class="set-subtab px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all">
+        <button type="button" data-settab="sekolah" class="set-subtab inline-flex items-center justify-center gap-1.5">
           <i data-lucide="building-2" class="w-3.5 h-3.5"></i>
           <span>Sekolah &amp; Cadangan</span>
         </button>
@@ -2216,6 +2349,15 @@
     </div>
   </div>
 
+  <!-- NAVIGASI BAWAH (HP) -->
+  <nav id="bottomNav" class="grid lg:hidden no-print" aria-label="Navigasi utama">
+    <button type="button" data-bnav="dashboard" class="bnav-item flex flex-col items-center justify-center"><i data-lucide="layout-dashboard" class="w-5 h-5"></i><span>Beranda</span></button>
+    <button type="button" data-bnav="input" class="bnav-item flex flex-col items-center justify-center"><i data-lucide="edit-3" class="w-5 h-5"></i><span>Penilaian</span></button>
+    <button type="button" data-bnav="scan" class="bnav-item flex flex-col items-center justify-center"><i data-lucide="scan-line" class="w-5 h-5"></i><span>Scan</span></button>
+    <button type="button" data-bnav="rapor" class="bnav-item flex flex-col items-center justify-center"><i data-lucide="award" class="w-5 h-5"></i><span>Raport</span></button>
+    <button type="button" data-bnav="menu" class="bnav-item flex flex-col items-center justify-center"><i data-lucide="menu" class="w-5 h-5"></i><span>Menu</span></button>
+  </nav>
+
   <!-- TOAST -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg flex items-center gap-2 no-print">
     <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
@@ -2326,34 +2468,54 @@
     let chartButir = null;
     let confirmCallback = null;
 
+    const DEFAULT_PH_CFG = { pg: 10, pgW: 1, isian: 5, isianW: 2, uraian: 5, uraianW: 3 };
+    function normalizeState(parsed) {
+      if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.students) || !Array.isArray(parsed.subjects)) return null;
+      const def = createDefaultState();
+      ['scores', 'kisiKisi', 'remedial', 'docsMeta', 'answerKeys'].forEach(k => {
+        if (!parsed[k] || typeof parsed[k] !== 'object' || Array.isArray(parsed[k])) parsed[k] = {};
+      });
+      parsed.school = { ...def.school, ...((parsed.school && typeof parsed.school === 'object') ? parsed.school : {}) };
+      if (!parsed.omrCalib || typeof parsed.omrCalib !== 'object') parsed.omrCalib = def.omrCalib;
+      if (!parsed.raporWeights || typeof parsed.raporWeights !== 'object') parsed.raporWeights = def.raporWeights;
+      if (!['PH', 'PTS', 'PAS'].includes(parsed.examType)) parsed.examType = 'PAS';
+      if (!['Ganjil', 'Genap'].includes(parsed.semester)) parsed.semester = 'Genap';
+      if (!['card', 'table', 'direct'].includes(parsed.inputView)) parsed.inputView = 'card';
+      parsed.students = parsed.students
+        .filter(st => st && st.id !== undefined && st.id !== null)
+        .map(st => ({ ...st, id: String(st.id), name: String(st.name || '') }));
+      parsed.subjects.forEach(sub => { if (!sub.ph) sub.ph = { ...DEFAULT_PH_CFG }; });
+      if (!parsed.phNumber || parsed.phNumber < 1 || parsed.phNumber > 5) parsed.phNumber = 1;
+      if (!parsed.subjects.some(sub => sub.id === 'coding')) {
+        const codingDef = DEFAULT_SUBJECTS.find(sub => sub.id === 'coding');
+        if (codingDef) parsed.subjects.push(JSON.parse(JSON.stringify(codingDef)));
+      }
+      if (!parsed.school.classLevel) {
+        const cn = String(parsed.school.className || '').toUpperCase();
+        if (cn.includes('VI') || cn.includes('6')) parsed.school.classLevel = 6;
+        else if (cn.includes('IV') || cn.includes('4')) parsed.school.classLevel = 4;
+        else if (cn.includes('III') || cn.includes('3')) parsed.school.classLevel = 3;
+        else if (cn.includes('II') || cn.includes('2')) parsed.school.classLevel = 2;
+        else if (cn.includes('I') || cn.includes('1')) parsed.school.classLevel = 1;
+        else parsed.school.classLevel = 5;
+      }
+      if (!parsed.subjects.some(sub => sub.id === parsed.activeSubjectId)) parsed.activeSubjectId = parsed.subjects[0].id;
+      if (!Number.isFinite(parsed.activeStudentIdx) || parsed.activeStudentIdx < 0) parsed.activeStudentIdx = 0;
+      return parsed;
+    }
+
     function loadState() {
+      let raw = null;
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.students) && Array.isArray(parsed.subjects)) {
-            parsed.subjects.forEach(sub => {
-              if (!sub.ph) sub.ph = { pg: 10, pgW: 1, isian: 5, isianW: 2, uraian: 5, uraianW: 3 };
-            });
-            if (!parsed.phNumber) parsed.phNumber = 1;
-            if (!parsed.subjects.some(sub => sub.id === 'coding')) {
-              const codingDef = DEFAULT_SUBJECTS.find(sub => sub.id === 'coding');
-              if (codingDef) parsed.subjects.push(JSON.parse(JSON.stringify(codingDef)));
-            }
-            if (!parsed.school.classLevel) {
-              const cn = String(parsed.school.className || '').toUpperCase();
-              if (cn.includes('VI') || cn.includes('6')) parsed.school.classLevel = 6;
-              else if (cn.includes('IV') || cn.includes('4')) parsed.school.classLevel = 4;
-              else if (cn.includes('III') || cn.includes('3')) parsed.school.classLevel = 3;
-              else if (cn.includes('II') || cn.includes('2')) parsed.school.classLevel = 2;
-              else if (cn.includes('I') || cn.includes('1')) parsed.school.classLevel = 1;
-              else parsed.school.classLevel = 5;
-            }
-            parsed.activeTab = 'dashboard';
-            return parsed;
-          }
+          const norm = normalizeState(JSON.parse(raw));
+          if (norm) { norm.activeTab = 'dashboard'; return norm; }
         }
-      } catch (e) {}
+      } catch (e) {
+        // Data rusak: simpan salinannya agar tidak hilang saat data baru ditulis
+        try { if (raw) localStorage.setItem(STORAGE_KEY + '_rusak', raw); } catch (e2) {}
+      }
       return createDefaultState();
     }
 
@@ -2376,11 +2538,21 @@
       return clone;
     }
 
+    let _storageWarnAt = 0;
+    function notifyStorageFail() {
+      const now = Date.now();
+      if (now - _storageWarnAt < 10000) return;
+      _storageWarnAt = now;
+      showToast('Penyimpanan perangkat penuh — perubahan belum tersimpan! Unduh cadangan JSON dan hapus lampiran besar.', 7000);
+    }
+
     function saveState() {
       state.lastUpdated = Date.now();
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {}
+      } catch (e) {
+        notifyStorageFail();
+      }
       if (!isApplyingRemoteSync && syncConn && syncConn.open) {
         const autoChk = document.getElementById('chkAutoSync');
         if (!autoChk || autoChk.checked) {
@@ -2465,6 +2637,17 @@
       state.activeStudentIdx = Math.min(state.activeStudentIdx, Math.max(0, state.students.length - 1));
     }
 
+    function normRec(r) {
+      if (!Array.isArray(r.pg)) r.pg = [];
+      if (!Array.isArray(r.isian)) r.isian = [];
+      if (!Array.isArray(r.uraian)) r.uraian = [];
+      return r;
+    }
+    // Baca tanpa membuat data kosong baru (dipakai untuk hitungan/tampilan agar tidak membengkakkan penyimpanan)
+    function peekScoreRecord(subId, studentId, ek) {
+      const r = state.scores && state.scores[ek || getExamKey()] && state.scores[ek || getExamKey()][subId] && state.scores[ek || getExamKey()][subId][studentId];
+      return r ? normRec(r) : { pg: [], isian: [], uraian: [] };
+    }
     function getStudentScoreRecord(subId, studentId) {
       const ek = getExamKey();
       if (!state.scores[ek]) state.scores[ek] = {};
@@ -2472,7 +2655,7 @@
       if (!state.scores[ek][subId][studentId]) {
         state.scores[ek][subId][studentId] = { pg: [], isian: [], uraian: [] };
       }
-      return state.scores[ek][subId][studentId];
+      return normRec(state.scores[ek][subId][studentId]);
     }
 
     function isDirectScoreValid(rec) {
@@ -2489,7 +2672,7 @@
 
     function computeStudentResult(sub, studentId) {
       const cfg = getSubjectConfig(sub);
-      const rec = getStudentScoreRecord(sub.id, studentId);
+      const rec = peekScoreRecord(sub.id, studentId);
       if (state.examType === 'PH' && isDirectScoreValid(rec)) {
         const dn = Math.max(0, Math.min(100, Number(rec.directNilai)));
         return { filled: true, isDirect: true, pgSum: 0, isianSum: 0, uraianSum: 0, total: dn, max: 100, nilai: dn };
@@ -2513,18 +2696,18 @@
       const cfg = getSubjectConfig(sub);
       let cnt = 0;
       state.students.forEach(st => {
-        const rec = getStudentScoreRecord(sub.id, st.id);
+        const rec = peekScoreRecord(sub.id, st.id);
         if (hasAnyScore(rec, cfg)) cnt++;
       });
       return cnt;
     }
 
-    function showToast(msg) {
+    function showToast(msg, ms) {
       const t = document.getElementById('toast');
       document.getElementById('toastText').textContent = msg;
       t.classList.remove('hidden');
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2200);
+      window._toastTimer = setTimeout(() => t.classList.add('hidden'), ms || 2600);
     }
 
     function openConfirm(title, message, onConfirm) {
@@ -2580,10 +2763,6 @@
       const topbar = document.getElementById('appTopbar');
       const et = state.examType;
 
-      // 1 warna dasar yang tegas (Solid Indigo) tanpa gradasi
-      if (topbar) {
-        topbar.className = 'bg-indigo-700 border-indigo-800 text-white border-b sticky top-0 z-30 no-print shadow-md';
-      }
 
       const isAssessmentTab = ['input', 'statistik', 'remedial', 'rekap'].includes(state.activeTab);
       const activeExamBtnCls = 'w-full px-2.5 py-2 rounded-lg flex items-center justify-between gap-2 text-left text-xs font-extrabold bg-white text-indigo-900 shadow-sm transition-all';
@@ -2600,6 +2779,13 @@
       const phWrap = document.getElementById('phNumberWrap');
       if (phWrap) phWrap.classList.toggle('hidden', !(isAssessmentTab && et === 'PH'));
       if (phSel) phSel.value = String(state.phNumber || 1);
+      document.querySelectorAll('#examSeg [data-exam]').forEach(b => {
+        const act = b.dataset.exam === et;
+        b.classList.toggle('is-active', act);
+        b.setAttribute('aria-selected', act ? 'true' : 'false');
+      });
+      const phBar = document.getElementById('selectPhNumberBar');
+      if (phBar) { phBar.value = String(state.phNumber || 1); phBar.classList.toggle('hidden', et !== 'PH'); }
 
 
       // Sync Left Sidebar color & desktop collapse state
@@ -2612,7 +2798,7 @@
       sb.className = `fixed inset-y-0 left-0 z-40 w-56 ${sbTheme} text-white border-r flex flex-col transform ${isClosed ? '-translate-x-full' : ''} ${desktopCls} lg:sticky lg:top-0 lg:h-screen lg:shrink-0 transition-all duration-200 ease-out no-print shadow-xl lg:shadow-none`;
 
       const expBtn = document.getElementById('btnExpandSidebar');
-      if (expBtn) expBtn.className = sidebarCollapsed ? 'hidden lg:inline-flex p-1.5 rounded-lg bg-white/20 hover:bg-white/30 text-white shrink-0' : 'hidden';
+      if (expBtn) expBtn.className = sidebarCollapsed ? 'icon-btn hidden lg:inline-flex' : 'icon-btn hidden';
 
       const clsVal = String(getClassNumber());
       document.getElementById('selectClassSidebar').value = clsVal;
@@ -2646,24 +2832,25 @@
         }
       });
       const isAssessmentTab = ['input', 'statistik', 'remedial', 'rekap'].includes(state.activeTab);
-      const kopNav = document.getElementById('kopAssessmentNav');
-      const kopCtx = document.getElementById('kopPageContext');
+      const assessBar = document.getElementById('assessBar');
       const subBar = document.getElementById('subMenuBar');
       if (subBar) subBar.classList.add('hidden');
-      if (kopNav) kopNav.classList.toggle('hidden', !isAssessmentTab);
-      if (kopCtx) {
-        kopCtx.classList.toggle('hidden', isAssessmentTab);
-        kopCtx.classList.toggle('flex', !isAssessmentTab);
-        const kopTitle = document.getElementById('kopPageTitle');
-        const kopBadge = document.getElementById('kopPageBadge');
-        if (kopTitle) kopTitle.textContent = (MENU_COLORS[state.activeTab]?.title) || 'Pengelolaan Nilai';
-        if (kopBadge) kopBadge.textContent = `${getExamShortLabel()} • ${state.semester}`;
+      if (assessBar) assessBar.classList.toggle('hidden', !isAssessmentTab);
+      const kopTitle = document.getElementById('kopPageTitle');
+      const kopBadge = document.getElementById('kopPageBadge');
+      if (kopTitle) kopTitle.textContent = (MENU_COLORS[state.activeTab]?.title) || 'Pengelolaan Nilai';
+      if (kopBadge) {
+        kopBadge.classList.toggle('hidden', ['rapor', 'siswa', 'sinkron'].includes(state.activeTab));
+        kopBadge.textContent = `${getExamShortLabel()} • ${state.semester}`;
       }
       document.querySelectorAll('.kop-subtab').forEach(btn => {
-        const isKopActive = btn.dataset.subtab === state.activeTab;
-        btn.className = isKopActive
-          ? 'kop-subtab px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-extrabold bg-white text-indigo-900 shadow-sm inline-flex items-center gap-1.5 transition-all'
-          : 'kop-subtab px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold bg-white/15 hover:bg-white/25 text-white inline-flex items-center gap-1.5 transition-all';
+        const on = btn.dataset.subtab === state.activeTab;
+        btn.className = 'kop-subtab inline-flex' + (on ? ' is-active' : '');
+        btn.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      document.querySelectorAll('#bottomNav [data-bnav]').forEach(btn => {
+        const k = btn.dataset.bnav;
+        btn.classList.toggle('is-active', k === 'input' ? isAssessmentTab : k === state.activeTab);
       });
       if (state.activeTab === 'sinkron') {
         state.activeTab = 'siswa';
@@ -2777,8 +2964,62 @@
           state.activeTab = 'input';
           saveState();
           renderAll();
+          window.scrollTo(0, 0);
         });
       });
+      renderDashExtras(activeSubs);
+    }
+
+    function formatAgo(ts) {
+      if (!ts) return null;
+      const d = Math.floor((Date.now() - ts) / 86400000);
+      if (d <= 0) return 'hari ini';
+      if (d === 1) return 'kemarin';
+      return d + ' hari lalu';
+    }
+    function getStorageUsage() {
+      let used = 0;
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i) || '';
+          used += k.length + (localStorage.getItem(k) || '').length;
+        }
+      } catch (e) {}
+      return used;
+    }
+    function renderDashExtras(activeSubs) {
+      const hasStudents = state.students.length > 0;
+      const onb = document.getElementById('dashOnboard');
+      if (onb) onb.classList.toggle('hidden', hasStudents);
+      const list = document.getElementById('dashAttentionList');
+      if (list) {
+        const rows = [];
+        state.students.forEach((st, idx) => {
+          const low = [];
+          activeSubs.forEach(sub => {
+            const r = computeStudentResult(sub, st.id);
+            if (r.filled && r.nilai < sub.kktp) low.push(sub.short);
+          });
+          if (low.length) rows.push({ st, idx, low });
+        });
+        rows.sort((a, b) => b.low.length - a.low.length || a.idx - b.idx);
+        list.innerHTML = rows.length
+          ? rows.slice(0, 5).map(r => `<div class="attn-row"><span class="attn-count">${r.low.length}</span><div class="min-w-0"><div class="attn-name">${r.idx + 1}. ${escapeHtml(r.st.name)}</div><div class="attn-sub">${escapeHtml(r.low.join(', '))}</div></div></div>`).join('')
+          : `<p class="dash-card-sub" style="padding:10px 0">${hasStudents ? 'Belum ada siswa di bawah KKTP, atau nilai belum diinput.' : 'Tambahkan siswa dan input nilai terlebih dahulu.'}</p>`;
+      }
+      const bt = document.getElementById('dashBackupText');
+      if (bt) {
+        const ago = formatAgo(state.lastBackupAt);
+        bt.textContent = ago ? `Cadangan terakhir diunduh ${ago}.` : (hasStudents ? 'Belum pernah mengunduh cadangan. Simpan file cadangan secara berkala.' : 'Unduh cadangan secara berkala agar data aman.');
+      }
+      const used = getStorageUsage();
+      const pct = Math.min(100, Math.round(used / 5000000 * 100));
+      const bar = document.getElementById('dashStorageBar');
+      const meter = document.getElementById('dashStorageMeter');
+      const txt = document.getElementById('dashStorageText');
+      if (bar) bar.style.width = Math.max(2, pct) + '%';
+      if (meter) { meter.classList.toggle('warn', pct >= 70 && pct < 90); meter.classList.toggle('danger', pct >= 90); }
+      if (txt) txt.textContent = pct >= 70 ? `Penyimpanan perangkat ${pct}% terpakai — hampir penuh. Unduh cadangan dan hapus lampiran besar.` : `Penyimpanan perangkat: ${pct}% terpakai.`;
     }
 
     function renderMapelBar() {
@@ -2787,13 +3028,10 @@
       container.innerHTML = getActiveSubjects().map(sub => {
         const active = sub.id === state.activeSubjectId;
         const filled = countFilledStudents(sub);
-        const theme = getSubjectTheme(sub.id);
         return `
-          <button type="button" data-sub="${sub.id}" class="mapel-pill h-8 rounded-md border text-white px-1 py-0.5 flex flex-col items-center justify-center text-center transition-all ${theme.solid} ${
-            active ? 'ring-2 ring-offset-1 ring-slate-900 dark:ring-white scale-[1.03] shadow-sm opacity-100' : 'opacity-80 hover:opacity-100'
-          }">
-            <span class="text-[9.5px] font-extrabold leading-none truncate w-full">${escapeHtml(sub.short)}</span>
-            <span class="text-[7.5px] font-bold text-white/90 leading-none mt-0.5">${filled}/${totalSt}</span>
+          <button type="button" data-sub="${sub.id}" aria-pressed="${active}" class="mapel-pill flex flex-col items-center justify-center text-center${active ? ' is-active' : ''}">
+            <span class="truncate w-full">${escapeHtml(sub.short)}</span>
+            <span>${filled}/${totalSt}</span>
           </button>
         `;
       }).join('');
@@ -2804,6 +3042,11 @@
           renderAll();
         });
       });
+      const actPill = container.querySelector('.mapel-pill.is-active');
+      if (actPill && container.scrollWidth > container.clientWidth) {
+        const left = actPill.getBoundingClientRect().left - container.getBoundingClientRect().left + container.scrollLeft;
+        container.scrollLeft = Math.max(0, left - (container.clientWidth - actPill.offsetWidth) / 2);
+      }
     }
 
     // =========================================================================
@@ -3377,7 +3620,7 @@
       const totalInputCols = cfg.pg + cfg.isian + cfg.uraian;
       filtered.forEach((st, idx) => {
         const origIdx = state.students.findIndex(x => x.id === st.id);
-        const rec = getStudentScoreRecord(sub.id, st.id);
+        const rec = peekScoreRecord(sub.id, st.id);
         const res = computeStudentResult(sub, st.id);
         if (res.filled) filledNilai.push(res.nilai);
 
@@ -5999,7 +6242,8 @@
                 Object.keys(remote.scores[ek][subId]).forEach(rstId => {
                   const localId = remoteIdToLocalId[rstId] || rstId;
                   const rRec = remote.scores[ek][subId][rstId];
-                  const lRec = state.scores[ek][subId][localId] || { pg: [], isian: [], uraian: [] };
+                  if (mergedDel.has(localId)) return;
+                  const lRec = normRec(state.scores[ek][subId][localId] || {});
                   ['pg', 'isian', 'uraian'].forEach(t => {
                     if (Array.isArray(rRec[t])) {
                       rRec[t].forEach((val, idx) => {
@@ -6013,6 +6257,9 @@
                       });
                     }
                   });
+                  if (rRec.directNilai !== undefined && rRec.directNilai !== null && rRec.directNilai !== '') {
+                    if (!isDirectScoreValid(lRec) || (remote.lastUpdated || 0) > (state.lastUpdated || 0)) lRec.directNilai = rRec.directNilai;
+                  }
                   state.scores[ek][subId][localId] = lRec;
                 });
               });
@@ -6028,13 +6275,24 @@
           if (remote.kisiKisi) {
             if (!state.kisiKisi) state.kisiKisi = {};
             Object.keys(remote.kisiKisi).forEach(ek => {
-              state.kisiKisi[ek] = { ...(state.kisiKisi[ek] || {}), ...remote.kisiKisi[ek] };
+              state.kisiKisi[ek] = state.kisiKisi[ek] || {};
+              Object.keys(remote.kisiKisi[ek] || {}).forEach(subId => {
+                state.kisiKisi[ek][subId] = { ...(state.kisiKisi[ek][subId] || {}), ...remote.kisiKisi[ek][subId] };
+              });
             });
           }
           if (remote.remedial) {
             if (!state.remedial) state.remedial = {};
             Object.keys(remote.remedial).forEach(ek => {
-              state.remedial[ek] = { ...(state.remedial[ek] || {}), ...remote.remedial[ek] };
+              state.remedial[ek] = state.remedial[ek] || {};
+              Object.keys(remote.remedial[ek] || {}).forEach(subId => {
+                const dst = state.remedial[ek][subId] = state.remedial[ek][subId] || {};
+                Object.keys(remote.remedial[ek][subId] || {}).forEach(rid => {
+                  const lid = remoteIdToLocalId[rid] || rid;
+                  if (mergedDel.has(lid)) return;
+                  dst[lid] = { ...(dst[lid] || {}), ...remote.remedial[ek][subId][rid] };
+                });
+              });
             });
           }
           if (remote.school && (remote.lastUpdated || 0) > (state.lastUpdated || 0)) {
@@ -6043,6 +6301,8 @@
         }
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {
+        console.warn('Sinkron: gagal menggabungkan data', e);
+        if (e && e.name === 'QuotaExceededError') notifyStorageFail();
       } finally {
         isApplyingRemoteSync = false;
       }
@@ -6224,9 +6484,7 @@
     function renderSettingsSubtabs() {
       document.querySelectorAll('.set-subtab').forEach(btn => {
         const isAct = btn.dataset.settab === activeSettingsSubtab;
-        btn.className = `set-subtab px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all ${
-          isAct ? 'bg-purple-600 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'
-        }`;
+        btn.className = 'set-subtab inline-flex items-center justify-center gap-1.5' + (isAct ? ' is-active' : '');
       });
       ['data', 'sinkron', 'sekolah'].forEach(k => {
         document.getElementById('setPanel-' + k).classList.toggle('hidden', activeSettingsSubtab !== k);
@@ -6749,13 +7007,14 @@
     document.getElementById('selectSemesterDataSiswa').addEventListener('change', e => handleSemesterChange(e.target.value));
 
     document.querySelectorAll('.nav-tab').forEach(btn => {
-      btn.addEventListener('click', () => { state.activeTab = btn.dataset.tab; saveState(); closeMobileSidebar(); renderAll(); });
+      btn.addEventListener('click', () => { state.activeTab = btn.dataset.tab; saveState(); closeMobileSidebar(); renderAll(); window.scrollTo(0, 0); });
     });
     document.querySelectorAll('.kop-subtab').forEach(btn => {
       btn.addEventListener('click', () => {
         state.activeTab = btn.dataset.subtab;
         saveState();
         renderAll();
+        window.scrollTo(0, 0);
       });
     });
     document.querySelectorAll('.set-subtab').forEach(btn => {
@@ -7317,6 +7576,20 @@
     });
 
     // Backup / Restore / Demo / Reset
+    function applyRestoredState(parsed, okMsg) {
+      const norm = normalizeState(parsed);
+      if (!norm) { showToast('Format file cadangan tidak valid'); return; }
+      openConfirm('Pulihkan Data dari Cadangan',
+        `Data saat ini (${state.students.length} siswa) akan DIGANTI dengan isi file cadangan (${norm.students.length} siswa). Disarankan mengunduh cadangan data saat ini dulu. Lanjutkan?`,
+        () => {
+          norm.activeTab = 'dashboard';
+          state = norm;
+          selectedStudentIds.clear();
+          saveState();
+          renderAll();
+          showToast(okMsg);
+        });
+    }
     function triggerJsonBackup() {
       document.getElementById('btnDownloadJson').click();
     }
@@ -7327,14 +7600,7 @@
       reader.onload = ev => {
         try {
           const parsed = JSON.parse(ev.target.result);
-          if (parsed && Array.isArray(parsed.students) && Array.isArray(parsed.subjects)) {
-            state = parsed;
-            saveState();
-            renderAll();
-            showToast('Data JSON berhasil diimpor & dipulihkan');
-          } else {
-            showToast('Format file cadangan JSON tidak valid');
-          }
+          applyRestoredState(parsed, 'Data JSON berhasil diimpor & dipulihkan');
         } catch (err) {
           showToast('Gagal membaca file JSON');
         }
@@ -7352,9 +7618,15 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `cadangan_analisis_${state.examType}_${state.semester}.json`;
+      const dt = new Date();
+      const stamp = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+      a.download = `cadangan_nilai_kelas${getClassNumber()}_${stamp}.json`;
+      document.body.appendChild(a);
       a.click();
-      URL.revokeObjectURL(url);
+      setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1500);
+      state.lastBackupAt = Date.now();
+      saveState();
+      if (state.activeTab === 'dashboard') renderDashboardTab();
       showToast('Cadangan JSON diunduh');
     });
 
@@ -7365,14 +7637,7 @@
       reader.onload = ev => {
         try {
           const parsed = JSON.parse(ev.target.result);
-          if (parsed && Array.isArray(parsed.students) && Array.isArray(parsed.subjects)) {
-            state = parsed;
-            saveState();
-            renderAll();
-            showToast('Data berhasil dipulihkan');
-          } else {
-            showToast('Format file cadangan tidak valid');
-          }
+          applyRestoredState(parsed, 'Data berhasil dipulihkan');
         } catch (err) {
           showToast('Gagal membaca file JSON');
         }
@@ -7382,6 +7647,7 @@
     });
 
     document.getElementById('btnLoadDemoScores').addEventListener('click', () => {
+      openConfirm('Isi Contoh Nilai', `Nilai ${state.examType} Semester ${state.semester} untuk SEMUA mapel akan DITIMPA dengan data contoh. Lanjutkan?`, () => {
       const ek = getExamKey();
       if (!state.scores[ek]) state.scores[ek] = {};
       getActiveSubjects().forEach(sub => {
@@ -7398,6 +7664,7 @@
       saveState();
       renderAll();
       showToast(`Contoh nilai ${state.examType} berhasil diisi`);
+      });
     });
 
     document.getElementById('btnResetScores').addEventListener('click', () => {
@@ -8155,7 +8422,7 @@
     });
 
     // Petunjuk Penggunaan (otomatis terbuka di tab browser baru)
-    const EMBEDDED_USER_GUIDE_HTML = "<!DOCTYPE html>\n<html lang=\"id\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n  <title>Petunjuk Penggunaan \u2014 Pengelolaan Nilai Kelas</title>\n  <style>\n    :root {\n      --bg: #f5f6f8;\n      --surface: #ffffff;\n      --line: #e5e7eb;\n      --text: #1e293b;\n      --muted: #64748b;\n      --primary: #312e81;\n      --primary-soft: #e0e7ff;\n      --accent: #059669;\n    }\n    * { box-sizing: border-box; }\n    body {\n      margin: 0;\n      font-family: system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif;\n      background: var(--bg);\n      color: var(--text);\n      line-height: 1.6;\n    }\n    header {\n      background: var(--primary);\n      color: #fff;\n      padding: 28px 20px;\n      border-bottom: 4px solid #1e1b4b;\n    }\n    .wrap { max-width: 960px; margin: 0 auto; }\n    header h1 { margin: 0 0 6px; font-size: 24px; font-weight: 800; }\n    header p { margin: 0; color: #e0e7ff; font-size: 14px; }\n    .top-actions { margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap; }\n    .btn {\n      display: inline-flex; align-items: center; gap: 6px;\n      padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 700;\n      border: 0; cursor: pointer; text-decoration: none;\n    }\n    .btn-white { background: #fff; color: #1e1b4b; }\n    .btn-ghost { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.28); }\n    main { padding: 24px 20px 60px; }\n    .toc {\n      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;\n      padding: 16px 20px; margin-bottom: 22px;\n    }\n    .toc h2 { margin: 0 0 10px; font-size: 15px; color: var(--primary); }\n    .toc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; }\n    .toc a {\n      display: block; padding: 8px 12px; border-radius: 10px; background: #f8fafc;\n      border: 1px solid var(--line); color: var(--text); text-decoration: none;\n      font-size: 13px; font-weight: 600;\n    }\n    .toc a:hover { background: var(--primary-soft); color: var(--primary); border-color: #c7d2fe; }\n    .card {\n      background: var(--surface); border: 1px solid var(--line); border-radius: 16px;\n      padding: 20px; margin-bottom: 18px;\n      display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px; align-items: center;\n    }\n    @media (max-width: 760px) { .card { grid-template-columns: 1fr; } }\n    .step-badge {\n      display: inline-block; padding: 3px 10px; border-radius: 999px;\n      background: var(--primary-soft); color: var(--primary);\n      font-size: 11px; font-weight: 800; margin-bottom: 6px;\n    }\n    .card h3 { margin: 0 0 8px; font-size: 18px; color: #0f172a; }\n    .card ol, .card ul { margin: 8px 0 0; padding-left: 18px; font-size: 14px; color: #334155; }\n    .card li { margin-bottom: 6px; }\n    .tip {\n      margin-top: 10px; padding: 10px 12px; border-radius: 10px;\n      background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; font-size: 13px;\n    }\n    .illus {\n      background: #f8fafc; border: 1px solid var(--line); border-radius: 12px;\n      padding: 12px; text-align: center;\n    }\n    .illus svg { width: 100%; height: auto; max-width: 340px; display: block; margin: 0 auto; }\n    .illus-cap { font-size: 11px; color: var(--muted); margin-top: 6px; font-weight: 600; }\n    @media print {\n      header { background: #312e81 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }\n      .top-actions, .toc { display: none; }\n      .card { break-inside: avoid; }\n    }\n  </style>\n</head>\n<body>\n  <header>\n    <div class=\"wrap\">\n      <h1>Petunjuk Penggunaan Aplikasi Pengelolaan Nilai Kelas</h1>\n      <p>Panduan singkat dan praktis untuk mengisi nilai harian (PH), PTS, PAS, Scan LJK, hingga Nilai Raport.</p>\n      <div class=\"top-actions\">\n        <button class=\"btn btn-white\" onclick=\"window.print()\">Cetak / Simpan PDF</button>\n        <button class=\"btn btn-ghost\" onclick=\"window.close()\">Tutup Tab Ini</button>\n      </div>\n    </div>\n  </header>\n\n  <main class=\"wrap\">\n    <nav class=\"toc\">\n      <h2>Daftar Isi Cepat</h2>\n      <div class=\"toc-grid\">\n        <a href=\"#langkah-1\">1. Masuk &amp; Atur Kelas / Siswa</a>\n        <a href=\"#langkah-2\">2. Pilih Jenis Penilaian (PH / PTS / PAS)</a>\n        <a href=\"#langkah-3\">3. Input Nilai (Kartu, Tabel &amp; Nilai Jadi)</a>\n        <a href=\"#langkah-4\">4. Scan LJK Otomatis Lewat Kamera</a>\n        <a href=\"#langkah-5\">5. Analisis Soal &amp; Remedial</a>\n        <a href=\"#langkah-6\">6. Nilai Raport &amp; Nilai Dongkrak</a>\n        <a href=\"#langkah-7\">7. Ekspor Excel, Cetak &amp; Sinkron HP-Laptop</a>\n      </div>\n    </nav>\n\n    <!-- LANGKAH 1 -->\n    <section id=\"langkah-1\" class=\"card\">\n      <div>\n        <span class=\"step-badge\">LANGKAH 1</span>\n        <h3>Masuk Aplikasi &amp; Cek Data Siswa</h3>\n        <ol>\n          <li>Masukkan nama pengguna dan kata sandi, lalu klik <strong>Masuk</strong>.</li>\n          <li>Di bilah kiri bawah, pilih <strong>Kelas (1\u20136)</strong> dan <strong>Semester (I / II)</strong> sesuai kelas yang Anda ajar.</li>\n          <li>Buka menu <strong>Pengaturan</strong> di bilah kiri untuk mengisi nama guru, NIP, nama kepala sekolah, dan daftar nama siswa (bisa ditempel langsung dari Excel).</li>\n        </ol>\n        <div class=\"tip\"><strong>Tips:</strong> Nama guru yang Anda simpan di Pengaturan akan otomatis tampil di pojok kanan atas aplikasi.</div>\n      </div>\n      <div class=\"illus\">\n        <svg viewBox=\"0 0 320 200\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"8\" y=\"8\" width=\"304\" height=\"184\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/>\n          <rect x=\"8\" y=\"8\" width=\"84\" height=\"184\" rx=\"10\" fill=\"#1e1b4b\"/>\n          <rect x=\"18\" y=\"22\" width=\"64\" height=\"16\" rx=\"4\" fill=\"#fff\"/>\n          <text x=\"50\" y=\"33\" font-size=\"8\" font-weight=\"700\" fill=\"#1e1b4b\" text-anchor=\"middle\">MENU KIRI</text>\n          <rect x=\"18\" y=\"50\" width=\"64\" height=\"16\" rx=\"4\" fill=\"rgba(255,255,255,0.18)\"/>\n          <text x=\"50\" y=\"61\" font-size=\"8\" fill=\"#fff\" text-anchor=\"middle\">Pengaturan</text>\n          <rect x=\"18\" y=\"138\" width=\"64\" height=\"18\" rx=\"4\" fill=\"rgba(255,255,255,0.2)\"/>\n          <text x=\"50\" y=\"150\" font-size=\"8\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">Kelas IV \u2022 Sem I</text>\n          <rect x=\"108\" y=\"24\" width=\"188\" height=\"44\" rx=\"8\" fill=\"#eef2ff\" stroke=\"#c7d2fe\"/>\n          <text x=\"120\" y=\"42\" font-size=\"10\" font-weight=\"700\" fill=\"#312e81\">Data Siswa &amp; Sekolah</text>\n          <text x=\"120\" y=\"57\" font-size=\"8.5\" fill=\"#475569\">1. Adinda  2. Budi  3. Citra ...</text>\n          <rect x=\"108\" y=\"80\" width=\"188\" height=\"92\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#e2e8f0\"/>\n          <text x=\"120\" y=\"99\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f172a\">Identitas Guru &amp; KKTP</text>\n          <rect x=\"120\" y=\"108\" width=\"164\" height=\"18\" rx=\"4\" fill=\"#fff\" stroke=\"#cbd5e1\"/>\n          <text x=\"126\" y=\"120\" font-size=\"8\" fill=\"#334155\">SUHENDRI, S.Pd.</text>\n          <rect x=\"120\" y=\"134\" width=\"80\" height=\"22\" rx=\"6\" fill=\"#312e81\"/>\n          <text x=\"160\" y=\"148\" font-size=\"8.5\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">Simpan Data</text>\n        </svg>\n        <div class=\"illus-cap\">Ilustrasi: Memilih Kelas, Semester &amp; Pengaturan Siswa</div>\n      </div>\n    </section>\n\n    <!-- LANGKAH 2 -->\n    <section id=\"langkah-2\" class=\"card\">\n      <div>\n        <span class=\"step-badge\">LANGKAH 2</span>\n        <h3>Pilih Jenis Penilaian &amp; Mata Pelajaran</h3>\n        <ol>\n          <li>Klik <strong>PH / Sumatif</strong>, <strong>PTS / ASTS</strong>, atau <strong>PAS / ASAS</strong> di bilah kiri.</li>\n          <li>Menu di kop atas otomatis muncul: <strong>Input Analisis</strong>, <strong>Analisis Soal</strong>, <strong>Remedial</strong>, dan <strong>Rekap Mapel</strong>.</li>\n          <li>Pilih mata pelajaran pada deretan tombol mapel di bagian atas, lalu klik <strong>Atur Soal &amp; KKTP</strong> (di bawah tombol Scan LJK) jika ingin mengubah jumlah soal PG, Isian, Uraian, atau KKTP.</li>\n        </ol>\n      </div>\n      <div class=\"illus\">\n        <svg viewBox=\"0 0 320 190\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"8\" y=\"8\" width=\"304\" height=\"174\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/>\n          <rect x=\"8\" y=\"8\" width=\"304\" height=\"34\" rx=\"10\" fill=\"#312e81\"/>\n          <rect x=\"18\" y=\"15\" width=\"70\" height=\"20\" rx=\"5\" fill=\"#fff\"/>\n          <text x=\"53\" y=\"28\" font-size=\"8\" font-weight=\"700\" fill=\"#1e1b4b\" text-anchor=\"middle\">Input Analisis</text>\n          <rect x=\"94\" y=\"15\" width=\"66\" height=\"20\" rx=\"5\" fill=\"rgba(255,255,255,0.18)\"/>\n          <text x=\"127\" y=\"28\" font-size=\"8\" fill=\"#fff\" text-anchor=\"middle\">Analisis Soal</text>\n          <rect x=\"166\" y=\"15\" width=\"56\" height=\"20\" rx=\"5\" fill=\"rgba(255,255,255,0.18)\"/>\n          <text x=\"194\" y=\"28\" font-size=\"8\" fill=\"#fff\" text-anchor=\"middle\">Remedial</text>\n          <rect x=\"228\" y=\"15\" width=\"68\" height=\"20\" rx=\"5\" fill=\"rgba(255,255,255,0.18)\"/>\n          <text x=\"262\" y=\"28\" font-size=\"8\" fill=\"#fff\" text-anchor=\"middle\">Rekap Mapel</text>\n          <rect x=\"20\" y=\"54\" width=\"52\" height=\"26\" rx=\"6\" fill=\"#eef2ff\" stroke=\"#312e81\"/>\n          <text x=\"46\" y=\"70\" font-size=\"8.5\" font-weight=\"700\" fill=\"#312e81\" text-anchor=\"middle\">B.Ind</text>\n          <rect x=\"78\" y=\"54\" width=\"56\" height=\"26\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/>\n          <text x=\"106\" y=\"70\" font-size=\"8.5\" fill=\"#334155\" text-anchor=\"middle\">Pancasila</text>\n          <rect x=\"140\" y=\"54\" width=\"50\" height=\"26\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/>\n          <text x=\"165\" y=\"70\" font-size=\"8.5\" fill=\"#334155\" text-anchor=\"middle\">MTK</text>\n          <rect x=\"196\" y=\"54\" width=\"50\" height=\"26\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/>\n          <text x=\"221\" y=\"70\" font-size=\"8.5\" fill=\"#334155\" text-anchor=\"middle\">IPAS</text>\n          <rect x=\"20\" y=\"96\" width=\"280\" height=\"70\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#e2e8f0\"/>\n          <text x=\"34\" y=\"118\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f172a\">Atur Soal &amp; KKTP</text>\n          <text x=\"34\" y=\"136\" font-size=\"8.5\" fill=\"#475569\">PG: 20 (bobot 1) \u2022 Isian: 10 (bobot 2) \u2022 Uraian: 5 (bobot 3)</text>\n          <text x=\"34\" y=\"152\" font-size=\"8.5\" fill=\"#059669\" font-weight=\"700\">KKTP Mapel: 65</text>\n        </svg>\n        <div class=\"illus-cap\">Ilustrasi: Kop Menu Asesmen &amp; Pilihan Mapel</div>\n      </div>\n    </section>\n\n    <!-- LANGKAH 3 -->\n    <section id=\"langkah-3\" class=\"card\">\n      <div>\n        <span class=\"step-badge\">LANGKAH 3</span>\n        <h3>Mengisi Nilai: Mode Kartu, Tabel &amp; Nilai Jadi</h3>\n        <ul>\n          <li><strong>Mode Kartu:</strong> Cocok di HP maupun laptop. Ketuk nomor PG (`1` = benar, ketuk lagi = `0`) serta ketuk skor Isian &amp; Uraian. Nilai akhir tampil di kotak hitam di baris atas.</li>\n          <li><strong>Mode Tabel:</strong> Tampilan mirip Excel untuk mengetik cepat banyak siswa sekaligus.</li>\n          <li><strong>Mode Nilai Jadi (khusus PH):</strong> Jika tidak memakai analisis butir soal, pilih tab <strong>Nilai Jadi</strong>. Langsung isi nilai akhir <code>0\u2013100</code> di kolom <strong>PH 1 s.d. PH 5</strong>.</li>\n        </ul>\n        <div class=\"tip\"><strong>Otomatis:</strong> Rata-rata PH hanya membagi sesuai jumlah PH yang benar-benar diisi (misalnya mengisi PH 1 &amp; PH 2 maka dibagi 2).</div>\n      </div>\n      <div class=\"illus\">\n        <svg viewBox=\"0 0 320 200\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"8\" y=\"8\" width=\"304\" height=\"184\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/>\n          <rect x=\"20\" y=\"18\" width=\"110\" height=\"22\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/>\n          <text x=\"75\" y=\"32\" font-size=\"8.5\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">1. ADINDA ZAHRANIA</text>\n          <rect x=\"140\" y=\"18\" width=\"54\" height=\"22\" rx=\"6\" fill=\"#0f172a\"/>\n          <text x=\"167\" y=\"32\" font-size=\"8.5\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">Nilai: 85</text>\n          <rect x=\"200\" y=\"18\" width=\"100\" height=\"22\" rx=\"6\" fill=\"#e2e8f0\"/>\n          <text x=\"250\" y=\"32\" font-size=\"8\" font-weight=\"700\" fill=\"#312e81\" text-anchor=\"middle\">Kartu | Tabel | Nilai Jadi</text>\n          <rect x=\"20\" y=\"52\" width=\"112\" height=\"126\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#3b82f6\" stroke-width=\"1.5\"/>\n          <text x=\"30\" y=\"68\" font-size=\"8.5\" font-weight=\"700\" fill=\"#1e3a8a\">I. Pilihan Ganda</text>\n          <rect x=\"28\" y=\"78\" width=\"42\" height=\"18\" rx=\"4\" fill=\"#10b981\"/><text x=\"49\" y=\"90\" font-size=\"8\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">1  \u2713</text>\n          <rect x=\"76\" y=\"78\" width=\"42\" height=\"18\" rx=\"4\" fill=\"#fee2e2\"/><text x=\"97\" y=\"90\" font-size=\"8\" font-weight=\"700\" fill=\"#b91c1c\" text-anchor=\"middle\">2  0</text>\n          <rect x=\"28\" y=\"102\" width=\"42\" height=\"18\" rx=\"4\" fill=\"#10b981\"/><text x=\"49\" y=\"114\" font-size=\"8\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">3  \u2713</text>\n          <rect x=\"76\" y=\"102\" width=\"42\" height=\"18\" rx=\"4\" fill=\"#10b981\"/><text x=\"97\" y=\"114\" font-size=\"8\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">4  \u2713</text>\n          <rect x=\"140\" y=\"52\" width=\"84\" height=\"126\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#f59e0b\" stroke-width=\"1.5\"/>\n          <text x=\"150\" y=\"68\" font-size=\"8.5\" font-weight=\"700\" fill=\"#92400e\">II. Isian</text>\n          <rect x=\"148\" y=\"80\" width=\"68\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#cbd5e1\"/><text x=\"182\" y=\"93\" font-size=\"8\" fill=\"#334155\" text-anchor=\"middle\">1: 0 | 1 | 2</text>\n          <rect x=\"148\" y=\"106\" width=\"68\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#cbd5e1\"/><text x=\"182\" y=\"119\" font-size=\"8\" fill=\"#334155\" text-anchor=\"middle\">2: 0 | 1 | 2</text>\n          <rect x=\"232\" y=\"52\" width=\"68\" height=\"126\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#10b981\" stroke-width=\"1.5\"/>\n          <text x=\"240\" y=\"68\" font-size=\"8.5\" font-weight=\"700\" fill=\"#065f46\">III. Uraian</text>\n          <rect x=\"238\" y=\"80\" width=\"56\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#cbd5e1\"/><text x=\"266\" y=\"93\" font-size=\"8\" fill=\"#334155\" text-anchor=\"middle\">0..3</text>\n          <rect x=\"238\" y=\"106\" width=\"56\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#cbd5e1\"/><text x=\"266\" y=\"119\" font-size=\"8\" fill=\"#334155\" text-anchor=\"middle\">0..3</text>\n        </svg>\n        <div class=\"illus-cap\">Ilustrasi: Kartu Jawaban Seimbang &amp; Mode Nilai Jadi</div>\n      </div>\n    </section>\n\n    <!-- LANGKAH 4 -->\n    <section id=\"langkah-4\" class=\"card\">\n      <div>\n        <span class=\"step-badge\">LANGKAH 4</span>\n        <h3>Scan LJK Otomatis Pakai Kamera</h3>\n        <ol>\n          <li>Cetak lembar jawaban LJK dari tombol cetak di menu <strong>Scan LJK</strong>.</li>\n          <li>Isi dulu <strong>Kunci Jawaban PG</strong> pada mapel yang dipilih.</li>\n          <li>Foto atau arahkan kamera ke lembar jawaban siswa sehingga 4 kotak sudut terlihat jelas.</li>\n          <li>Periksa hasil bacaan otomatis, lalu klik <strong>Simpan ke Input Analisis</strong>.</li>\n        </ol>\n      </div>\n      <div class=\"illus\">\n        <svg viewBox=\"0 0 320 180\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"8\" y=\"8\" width=\"304\" height=\"164\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/>\n          <rect x=\"34\" y=\"22\" width=\"120\" height=\"136\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#64748b\" stroke-dasharray=\"4 3\"/>\n          <rect x=\"40\" y=\"28\" width=\"10\" height=\"10\" fill=\"#0f172a\"/>\n          <rect x=\"138\" y=\"28\" width=\"10\" height=\"10\" fill=\"#0f172a\"/>\n          <rect x=\"40\" y=\"142\" width=\"10\" height=\"10\" fill=\"#0f172a\"/>\n          <rect x=\"138\" y=\"142\" width=\"10\" height=\"10\" fill=\"#0f172a\"/>\n          <circle cx=\"62\" cy=\"64\" r=\"5\" fill=\"#0f172a\"/><circle cx=\"78\" cy=\"64\" r=\"5\" fill=\"#fff\" stroke=\"#64748b\"/><circle cx=\"94\" cy=\"64\" r=\"5\" fill=\"#fff\" stroke=\"#64748b\"/>\n          <circle cx=\"62\" cy=\"84\" r=\"5\" fill=\"#fff\" stroke=\"#64748b\"/><circle cx=\"78\" cy=\"84\" r=\"5\" fill=\"#0f172a\"/><circle cx=\"94\" cy=\"84\" r=\"5\" fill=\"#fff\" stroke=\"#64748b\"/>\n          <circle cx=\"62\" cy=\"104\" r=\"5\" fill=\"#fff\" stroke=\"#64748b\"/><circle cx=\"78\" cy=\"104\" r=\"5\" fill=\"#fff\" stroke=\"#64748b\"/><circle cx=\"94\" cy=\"104\" r=\"5\" fill=\"#0f172a\"/>\n          <path d=\"M168 90 L196 90\" stroke=\"#312e81\" stroke-width=\"2.5\"/>\n          <polygon points=\"196,85 206,90 196,95\" fill=\"#312e81\"/>\n          <rect x=\"212\" y=\"38\" width=\"84\" height=\"104\" rx=\"8\" fill=\"#ecfdf5\" stroke=\"#10b981\"/>\n          <text x=\"254\" y=\"66\" font-size=\"9\" font-weight=\"700\" fill=\"#065f46\" text-anchor=\"middle\">Terbaca Otomatis</text>\n          <text x=\"254\" y=\"88\" font-size=\"14\" font-weight=\"800\" fill=\"#059669\" text-anchor=\"middle\">18 / 20</text>\n          <rect x=\"224\" y=\"106\" width=\"60\" height=\"22\" rx=\"6\" fill=\"#059669\"/>\n          <text x=\"254\" y=\"120\" font-size=\"8\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">Simpan Nilai</text>\n        </svg>\n        <div class=\"illus-cap\">Ilustrasi: Deteksi 4 Titik Sudut LJK &amp; Simpan Nilai</div>\n      </div>\n    </section>\n\n    <!-- LANGKAH 5 -->\n    <section id=\"langkah-5\" class=\"card\">\n      <div>\n        <span class=\"step-badge\">LANGKAH 5</span>\n        <h3>Analisis Soal, Remedial &amp; Rekap Mapel</h3>\n        <ul>\n          <li><strong>Analisis Soal:</strong> Menampilkan grafik nilai, persentase ketuntasan, serta nomor soal mana yang paling banyak salah.</li>\n          <li><strong>Remedial:</strong> Otomatis memisahkan siswa yang belum tuntas (&lt; KKTP) dan siswa pengayaan, lengkap dengan pembuat soal latihan remedial/pengayaan.</li>\n          <li><strong>Rekap Mapel:</strong> Menampilkan nilai seluruh mapel untuk asesmen yang sedang dibuka beserta peringkat kelas.</li>\n        </ul>\n      </div>\n      <div class=\"illus\">\n        <svg viewBox=\"0 0 320 180\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"8\" y=\"8\" width=\"304\" height=\"164\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/>\n          <rect x=\"22\" y=\"24\" width=\"130\" height=\"132\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#e2e8f0\"/>\n          <text x=\"34\" y=\"42\" font-size=\"9\" font-weight=\"700\" fill=\"#312e81\">Grafik Butir Soal</text>\n          <rect x=\"34\" y=\"92\" width=\"18\" height=\"48\" rx=\"3\" fill=\"#312e81\"/>\n          <rect x=\"60\" y=\"64\" width=\"18\" height=\"76\" rx=\"3\" fill=\"#10b981\"/>\n          <rect x=\"86\" y=\"106\" width=\"18\" height=\"34\" rx=\"3\" fill=\"#f43f5e\"/>\n          <rect x=\"112\" y=\"76\" width=\"18\" height=\"64\" rx=\"3\" fill=\"#312e81\"/>\n          <rect x=\"166\" y=\"24\" width=\"132\" height=\"132\" rx=\"8\" fill=\"#fff1f2\" stroke=\"#fecdd3\"/>\n          <text x=\"178\" y=\"42\" font-size=\"9\" font-weight=\"700\" fill=\"#9f1239\">Daftar Remedial</text>\n          <rect x=\"178\" y=\"54\" width=\"108\" height=\"22\" rx=\"5\" fill=\"#fff\"/>\n          <text x=\"184\" y=\"68\" font-size=\"8\" fill=\"#334155\">1. Budi (55) \u2192 Rem</text>\n          <rect x=\"178\" y=\"82\" width=\"108\" height=\"22\" rx=\"5\" fill=\"#fff\"/>\n          <text x=\"184\" y=\"96\" font-size=\"8\" fill=\"#334155\">2. Rani (60) \u2192 Rem</text>\n          <rect x=\"178\" y=\"114\" width=\"108\" height=\"26\" rx=\"6\" fill=\"#059669\"/>\n          <text x=\"232\" y=\"130\" font-size=\"8\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">Buat Soal Remedial</text>\n        </svg>\n        <div class=\"illus-cap\">Ilustrasi: Grafik Analisis &amp; Daftar Siswa Remedial</div>\n      </div>\n    </section>\n\n    <!-- LANGKAH 6 -->\n    <section id=\"langkah-6\" class=\"card\">\n      <div>\n        <span class=\"step-badge\">LANGKAH 6</span>\n        <h3>Nilai Raport &amp; Nilai Rapor Dongkrak</h3>\n        <ol>\n          <li>Buka menu <strong>Nilai Raport</strong> di bilah kiri untuk menggabungkan nilai <strong>UH/PH + PTS + PAS</strong>.</li>\n          <li>Atur persentase bobot (misal <code>50% / 25% / 25%</code>).</li>\n          <li>Pilih tab <strong>Nilai Rapor Asli</strong> untuk nilai murni, atau pilih <strong>Nilai Rapor Dongkrak</strong> untuk menyesuaikan nilai otomatis berdasarkan:\n            <ul>\n              <li><strong>Dongkrak Minimal KKTP</strong> (mengangkat nilai di bawah KKTP ke batas minimal),</li>\n              <li><strong>Konversi Rentang (Min \u2013 Max)</strong>, atau <strong>Tambah Poin (+Bonus)</strong>.</li>\n            </ul>\n          </li>\n        </ol>\n      </div>\n      <div class=\"illus\">\n        <svg viewBox=\"0 0 320 185\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"8\" y=\"8\" width=\"304\" height=\"169\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/>\n          <rect x=\"20\" y=\"20\" width=\"200\" height=\"24\" rx=\"8\" fill=\"#f1f5f9\"/>\n          <rect x=\"23\" y=\"23\" width=\"90\" height=\"18\" rx=\"6\" fill=\"transparent\"/>\n          <text x=\"68\" y=\"35\" font-size=\"8\" font-weight=\"600\" fill=\"#475569\" text-anchor=\"middle\">Nilai Rapor Asli</text>\n          <rect x=\"115\" y=\"23\" width=\"102\" height=\"18\" rx=\"6\" fill=\"#fff\"/>\n          <text x=\"166\" y=\"35\" font-size=\"8\" font-weight=\"700\" fill=\"#312e81\" text-anchor=\"middle\">Nilai Rapor Dongkrak</text>\n          <rect x=\"20\" y=\"54\" width=\"280\" height=\"32\" rx=\"8\" fill=\"#eef2ff\" stroke=\"#c7d2fe\"/>\n          <text x=\"32\" y=\"73\" font-size=\"8.5\" font-weight=\"700\" fill=\"#312e81\">Metode: Minimal KKTP \u2022 Min: 72 \u2022 Max: 96</text>\n          <rect x=\"20\" y=\"96\" width=\"280\" height=\"68\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#e2e8f0\"/>\n          <text x=\"32\" y=\"114\" font-size=\"8.5\" font-weight=\"700\" fill=\"#0f172a\">Siswa        UH   PTS   PAS   Asli \u2192 Dongkrak</text>\n          <text x=\"32\" y=\"132\" font-size=\"8.5\" fill=\"#334155\">1. Adinda    80    78    82    80  \u2192  80</text>\n          <text x=\"32\" y=\"150\" font-size=\"8.5\" fill=\"#059669\" font-weight=\"700\">2. Budi      60    58    62    60  \u2192  72 \u2713</text>\n        </svg>\n        <div class=\"illus-cap\">Ilustrasi: Pengaturan Nilai Rapor Dongkrak</div>\n      </div>\n    </section>\n\n    <!-- LANGKAH 7 -->\n    <section id=\"langkah-7\" class=\"card\">\n      <div>\n        <span class=\"step-badge\">LANGKAH 7</span>\n        <h3>Ekspor Excel, Cetak, Cadangan &amp; Sinkron HP\u2013Laptop</h3>\n        <ul>\n          <li><strong>Ekspor &amp; Cetak:</strong> Unduh file Excel rapi (<code>.xlsx</code>) atau cetak laporan resmi lengkap dengan tanda tangan Kepala Sekolah &amp; Guru.</li>\n          <li><strong>Sinkron HP \u2194 Laptop:</strong> Di menu <strong>Pengaturan \u2192 Sinkron HP \u2194 Laptop</strong>, masukkan kode <strong>4 digit</strong> untuk mengirim data nilai secara langsung antar perangkat tanpa kabel.</li>\n          <li><strong>Cadangan JSON:</strong> Selalu simpan file cadangan (<code>.json</code>) secara berkala di menu <strong>Pengaturan \u2192 Sekolah &amp; Cadangan</strong> agar data aman.</li>\n        </ul>\n      </div>\n      <div class=\"illus\">\n        <svg viewBox=\"0 0 320 175\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"8\" y=\"8\" width=\"304\" height=\"159\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/>\n          <rect x=\"24\" y=\"28\" width=\"66\" height=\"114\" rx=\"10\" fill=\"#1e1b4b\"/>\n          <rect x=\"30\" y=\"42\" width=\"54\" height=\"78\" rx=\"4\" fill=\"#fff\"/>\n          <text x=\"57\" y=\"76\" font-size=\"8\" font-weight=\"700\" fill=\"#312e81\" text-anchor=\"middle\">HP</text>\n          <text x=\"57\" y=\"92\" font-size=\"11\" font-weight=\"800\" fill=\"#059669\" text-anchor=\"middle\">4821</text>\n          <path d=\"M98 85 L138 85\" stroke=\"#059669\" stroke-width=\"2.5\" stroke-dasharray=\"4 3\"/>\n          <polygon points=\"138,80 148,85 138,90\" fill=\"#059669\"/>\n          <rect x=\"156\" y=\"34\" width=\"138\" height=\"90\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#312e81\" stroke-width=\"1.5\"/>\n          <text x=\"225\" y=\"56\" font-size=\"9\" font-weight=\"700\" fill=\"#312e81\" text-anchor=\"middle\">LAPTOP</text>\n          <rect x=\"172\" y=\"68\" width=\"106\" height=\"20\" rx=\"5\" fill=\"#059669\"/>\n          <text x=\"225\" y=\"81\" font-size=\"8\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">Unduh Excel (.xlsx)</text>\n          <rect x=\"172\" y=\"94\" width=\"106\" height=\"20\" rx=\"5\" fill=\"#1e293b\"/>\n          <text x=\"225\" y=\"107\" font-size=\"8\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">Simpan Cadangan JSON</text>\n        </svg>\n        <div class=\"illus-cap\">Ilustrasi: Sinkron 4 Digit HP\u2013Laptop &amp; Ekspor Data</div>\n      </div>\n    </section>\n  </main>\n</body>\n</html>\n";
+    const EMBEDDED_USER_GUIDE_HTML = "<!DOCTYPE html>\n<html lang=\"id\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n  <title>Petunjuk Penggunaan \u2014 Pengelolaan Nilai Kelas</title>\n  <style>\n    :root {\n      --bg: #f5f6f8;\n      --surface: #ffffff;\n      --line: #e5e7eb;\n      --text: #1e293b;\n      --muted: #64748b;\n      --primary: #312e81;\n      --primary-soft: #e0e7ff;\n      --accent: #059669;\n    }\n    * { box-sizing: border-box; }\n    body {\n      margin: 0;\n      font-family: system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif;\n      background: var(--bg);\n      color: var(--text);\n      line-height: 1.6;\n    }\n    header {\n      background: var(--primary);\n      color: #fff;\n      padding: 28px 20px;\n      border-bottom: 4px solid #1e1b4b;\n    }\n    .wrap { max-width: 960px; margin: 0 auto; }\n    header h1 { margin: 0 0 6px; font-size: 24px; font-weight: 800; }\n    header p { margin: 0; color: #e0e7ff; font-size: 14px; }\n    .top-actions { margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap; }\n    .btn {\n      display: inline-flex; align-items: center; gap: 6px;\n      padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 700;\n      border: 0; cursor: pointer; text-decoration: none;\n    }\n    .btn-white { background: #fff; color: #1e1b4b; }\n    .btn-ghost { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.28); }\n    main { padding: 24px 20px 60px; }\n    .toc {\n      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;\n      padding: 16px 20px; margin-bottom: 22px;\n    }\n    .toc h2 { margin: 0 0 10px; font-size: 15px; color: var(--primary); }\n    .toc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; }\n    .toc a {\n      display: block; padding: 8px 12px; border-radius: 10px; background: #f8fafc;\n      border: 1px solid var(--line); color: var(--text); text-decoration: none;\n      font-size: 13px; font-weight: 600;\n    }\n    .toc a:hover { background: var(--primary-soft); color: var(--primary); border-color: #c7d2fe; }\n    .card {\n      background: var(--surface); border: 1px solid var(--line); border-radius: 16px;\n      padding: 20px; margin-bottom: 18px;\n      display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px; align-items: center;\n    }\n    @media (max-width: 760px) { .card { grid-template-columns: 1fr; } }\n    .step-badge {\n      display: inline-block; padding: 3px 10px; border-radius: 999px;\n      background: var(--primary-soft); color: var(--primary);\n      font-size: 11px; font-weight: 800; margin-bottom: 6px;\n    }\n    .card h3 { margin: 0 0 8px; font-size: 18px; color: #0f172a; }\n    .card ol, .card ul { margin: 8px 0 0; padding-left: 18px; font-size: 14px; color: #334155; }\n    .card li { margin-bottom: 6px; }\n    .tip {\n      margin-top: 10px; padding: 10px 12px; border-radius: 10px;\n      background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; font-size: 13px;\n    }\n    .illus {\n      background: #f8fafc; border: 1px solid var(--line); border-radius: 12px;\n      padding: 12px; text-align: center;\n    }\n    .illus svg { width: 100%; height: auto; max-width: 340px; display: block; margin: 0 auto; }\n    .illus-cap { font-size: 11px; color: var(--muted); margin-top: 6px; font-weight: 600; }\n    @media print {\n      header { background: #312e81 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }\n      .top-actions, .toc { display: none; }\n      .card { break-inside: avoid; }\n    }\n  </style>\n</head>\n<body>\n  <header>\n    <div class=\"wrap\">\n      <h1>Petunjuk Penggunaan Aplikasi Pengelolaan Nilai Kelas</h1>\n      <p>Panduan singkat dan praktis untuk mengisi nilai harian (PH), PTS, PAS, Scan LJK, hingga Nilai Raport.</p>\n      <div class=\"top-actions\">\n        <button class=\"btn btn-white\" onclick=\"window.print()\">Cetak / Simpan PDF</button>\n        <button class=\"btn btn-ghost\" onclick=\"window.close()\">Tutup Tab Ini</button>\n      </div>\n    </div>\n  </header>\n\n  <main class=\"wrap\">\n    <nav class=\"toc\">\n      <h2>Daftar Isi Cepat</h2>\n      <div class=\"toc-grid\">\n        <a href=\"#langkah-1\">1. Masuk &amp; Atur Kelas / Siswa</a>\n        <a href=\"#langkah-2\">2. Pilih Jenis Penilaian (PH / PTS / PAS)</a>\n        <a href=\"#langkah-3\">3. Input Nilai (Kartu, Tabel &amp; Nilai Jadi)</a>\n        <a href=\"#langkah-4\">4. Scan LJK Otomatis Lewat Kamera</a>\n        <a href=\"#langkah-5\">5. Analisis Soal &amp; Remedial</a>\n        <a href=\"#langkah-6\">6. Nilai Raport &amp; Nilai Dongkrak</a>\n        <a href=\"#langkah-7\">7. Ekspor Excel, Cetak &amp; Sinkron HP-Laptop</a>\n      </div>\n    </nav>\n\n    <!-- LANGKAH 1 -->\n    <section id=\"langkah-1\" class=\"card\">\n      <div>\n        <span class=\"step-badge\">LANGKAH 1</span>\n        <h3>Masuk Aplikasi &amp; Cek Data Siswa</h3>\n        <ol>\n          <li>Masukkan nama pengguna dan kata sandi, lalu klik <strong>Masuk</strong>.</li>\n          <li>Di bilah kiri bawah, pilih <strong>Kelas (1\u20136)</strong> dan <strong>Semester (I / II)</strong> sesuai kelas yang Anda ajar.</li>\n          <li>Buka menu <strong>Pengaturan</strong> di bilah kiri untuk mengisi nama guru, NIP, nama kepala sekolah, dan daftar nama siswa (bisa ditempel langsung dari Excel).</li>\n        </ol>\n        <div class=\"tip\"><strong>Tips:</strong> Nama guru yang Anda simpan di Pengaturan akan otomatis tampil di pojok kanan atas aplikasi.</div>\n      </div>\n      <div class=\"illus\">\n        <svg viewBox=\"0 0 320 200\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"8\" y=\"8\" width=\"304\" height=\"184\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/>\n          <rect x=\"8\" y=\"8\" width=\"84\" height=\"184\" rx=\"10\" fill=\"#1e1b4b\"/>\n          <rect x=\"18\" y=\"22\" width=\"64\" height=\"16\" rx=\"4\" fill=\"#fff\"/>\n          <text x=\"50\" y=\"33\" font-size=\"8\" font-weight=\"700\" fill=\"#1e1b4b\" text-anchor=\"middle\">MENU KIRI</text>\n          <rect x=\"18\" y=\"50\" width=\"64\" height=\"16\" rx=\"4\" fill=\"rgba(255,255,255,0.18)\"/>\n          <text x=\"50\" y=\"61\" font-size=\"8\" fill=\"#fff\" text-anchor=\"middle\">Pengaturan</text>\n          <rect x=\"18\" y=\"138\" width=\"64\" height=\"18\" rx=\"4\" fill=\"rgba(255,255,255,0.2)\"/>\n          <text x=\"50\" y=\"150\" font-size=\"8\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">Kelas IV \u2022 Sem I</text>\n          <rect x=\"108\" y=\"24\" width=\"188\" height=\"44\" rx=\"8\" fill=\"#eef2ff\" stroke=\"#c7d2fe\"/>\n          <text x=\"120\" y=\"42\" font-size=\"10\" font-weight=\"700\" fill=\"#312e81\">Data Siswa &amp; Sekolah</text>\n          <text x=\"120\" y=\"57\" font-size=\"8.5\" fill=\"#475569\">1. Adinda  2. Budi  3. Citra ...</text>\n          <rect x=\"108\" y=\"80\" width=\"188\" height=\"92\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#e2e8f0\"/>\n          <text x=\"120\" y=\"99\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f172a\">Identitas Guru &amp; KKTP</text>\n          <rect x=\"120\" y=\"108\" width=\"164\" height=\"18\" rx=\"4\" fill=\"#fff\" stroke=\"#cbd5e1\"/>\n          <text x=\"126\" y=\"120\" font-size=\"8\" fill=\"#334155\">SUHENDRI, S.Pd.</text>\n          <rect x=\"120\" y=\"134\" width=\"80\" height=\"22\" rx=\"6\" fill=\"#312e81\"/>\n          <text x=\"160\" y=\"148\" font-size=\"8.5\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">Simpan Data</text>\n        </svg>\n        <div class=\"illus-cap\">Ilustrasi: Memilih Kelas, Semester &amp; Pengaturan Siswa</div>\n      </div>\n    </section>\n\n    <!-- LANGKAH 2 -->\n    <section id=\"langkah-2\" class=\"card\">\n      <div>\n        <span class=\"step-badge\">LANGKAH 2</span>\n        <h3>Pilih Jenis Penilaian &amp; Mata Pelajaran</h3>\n        <ol>\n          <li>Klik <strong>PH / Sumatif</strong>, <strong>PTS / ASTS</strong>, atau <strong>PAS / ASAS</strong> di bilah kiri.</li>\n          <li>Bar di bawah kop atas otomatis muncul (lengkap dengan pilihan PH/PTS/PAS): <strong>Input Analisis</strong>, <strong>Analisis Soal</strong>, <strong>Remedial</strong>, dan <strong>Rekap Mapel</strong>.</li>\n          <li>Pilih mata pelajaran pada deretan tombol mapel di bagian atas, lalu klik <strong>Atur Soal &amp; KKTP</strong> (di bawah tombol Scan LJK) jika ingin mengubah jumlah soal PG, Isian, Uraian, atau KKTP.</li>\n        </ol>\n      </div>\n      <div class=\"illus\">\n        <svg viewBox=\"0 0 320 190\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"8\" y=\"8\" width=\"304\" height=\"174\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/>\n          <rect x=\"8\" y=\"8\" width=\"304\" height=\"34\" rx=\"10\" fill=\"#312e81\"/>\n          <rect x=\"18\" y=\"15\" width=\"70\" height=\"20\" rx=\"5\" fill=\"#fff\"/>\n          <text x=\"53\" y=\"28\" font-size=\"8\" font-weight=\"700\" fill=\"#1e1b4b\" text-anchor=\"middle\">Input Analisis</text>\n          <rect x=\"94\" y=\"15\" width=\"66\" height=\"20\" rx=\"5\" fill=\"rgba(255,255,255,0.18)\"/>\n          <text x=\"127\" y=\"28\" font-size=\"8\" fill=\"#fff\" text-anchor=\"middle\">Analisis Soal</text>\n          <rect x=\"166\" y=\"15\" width=\"56\" height=\"20\" rx=\"5\" fill=\"rgba(255,255,255,0.18)\"/>\n          <text x=\"194\" y=\"28\" font-size=\"8\" fill=\"#fff\" text-anchor=\"middle\">Remedial</text>\n          <rect x=\"228\" y=\"15\" width=\"68\" height=\"20\" rx=\"5\" fill=\"rgba(255,255,255,0.18)\"/>\n          <text x=\"262\" y=\"28\" font-size=\"8\" fill=\"#fff\" text-anchor=\"middle\">Rekap Mapel</text>\n          <rect x=\"20\" y=\"54\" width=\"52\" height=\"26\" rx=\"6\" fill=\"#eef2ff\" stroke=\"#312e81\"/>\n          <text x=\"46\" y=\"70\" font-size=\"8.5\" font-weight=\"700\" fill=\"#312e81\" text-anchor=\"middle\">B.Ind</text>\n          <rect x=\"78\" y=\"54\" width=\"56\" height=\"26\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/>\n          <text x=\"106\" y=\"70\" font-size=\"8.5\" fill=\"#334155\" text-anchor=\"middle\">Pancasila</text>\n          <rect x=\"140\" y=\"54\" width=\"50\" height=\"26\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/>\n          <text x=\"165\" y=\"70\" font-size=\"8.5\" fill=\"#334155\" text-anchor=\"middle\">MTK</text>\n          <rect x=\"196\" y=\"54\" width=\"50\" height=\"26\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/>\n          <text x=\"221\" y=\"70\" font-size=\"8.5\" fill=\"#334155\" text-anchor=\"middle\">IPAS</text>\n          <rect x=\"20\" y=\"96\" width=\"280\" height=\"70\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#e2e8f0\"/>\n          <text x=\"34\" y=\"118\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0f172a\">Atur Soal &amp; KKTP</text>\n          <text x=\"34\" y=\"136\" font-size=\"8.5\" fill=\"#475569\">PG: 20 (bobot 1) \u2022 Isian: 10 (bobot 2) \u2022 Uraian: 5 (bobot 3)</text>\n          <text x=\"34\" y=\"152\" font-size=\"8.5\" fill=\"#059669\" font-weight=\"700\">KKTP Mapel: 65</text>\n        </svg>\n        <div class=\"illus-cap\">Ilustrasi: Kop Menu Asesmen &amp; Pilihan Mapel</div>\n      </div>\n    </section>\n\n    <!-- LANGKAH 3 -->\n    <section id=\"langkah-3\" class=\"card\">\n      <div>\n        <span class=\"step-badge\">LANGKAH 3</span>\n        <h3>Mengisi Nilai: Mode Kartu, Tabel &amp; Nilai Jadi</h3>\n        <ul>\n          <li><strong>Mode Kartu:</strong> Cocok di HP maupun laptop. Ketuk nomor PG (`1` = benar, ketuk lagi = `0`) serta ketuk skor Isian &amp; Uraian. Nilai akhir tampil di kotak hitam di baris atas.</li>\n          <li><strong>Mode Tabel:</strong> Tampilan mirip Excel untuk mengetik cepat banyak siswa sekaligus.</li>\n          <li><strong>Mode Nilai Jadi (khusus PH):</strong> Jika tidak memakai analisis butir soal, pilih tab <strong>Nilai Jadi</strong>. Langsung isi nilai akhir <code>0\u2013100</code> di kolom <strong>PH 1 s.d. PH 5</strong>.</li>\n        </ul>\n        <div class=\"tip\"><strong>Otomatis:</strong> Rata-rata PH hanya membagi sesuai jumlah PH yang benar-benar diisi (misalnya mengisi PH 1 &amp; PH 2 maka dibagi 2).</div>\n      </div>\n      <div class=\"illus\">\n        <svg viewBox=\"0 0 320 200\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"8\" y=\"8\" width=\"304\" height=\"184\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/>\n          <rect x=\"20\" y=\"18\" width=\"110\" height=\"22\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/>\n          <text x=\"75\" y=\"32\" font-size=\"8.5\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">1. ADINDA ZAHRANIA</text>\n          <rect x=\"140\" y=\"18\" width=\"54\" height=\"22\" rx=\"6\" fill=\"#0f172a\"/>\n          <text x=\"167\" y=\"32\" font-size=\"8.5\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">Nilai: 85</text>\n          <rect x=\"200\" y=\"18\" width=\"100\" height=\"22\" rx=\"6\" fill=\"#e2e8f0\"/>\n          <text x=\"250\" y=\"32\" font-size=\"8\" font-weight=\"700\" fill=\"#312e81\" text-anchor=\"middle\">Kartu | Tabel | Nilai Jadi</text>\n          <rect x=\"20\" y=\"52\" width=\"112\" height=\"126\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#3b82f6\" stroke-width=\"1.5\"/>\n          <text x=\"30\" y=\"68\" font-size=\"8.5\" font-weight=\"700\" fill=\"#1e3a8a\">I. Pilihan Ganda</text>\n          <rect x=\"28\" y=\"78\" width=\"42\" height=\"18\" rx=\"4\" fill=\"#10b981\"/><text x=\"49\" y=\"90\" font-size=\"8\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">1  \u2713</text>\n          <rect x=\"76\" y=\"78\" width=\"42\" height=\"18\" rx=\"4\" fill=\"#fee2e2\"/><text x=\"97\" y=\"90\" font-size=\"8\" font-weight=\"700\" fill=\"#b91c1c\" text-anchor=\"middle\">2  0</text>\n          <rect x=\"28\" y=\"102\" width=\"42\" height=\"18\" rx=\"4\" fill=\"#10b981\"/><text x=\"49\" y=\"114\" font-size=\"8\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">3  \u2713</text>\n          <rect x=\"76\" y=\"102\" width=\"42\" height=\"18\" rx=\"4\" fill=\"#10b981\"/><text x=\"97\" y=\"114\" font-size=\"8\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">4  \u2713</text>\n          <rect x=\"140\" y=\"52\" width=\"84\" height=\"126\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#f59e0b\" stroke-width=\"1.5\"/>\n          <text x=\"150\" y=\"68\" font-size=\"8.5\" font-weight=\"700\" fill=\"#92400e\">II. Isian</text>\n          <rect x=\"148\" y=\"80\" width=\"68\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#cbd5e1\"/><text x=\"182\" y=\"93\" font-size=\"8\" fill=\"#334155\" text-anchor=\"middle\">1: 0 | 1 | 2</text>\n          <rect x=\"148\" y=\"106\" width=\"68\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#cbd5e1\"/><text x=\"182\" y=\"119\" font-size=\"8\" fill=\"#334155\" text-anchor=\"middle\">2: 0 | 1 | 2</text>\n          <rect x=\"232\" y=\"52\" width=\"68\" height=\"126\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#10b981\" stroke-width=\"1.5\"/>\n          <text x=\"240\" y=\"68\" font-size=\"8.5\" font-weight=\"700\" fill=\"#065f46\">III. Uraian</text>\n          <rect x=\"238\" y=\"80\" width=\"56\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#cbd5e1\"/><text x=\"266\" y=\"93\" font-size=\"8\" fill=\"#334155\" text-anchor=\"middle\">0..3</text>\n          <rect x=\"238\" y=\"106\" width=\"56\" height=\"20\" rx=\"4\" fill=\"#fff\" stroke=\"#cbd5e1\"/><text x=\"266\" y=\"119\" font-size=\"8\" fill=\"#334155\" text-anchor=\"middle\">0..3</text>\n        </svg>\n        <div class=\"illus-cap\">Ilustrasi: Kartu Jawaban Seimbang &amp; Mode Nilai Jadi</div>\n      </div>\n    </section>\n\n    <!-- LANGKAH 4 -->\n    <section id=\"langkah-4\" class=\"card\">\n      <div>\n        <span class=\"step-badge\">LANGKAH 4</span>\n        <h3>Scan LJK Otomatis Pakai Kamera</h3>\n        <ol>\n          <li>Cetak lembar jawaban LJK dari tombol cetak di menu <strong>Scan LJK</strong>.</li>\n          <li>Isi dulu <strong>Kunci Jawaban PG</strong> pada mapel yang dipilih.</li>\n          <li>Foto atau arahkan kamera ke lembar jawaban siswa sehingga 4 kotak sudut terlihat jelas.</li>\n          <li>Periksa hasil bacaan otomatis, lalu klik <strong>Simpan ke Input Analisis</strong>.</li>\n        </ol>\n      </div>\n      <div class=\"illus\">\n        <svg viewBox=\"0 0 320 180\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"8\" y=\"8\" width=\"304\" height=\"164\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/>\n          <rect x=\"34\" y=\"22\" width=\"120\" height=\"136\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#64748b\" stroke-dasharray=\"4 3\"/>\n          <rect x=\"40\" y=\"28\" width=\"10\" height=\"10\" fill=\"#0f172a\"/>\n          <rect x=\"138\" y=\"28\" width=\"10\" height=\"10\" fill=\"#0f172a\"/>\n          <rect x=\"40\" y=\"142\" width=\"10\" height=\"10\" fill=\"#0f172a\"/>\n          <rect x=\"138\" y=\"142\" width=\"10\" height=\"10\" fill=\"#0f172a\"/>\n          <circle cx=\"62\" cy=\"64\" r=\"5\" fill=\"#0f172a\"/><circle cx=\"78\" cy=\"64\" r=\"5\" fill=\"#fff\" stroke=\"#64748b\"/><circle cx=\"94\" cy=\"64\" r=\"5\" fill=\"#fff\" stroke=\"#64748b\"/>\n          <circle cx=\"62\" cy=\"84\" r=\"5\" fill=\"#fff\" stroke=\"#64748b\"/><circle cx=\"78\" cy=\"84\" r=\"5\" fill=\"#0f172a\"/><circle cx=\"94\" cy=\"84\" r=\"5\" fill=\"#fff\" stroke=\"#64748b\"/>\n          <circle cx=\"62\" cy=\"104\" r=\"5\" fill=\"#fff\" stroke=\"#64748b\"/><circle cx=\"78\" cy=\"104\" r=\"5\" fill=\"#fff\" stroke=\"#64748b\"/><circle cx=\"94\" cy=\"104\" r=\"5\" fill=\"#0f172a\"/>\n          <path d=\"M168 90 L196 90\" stroke=\"#312e81\" stroke-width=\"2.5\"/>\n          <polygon points=\"196,85 206,90 196,95\" fill=\"#312e81\"/>\n          <rect x=\"212\" y=\"38\" width=\"84\" height=\"104\" rx=\"8\" fill=\"#ecfdf5\" stroke=\"#10b981\"/>\n          <text x=\"254\" y=\"66\" font-size=\"9\" font-weight=\"700\" fill=\"#065f46\" text-anchor=\"middle\">Terbaca Otomatis</text>\n          <text x=\"254\" y=\"88\" font-size=\"14\" font-weight=\"800\" fill=\"#059669\" text-anchor=\"middle\">18 / 20</text>\n          <rect x=\"224\" y=\"106\" width=\"60\" height=\"22\" rx=\"6\" fill=\"#059669\"/>\n          <text x=\"254\" y=\"120\" font-size=\"8\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">Simpan Nilai</text>\n        </svg>\n        <div class=\"illus-cap\">Ilustrasi: Deteksi 4 Titik Sudut LJK &amp; Simpan Nilai</div>\n      </div>\n    </section>\n\n    <!-- LANGKAH 5 -->\n    <section id=\"langkah-5\" class=\"card\">\n      <div>\n        <span class=\"step-badge\">LANGKAH 5</span>\n        <h3>Analisis Soal, Remedial &amp; Rekap Mapel</h3>\n        <ul>\n          <li><strong>Analisis Soal:</strong> Menampilkan grafik nilai, persentase ketuntasan, serta nomor soal mana yang paling banyak salah.</li>\n          <li><strong>Remedial:</strong> Otomatis memisahkan siswa yang belum tuntas (&lt; KKTP) dan siswa pengayaan, lengkap dengan pembuat soal latihan remedial/pengayaan.</li>\n          <li><strong>Rekap Mapel:</strong> Menampilkan nilai seluruh mapel untuk asesmen yang sedang dibuka beserta peringkat kelas.</li>\n        </ul>\n      </div>\n      <div class=\"illus\">\n        <svg viewBox=\"0 0 320 180\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"8\" y=\"8\" width=\"304\" height=\"164\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/>\n          <rect x=\"22\" y=\"24\" width=\"130\" height=\"132\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#e2e8f0\"/>\n          <text x=\"34\" y=\"42\" font-size=\"9\" font-weight=\"700\" fill=\"#312e81\">Grafik Butir Soal</text>\n          <rect x=\"34\" y=\"92\" width=\"18\" height=\"48\" rx=\"3\" fill=\"#312e81\"/>\n          <rect x=\"60\" y=\"64\" width=\"18\" height=\"76\" rx=\"3\" fill=\"#10b981\"/>\n          <rect x=\"86\" y=\"106\" width=\"18\" height=\"34\" rx=\"3\" fill=\"#f43f5e\"/>\n          <rect x=\"112\" y=\"76\" width=\"18\" height=\"64\" rx=\"3\" fill=\"#312e81\"/>\n          <rect x=\"166\" y=\"24\" width=\"132\" height=\"132\" rx=\"8\" fill=\"#fff1f2\" stroke=\"#fecdd3\"/>\n          <text x=\"178\" y=\"42\" font-size=\"9\" font-weight=\"700\" fill=\"#9f1239\">Daftar Remedial</text>\n          <rect x=\"178\" y=\"54\" width=\"108\" height=\"22\" rx=\"5\" fill=\"#fff\"/>\n          <text x=\"184\" y=\"68\" font-size=\"8\" fill=\"#334155\">1. Budi (55) \u2192 Rem</text>\n          <rect x=\"178\" y=\"82\" width=\"108\" height=\"22\" rx=\"5\" fill=\"#fff\"/>\n          <text x=\"184\" y=\"96\" font-size=\"8\" fill=\"#334155\">2. Rani (60) \u2192 Rem</text>\n          <rect x=\"178\" y=\"114\" width=\"108\" height=\"26\" rx=\"6\" fill=\"#059669\"/>\n          <text x=\"232\" y=\"130\" font-size=\"8\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">Buat Soal Remedial</text>\n        </svg>\n        <div class=\"illus-cap\">Ilustrasi: Grafik Analisis &amp; Daftar Siswa Remedial</div>\n      </div>\n    </section>\n\n    <!-- LANGKAH 6 -->\n    <section id=\"langkah-6\" class=\"card\">\n      <div>\n        <span class=\"step-badge\">LANGKAH 6</span>\n        <h3>Nilai Raport &amp; Nilai Rapor Dongkrak</h3>\n        <ol>\n          <li>Buka menu <strong>Nilai Raport</strong> di bilah kiri untuk menggabungkan nilai <strong>UH/PH + PTS + PAS</strong>.</li>\n          <li>Atur persentase bobot (misal <code>50% / 25% / 25%</code>).</li>\n          <li>Pilih tab <strong>Nilai Rapor Asli</strong> untuk nilai murni, atau pilih <strong>Nilai Rapor Dongkrak</strong> untuk menyesuaikan nilai otomatis berdasarkan:\n            <ul>\n              <li><strong>Dongkrak Minimal KKTP</strong> (mengangkat nilai di bawah KKTP ke batas minimal),</li>\n              <li><strong>Konversi Rentang (Min \u2013 Max)</strong>, atau <strong>Tambah Poin (+Bonus)</strong>.</li>\n            </ul>\n          </li>\n        </ol>\n      </div>\n      <div class=\"illus\">\n        <svg viewBox=\"0 0 320 185\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"8\" y=\"8\" width=\"304\" height=\"169\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/>\n          <rect x=\"20\" y=\"20\" width=\"200\" height=\"24\" rx=\"8\" fill=\"#f1f5f9\"/>\n          <rect x=\"23\" y=\"23\" width=\"90\" height=\"18\" rx=\"6\" fill=\"transparent\"/>\n          <text x=\"68\" y=\"35\" font-size=\"8\" font-weight=\"600\" fill=\"#475569\" text-anchor=\"middle\">Nilai Rapor Asli</text>\n          <rect x=\"115\" y=\"23\" width=\"102\" height=\"18\" rx=\"6\" fill=\"#fff\"/>\n          <text x=\"166\" y=\"35\" font-size=\"8\" font-weight=\"700\" fill=\"#312e81\" text-anchor=\"middle\">Nilai Rapor Dongkrak</text>\n          <rect x=\"20\" y=\"54\" width=\"280\" height=\"32\" rx=\"8\" fill=\"#eef2ff\" stroke=\"#c7d2fe\"/>\n          <text x=\"32\" y=\"73\" font-size=\"8.5\" font-weight=\"700\" fill=\"#312e81\">Metode: Minimal KKTP \u2022 Min: 72 \u2022 Max: 96</text>\n          <rect x=\"20\" y=\"96\" width=\"280\" height=\"68\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#e2e8f0\"/>\n          <text x=\"32\" y=\"114\" font-size=\"8.5\" font-weight=\"700\" fill=\"#0f172a\">Siswa        UH   PTS   PAS   Asli \u2192 Dongkrak</text>\n          <text x=\"32\" y=\"132\" font-size=\"8.5\" fill=\"#334155\">1. Adinda    80    78    82    80  \u2192  80</text>\n          <text x=\"32\" y=\"150\" font-size=\"8.5\" fill=\"#059669\" font-weight=\"700\">2. Budi      60    58    62    60  \u2192  72 \u2713</text>\n        </svg>\n        <div class=\"illus-cap\">Ilustrasi: Pengaturan Nilai Rapor Dongkrak</div>\n      </div>\n    </section>\n\n    <!-- LANGKAH 7 -->\n    <section id=\"langkah-7\" class=\"card\">\n      <div>\n        <span class=\"step-badge\">LANGKAH 7</span>\n        <h3>Ekspor Excel, Cetak, Cadangan &amp; Sinkron HP\u2013Laptop</h3>\n        <ul>\n          <li><strong>Ekspor &amp; Cetak:</strong> Unduh file Excel rapi (<code>.xlsx</code>) atau cetak laporan resmi lengkap dengan tanda tangan Kepala Sekolah &amp; Guru.</li>\n          <li><strong>Sinkron HP \u2194 Laptop:</strong> Di menu <strong>Pengaturan \u2192 Sinkron HP \u2194 Laptop</strong>, masukkan kode <strong>4 digit</strong> untuk mengirim data nilai secara langsung antar perangkat tanpa kabel.</li>\n          <li><strong>Cadangan JSON:</strong> Selalu simpan file cadangan (<code>.json</code>) secara berkala di menu <strong>Pengaturan \u2192 Sekolah &amp; Cadangan</strong> agar data aman.</li>\n        </ul>\n      </div>\n      <div class=\"illus\">\n        <svg viewBox=\"0 0 320 175\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"8\" y=\"8\" width=\"304\" height=\"159\" rx=\"12\" fill=\"#fff\" stroke=\"#cbd5e1\"/>\n          <rect x=\"24\" y=\"28\" width=\"66\" height=\"114\" rx=\"10\" fill=\"#1e1b4b\"/>\n          <rect x=\"30\" y=\"42\" width=\"54\" height=\"78\" rx=\"4\" fill=\"#fff\"/>\n          <text x=\"57\" y=\"76\" font-size=\"8\" font-weight=\"700\" fill=\"#312e81\" text-anchor=\"middle\">HP</text>\n          <text x=\"57\" y=\"92\" font-size=\"11\" font-weight=\"800\" fill=\"#059669\" text-anchor=\"middle\">4821</text>\n          <path d=\"M98 85 L138 85\" stroke=\"#059669\" stroke-width=\"2.5\" stroke-dasharray=\"4 3\"/>\n          <polygon points=\"138,80 148,85 138,90\" fill=\"#059669\"/>\n          <rect x=\"156\" y=\"34\" width=\"138\" height=\"90\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#312e81\" stroke-width=\"1.5\"/>\n          <text x=\"225\" y=\"56\" font-size=\"9\" font-weight=\"700\" fill=\"#312e81\" text-anchor=\"middle\">LAPTOP</text>\n          <rect x=\"172\" y=\"68\" width=\"106\" height=\"20\" rx=\"5\" fill=\"#059669\"/>\n          <text x=\"225\" y=\"81\" font-size=\"8\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">Unduh Excel (.xlsx)</text>\n          <rect x=\"172\" y=\"94\" width=\"106\" height=\"20\" rx=\"5\" fill=\"#1e293b\"/>\n          <text x=\"225\" y=\"107\" font-size=\"8\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">Simpan Cadangan JSON</text>\n        </svg>\n        <div class=\"illus-cap\">Ilustrasi: Sinkron 4 Digit HP\u2013Laptop &amp; Ekspor Data</div>\n      </div>\n    </section>\n  </main>\n</body>\n</html>\n";
     function openUserGuideNewTab() {
       try {
         const blob = new Blob([EMBEDDED_USER_GUIDE_HTML], { type: 'text/html;charset=utf-8' });
@@ -8307,6 +8574,55 @@
       applyTheme(next);
     });
 
+    // ---- Navigasi tambahan: segmen jenis asesmen, nomor PH, navigasi bawah, panduan awal, cadangan, status offline ----
+    document.querySelectorAll('#examSeg [data-exam]').forEach(btn => btn.addEventListener('click', () => {
+      if (state.examType !== btn.dataset.exam) switchExamPage(btn.dataset.exam);
+    }));
+    document.getElementById('selectPhNumberBar').addEventListener('change', e => {
+      state.phNumber = Number(e.target.value) || 1;
+      saveState();
+      renderAll();
+      showToast(`Berpindah ke PH ${state.phNumber} (Sumatif ${state.phNumber})`);
+    });
+    document.querySelectorAll('#bottomNav [data-bnav]').forEach(btn => btn.addEventListener('click', () => {
+      const k = btn.dataset.bnav;
+      if (k === 'menu') { openMobileSidebar(); return; }
+      if (k === 'input' && ['input', 'statistik', 'remedial', 'rekap'].includes(state.activeTab)) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+      state.activeTab = k;
+      saveState();
+      renderAll();
+      window.scrollTo(0, 0);
+    }));
+    document.getElementById('btnOnbSiswa').addEventListener('click', () => {
+      activeSettingsSubtab = 'data'; state.activeTab = 'siswa'; saveState(); renderAll(); window.scrollTo(0, 0);
+    });
+    document.getElementById('btnOnbKktp').addEventListener('click', () => {
+      state.activeTab = 'input'; saveState(); renderAll(); document.getElementById('btnAturMapelQuick').click();
+    });
+    document.getElementById('btnOnbInput').addEventListener('click', () => { state.activeTab = 'input'; saveState(); renderAll(); window.scrollTo(0, 0); });
+    document.getElementById('btnDashBackup').addEventListener('click', triggerJsonBackup);
+
+    function updateOnlineBadge() {
+      const b = document.getElementById('topbarOfflineBadge');
+      if (!b) return;
+      const off = navigator.onLine === false;
+      b.classList.toggle('hidden', !off);
+      b.classList.toggle('inline-flex', off);
+    }
+    window.addEventListener('online', updateOnlineBadge);
+    window.addEventListener('offline', updateOnlineBadge);
+
+    // Service worker (agar aplikasi bisa diinstal & berjalan offline)
+    if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+      window.addEventListener('load', () => {
+        const hadController = !!navigator.serviceWorker.controller;
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (hadController) showToast('Aplikasi diperbarui. Muat ulang halaman untuk memakai versi terbaru.', 6000);
+        });
+      });
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       let savedTheme = 'light';
       try { savedTheme = localStorage.getItem(THEME_KEY) || 'light'; } catch (e) {}
@@ -8314,6 +8630,7 @@
       checkAuth();
       syncAuthSettingsInputs();
       renderAll();
+      updateOnlineBadge();
       const savedPair = getSavedSyncPair();
       if (savedPair && savedPair.pin) {
         startPersistentSync(savedPair.role, savedPair.pin, true);

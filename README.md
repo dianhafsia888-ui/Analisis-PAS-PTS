@@ -12,3 +12,12 @@ Aplikasi web progresif (PWA) untuk input analisis jawaban siswa (PAS/ASAS & PTS/
 6. Pada bagian **Branch**, pilih `main` dan folder `/ (root)`, lalu klik **Save**.
 7. Tunggu sekitar 1 menit, lalu buka link yang muncul (format: `https://username-anda.github.io/analisis-pas-pts/`).
 8. Buka link tersebut di **Chrome HP** atau **Chrome/Edge Laptop**, lalu klik tombol **Instal App** di pojok kanan atas!
+
+## Pembaruan Tampilan & Perbaikan (v2)
+
+- Topbar satu baris; bar asesmen (PH/PTS/PAS + Input, Analisis Soal, Remedial, Rekap) hanya muncul di menu penilaian.
+- Navigasi bawah di HP (Beranda, Penilaian, Scan, Raport, Menu); chip mapel bisa digeser.
+- Dasbor baru: panduan 3 langkah (saat siswa kosong), "Perlu Perhatian", pengingat cadangan & meter penyimpanan.
+- Perbaikan: manifest & service worker kini benar-benar terpasang (bisa diinstal/offline), peringatan saat penyimpanan penuh,
+  pemulihan JSON kini meminta konfirmasi & menormalkan data, "Isi Contoh Nilai" meminta konfirmasi,
+  sinkron kini ikut menggabungkan Nilai Jadi PH serta data remedial per siswa, tampilan tidak lagi membuat data kosong saat dibaca.
