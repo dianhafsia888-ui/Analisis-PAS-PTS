@@ -868,20 +868,38 @@
 
           <!-- Camera / Upload / Print LJK Buttons -->
           <div class="flex flex-wrap gap-2">
-            <label class="flex-1 min-w-[125px] inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-fuchsia-600 hover:bg-fuchsia-700 text-white text-xs font-bold cursor-pointer shadow-sm transition-colors">
+            <button id="btnLiveCameraScan" type="button" class="flex-1 min-w-[130px] inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition-colors">
+              <i data-lucide="video" class="w-4 h-4"></i>
+              <span>Kamera Langsung</span>
+            </button>
+            <label class="flex-1 min-w-[120px] inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-fuchsia-600 hover:bg-fuchsia-700 text-white text-xs font-bold cursor-pointer shadow-sm transition-colors">
               <i data-lucide="camera" class="w-4 h-4"></i>
-              <span>Ambil Foto Kamera</span>
+              <span>Foto HP</span>
               <input id="inputScanCamera" type="file" accept="image/*" capture="environment" class="hidden" />
             </label>
-            <label class="flex-1 min-w-[125px] inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer shadow-sm transition-colors">
+            <label class="flex-1 min-w-[120px] inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer shadow-sm transition-colors">
               <i data-lucide="image" class="w-4 h-4"></i>
-              <span>Pilih Foto LJK</span>
+              <span>Pilih File</span>
               <input id="inputScanFile" type="file" accept="image/*" class="hidden" />
             </label>
-            <button id="btnPrintLjkTemplate" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold shadow-sm transition-colors" title="Cetak lembar LJK presisi yang cocok 100% dengan scanner">
+            <button id="btnPrintLjkTemplate" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold shadow-sm transition-colors" title="Cetak lembar LJK presisi dengan target Bulls-Eye">
               <i data-lucide="printer" class="w-4 h-4"></i>
               <span>Cetak LJK</span>
             </button>
+          </div>
+
+          <!-- Live Camera Stream Box (Hidden by default) -->
+          <div id="liveCameraWrap" class="hidden space-y-2 pt-1">
+            <div class="relative rounded-xl overflow-hidden bg-black aspect-[4/3] flex items-center justify-center">
+              <video id="liveCameraVideo" autoplay playsinline muted class="w-full h-full object-cover"></video>
+              <div class="pointer-events-none absolute inset-4 border-2 border-dashed border-emerald-400/90 rounded-lg flex items-end justify-center pb-2">
+                <span class="px-2 py-0.5 rounded bg-black/70 text-emerald-300 text-[10px] font-bold">Paskan 4 sudut tabel PG di dalam kotak hijau</span>
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <button id="btnCaptureLiveFrame" type="button" class="flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm">Jepret &amp; Scan Sekarang</button>
+              <button id="btnCloseLiveCamera" type="button" class="px-3 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold">Tutup</button>
+            </div>
           </div>
         </div>
 
@@ -929,6 +947,7 @@
               <p class="text-[10px] text-slate-500">Pastikan kotak deteksi pas di atas pilihan A/B/C/D. Klik kotak di bawah untuk koreksi cepat.</p>
             </div>
             <div class="flex items-center gap-1.5">
+              <button id="btnToggleInkView" type="button" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] font-bold" title="Lihat tampilan hitam-putih pembacaan komputer">Mode Tinta</button>
               <button id="btnCalibrateToggle" type="button" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] font-bold">Kalibrasi Posisi</button>
               <span id="scanOmrSummary" class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-[11px] font-extrabold">Benar: 0 / 30</span>
             </div>
@@ -3079,6 +3098,13 @@
 
       const student = state.students[state.activeStudentIdx];
       const rec = getStudentScoreRecord(sub.id, student.id);
+      const curAutoKey = `${getExamKey()}__${sub.id}__${student.id}`;
+      if (state.activeTab === 'input' && !hasAnyScore(rec, cfg) && window.__skipAutoCorrectKey !== curAutoKey && !(state.examType === 'PH' && isDirectScoreValid(rec))) {
+        for (let i = 0; i < cfg.pg; i++) rec.pg[i] = cfg.pgW;
+        for (let i = 0; i < cfg.isian; i++) rec.isian[i] = cfg.isianW;
+        for (let i = 0; i < cfg.uraian; i++) rec.uraian[i] = cfg.uraianW;
+        saveState();
+      }
       const res = computeStudentResult(sub, student.id);
 
       document.getElementById('cardScoreBadge').textContent = res.isDirect ? 'Mode: Nilai Jadi' : `Skor: ${res.total} / ${res.max}`;
@@ -3163,9 +3189,7 @@
         btn.addEventListener('click', () => {
           const idx = Number(btn.dataset.pgIdx);
           const cur = rec.pg[idx];
-          if (cur === undefined || cur === null) rec.pg[idx] = cfg.pgW;
-          else if (cur === cfg.pgW) rec.pg[idx] = 0;
-          else rec.pg[idx] = null;
+          rec.pg[idx] = (cur === cfg.pgW) ? 0 : cfg.pgW;
           saveState();
           renderCardMode(sub, cfg);
           renderMapelBar();
@@ -3575,17 +3599,18 @@
       const calSensEl = document.getElementById('calSens'); if (calSensEl) calSensEl.value = cal.sens || 'normal';
     }
 
+    let scanInkViewMode = false;
+    let liveStream = null;
+
     function autoDetectLjkCorners(img) {
-      // Downscale preserving aspect ratio & build Integral Image for fast fiducial square detection
-      const w = 420, h = Math.max(120, Math.round(420 * (img.height / img.width)));
+      // Modern Integral-Image Bulls-Eye & Fiducial Square Detector
+      const w = 480, h = Math.max(140, Math.round(480 * (img.height / img.width)));
       const c = document.createElement('canvas');
       c.width = w; c.height = h;
       const ctx = c.getContext('2d');
       ctx.drawImage(img, 0, 0, w, h);
       const data = ctx.getImageData(0, 0, w, h).data;
 
-      // Grayscale + blue-boosted darkness map + Integral image
-      const lumArr = new Float32Array(w * h);
       const sat = new Float64Array((w + 1) * (h + 1));
       const stride = w + 1;
       for (let y = 0; y < h; y++) {
@@ -3594,41 +3619,48 @@
           const i = (y * w + x) * 4;
           const r = data[i], g = data[i + 1], b = data[i + 2];
           let lum = 0.299 * r + 0.587 * g + 0.114 * b;
-          if (b > r + 18 && lum < 180) lum = Math.max(0, lum - 35); // support blue fiducial marks too
-          lumArr[y * w + x] = lum;
+          if (b > r + 18 && lum < 180) lum = Math.max(0, lum - 30);
           rowSum += lum;
           sat[(y + 1) * stride + (x + 1)] = sat[y * stride + (x + 1)] + rowSum;
         }
       }
 
-      function boxMean(x0, y0, x1, y1) {
+      function boxSum(x0, y0, x1, y1) {
         const ax0 = Math.max(0, Math.min(w, x0)), ay0 = Math.max(0, Math.min(h, y0));
         const ax1 = Math.max(0, Math.min(w, x1)), ay1 = Math.max(0, Math.min(h, y1));
-        const area = Math.max(1, (ax1 - ax0) * (ay1 - ay0));
-        const sum = sat[ay1 * stride + ax1] - sat[ay0 * stride + ax1] - sat[ay1 * stride + ax0] + sat[ay0 * stride + ax0];
-        return sum / area;
+        return sat[ay1 * stride + ax1] - sat[ay0 * stride + ax1] - sat[ay1 * stride + ax0] + sat[ay0 * stride + ax0];
+      }
+      function ringMean(x, y, rIn, rOut) {
+        const sOut = boxSum(x - rOut, y - rOut, x + rOut, y + rOut);
+        const sIn = rIn > 0 ? boxSum(x - rIn, y - rIn, x + rIn, y + rIn) : 0;
+        const area = Math.max(1, (2 * rOut) * (2 * rOut) - (2 * rIn) * (2 * rIn));
+        return (sOut - sIn) / area;
       }
 
-      // Search each quadrant for an isolated dark square surrounded by bright white paper ring
-      function findFiducialInQuadrant(qx0, qx1, qy0, qy1) {
-        let best = null, bestScore = 45; // strict contrast > 45 so text/lines aren't mistaken
-        const minX = Math.max(8, Math.round(qx0)), maxX = Math.min(w - 9, Math.round(qx1));
-        const minY = Math.max(8, Math.round(qy0)), maxY = Math.min(h - 9, Math.round(qy1));
+      function findTargetInRegion(qx0, qx1, qy0, qy1) {
+        let best = null, bestScore = 42;
+        const minX = Math.max(12, Math.round(qx0)), maxX = Math.min(w - 13, Math.round(qx1));
+        const minY = Math.max(12, Math.round(qy0)), maxY = Math.min(h - 13, Math.round(qy1));
         for (const r of [4, 5, 6]) {
-          const outR = r + 5;
           for (let y = minY; y <= maxY; y += 2) {
             for (let x = minX; x <= maxX; x += 2) {
-              const innerMean = boxMean(x - r, y - r, x + r, y + r);
-              if (innerMean > 105) continue;
-              const outerTotal = boxMean(x - outR, y - outR, x + outR, y + outR);
-              const innerArea = (2 * r) * (2 * r);
-              const outerArea = (2 * outR) * (2 * outR);
-              const ringMean = (outerTotal * outerArea - innerMean * innerArea) / Math.max(1, outerArea - innerArea);
-              if (ringMean < 160) continue;
-              const contrast = ringMean - innerMean;
-              if (contrast > bestScore) {
-                bestScore = contrast;
-                best = { x: (x / w) * img.width, y: (y / h) * img.height, score: contrast };
+              // 1. Check solid dark square (classic) OR concentric Bulls-Eye (dark center + white ring + dark outer + white margin)
+              const cMean = ringMean(x, y, 0, Math.max(2, Math.round(r * 0.45)));
+              const fullIn = ringMean(x, y, 0, r);
+              const margin = ringMean(x, y, r + 1, r + 6);
+              if (margin < 155) continue;
+
+              // Classic solid square score
+              let score = (fullIn < 105) ? (margin - fullIn) : 0;
+              // Bulls-Eye bonus score (dark dot, bright ring, dark border, bright margin)
+              const midRing = ringMean(x, y, Math.max(2, Math.round(r * 0.45)), Math.round(r * 0.8));
+              const outerSq = ringMean(x, y, Math.round(r * 0.8), r + 1);
+              if (cMean < 110 && midRing > cMean + 35 && outerSq < midRing - 30) {
+                score = Math.max(score, (margin - cMean) * 1.25);
+              }
+              if (score > bestScore) {
+                bestScore = score;
+                best = { x: (x / w) * img.width, y: (y / h) * img.height };
               }
             }
           }
@@ -3636,20 +3668,18 @@
         return best;
       }
 
-      const tl = findFiducialInQuadrant(w * 0.01, w * 0.32, h * 0.05, h * 0.52);
-      const tr = findFiducialInQuadrant(w * 0.68, w * 0.99, h * 0.05, h * 0.52);
-      const br = findFiducialInQuadrant(w * 0.68, w * 0.99, h * 0.35, h * 0.95);
-      const bl = findFiducialInQuadrant(w * 0.01, w * 0.32, h * 0.35, h * 0.95);
+      const tl = findTargetInRegion(w * 0.01, w * 0.35, h * 0.04, h * 0.55);
+      const tr = findTargetInRegion(w * 0.65, w * 0.99, h * 0.04, h * 0.55);
+      const br = findTargetInRegion(w * 0.65, w * 0.99, h * 0.35, h * 0.95);
+      const bl = findTargetInRegion(w * 0.01, w * 0.35, h * 0.35, h * 0.95);
 
-      // Verify all 4 found AND form a valid upright rectangle (not crossed/squished)
       if (tl && tr && br && bl) {
         const minW = img.width * 0.35, minH = img.height * 0.12;
         if (tr.x - tl.x > minW && br.x - bl.x > minW && bl.y - tl.y > minH && br.y - tr.y > minH &&
-            Math.abs(tl.y - tr.y) < img.height * 0.15 && Math.abs(bl.y - br.y) < img.height * 0.15) {
-          return [{ x: tl.x, y: tl.y }, { x: tr.x, y: tr.y }, { x: br.x, y: br.y }, { x: bl.x, y: bl.y }];
+            Math.abs(tl.y - tr.y) < img.height * 0.16 && Math.abs(bl.y - br.y) < img.height * 0.16) {
+          return [tl, tr, br, bl];
         }
       }
-      // Clean upright fallback box (user simply drags 4 corners onto the PG table)
       return [
         { x: img.width * 0.06, y: img.height * 0.25 },
         { x: img.width * 0.94, y: img.height * 0.25 },
@@ -3855,19 +3885,62 @@
       wCtx.drawImage(fullWarp, x0, y0, pgW, pgH, 0, 0, pgW, pgH);
       const imgData = wCtx.getImageData(0, 0, pgW, pgH).data;
 
+      // Step A: Adaptive Local Thresholding via 2D Integral Image (eliminates shadows & uneven light)
+      const sens = cal.sens || 'normal';
+      const localC = sens === 'thin' ? 12 : (sens === 'bold' ? 24 : 17);
+      const minDelta = sens === 'thin' ? 2.0 : (sens === 'bold' ? 5.5 : 3.2);
+
+      const lumBuf = new Float32Array(pgW * pgH);
+      const sat = new Float64Array((pgW + 1) * (pgH + 1));
+      const st = pgW + 1;
+      for (let y = 0; y < pgH; y++) {
+        let rSum = 0;
+        for (let x = 0; x < pgW; x++) {
+          const idx = (y * pgW + x) * 4;
+          const lum = 0.299 * imgData[idx] + 0.587 * imgData[idx + 1] + 0.114 * imgData[idx + 2];
+          lumBuf[y * pgW + x] = lum;
+          rSum += lum;
+          sat[(y + 1) * st + (x + 1)] = sat[y * st + (x + 1)] + rSum;
+        }
+      }
+
+      const halfWin = 12; // 25x25 adaptive window
+      const binMask = new Uint8Array(pgW * pgH);
+      for (let y = 0; y < pgH; y++) {
+        const ay0 = Math.max(0, y - halfWin), ay1 = Math.min(pgH, y + halfWin + 1);
+        for (let x = 0; x < pgW; x++) {
+          const ax0 = Math.max(0, x - halfWin), ax1 = Math.min(pgW, x + halfWin + 1);
+          const area = (ax1 - ax0) * (ay1 - ay0);
+          const mean = (sat[ay1 * st + ax1] - sat[ay0 * st + ax1] - sat[ay1 * st + ax0] + sat[ay0 * st + ax0]) / area;
+          if (lumBuf[y * pgW + x] < mean - localC) {
+            binMask[y * pgW + x] = 1;
+          }
+        }
+      }
+
+      // Optional: render high-contrast Binary Ink View if toggled
+      if (scanInkViewMode) {
+        const binImg = wCtx.createImageData(pgW, pgH);
+        const bd = binImg.data;
+        for (let i = 0; i < pgW * pgH; i++) {
+          const v = binMask[i] ? 15 : 250;
+          bd[i * 4] = v; bd[i * 4 + 1] = v; bd[i * 4 + 2] = v; bd[i * 4 + 3] = 255;
+        }
+        wCtx.putImageData(binImg, 0, 0);
+      }
+
       const { numCols, numRows, dir, labelW } = getOmrGridDimensions(cfg.pg, cal);
       const colW = pgW / numCols;
       const rowH = pgH / numRows;
       const optSpan = (100 - labelW - 2) / 100;
       const optStart = labelW / 100;
       const optStep = optSpan / 4;
-
-      const sens = cal.sens || 'normal';
-      const contrastCut = sens === 'thin' ? 16 : (sens === 'bold' ? 32 : 22);
-      const minDelta = sens === 'thin' ? 1.1 : (sens === 'bold' ? 3.2 : 1.8);
-
-      scanDetectedChoices = new Array(cfg.pg).fill('?');
       const opts = ['A', 'B', 'C', 'D'];
+
+      // Step B: Measure raw ink % for every box (with small +/-2px peak tolerance)
+      const allRawInk = [];
+      const allBoxes = [];
+      const optBuckets = [[], [], [], []];
 
       for (let q = 0; q < cfg.pg; q++) {
         const col = dir === 'row' ? (q % numCols) : Math.floor(q / numRows);
@@ -3875,76 +3948,65 @@
         const cxBase = col * colW;
         const cyBase = row * rowH;
 
-        // Per-question local paper brightness (immune to shadows)
-        const rowLums = [];
-        const rY0 = Math.max(0, Math.round(cyBase + rowH * 0.12));
-        const rY1 = Math.min(pgH - 1, Math.round(cyBase + rowH * 0.88));
-        const rX0 = Math.max(0, Math.round(cxBase + colW * optStart));
-        const rX1 = Math.min(pgW - 1, Math.round(cxBase + colW * 0.98));
-        for (let py = rY0; py <= rY1; py += 2) {
-          for (let px = rX0; px <= rX1; px += 2) {
-            const idx = (py * pgW + px) * 4;
-            rowLums.push(0.299 * imgData[idx] + 0.587 * imgData[idx + 1] + 0.114 * imgData[idx + 2]);
-          }
-        }
-        rowLums.sort((a, b) => a - b);
-        const localPaperLum = rowLums[Math.floor(rowLums.length * 0.85)] || 210;
-
-        const inkScores = [];
-        const boxes = [];
+        const qRaw = [];
+        const qBoxes = [];
         for (let o = 0; o < 4; o++) {
           const bx = Math.round(cxBase + colW * (optStart + o * optStep + optStep * 0.10));
           const by = Math.round(cyBase + rowH * 0.15);
           const bw = Math.max(8, Math.round(colW * optStep * 0.80));
           const bh = Math.max(8, Math.round(rowH * 0.70));
-          boxes.push({ bx, by, bw, bh });
+          qBoxes.push({ bx, by, bw, bh, cxBase, cyBase });
 
-          const ix0 = bx + Math.max(1, Math.round(bw * 0.16));
-          const ix1 = bx + bw - Math.max(1, Math.round(bw * 0.16));
-          const iy0b = by + Math.max(1, Math.round(bh * 0.16));
-          const iy1b = by + bh - Math.max(1, Math.round(bh * 0.16));
-          const cx = (ix0 + ix1) / 2, cy = (iy0b + iy1b) / 2;
-          const rx = Math.max(1, (ix1 - ix0) / 2), ry = Math.max(1, (iy1b - iy0b) / 2);
+          const ix0 = bx + Math.max(1, Math.round(bw * 0.15));
+          const ix1 = bx + bw - Math.max(1, Math.round(bw * 0.15));
+          const iy0b = by + Math.max(1, Math.round(bh * 0.15));
+          const iy1b = by + bh - Math.max(1, Math.round(bh * 0.15));
 
-          let weightedExcess = 0, weightSum = 0, darkPx = 0, totalPx = 0;
+          let inkPx = 0, totalPx = 0;
           for (let py = iy0b; py < iy1b; py++) {
             for (let px = ix0; px < ix1; px++) {
               if (px < 0 || px >= pgW || py < 0 || py >= pgH) continue;
-              const idx = (py * pgW + px) * 4;
-              const r = imgData[idx], g = imgData[idx + 1], b = imgData[idx + 2];
-              const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-              const diff = Math.max(0, localPaperLum - lum);
-              const distNorm = Math.hypot((px - cx) / rx, (py - cy) / ry);
-              const centerW = distNorm < 0.65 ? 1.5 : 1.0;
-              weightedExcess += diff * centerW;
-              weightSum += centerW;
-              if (lum < localPaperLum - contrastCut) darkPx++;
+              if (binMask[py * pgW + px]) inkPx++;
               totalPx++;
             }
           }
-          const avgExcess = weightSum > 0 ? weightedExcess / weightSum : 0;
-          const darkRatio = totalPx > 0 ? (darkPx / totalPx) * 100 : 0;
-          inkScores.push(darkRatio * 0.65 + avgExcess * 0.35);
+          const pct = totalPx > 0 ? (inkPx / totalPx) * 100 : 0;
+          qRaw.push(pct);
+          optBuckets[o].push(pct);
         }
+        allRawInk.push(qRaw);
+        allBoxes.push(qBoxes);
+      }
 
-        const sorted = [...inkScores].map((sc, idx) => ({ sc, idx })).sort((a, b) => b.sc - a.sc);
+      // Step C: Per-Option Baseline Normalization (eliminates printed letter A/B/C/D & border bias!)
+      const optBaseline = optBuckets.map(arr => {
+        if (arr.length < 4) return 0;
+        const s = [...arr].sort((a, b) => a - b);
+        return s[Math.floor(s.length * 0.30)]; // 30th percentile = true empty box ink for that letter
+      });
+
+      scanDetectedChoices = new Array(cfg.pg).fill('?');
+      for (let q = 0; q < cfg.pg; q++) {
+        const netScores = allRawInk[q].map((v, o) => Math.max(0, v - optBaseline[o]));
+        const sorted = netScores.map((sc, idx) => ({ sc, idx })).sort((a, b) => b.sc - a.sc);
         const best = sorted[0], second = sorted[1];
         const emptyAvg = (sorted[1].sc + sorted[2].sc + sorted[3].sc) / 3;
+
         let picked = '?';
-        if ((best.sc - emptyAvg) >= minDelta && best.sc > second.sc * 1.05) {
+        if ((best.sc - emptyAvg) >= minDelta && best.sc > second.sc * 1.10) {
           picked = opts[best.idx];
         }
         scanDetectedChoices[q] = picked;
 
-        // Draw subtle cell border
-        wCtx.strokeStyle = 'rgba(99, 102, 241, 0.22)';
+        const qBoxes = allBoxes[q];
+        wCtx.strokeStyle = 'rgba(99, 102, 241, 0.25)';
         wCtx.lineWidth = 1;
-        wCtx.strokeRect(cxBase, cyBase, colW, rowH);
+        wCtx.strokeRect(qBoxes[0].cxBase, qBoxes[0].cyBase, colW, rowH);
 
-        boxes.forEach((b, o) => {
+        qBoxes.forEach((b, o) => {
           const isPicked = opts[o] === picked;
           const isCorrect = keyArr[q] && isPicked && keyArr[q] === picked;
-          wCtx.strokeStyle = isPicked ? (keyArr[q] ? (isCorrect ? '#10b981' : '#f43f5e') : '#2563eb') : 'rgba(148, 163, 184, 0.5)';
+          wCtx.strokeStyle = isPicked ? (keyArr[q] ? (isCorrect ? '#10b981' : '#f43f5e') : '#2563eb') : 'rgba(148, 163, 184, 0.45)';
           wCtx.lineWidth = isPicked ? 2.5 : 1;
           wCtx.strokeRect(b.bx, b.by, b.bw, b.bh);
           if (isPicked) {
@@ -4001,11 +4063,13 @@
     .toolbar { max-width: 720px; margin: 12px auto; padding: 10px 14px; background: #1e1b4b; color: #fff; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; }
     .toolbar button { background: #10b981; color: #fff; border: none; padding: 8px 16px; border-radius: 8px; font-weight: bold; cursor: pointer; }
     .sheet { position: relative; width: 720px; height: 960px; margin: 10px auto 24px; background: #fff; box-shadow: 0 4px 20px rgba(0,0,0,0.12); overflow: hidden; }
-    .fiducial { position: absolute; width: 18px; height: 18px; background: #000; z-index: 10; }
-    .fid-tl { top: 245px; left: 23px; }
-    .fid-tr { top: 245px; right: 23px; }
-    .fid-br { top: 533px; right: 23px; }
-    .fid-bl { top: 533px; left: 23px; }
+    .fiducial { position: absolute; width: 22px; height: 22px; background: #000; z-index: 10; display: flex; align-items: center; justify-content: center; }
+    .fiducial::before { content: ''; width: 12px; height: 12px; background: #fff; display: flex; align-items: center; justify-content: center; }
+    .fiducial::after { content: ''; position: absolute; width: 6px; height: 6px; background: #000; }
+    .fid-tl { top: 243px; left: 21px; }
+    .fid-tr { top: 243px; right: 21px; }
+    .fid-br { top: 531px; right: 21px; }
+    .fid-bl { top: 531px; left: 21px; }
     .header { position: absolute; top: 36px; left: 42px; right: 42px; height: 190px; border: 2px solid #0f172a; border-radius: 8px; padding: 10px 14px; }
     .header-title { text-align: center; border-bottom: 2px solid #0f172a; padding-bottom: 6px; margin-bottom: 8px; }
     .header-title h1 { margin: 0; font-size: 16px; text-transform: uppercase; letter-spacing: 0.5px; }
@@ -6620,6 +6684,7 @@
       const sub = getSubject();
       const st = state.students[state.activeStudentIdx];
       const ek = getExamKey();
+      window.__skipAutoCorrectKey = `${ek}__${sub.id}__${st.id}`;
       if (state.scores[ek] && state.scores[ek][sub.id]) {
         delete state.scores[ek][sub.id][st.id];
       }
@@ -7552,6 +7617,65 @@
       renderScanTab();
       if (scanImg) runOmrDetection();
       showToast(`Kunci jawaban ${sub.short} diperbarui`);
+    });
+
+    // Toggle Mode Tinta (Adaptive Binary Ink View)
+    document.getElementById('btnToggleInkView')?.addEventListener('click', () => {
+      scanInkViewMode = !scanInkViewMode;
+      const btn = document.getElementById('btnToggleInkView');
+      if (btn) btn.className = scanInkViewMode
+        ? 'px-2 py-1 rounded-lg bg-slate-900 text-white text-[10px] font-bold'
+        : 'px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] font-bold';
+      if (scanImg) runOmrDetection();
+    });
+
+    // Live Camera Scanner (getUserMedia)
+    function stopLiveCamera() {
+      if (liveStream) {
+        liveStream.getTracks().forEach(t => t.stop());
+        liveStream = null;
+      }
+      const vid = document.getElementById('liveCameraVideo');
+      if (vid) vid.srcObject = null;
+      document.getElementById('liveCameraWrap')?.classList.add('hidden');
+    }
+
+    document.getElementById('btnLiveCameraScan')?.addEventListener('click', async () => {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showToast('Kamera langsung butuh HTTPS atau browser modern. Gunakan tombol Foto HP / Pilih File.');
+        return;
+      }
+      try {
+        liveStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false });
+        const vid = document.getElementById('liveCameraVideo');
+        vid.srcObject = liveStream;
+        document.getElementById('liveCameraWrap').classList.remove('hidden');
+      } catch (err) {
+        showToast('Izin kamera ditolak atau tidak tersedia. Gunakan Foto HP / Pilih File.');
+      }
+    });
+
+    document.getElementById('btnCloseLiveCamera')?.addEventListener('click', stopLiveCamera);
+
+    document.getElementById('btnCaptureLiveFrame')?.addEventListener('click', () => {
+      const vid = document.getElementById('liveCameraVideo');
+      if (!vid || !vid.videoWidth) return;
+      const c = document.createElement('canvas');
+      c.width = vid.videoWidth;
+      c.height = vid.videoHeight;
+      c.getContext('2d').drawImage(vid, 0, 0);
+      const dataUrl = c.toDataURL('image/jpeg', 0.95);
+      stopLiveCamera();
+      const img = new Image();
+      img.onload = () => {
+        scanImg = img;
+        scanCorners = autoDetectLjkCorners(img);
+        document.getElementById('scanWorkspace').classList.remove('hidden');
+        drawScanSource();
+        runOmrDetection();
+        showToast('Foto kamera berhasil ditangkap & dipindai!');
+      };
+      img.src = dataUrl;
     });
 
     function loadScanImageFile(file) {
